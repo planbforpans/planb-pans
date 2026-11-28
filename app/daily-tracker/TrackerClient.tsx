@@ -1,45 +1,9 @@
 'use client'
 
-import type { ReactNode } from 'react'
 import MethodSection from '../_components/MethodSection'
 import { useReveal } from '../_components/hooks'
+import { StoreBadges, WhatYouUnlock } from '../_components/GetTheApp'
 
-function InstallStep({ n, visual, children }: { n: number; visual: ReactNode; children: ReactNode }) {
-  return (
-    <div style={{ display: 'flex', gap: 14, alignItems: 'center', background: 'var(--paper)', border: '1px solid var(--rule)', borderRadius: 10, padding: '14px 16px' }}>
-      <div style={{ flexShrink: 0, width: 32, height: 32, borderRadius: '50%', background: 'var(--teal)', color: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 700, fontSize: 15 }}>{n}</div>
-      <p style={{ flex: 1, margin: 0, fontSize: 15, lineHeight: 1.5, color: 'var(--ink)', fontWeight: 300 }}>{children}</p>
-      <div style={{ flexShrink: 0, width: 56, display: 'flex', justifyContent: 'center' }}>{visual}</div>
-    </div>
-  )
-}
-function ShareGlyph() {
-  return (
-    <svg width="26" height="30" viewBox="0 0 26 30" fill="none" aria-hidden="true">
-      <path d="M13 3 L13 18" stroke="#2E6E70" strokeWidth="2.2" strokeLinecap="round" />
-      <path d="M8 7 L13 2 L18 7" stroke="#2E6E70" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
-      <path d="M7 12 L4 12 L4 27 L22 27 L22 12 L19 12" stroke="#2E6E70" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
-  )
-}
-function SafariGlyph() {
-  return <div style={{ width: 34, height: 34, borderRadius: 9, background: 'linear-gradient(160deg,#3aa3ff,#1f6bd6)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 18 }}>🧭</div>
-}
-function ChromeGlyph() {
-  return <div style={{ width: 34, height: 34, borderRadius: '50%', background: 'conic-gradient(#ea4335,#fbbc05,#34a853,#4285f4,#ea4335)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}><div style={{ width: 13, height: 13, borderRadius: '50%', background: '#fff', border: '3px solid #4285f4' }} /></div>
-}
-function AddRowGlyph() {
-  return <div style={{ width: 30, height: 30, borderRadius: 7, border: '2px solid #2E6E70', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#2E6E70', fontSize: 20 }}>+</div>
-}
-function AddBtnGlyph() {
-  return <span style={{ background: '#2E6E70', color: '#fff', padding: '5px 13px', borderRadius: 14, fontSize: 12, fontWeight: 600 }}>Add</span>
-}
-function AppIconGlyph() {
-  return <div style={{ width: 34, height: 34, borderRadius: 9, background: 'var(--teal)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 16 }}>🌱</div>
-}
-function MenuGlyph() {
-  return <div style={{ width: 30, height: 30, borderRadius: 7, border: '1px solid var(--rule)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#333', fontSize: 18, fontWeight: 700 }}>⋮</div>
-}
 
 export default function TrackerPage() {
   const intro = useReveal()
@@ -292,61 +256,26 @@ export default function TrackerPage() {
               <li><b>When it gets worse:</b> Minta looks back at the nights with you and helps you find what changed.</li>
             </ul>
             <p style={{ fontSize: 13, color: 'var(--sand-dark)', fontStyle: 'italic', margin: '0 0 22px' }}>An illustration, not a real child.</p>
-            <a href="#install" className="cta-teal">Put the tracker on your phone</a>
+            <a href="#install" className="cta-teal">Get the Plan B app</a>
           </div>
         </div>
       </div>
 
-      {/* ADD TO PHONE — hand-held visual walkthrough */}
-      <section id="install" style={{ padding: 'clamp(56px, 7vw, 88px) 24px', background: 'var(--cream)', borderTop: '1px solid var(--rule)', scrollMarginTop: 90 }}>
-        <div className="pb-container" style={{ maxWidth: 680 }}>
-          <p className="eyebrow" style={{ marginBottom: 16 }}>📱 Put it on your phone</p>
-          <h2 className="serif" style={{ fontSize: 'clamp(26px, 4vw, 44px)', fontWeight: 300, letterSpacing: '-0.02em', lineHeight: 1.05, color: 'var(--ink)', margin: '0 0 14px' }}>
-            On your home screen in <em style={{ color: 'var(--teal)' }}>under a minute.</em>
+      {/* GET THE PLAN B APP (Rachel, 2026-11-28): the store listings replace the
+          old add-to-home-screen walkthrough. id="install" keeps old links working. */}
+      <section id="install" style={{ padding: 'clamp(56px, 7vw, 88px) 24px clamp(8px, 2vw, 20px)', background: 'var(--cream)', borderTop: '1px solid var(--rule)', scrollMarginTop: 90 }}>
+        <div className="pb-container" style={{ maxWidth: 1200 }}>
+          <p className="eyebrow" style={{ marginBottom: 16 }}>Get the Plan B app</p>
+          <h2 className="serif" style={{ fontSize: 'clamp(30px, 4.6vw, 52px)', fontWeight: 300, letterSpacing: '-0.02em', lineHeight: 1.05, color: 'var(--ink)', margin: '0 0 14px' }}>
+            On your phone, <em style={{ color: 'var(--teal)' }}>tonight.</em>
           </h2>
-          <p style={{ fontSize: 17, lineHeight: 1.7, color: 'var(--ink-soft)', fontWeight: 300, margin: '0 0 30px' }}>
-            No app store, nothing to download. We&apos;ll walk you through it — one step at a time.
+          <p style={{ fontSize: 17, lineHeight: 1.7, color: 'var(--ink-soft)', fontWeight: 300, margin: '0 0 26px', maxWidth: 640 }}>
+            Free. Sign in with the same email, and your child&rsquo;s symptoms are already there.
           </p>
-
-          <p className="serial" style={{ color: 'var(--teal)', margin: '0 0 14px', fontSize: 13 }}>🍎 On an iPhone</p>
-          <div style={{ display: 'grid', gap: 12 }}>
-            <InstallStep n={1} visual={<SafariGlyph />}>
-              Open <strong>Safari</strong> (the blue compass) and go to <strong>app.planbforpans.com</strong>
-            </InstallStep>
-            <InstallStep n={2} visual={<ShareGlyph />}>
-              Tap the <strong>Share button</strong> at the bottom — the little square with an arrow pointing up
-            </InstallStep>
-            <InstallStep n={3} visual={<AddRowGlyph />}>
-              Scroll down and tap <strong>&ldquo;Add to Home Screen&rdquo;</strong>
-            </InstallStep>
-            <InstallStep n={4} visual={<AddBtnGlyph />}>
-              Tap <strong>&ldquo;Add&rdquo;</strong> in the top-right corner
-            </InstallStep>
-            <InstallStep n={5} visual={<AppIconGlyph />}>
-              Done! Tap the new <strong>Plan B icon</strong> on your home screen — it opens like a real app
-            </InstallStep>
-          </div>
-
-          <p className="serial" style={{ color: 'var(--teal)', margin: '30px 0 14px', fontSize: 13 }}>🤖 On Android</p>
-          <div style={{ display: 'grid', gap: 12 }}>
-            <InstallStep n={1} visual={<ChromeGlyph />}>
-              Open <strong>Chrome</strong> and go to <strong>app.planbforpans.com</strong>
-            </InstallStep>
-            <InstallStep n={2} visual={<MenuGlyph />}>
-              Tap the <strong>menu (⋮)</strong> in the top-right, then <strong>&ldquo;Install app&rdquo;</strong> (or &ldquo;Add to Home screen&rdquo;)
-            </InstallStep>
-            <InstallStep n={3} visual={<AppIconGlyph />}>
-              Tap the <strong>Plan B icon</strong> on your home screen and you&apos;re in
-            </InstallStep>
-          </div>
-
-          <p style={{ fontSize: 14, lineHeight: 1.6, color: 'var(--ink-soft)', fontWeight: 300, margin: '24px 0 0', background: 'var(--cream-soft)', border: '1px solid var(--rule)', borderRadius: 8, padding: '14px 16px' }}>
-            <strong style={{ color: 'var(--ink)' }}>Stuck?</strong> The most common hiccup: it has to be{' '}
-            <strong>Safari</strong> on iPhone (not Chrome, and not a link opened inside a text or Facebook).
-            Open Safari fresh, type the address, and the steps above will be there.
-          </p>
+          <StoreBadges />
         </div>
       </section>
+      <WhatYouUnlock />
 
       {/* CTA */}
       <section

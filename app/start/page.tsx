@@ -38,8 +38,8 @@ const STEPS = [
     body: 'Minta, our AI, reads all of it together and writes it up: what her own results actually show, the working theory of what’s driving her, and a comprehensive list of the bloodwork and testing still worth running — each one with its insurance code, ready to hand to a doctor. Rachel reads every number before it reaches you.',
   },
   {
-    title: 'Put it on your phone — this takes one minute',
-    body: 'Open app.planbforpans.com in your phone’s browser. On iPhone: tap Share, then “Add to Home Screen.” On Android: tap the menu, then “Install app.” Minta and the daily tracker are now an icon on your home screen, like any other app. This matters more than it sounds — the families who get the most out of this are the ones who can open it in ten seconds at 2am, not the ones who have to find a laptop.',
+    title: 'Get the Plan B app — this takes one minute',
+    body: 'Plan B for PANS is free on the App Store (Google Play is coming soon): planbforpans.com/get-app. Sign in with the same email, and Minta and the daily tracker are right there. No app store? Use Plan B in your browser at app.planbforpans.com. This matters more than it sounds — the families who get the most out of this are the ones who can open it in ten seconds at 2am, not the ones who have to find a laptop.',
   },
   {
     title: 'Run the tests, upload the results',

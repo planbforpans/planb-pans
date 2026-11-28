@@ -20,6 +20,7 @@ const ROUTES: { path: string; priority: number }[] = [
   { path: '/protocol', priority: 0.8 },
   { path: '/minta', priority: 0.8 },
   { path: '/daily-tracker', priority: 0.7 },
+  { path: '/get-app', priority: 0.7 },
   { path: '/about', priority: 0.7 },
   { path: '/stories', priority: 0.7 },
   { path: '/case-studies', priority: 0.7 },

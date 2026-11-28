@@ -30,6 +30,7 @@ export const LOCALIZED_PATHS = [
   '/for-constipation',
   '/learning/behaviors-are-a-clue',
   '/research',
+  '/get-app',
 ] as const
 
 export function isLocalizedPath(path: string): boolean {
