@@ -193,7 +193,7 @@ export default function GetTheApp() {
         </div>
       </section>
 
-      <TrackReward fig="Fig. 02 · For families who track" from="getapp-track7" storeDirect />
+      <TrackReward fig="Fig. 02" from="getapp-track7" storeDirect />
 
       <WhatYouUnlock fig="Fig. 03 · Group insights" />
 

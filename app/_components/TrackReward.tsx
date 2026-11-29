@@ -6,35 +6,33 @@ import { APP_STORE_URL } from './GetTheApp'
 // "On the website we have to specifically tell families: when they track for
 // seven days they get rewarded with our behind-the-scenes research." / "They
 // have to understand that tracking gets them behind-the-scenes secrets."
-// (Rachel, 2026-11-28.) One banner, placed high on the homepage, /get-app, every
-// condition page, /research and /daily-tracker. The teaser cards are example
-// headlines only: no numbers, no outcomes. The 7 nights match the app's Week 1
-// rung (planb-app src/lib/insight-tiers.ts).
+// (Rachel, 2026-11-28.) Drawn as one of the site's figures, not a card: a plate
+// of one child's first seven nights (an illustration, never a real child) whose
+// seventh point opens onto the list of what unlocks. No numbers, no outcomes.
+// Nights and wording match the app (planb-app src/lib/insight-tiers.ts).
 
 const APP = process.env.NEXT_PUBLIC_APP_ORIGIN || 'https://app.planbforpans.com'
 
-const TEASERS = [
-  'What families like yours tried for rage',
-  'Which behaviors show up with strep',
-  'How long flares last, and what went with shorter ones',
+const SECRETS = [
+  { tag: 'Week 1 · 7 nights', title: 'What families like yours are finding', line: 'How many families share your child’s signs, and what they have in common.', open: true },
+  { tag: 'Week 2 · 14 nights', title: 'Which behaviors show up with strep', line: 'Patterns across families, like rage alongside strep, or OCD alongside Mycoplasma.' },
+  { tag: 'Week 2–3 · 14–21 nights', title: 'How long flares last, and what went with shorter ones', line: 'What was logged before flares, and what families were doing when they ended sooner.' },
+  { tag: 'Week 3 · 21 nights', title: 'What families like yours tried for rage', line: 'And how those symptoms changed in the weeks after.' },
 ]
 
-function Lock({ open = false }: { open?: boolean }) {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <rect x="5" y="10.5" width="14" height="10" rx="1.5" />
-      <path className="tr-shackle" d={open ? 'M8 10.5V7.5a4 4 0 0 1 7.6-1.7' : 'M8 10.5V7.5a4 4 0 0 1 8 0v3'} />
-      <circle cx="12" cy="15.5" r="1.2" fill="currentColor" stroke="none" />
-    </svg>
-  )
-}
+// One child's nights, 1-7 (illustration). Not trending anywhere on purpose.
+const X0 = 50, DX = 54, Y = (v: number) => 252 - v * 22
+const VALS = [5, 7, 4.5, 8, 6, 6.8, 5.2]
+const PTS = VALS.map((v, i) => [X0 + i * DX, Y(v)] as const)
+// A slightly unsteady, hand-inked line through the points.
+const INK = PTS.map(([x, y], i) => {
+  if (!i) return `M${x} ${y}`
+  const [px, py] = PTS[i - 1]
+  const mx = (px + x) / 2 + (i % 2 ? 2.5 : -2), my = (py + y) / 2 + (i % 2 ? -3 : 2.5)
+  return `Q${mx} ${my} ${x} ${y}`
+}).join(' ')
 
-/**
- * "Track 7 nights. Get our behind-the-scenes secrets."
- * storeDirect: on /get-app the CTA goes straight to the App Store (the page it
- * would otherwise link to is the one the reader is on).
- */
-export default function TrackReward({ fig = 'For families who track', from, storeDirect = false }: { fig?: string; from?: string; storeDirect?: boolean }) {
+export default function TrackReward({ fig = 'Fig. 02', from, storeDirect = false }: { fig?: string; from?: string; storeDirect?: boolean }) {
   const ref = useRef<HTMLElement | null>(null)
   const [on, setOn] = useState(false)
 
@@ -47,48 +45,72 @@ export default function TrackReward({ fig = 'For families who track', from, stor
   }, [])
 
   const browser = `${APP}/signup?from=${from || 'track7'}&next=/tracker`
+  const [x7, y7] = PTS[6]
 
   return (
     <section ref={ref} className={`tr${on ? ' on' : ''}`} id="track-7" aria-labelledby="tr-title">
       <style dangerouslySetInnerHTML={{ __html: CSS }} />
       <div className="tr-in">
-        <div className="tr-head"><p className="tr-fig">{fig}</p><p className="tr-by">Behind the scenes</p></div>
+        <div className="tr-head"><p className="tr-fig">{`${fig} — What 7 nights unlocks`}</p><p className="tr-by">For families who track</p></div>
+        <h2 className="tr-title" id="tr-title">Track 7 nights. <em>Get our behind-the-scenes secrets.</em></h2>
+        <p className="tr-sub">Families who track see what we&rsquo;re finding before anyone else &mdash; which behaviors go with which infections, what other parents tried, and what moved. Keep tracking to keep your access.</p>
 
         <div className="tr-grid">
-          <div>
-            <h2 className="tr-title" id="tr-title">Track 7 nights. <em>Get our behind-the-scenes secrets.</em></h2>
-            <p className="tr-sub">Families who track see what we&rsquo;re finding before anyone else &mdash; which behaviors go with which infections, what other parents tried, and what moved. Keep tracking to keep your access.</p>
-
-            <ol className="tr-strip" aria-label="Seven nights of tracking, then the secrets unlock">
-              {[1, 2, 3, 4, 5, 6, 7].map((n) => (
-                <li key={n} className="tr-dot" style={{ transitionDelay: `${120 + n * 110}ms` }}><span>{n}</span></li>
+          <figure className="tr-plate">
+            <div className="tr-plate-h"><span className="tr-k">One child, night by night</span><span className="tr-ill">Illustration</span></div>
+            <svg viewBox="0 0 452 306" direction="ltr" style={{ direction: 'ltr' }} role="img" aria-label="Illustration: seven nights of one child's symptoms logged; on the seventh night the behind-the-scenes secrets open.">
+              <defs>
+                <pattern id="tr-grid" width="13" height="13" patternUnits="userSpaceOnUse"><path d="M13 0 H0 V13" fill="none" stroke="var(--sand-light)" strokeWidth="1" /></pattern>
+              </defs>
+              <rect x="30" y="20" width="400" height="244" fill="url(#tr-grid)" />
+              <line x1="30" y1="264" x2="430" y2="264" stroke="var(--ink)" strokeWidth="1" />
+              <line x1="30" y1="20" x2="30" y2="264" stroke="var(--ink)" strokeWidth="1" />
+              <text x="36" y="32" className="tr-tag">Symptoms ↑</text>
+              {PTS.map(([x], i) => (
+                <g key={i}>
+                  <line x1={x} y1="264" x2={x} y2="269" stroke="var(--ink)" strokeWidth="1" />
+                  <text x={x} y="284" textAnchor="middle" className="tr-tag">{String(i + 1)}</text>
+                </g>
               ))}
-              <li className="tr-door" style={{ transitionDelay: '1000ms' }}>
-                <span className="tr-lk tr-closed"><Lock /></span>
-                <span className="tr-lk tr-open"><Lock open /></span>
-              </li>
+              <text x="30" y="302" className="tr-tag">Nights</text>
+
+              <path className="tr-line" d={INK} />
+              {PTS.map(([x, y], i) => <circle key={i} className="tr-pt" cx={x} cy={y} r="3.6" style={{ transitionDelay: `${0.35 + i * 0.26}s` }} />)}
+
+              <g className="tr-open">
+                <line x1={x7} y1="20" x2={x7} y2="264" stroke="var(--teal)" strokeWidth="1.2" strokeDasharray="3 4" />
+                <circle cx={x7} cy={y7} r="9" fill="none" stroke="var(--teal)" strokeWidth="1.2" />
+                <circle cx={x7} cy={y7} r="3.6" fill="var(--teal)" />
+                <path className="tr-lead" d={`M${x7 + 9} ${y7} L430 ${y7}`} />
+                <text x={x7 + 16} y={y7 - 10} className="tr-tag" style={{ fill: 'var(--teal)' }}>Night 7</text>
+                <text x={x7 + 16} y={y7 + 20} className="tr-tag" style={{ fill: 'var(--teal)' }}>Opens →</text>
+              </g>
+            </svg>
+            <figcaption className="tr-cap">An illustration, not a real child. Thirty seconds a night, on your phone or with Minta.</figcaption>
+          </figure>
+
+          <div className="tr-list-w">
+            <p className="tr-list-h">Behind the scenes</p>
+            <ol className="tr-list">
+              {SECRETS.map((s, i) => (
+                <li key={s.tag} className={s.open ? 'is-open' : ''} style={{ transitionDelay: `${1.9 + i * 0.14}s` }}>
+                  <span className="tr-n">{String(i + 1).padStart(2, '0')}</span>
+                  <div>
+                    <p className="tr-tagline">{s.tag}</p>
+                    <h3>{s.title}</h3>
+                    <p className="tr-line-t">{s.line}</p>
+                  </div>
+                </li>
+              ))}
             </ol>
-            <div className="tr-strip-k"><span>Night 1</span><span className="tr-unl">Night 7 &middot; Unlocked</span></div>
-
-            <div className="tr-cta">
-              <a href={storeDirect ? APP_STORE_URL : '/get-app'} rel="noopener" className="cta-tr">Start tracking tonight &mdash; free</a>
-              <a href={browser} rel="noopener" className="tr-alt">or in your browser</a>
-            </div>
+            <p className="tr-keep">Keep tracking to keep your access.</p>
           </div>
-
-          <ul className="tr-cards" aria-label="Examples of what unlocks">
-            {TEASERS.map((t, i) => (
-              <li key={t} className="tr-card" style={{ transitionDelay: `${300 + i * 140}ms` }}>
-                <div className="tr-card-top"><span className="tr-pill"><Lock />Locked</span><span className="tr-ex">Example</span></div>
-                <h3>{t}</h3>
-                <div className="tr-blur" aria-hidden="true">
-                  {[0, 1, 2].map((r) => <div key={r}><i style={{ width: `${[82, 64, 48][r] - i * 6}%` }} /><b><i style={{ width: `${[58, 36, 70][r] - i * 5}%` }} /></b></div>)}
-                </div>
-              </li>
-            ))}
-          </ul>
         </div>
 
+        <div className="tr-cta">
+          <a href={storeDirect ? APP_STORE_URL : '/get-app'} rel="noopener" className="cta-teal">Start tracking tonight &mdash; free</a>
+          <a href={browser} rel="noopener" className="link-sweep tr-alt">or in your browser</a>
+        </div>
         <p className="tr-note">Only groups of 5 or more families. Patterns that show up together, not proof that one thing causes another.</p>
       </div>
     </section>
@@ -96,54 +118,49 @@ export default function TrackReward({ fig = 'For families who track', from, stor
 }
 
 const CSS = `
-section.tr{position:relative;padding:clamp(44px,6vw,80px) 24px;color:#F3F8F7;background:
-radial-gradient(1200px 420px at 88% -10%,rgba(156,199,195,.28),transparent 60%),
-linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px) 0 0/22px 22px,
-linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px) 0 0/22px 22px,
-var(--teal-deep,#20575A);overflow:hidden}
-.tr-in{max-width:1200px;margin:0 auto;border-top:1px solid rgba(243,248,247,.55);padding-top:18px;position:relative}
-.tr-head{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:baseline;margin:0 0 clamp(18px,3vw,28px)}
-.tr-fig,.tr-by{font-family:var(--font-mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;margin:0}
-.tr-fig{color:#BFE0DC}.tr-by{color:rgba(243,248,247,.62);letter-spacing:.14em}
-.tr-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(28px,5vw,64px);align-items:start}
-section.tr h2.tr-title{font-family:var(--font-display);font-weight:400;font-size:clamp(36px,5.4vw,68px);line-height:1;letter-spacing:-.022em;margin:0 0 18px;color:#fff}
-section.tr h2.tr-title em{font-style:italic;color:#BFE0DC}
-.tr-sub{font-family:var(--font-display);font-size:clamp(19px,2.3vw,24px);line-height:1.42;color:rgba(243,248,247,.9);margin:0 0 clamp(24px,3.4vw,34px);max-width:640px}
-.tr-strip{list-style:none;margin:0;padding:0;display:flex;align-items:center;gap:0;max-width:520px}
-.tr-dot{flex:1 1 0;display:flex;align-items:center;position:relative;opacity:.35;transition:opacity .5s ease}
-.tr-dot::after{content:"";flex:1;height:2px;background:rgba(243,248,247,.35);margin:0 3px}
-.tr-dot span{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;border:1.5px solid rgba(243,248,247,.7);font:500 12px/1 var(--font-mono);color:#fff;transition:background .5s ease,color .5s ease,transform .5s cubic-bezier(.2,.7,.2,1)}
-.tr.on .tr-dot{opacity:1}
-.tr.on .tr-dot span{background:#F3F8F7;color:var(--teal-deep,#20575A);border-color:#F3F8F7}
-.tr-door{flex:none;width:46px;height:46px;border-radius:50%;position:relative;border:2px solid #BFE0DC;color:#BFE0DC;transition:background .5s ease,color .5s ease,box-shadow .6s ease}
-.tr-lk{position:absolute;inset:0;display:grid;place-items:center;transition:opacity .4s ease,transform .5s cubic-bezier(.2,.7,.2,1)}
-.tr-lk svg{width:22px;height:22px;display:block}
-.tr-open{opacity:0;transform:translateY(3px)}
-.tr.on .tr-door{background:#BFE0DC;color:var(--teal-deep,#20575A);box-shadow:0 0 0 6px rgba(191,224,220,.18),0 0 28px rgba(191,224,220,.45)}
-.tr.on .tr-closed{opacity:0;transition-delay:1.05s}
-.tr.on .tr-open{opacity:1;transform:none;transition-delay:1.05s}
-.tr-strip-k{display:flex;justify-content:space-between;max-width:520px;margin:9px 0 0;font:500 10.5px/1 var(--font-mono);letter-spacing:.14em;text-transform:uppercase;color:rgba(243,248,247,.62)}
-.tr-unl{color:#BFE0DC}
-.tr-cta{display:flex;flex-wrap:wrap;gap:12px 22px;align-items:center;margin-top:clamp(26px,3.6vw,36px)}
-section.tr a.cta-tr{display:inline-block;background:#fff;color:var(--teal-deep,#20575A);font-family:var(--font-body);font-weight:600;font-size:16px;padding:16px 26px;text-decoration:none;letter-spacing:.01em;transition:background .2s ease,transform .2s ease}
-section.tr a.cta-tr:hover{background:#E6F2F0}
-.cta-tr:focus-visible,.tr-alt:focus-visible{outline:2.5px solid #BFE0DC;outline-offset:3px}
-section.tr a.tr-alt{color:#fff;font-size:15px;text-decoration:underline;text-underline-offset:4px;text-decoration-color:rgba(243,248,247,.5)}
-.tr-cards{list-style:none;margin:0;padding:0;display:grid;gap:12px}
-.tr-card{background:#fff;color:var(--ink);padding:14px 16px 10px;border-inline-start:3px solid #BFE0DC;opacity:0;transform:translateX(14px);transition:opacity .6s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
-.tr.on .tr-card{opacity:1;transform:none}
-.tr-card-top{display:flex;justify-content:space-between;align-items:center;gap:10px}
-.tr-pill{display:inline-flex;align-items:center;gap:6px;font:600 10.5px/1 var(--font-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--teal-deep,#20575A);background:#E6F2F0;padding:6px 9px;border-radius:999px}
-.tr-pill svg{width:12px;height:12px}
-.tr-ex{font:500 10px/1 var(--font-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--sand-dark)}
-section.tr .tr-card h3{font-family:var(--font-display);font-weight:500;font-size:clamp(19px,2vw,22px);line-height:1.18;margin:10px 0 4px;color:var(--ink)}
-.tr-blur{filter:blur(3px);opacity:.75;user-select:none;pointer-events:none}
-.tr-blur>div{padding:7px 0;border-top:1px solid var(--sand-light)}
-.tr-blur>div>i{display:block;height:8px;border-radius:4px;background:#C9D6D3}
-.tr-blur b{display:block;height:6px;border-radius:3px;background:#E4EFED;margin-top:6px}
-.tr-blur b i{display:block;height:6px;border-radius:3px;background:#7FA9A6}
-.tr-note{font-size:13.5px;line-height:1.55;color:rgba(243,248,247,.7);font-style:italic;margin:clamp(22px,3vw,30px) 0 0}
-@media (max-width:860px){.tr-grid{grid-template-columns:1fr}}
-@media (max-width:760px){section.tr{padding-left:16px;padding-right:16px}.tr-dot span{width:26px;height:26px;font-size:11px}.tr-door{width:40px;height:40px}.tr-cta{flex-direction:column;align-items:stretch;text-align:center}section.tr a.cta-tr{text-align:center}}
-@media (prefers-reduced-motion:reduce){.tr-dot,.tr-dot span,.tr-card,.tr-lk,.tr-door{transition:none!important}}
+section.tr{padding:clamp(56px,7vw,96px) 24px;background:var(--cream,#fff);color:var(--ink)}
+.tr-in{max-width:1200px;margin:0 auto;border-top:1px solid var(--ink);padding-top:20px}
+.tr-head{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:baseline;margin:0 0 18px}
+.tr-fig{font-family:var(--font-mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--teal);margin:0}
+.tr-by{font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--sand-dark);margin:0}
+section.tr h2.tr-title{font-family:var(--font-display);font-weight:400;font-size:clamp(34px,5vw,62px);line-height:1.02;letter-spacing:-.02em;margin:0 0 16px;max-width:900px;color:var(--ink)}
+section.tr h2.tr-title em{color:var(--teal)}
+.tr-sub{font-family:var(--font-display);font-size:clamp(19px,2.4vw,24px);line-height:1.4;color:var(--ink-soft);margin:0 0 clamp(26px,4vw,40px);max-width:760px}
+.tr-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:0;align-items:stretch;border-top:1px solid var(--sand);border-bottom:1px solid var(--sand)}
+.tr-plate{margin:0;padding:16px 0 14px;border-inline-end:1px solid var(--sand);padding-inline-end:clamp(0px,2vw,24px)}
+.tr-plate-h{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0 0 8px}
+.tr-k{font-family:var(--font-mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--sand-dark)}
+.tr-ill{font-family:var(--font-mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--signal);border:1px solid var(--signal);padding:3px 7px;border-radius:2px}
+.tr-plate svg{width:100%;height:auto;display:block;overflow:visible}
+.tr-tag{font-family:var(--font-mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;fill:var(--sand-dark)}
+.tr-line{fill:none;stroke:var(--ink);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:520;stroke-dashoffset:520}
+.tr.on .tr-line{animation:trDraw 1.9s .3s cubic-bezier(.4,.1,.2,1) forwards}
+.tr-pt{fill:var(--cream,#fff);stroke:var(--ink);stroke-width:1.4;opacity:0;transition:opacity .3s ease}
+.tr.on .tr-pt{opacity:1}
+.tr-open{opacity:0;transition:opacity .6s ease 2.1s}
+.tr.on .tr-open{opacity:1}
+.tr-lead{fill:none;stroke:var(--teal);stroke-width:1.2;stroke-dasharray:140;stroke-dashoffset:140}
+.tr.on .tr-lead{animation:trDraw .7s 2.3s ease-out forwards}
+.tr-cap{font-size:13px;line-height:1.55;color:var(--sand-dark);font-style:italic;margin:10px 0 0}
+.tr-list-w{padding:16px 0 14px;padding-inline-start:clamp(18px,2.6vw,32px)}
+.tr-list-h{font-family:var(--font-mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--teal);margin:0 0 8px}
+.tr-list{list-style:none;margin:0;padding:0}
+.tr-list li{display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;padding:14px 0;border-top:1px solid var(--sand);opacity:0;transform:translateY(8px);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.7,.2,1)}
+.tr-list li:first-child{border-top:1px solid var(--ink)}
+.tr.on .tr-list li{opacity:1;transform:none}
+.tr-n{font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;color:var(--sand-dark);padding-top:3px}
+.tr-list li.is-open .tr-n{color:var(--teal)}
+.tr-tagline{font-family:var(--font-mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--sand-dark);margin:0 0 4px}
+.tr-list li.is-open .tr-tagline{color:var(--teal)}
+section.tr .tr-list h3{font-family:var(--font-display);font-weight:500;font-size:clamp(21px,2.2vw,25px);line-height:1.16;margin:0 0 4px;color:var(--ink)}
+.tr-line-t{font-size:15px;line-height:1.55;color:var(--ink-soft);margin:0}
+.tr-keep{font-family:var(--font-display);font-style:italic;font-size:clamp(18px,2vw,21px);color:var(--teal);margin:6px 0 0;padding-top:12px;border-top:1px solid var(--sand)}
+.tr-cta{display:flex;flex-wrap:wrap;gap:12px 22px;align-items:center;margin-top:clamp(24px,3.6vw,34px)}
+section.tr a.cta-teal{color:#fff}
+section.tr a.tr-alt{color:var(--ink);font-size:14.5px}
+.tr-note{font-size:13px;line-height:1.55;color:var(--sand-dark);font-style:italic;margin:14px 0 0}
+@keyframes trDraw{to{stroke-dashoffset:0}}
+@media (max-width:860px){.tr-grid{grid-template-columns:1fr}.tr-plate{border-inline-end:0;padding-inline-end:0;border-bottom:1px solid var(--sand)}.tr-list-w{padding-inline-start:0}}
+@media (max-width:760px){section.tr{padding-left:16px;padding-right:16px}.tr-cta .cta-teal{width:100%;text-align:center}.tr-cta{justify-content:center}}
+@media (prefers-reduced-motion:reduce){.tr-line,.tr-lead{animation:none!important;stroke-dashoffset:0}.tr-pt,.tr-open,.tr-list li{opacity:1;transform:none;transition:none}}
 `
