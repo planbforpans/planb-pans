@@ -200,7 +200,7 @@ export default function ConditionHome({ k }: { k: ConditionKey }) {
           <CarePath fig="Fig. 10" />
           <div className="how-cta">
             <a href={`${APP}/signup${from}`} rel="noopener" className="cta-teal">Start your free Synthesis</a>
-            <a href={`${APP}/sample-synthesis-2`} rel="noopener" className="link-sweep" style={{ color: 'var(--ink)', fontSize: 'var(--t-small)' }}>See a sample Synthesis &rarr;</a>
+            <a href="/sample-synthesis" className="link-sweep" style={{ color: 'var(--ink)', fontSize: 'var(--t-small)' }}>See a sample Synthesis &rarr;</a>
           </div>
         </div>
       </section>

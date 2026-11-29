@@ -10,6 +10,7 @@ const BASE = 'https://planbforpans.com'
 const ROUTES: { path: string; priority: number }[] = [
   { path: '/', priority: 1.0 },
   { path: '/start', priority: 0.9 },
+  { path: '/sample-synthesis', priority: 0.8 },
   { path: '/learn', priority: 0.9 },
   { path: '/learning', priority: 0.8 },
   { path: '/learning/behaviors-are-a-clue', priority: 0.8 },
