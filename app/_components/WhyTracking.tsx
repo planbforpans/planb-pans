@@ -81,7 +81,7 @@ function IconFamilies() {
   )
 }
 
-export default function WhyTracking({ fig = 'Fig. 04', from }: { fig?: string; from?: string }) {
+export default function WhyTracking({ fig = 'Fig. 04', from, cta = true }: { fig?: string; from?: string; cta?: boolean }) {
   const ref = useRef<HTMLElement | null>(null)
   const [on, setOn] = useState(false)
 
@@ -164,10 +164,10 @@ export default function WhyTracking({ fig = 'Fig. 04', from }: { fig?: string; f
           </figure>
         </div>
 
-        <div className="wt-cta">
+        {cta && <div className="wt-cta">
           <a href={signup} rel="noopener" className="cta-teal">Start tracking tonight &mdash; free</a>
           <span>Thirty seconds a night, on your phone.</span>
-        </div>
+        </div>}
       </div>
     </section>
   )

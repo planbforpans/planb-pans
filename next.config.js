@@ -1,3 +1,9 @@
+const APP_STORE = 'https://apps.apple.com/us/app/plan-b-for-pans/id6816483159'
+const PLAY_STORE = 'https://play.google.com/store/apps/details?id=com.planbforpans.app'
+const PLAY_LIVE = process.env.NEXT_PUBLIC_PLAY_STORE_LIVE === 'true'
+const IOS = { type: 'header', key: 'user-agent', value: '.*(iPhone|iPad|iPod).*' }
+const ANDROID = { type: 'header', key: 'user-agent', value: '.*Android.*' }
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
@@ -35,14 +41,19 @@ const nextConfig = {
       // straight to the listing so a parent can type it, or Rachel can say it on
       // a call or from a stage. 307 so the target can change (e.g. a smart
       // iOS/Android split once Google Play is live).
-      // 15 Nov 2026: smart split. iPhone/iPad -> App Store; everyone else (Android, which isn't on
-      // Google Play yet, and computers) -> the free web app's sign-up, never an Apple dead end.
-      // When Google Play is live, add an Android rule above the fallback.
-      { source: '/app', has: [{ type: 'header', key: 'user-agent', value: '.*(iPhone|iPad|iPod).*' }], destination: 'https://apps.apple.com/us/app/plan-b-for-pans/id6816483159', permanent: false },
-      { source: '/app', destination: 'https://app.planbforpans.com/signup', permanent: false },
-      { source: '/ios', destination: 'https://apps.apple.com/us/app/plan-b-for-pans/id6816483159', permanent: false },
-      { source: '/download', has: [{ type: 'header', key: 'user-agent', value: '.*(iPhone|iPad|iPod).*' }], destination: 'https://apps.apple.com/us/app/plan-b-for-pans/id6816483159', permanent: false },
-      { source: '/download', destination: 'https://app.planbforpans.com/signup', permanent: false },
+      // 15 Nov 2026: smart split. iPhone/iPad -> App Store.
+      // 28 Nov 2026 (Rachel: replace the add-to-home-screen steps with the store
+      // listings): everyone else -> /get-app, the "Get the Plan B app" page (store
+      // badges, what tracking unlocks, Minta, and the browser fallback). Android
+      // goes to Google Play once PLAY_LIVE is true (the listing still 404s; it is
+      // on the internal track). /get-app?go=1 is the smart link the QR carries.
+      ...['/app', '/download', '/get-app'].flatMap((source) => [
+        { source, ...(source === '/get-app' ? { has: [{ type: 'query', key: 'go' }, IOS] } : { has: [IOS] }), destination: APP_STORE, permanent: false },
+        ...(PLAY_LIVE ? [{ source, ...(source === '/get-app' ? { has: [{ type: 'query', key: 'go' }, ANDROID] } : { has: [ANDROID] }), destination: PLAY_STORE, permanent: false }] : []),
+      ]),
+      { source: '/app', destination: '/get-app', permanent: false },
+      { source: '/download', destination: '/get-app', permanent: false },
+      { source: '/ios', destination: APP_STORE, permanent: false },
       // Orlando flyer + card (Documenting Hope, Nov 2026): short, typeable address.
       // Reusable QR on the booth banner + table cover. Repoint per event (Oct 2026: Orlando bonus).
     ]

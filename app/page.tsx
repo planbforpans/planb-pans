@@ -8,6 +8,7 @@ import WelcomeVideo from './_components/WelcomeVideo'
 import CarePath from './_components/CarePath'
 import Manifesto from './_components/Manifesto'
 import WhyTracking from './_components/WhyTracking'
+import { WhatYouUnlock } from './_components/GetTheApp'
 
 export default function Home() {
   const revealRef = useRef<HTMLElement | null>(null)
@@ -175,6 +176,10 @@ export default function Home() {
       {/* WHY TRACKING BEHAVIOR MATTERS (Rachel, 2026-11-28): behavior is the clue, tracking is the unlock. */}
       <WhyTracking fig="Fig. 04" />
 
+      {/* WHAT YOU UNLOCK WHEN YOU TRACK (Rachel, 2026-11-28: "People need to know the
+          benefits they get by tracking, the GROUP ANALYTICS"). */}
+      <WhatYouUnlock fig="Fig. 05 · Group insights" cta />
+
       {/* THE TRACKER — shown, not described. */}
       <section className="tracker-show reveal">
         <div className="tracker-in">
@@ -206,7 +211,7 @@ export default function Home() {
               <li><b>Patterns</b> one bad week hides.</li>
               <li><b>Research</b> that helps the next family.</li>
             </ul>
-            <a href="/daily-tracker#install" className="cta-teal">Put the tracker on your phone</a>
+            <a href="/get-app" className="cta-teal">Get the Plan B app</a>
             <p style={{ marginTop: 18 }}>
               <a href="/learning" className="link-sweep" style={{ color: 'var(--ink)', fontSize: 14.5 }}>What we&rsquo;re learning from tracking &rarr;</a>
             </p>

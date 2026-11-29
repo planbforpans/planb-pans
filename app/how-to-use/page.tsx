@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { StoreBadges } from '../_components/GetTheApp'
 
 // /how-to-use — added 2 Oct 2026. Rachel: "Some parents have trouble finding
 // Minta... Parents will forget their login, forget how to access her."
@@ -116,26 +117,18 @@ export default function HowToUse() {
         </div>
       </section>
 
-      {/* PUT IT ON YOUR PHONE */}
+      {/* GET THE PLAN B APP (2026-11-28: store listings, not home-screen steps) */}
       <section style={{ padding: '0 24px clamp(56px,9vw,100px)' }}>
         <div style={{ maxWidth: 720, margin: '0 auto', borderTop: '1px solid var(--ink)', padding: 'clamp(26px,4vw,36px) 0 0' }}>
           <p style={{ fontFamily: 'var(--font-mono)', fontSize: 11, letterSpacing: '0.1em', color: 'var(--mute)', margin: '0 0 12px' }}>&sect; 04</p>
-          <h2 style={{ fontFamily: 'var(--font-cormorant)', fontWeight: 300, fontSize: 'clamp(26px,4.2vw,40px)', letterSpacing: '-0.02em', margin: '0 0 16px', lineHeight: 1.1 }}>Put it on your phone</h2>
-          <p style={{ fontSize: 16.5, lineHeight: 1.72, color: soft, margin: '0 0 16px' }}>
-            This takes a minute and it’s the difference between using Plan B for PANS and meaning to. There’s nothing
-            to download — it becomes an icon on your home screen like any other app.
+          <h2 style={{ fontFamily: 'var(--font-cormorant)', fontWeight: 300, fontSize: 'clamp(26px,4.2vw,40px)', letterSpacing: '-0.02em', margin: '0 0 16px', lineHeight: 1.1 }}>Get the Plan B app</h2>
+          <p style={{ fontSize: 16.5, lineHeight: 1.72, color: soft, margin: '0 0 20px' }}>
+            This takes a minute and it’s the difference between using Plan B for PANS and meaning to. Sign in with
+            the same email and it stays signed in. No more lost passwords, which is the reason most parents stop.
           </p>
-          <p style={{ fontSize: 16, lineHeight: 1.8, color: soft, margin: '0 0 10px' }}>
-            <strong>iPhone:</strong> open <strong>app.planbforpans.com</strong> in Safari → tap the Share
-            button (the square with the arrow) → scroll down → <strong>Add to Home Screen</strong>.
-          </p>
-          <p style={{ fontSize: 16, lineHeight: 1.8, color: soft, margin: '0 0 16px' }}>
-            <strong>Android:</strong> open <strong>app.planbforpans.com</strong> in Chrome → tap the three-dot
-            menu → <strong>Install app</strong> or <strong>Add to Home Screen</strong>.
-          </p>
-          <p style={{ fontSize: 15.5, lineHeight: 1.7, color: soft, margin: 0 }}>
-            Once it’s there, it stays signed in. No more lost passwords — which is the reason most parents
-            stop, and it’s avoidable.
+          <StoreBadges />
+          <p style={{ fontSize: 15, lineHeight: 1.7, color: soft, margin: '18px 0 0' }}>
+            <a href="/get-app" style={{ color: 'var(--teal)', fontWeight: 600 }}>What tracking unlocks</a> for families like yours.
           </p>
         </div>
       </section>
