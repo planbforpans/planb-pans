@@ -4,6 +4,7 @@ import ResearchSection from '../_components/ResearchSection'
 import Manifesto from '../_components/Manifesto'
 import { HubStyles, Patterns, OurStudies, EngineTrials, Vote } from './HubSections'
 import type { Counter, FindingsWeek, Study, Trial } from '../../lib/research-data'
+import TrackReward from '../_components/TrackReward'
 
 type Props = {
   findings: { weeks: FindingsWeek[]; counter: Counter }
@@ -17,6 +18,7 @@ export default function ResearchPage({ findings, studies, trials }: Props) {
       {/* WE ARE THE RESEARCH — the Research hub opens with the manifesto (Rachel, 2026-11-26). */}
       <HubStyles />
       <Manifesto fig="Fig. 01" as="h1" showLinks={false} />
+      <TrackReward from="research-track7" />
       <Patterns weeks={findings.weeks} counter={findings.counter} />
       <OurStudies studies={studies} />
 

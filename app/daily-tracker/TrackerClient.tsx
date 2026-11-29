@@ -3,6 +3,7 @@
 import MethodSection from '../_components/MethodSection'
 import { useReveal } from '../_components/hooks'
 import { StoreBadges, WhatYouUnlock } from '../_components/GetTheApp'
+import TrackReward from '../_components/TrackReward'
 
 
 export default function TrackerPage() {
@@ -131,6 +132,8 @@ export default function TrackerPage() {
           </div>
         </div>
       </section>
+
+      <TrackReward from="tracker-track7" />
 
       {/* Method graphic — the 4-step visual already built */}
       <MethodSection />

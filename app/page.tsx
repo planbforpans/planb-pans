@@ -9,6 +9,7 @@ import CarePath from './_components/CarePath'
 import Manifesto from './_components/Manifesto'
 import WhyTracking from './_components/WhyTracking'
 import { WhatYouUnlock } from './_components/GetTheApp'
+import TrackReward from './_components/TrackReward'
 
 export default function Home() {
   const revealRef = useRef<HTMLElement | null>(null)
@@ -89,6 +90,8 @@ export default function Home() {
           </div>
         </div>
       </div>
+
+      <TrackReward from="home-track7" />
 
       {/* Rachel, 2026-11-14 / 11-17: Case Review quotes, front and center, right under the hero. */}
       <CaseReviewVoices dark />

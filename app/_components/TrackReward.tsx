@@ -1,0 +1,166 @@
+'use client'
+
+import { useEffect, useRef, useState } from 'react'
+import { APP_STORE_URL } from './GetTheApp'
+
+// "On the website we have to specifically tell families: when they track for
+// seven days they get rewarded with our behind-the-scenes research." / "They
+// have to understand that tracking gets them behind-the-scenes secrets."
+// (Rachel, 2026-11-28.) Drawn as one of the site's figures, not a card: a plate
+// of one child's first seven nights (an illustration, never a real child) whose
+// seventh point opens onto the list of what unlocks. No numbers, no outcomes.
+// Nights and wording match the app (planb-app src/lib/insight-tiers.ts).
+
+const APP = process.env.NEXT_PUBLIC_APP_ORIGIN || 'https://app.planbforpans.com'
+
+const SECRETS = [
+  { tag: 'Week 1 · 7 nights', title: 'What families like yours are finding', line: 'How many families share your child’s signs, and what they have in common.', open: true },
+  { tag: 'Week 2 · 14 nights', title: 'Which behaviors show up with strep', line: 'Patterns across families, like rage alongside strep, or OCD alongside Mycoplasma.' },
+  { tag: 'Week 2–3 · 14–21 nights', title: 'How long flares last, and what went with shorter ones', line: 'What was logged before flares, and what families were doing when they ended sooner.' },
+  { tag: 'Week 3 · 21 nights', title: 'What families like yours tried for rage', line: 'And how those symptoms changed in the weeks after.' },
+]
+
+// One child's nights, 1-7 (illustration). Not trending anywhere on purpose.
+const X0 = 50, DX = 54, Y = (v: number) => 252 - v * 22
+const VALS = [5, 7, 4.5, 8, 6, 6.8, 5.2]
+const PTS = VALS.map((v, i) => [X0 + i * DX, Y(v)] as const)
+// A slightly unsteady, hand-inked line through the points.
+const INK = PTS.map(([x, y], i) => {
+  if (!i) return `M${x} ${y}`
+  const [px, py] = PTS[i - 1]
+  const mx = (px + x) / 2 + (i % 2 ? 2.5 : -2), my = (py + y) / 2 + (i % 2 ? -3 : 2.5)
+  return `Q${mx} ${my} ${x} ${y}`
+}).join(' ')
+
+export default function TrackReward({ fig = 'Fig. 02', from, storeDirect = false }: { fig?: string; from?: string; storeDirect?: boolean }) {
+  const ref = useRef<HTMLElement | null>(null)
+  const [on, setOn] = useState(false)
+
+  useEffect(() => {
+    const el = ref.current
+    if (!el || typeof IntersectionObserver === 'undefined') { setOn(true); return }
+    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { setOn(true); io.disconnect() } }, { threshold: 0.2 })
+    io.observe(el)
+    return () => io.disconnect()
+  }, [])
+
+  const browser = `${APP}/signup?from=${from || 'track7'}&next=/tracker`
+  const [x7, y7] = PTS[6]
+
+  return (
+    <section ref={ref} className={`tr${on ? ' on' : ''}`} id="track-7" aria-labelledby="tr-title">
+      <style dangerouslySetInnerHTML={{ __html: CSS }} />
+      <div className="tr-in">
+        <div className="tr-head"><p className="tr-fig">{`${fig} — What 7 nights unlocks`}</p><p className="tr-by">For families who track</p></div>
+        <h2 className="tr-title" id="tr-title">Track 7 nights. <em>Get our behind-the-scenes secrets.</em></h2>
+        <p className="tr-sub">Families who track see what we&rsquo;re finding before anyone else &mdash; which behaviors go with which infections, what other parents tried, and what moved. Keep tracking to keep your access.</p>
+
+        <div className="tr-grid">
+          <figure className="tr-plate">
+            <div className="tr-plate-h"><span className="tr-k">One child, night by night</span><span className="tr-ill">Illustration</span></div>
+            <svg viewBox="0 0 452 306" direction="ltr" style={{ direction: 'ltr' }} role="img" aria-label="Illustration: seven nights of one child's symptoms logged; on the seventh night the behind-the-scenes secrets open.">
+              <defs>
+                <pattern id="tr-grid" width="13" height="13" patternUnits="userSpaceOnUse"><path d="M13 0 H0 V13" fill="none" stroke="var(--sand-light)" strokeWidth="1" /></pattern>
+              </defs>
+              <rect x="30" y="20" width="400" height="244" fill="url(#tr-grid)" />
+              <line x1="30" y1="264" x2="430" y2="264" stroke="var(--ink)" strokeWidth="1" />
+              <line x1="30" y1="20" x2="30" y2="264" stroke="var(--ink)" strokeWidth="1" />
+              <text x="36" y="32" className="tr-tag">Symptoms ↑</text>
+              {PTS.map(([x], i) => (
+                <g key={i}>
+                  <line x1={x} y1="264" x2={x} y2="269" stroke="var(--ink)" strokeWidth="1" />
+                  <text x={x} y="284" textAnchor="middle" className="tr-tag">{String(i + 1)}</text>
+                </g>
+              ))}
+              <text x="30" y="302" className="tr-tag">Nights</text>
+
+              <path className="tr-line" d={INK} />
+              {PTS.map(([x, y], i) => <circle key={i} className="tr-pt" cx={x} cy={y} r="3.6" style={{ transitionDelay: `${0.35 + i * 0.26}s` }} />)}
+
+              <g className="tr-open">
+                <line x1={x7} y1="20" x2={x7} y2="264" stroke="var(--teal)" strokeWidth="1.2" strokeDasharray="3 4" />
+                <circle cx={x7} cy={y7} r="9" fill="none" stroke="var(--teal)" strokeWidth="1.2" />
+                <circle cx={x7} cy={y7} r="3.6" fill="var(--teal)" />
+                <path className="tr-lead" d={`M${x7 + 9} ${y7} L430 ${y7}`} />
+                <text x={x7 + 16} y={y7 - 10} className="tr-tag" style={{ fill: 'var(--teal)' }}>Night 7</text>
+                <text x={x7 + 16} y={y7 + 20} className="tr-tag" style={{ fill: 'var(--teal)' }}>Opens →</text>
+              </g>
+            </svg>
+            <figcaption className="tr-cap">An illustration, not a real child. Thirty seconds a night, on your phone or with Minta.</figcaption>
+          </figure>
+
+          <div className="tr-list-w">
+            <p className="tr-list-h">Behind the scenes</p>
+            <ol className="tr-list">
+              {SECRETS.map((s, i) => (
+                <li key={s.tag} className={s.open ? 'is-open' : ''} style={{ transitionDelay: `${1.9 + i * 0.14}s` }}>
+                  <span className="tr-n">{String(i + 1).padStart(2, '0')}</span>
+                  <div>
+                    <p className="tr-tagline">{s.tag}</p>
+                    <h3>{s.title}</h3>
+                    <p className="tr-line-t">{s.line}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+            <p className="tr-keep">Keep tracking to keep your access.</p>
+          </div>
+        </div>
+
+        <div className="tr-cta">
+          <a href={storeDirect ? APP_STORE_URL : '/get-app'} rel="noopener" className="cta-teal">Start tracking tonight &mdash; free</a>
+          <a href={browser} rel="noopener" className="link-sweep tr-alt">or in your browser</a>
+        </div>
+        <p className="tr-note">Only groups of 5 or more families. Patterns that show up together, not proof that one thing causes another.</p>
+      </div>
+    </section>
+  )
+}
+
+const CSS = `
+section.tr{padding:clamp(56px,7vw,96px) 24px;background:var(--cream,#fff);color:var(--ink)}
+.tr-in{max-width:1200px;margin:0 auto;border-top:1px solid var(--ink);padding-top:20px}
+.tr-head{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:baseline;margin:0 0 18px}
+.tr-fig{font-family:var(--font-mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--teal);margin:0}
+.tr-by{font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--sand-dark);margin:0}
+section.tr h2.tr-title{font-family:var(--font-display);font-weight:400;font-size:clamp(34px,5vw,62px);line-height:1.02;letter-spacing:-.02em;margin:0 0 16px;max-width:900px;color:var(--ink)}
+section.tr h2.tr-title em{color:var(--teal)}
+.tr-sub{font-family:var(--font-display);font-size:clamp(19px,2.4vw,24px);line-height:1.4;color:var(--ink-soft);margin:0 0 clamp(26px,4vw,40px);max-width:760px}
+.tr-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:0;align-items:stretch;border-top:1px solid var(--sand);border-bottom:1px solid var(--sand)}
+.tr-plate{margin:0;padding:16px 0 14px;border-inline-end:1px solid var(--sand);padding-inline-end:clamp(0px,2vw,24px)}
+.tr-plate-h{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0 0 8px}
+.tr-k{font-family:var(--font-mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--sand-dark)}
+.tr-ill{font-family:var(--font-mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--signal);border:1px solid var(--signal);padding:3px 7px;border-radius:2px}
+.tr-plate svg{width:100%;height:auto;display:block;overflow:visible}
+.tr-tag{font-family:var(--font-mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;fill:var(--sand-dark)}
+.tr-line{fill:none;stroke:var(--ink);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:520;stroke-dashoffset:520}
+.tr.on .tr-line{animation:trDraw 1.9s .3s cubic-bezier(.4,.1,.2,1) forwards}
+.tr-pt{fill:var(--cream,#fff);stroke:var(--ink);stroke-width:1.4;opacity:0;transition:opacity .3s ease}
+.tr.on .tr-pt{opacity:1}
+.tr-open{opacity:0;transition:opacity .6s ease 2.1s}
+.tr.on .tr-open{opacity:1}
+.tr-lead{fill:none;stroke:var(--teal);stroke-width:1.2;stroke-dasharray:140;stroke-dashoffset:140}
+.tr.on .tr-lead{animation:trDraw .7s 2.3s ease-out forwards}
+.tr-cap{font-size:13px;line-height:1.55;color:var(--sand-dark);font-style:italic;margin:10px 0 0}
+.tr-list-w{padding:16px 0 14px;padding-inline-start:clamp(18px,2.6vw,32px)}
+.tr-list-h{font-family:var(--font-mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--teal);margin:0 0 8px}
+.tr-list{list-style:none;margin:0;padding:0}
+.tr-list li{display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;padding:14px 0;border-top:1px solid var(--sand);opacity:0;transform:translateY(8px);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.7,.2,1)}
+.tr-list li:first-child{border-top:1px solid var(--ink)}
+.tr.on .tr-list li{opacity:1;transform:none}
+.tr-n{font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;color:var(--sand-dark);padding-top:3px}
+.tr-list li.is-open .tr-n{color:var(--teal)}
+.tr-tagline{font-family:var(--font-mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--sand-dark);margin:0 0 4px}
+.tr-list li.is-open .tr-tagline{color:var(--teal)}
+section.tr .tr-list h3{font-family:var(--font-display);font-weight:500;font-size:clamp(21px,2.2vw,25px);line-height:1.16;margin:0 0 4px;color:var(--ink)}
+.tr-line-t{font-size:15px;line-height:1.55;color:var(--ink-soft);margin:0}
+.tr-keep{font-family:var(--font-display);font-style:italic;font-size:clamp(18px,2vw,21px);color:var(--teal);margin:6px 0 0;padding-top:12px;border-top:1px solid var(--sand)}
+.tr-cta{display:flex;flex-wrap:wrap;gap:12px 22px;align-items:center;margin-top:clamp(24px,3.6vw,34px)}
+section.tr a.cta-teal{color:#fff}
+section.tr a.tr-alt{color:var(--ink);font-size:14.5px}
+.tr-note{font-size:13px;line-height:1.55;color:var(--sand-dark);font-style:italic;margin:14px 0 0}
+@keyframes trDraw{to{stroke-dashoffset:0}}
+@media (max-width:860px){.tr-grid{grid-template-columns:1fr}.tr-plate{border-inline-end:0;padding-inline-end:0;border-bottom:1px solid var(--sand)}.tr-list-w{padding-inline-start:0}}
+@media (max-width:760px){section.tr{padding-left:16px;padding-right:16px}.tr-cta .cta-teal{width:100%;text-align:center}.tr-cta{justify-content:center}}
+@media (prefers-reduced-motion:reduce){.tr-line,.tr-lead{animation:none!important;stroke-dashoffset:0}.tr-pt,.tr-open,.tr-list li{opacity:1;transform:none;transition:none}}
+`
