@@ -29,6 +29,7 @@ const ROUTES: { path: string; priority: number }[] = [
   { path: '/directory', priority: 0.9 },
   { path: '/for-autism', priority: 0.8 },
   { path: '/for-autism/non-speakers', priority: 0.8 },
+  { path: '/for-autism/non-speakers/research', priority: 0.7 },
   { path: '/for-ocd', priority: 0.8 },
   { path: '/for-arfid', priority: 0.8 },
   { path: '/for-constipation', priority: 0.8 },

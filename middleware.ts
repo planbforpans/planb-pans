@@ -9,7 +9,7 @@ import { isLocalizedPath, localeFromSlug, localePath, splitLocale } from './lib/
 const TREE_HOSTS = new Set(['unheardtrees.org', 'www.unheardtrees.org', 'unheardtrees.com', 'www.unheardtrees.com', 'theunheardtreesproject.com', 'www.theunheardtreesproject.com'])
 
 const AUTISM_HOSTS = new Set(['planbforautism.com', 'www.planbforautism.com', 'planbforautism.org', 'www.planbforautism.org'])
-const AUTISM_SUBPAGES = new Set(['/non-speakers'])
+const AUTISM_SUBPAGES = new Set(['/non-speakers', '/non-speakers/research', '/non-speakers/research/feed.xml'])
 
 const OCD_HOSTS = new Set(['planbforocd.com', 'www.planbforocd.com', 'planbforocd.org', 'www.planbforocd.org'])
 
@@ -162,7 +162,11 @@ export const config = {
     // condition pages that may join them, and every /{locale} address.
     '/for-autism',
     '/for-autism/non-speakers',
+    '/for-autism/non-speakers/research',
+    '/for-autism/non-speakers/research/feed.xml',
     '/non-speakers',
+    '/non-speakers/research',
+    '/non-speakers/research/feed.xml',
     '/for-ocd',
     '/for-arfid',
     '/for-adhd',

@@ -96,8 +96,39 @@ body:has(.pa) > footer { display:none !important }
 .pa .col h3{ font-family: var(--f-bodoni), Georgia, serif; font-weight:400; font-size:var(--t-h3); margin:6px 0 10px }
 .pa .col ul{ margin:0; padding-inline-start:18px; font-size:var(--t-body) } .pa .col li{ margin-bottom:8px }
 .pa .frame{ border-inline-start:3px solid var(--peach); padding:4px 0 4px 16px; font-style:italic; color:#4A4E5E; margin:24px 0 0 }
-.pa .teaser{ display:flex; justify-content:space-between; gap:20px; align-items:center; border:1px solid var(--rule); border-radius:18px; padding:26px; background:#fff; text-decoration:none; margin-top:18px }
+.pa .teaser{ display:flex; justify-content:space-between; gap:20px; align-items:center; border:1px solid var(--ink); border-radius:0; padding:26px; background:#fff; text-decoration:none; margin-top:18px }
 .pa .clue{ font-family: var(--f-bodoni), Georgia, serif; font-size:var(--t-h3); line-height:1.3; margin:0 0 6px }
+
+.pa .nsx{ display:grid; grid-template-columns:120px 1fr; gap:18px; align-items:center; text-decoration:none; border-top:2px solid var(--teal); border-bottom:1px solid var(--rule); padding:16px 0 }
+.pa .nsx svg{ width:100%; height:auto } .pa .nsx path{ fill:none; stroke:var(--teal); stroke-width:1.6 }
+.pa .nsx-t{ display:block; font-size:var(--t-h3); color:var(--ink); text-decoration:underline; text-decoration-color:var(--teal); text-underline-offset:5px }
+.pa .nsx-s{ display:block; font-size:var(--t-small); color:var(--ink-soft); margin-top:4px }
+@media (min-width:760px){ .pa .nsx{ grid-template-columns:220px 1fr } }
+.pa .agescale{ margin:30px 0 0; max-width:900px }
+.pa .as-bar{ height:14px; background:linear-gradient(90deg, var(--teal-light), var(--teal)); position:relative }
+.pa .as-ends{ display:flex; justify-content:space-between; font-family:var(--f-plex), monospace; font-size:12px; color:var(--ink-soft); margin-top:6px }
+.pa .as-pins{ display:grid; grid-template-columns:1fr 1fr; gap:20px; margin-top:20px }
+.pa .as-pin{ border-inline-start:2px solid var(--teal); padding-inline-start:14px; position:relative }
+.pa .as-pin.young{ border-color:var(--teal-light) }
+.pa .as-pin h3{ font-size:var(--t-h3); margin:0 0 6px; line-height:1.2 } .pa .as-pin p{ margin:0; font-size:15px; color:var(--ink-soft) }
+.pa .lists{ display:grid; grid-template-columns:1fr 1fr; gap:30px; margin-top:40px; max-width:900px }
+.pa .lists h3{ font-size:var(--t-h3); margin:0 0 10px; padding-top:12px; border-top:1px solid var(--ink) }
+.pa .lists ul{ margin:0; padding-inline-start:18px } .pa .lists li{ margin-bottom:6px }
+.pa .drw{ margin-top:26px; max-width:900px; border-top:1px solid var(--ink); border-bottom:1px solid var(--rule) }
+.pa .drw summary{ cursor:pointer; min-height:50px; display:flex; align-items:center; font-weight:600 }
+.pa .drw ul{ padding-inline-start:18px; margin:0 0 16px } .pa .drw li{ margin-bottom:8px }
+@media (max-width:760px){ .pa .as-pins,.pa .lists{ grid-template-columns:1fr } }
+.pa .clues{ margin:20px 0 0; max-width:900px }
+.pa .clues div{ display:grid; grid-template-columns:1fr; gap:2px; padding:14px 0; border-bottom:1px solid var(--rule) }
+.pa .clues dt{ font-size:var(--t-h3); line-height:1.25 } .pa .clues dd{ margin:0; color:var(--teal); font-weight:600 }
+@media (min-width:760px){ .pa .clues div{ grid-template-columns:1.6fr 1fr; align-items:baseline } .pa .clues dd::before{ content:''; display:inline-block; width:40px; height:1px; background:var(--teal); vertical-align:middle; margin-inline-end:12px } }
+.pa .file{ display:grid; grid-template-columns:1fr; margin-top:24px; max-width:900px }
+.pa .tab{ display:grid; grid-template-columns:1fr; gap:2px; text-decoration:none; color:var(--ink); background:#fff; border:1px solid var(--ink); border-bottom:0; padding:16px 18px; position:relative }
+.pa .tab:last-child{ border-bottom:1px solid var(--ink) }
+.pa .tab:nth-child(1){ margin-inline-start:0 } .pa .tab:nth-child(2){ margin-inline-start:14px } .pa .tab:nth-child(3){ margin-inline-start:28px } .pa .tab:nth-child(4){ margin-inline-start:42px }
+.pa .tab .serif{ font-size:var(--t-h3) } .pa .tab span:last-child{ font-size:var(--t-small); color:var(--ink-soft) }
+.pa .tab:hover{ background:var(--cream-light) } .pa .tab:focus-visible{ outline:2px solid var(--teal); outline-offset:2px }
+@media (min-width:760px){ .pa .tab{ grid-template-columns:280px 1fr; align-items:baseline } }
 @media (max-width:760px){ .pa .ages{ grid-template-columns:1fr } .pa .research{ grid-template-columns:1fr; gap:8px } }
 @keyframes fade{ to{ opacity:1 } }
 @keyframes rise{ from{ opacity:0; transform:translateY(16px) } to{ opacity:1; transform:none } }
@@ -143,9 +174,9 @@ export default function PlanBForAutism() {
 
       <section style={{ padding: '28px 0' }}>
         <div className="wrap">
-          <a className="teaser" href="/for-autism/non-speakers" style={{ marginTop: 0, borderColor: 'var(--teal)' }}>
-            <span><span className="mono" style={{ color: 'var(--dusk2)' }}>New · Plan B is the research hub for non-speaking children</span><br /><span className="serif" style={{ fontSize: 'var(--t-h3)' }}>Interventions for non-speakers →</span><br /><span style={{ fontSize: 'var(--t-small)', color: 'var(--ink-soft)' }}>AAC, the medical checks in order, the immune branch and leucovorin, graded by evidence. Updated as new studies come out.</span></span>
-            <span aria-hidden style={{ fontSize: 'var(--t-h3)' }}>→</span>
+          <a className="nsx" href="/for-autism/non-speakers">
+            <svg viewBox="0 0 220 60" aria-hidden="true"><path d="M0 30 H40 L48 26 L56 34 L64 30 H86 L92 18 L100 44 L108 14 L116 46 L124 22 L132 38 L140 30 H220" /></svg>
+            <span><span className="serif nsx-t">Interventions for non-speakers</span><span className="nsx-s">Plan B’s research hub: new studies in plain words, graded by evidence.</span></span>
           </a>
         </div>
       </section>
@@ -209,16 +240,23 @@ export default function PlanBForAutism() {
         <div className="wrap">
           <p className="mono" style={{ color: 'var(--dusk2)' }}>Autism and the immune system</p>
           <h2 className="serif">One story, <em>at different ages.</em></h2>
-          <p style={{ maxWidth: 780 }}>Here is what we think, and what we are testing with every family who tracks. An infection or an immune hit can change how a child’s brain works. What it looks like may depend on how old the immune system is when it lands.</p>
-          <div className="ages">
-            <div className="age"><span className="mono" style={{ color: 'var(--dusk2)' }}>An older immune system</span><h3>It can look like PANS</h3><p>A child who was doing fine, then overnight: OCD, rage, fear, food refusal. Parents can often name the week it started. Not always: for some it creeps in and flares with each illness.</p></div>
-            <div className="age young"><span className="mono" style={{ color: 'var(--dusk2)' }}>A younger immune system</span><h3>It can look like autism</h3><p>The hit lands while the immune system and the brain are still being built. The change is slower, earlier and harder to date, so it gets a different name.</p></div>
+          <p style={{ maxWidth: 640 }}>An infection or immune hit can change how a child’s brain works. What it looks like may depend on how old the immune system is when it lands.</p>
+          <figure className="agescale">
+            <div className="as-bar" aria-hidden="true" />
+            <div className="as-ends" aria-hidden="true"><span>Younger immune system</span><span>Older</span></div>
+            <div className="as-pins">
+              <div className="as-pin young"><h3 className="serif">It can look like autism</h3><p>The hit lands while the immune system and brain are still being built. Slower, earlier, harder to date.</p></div>
+              <div className="as-pin old"><h3 className="serif">It can look like PANS</h3><p>OCD, rage, fear, food refusal. Parents can often name the week. For some it creeps in and flares with each illness.</p></div>
+            </div>
+          </figure>
+          <div className="lists">
+            <div><h3 className="serif">What families track, one minute a night</h3><ul><li>Meltdowns, sleep, words and eye contact</li><li>Bowel movements and food</li><li>Colds, coughs, fevers, anyone sick at home</li><li>Every treatment, and the day it started</li></ul></div>
+            <div><h3 className="serif">The clues we look at</h3><ul><li><b>Infections</b>: strep, Mycoplasma, viruses, tick-borne</li><li><b>Immune labs</b>: can the body make antibodies and clear a bug?</li><li><b>Mold</b> at home or school</li><li><b>The gut</b>: constipation, yeast</li><li><b>Blood sugar</b> swings behind meltdowns</li></ul></div>
           </div>
-          <div className="cols">
-            <div className="col"><span className="mono" style={{ color: 'var(--dusk2)' }}>What families track</span><h3>One minute a night</h3><ul><li>Meltdowns, sleep, words and eye contact</li><li>Bowel movements and food</li><li>Colds, coughs, fevers, anyone sick at home</li><li>Every treatment, and the day it started</li></ul></div>
-            <div className="col"><span className="mono" style={{ color: 'var(--dusk2)' }}>The clues</span><h3>What we look at</h3><ul><li><b>Infections</b>: strep, Mycoplasma, viruses, tick-borne</li><li><b>Immune labs</b>: can the body make antibodies and clear a bug?</li><li><b>Mold</b> at home or school</li><li><b>The gut</b>: constipation, yeast</li><li><b>Blood sugar</b> swings behind meltdowns</li></ul></div>
-            <div className="col"><span className="mono" style={{ color: 'var(--dusk2)' }}>The tests that sort kids</span><h3>What to ask for</h3><ul><li><b>The swab set</b>: strep PCR throat swab and a Mycoplasma PCR, for your child and everyone at home</li><li><b>Pneumococcal titers + immunoglobulins</b> (IgG, IgA, IgM, IgG subclasses): does the immune system answer?</li><li><b>Glucose during a meltdown</b>: a home meter, checked in the moment</li><li><b>FRAT</b>, the folate receptor antibody test, when speech stalled or slipped</li></ul></div>
-          </div>
+          <details className="drw">
+            <summary>The tests that sort kids</summary>
+            <ul><li><b>The swab set</b>: strep PCR throat swab and a Mycoplasma PCR, for your child and everyone at home</li><li><b>Pneumococcal titers + immunoglobulins</b> (IgG, IgA, IgM, IgG subclasses): does the immune system answer?</li><li><b>Glucose during a meltdown</b>: a home meter, checked in the moment</li><li><b>FRAT</b>, the folate receptor antibody test, when speech stalled or slipped</li></ul>
+          </details>
           <p className="frame">Clues to test, not a diagnosis. We update when the data says otherwise. We’re not doctors: everything here is made to take to yours.</p>
         </div>
       </section>
@@ -227,9 +265,11 @@ export default function PlanBForAutism() {
         <div className="wrap">
           <p className="mono" style={{ color: 'var(--dusk2)' }}>Behaviors are a clue</p>
           <h2 className="serif">What the behavior <em>is pointing at.</em></h2>
-          <p className="clue">Sudden OCD after a sore throat: think strep.</p>
-          <p className="clue">Rage with nightmares or urinary urgency: think Bartonella.</p>
-          <p className="clue">Meltdowns after hunger, exercise or sweets: think blood-sugar swings.</p>
+          <dl className="clues">
+            <div><dt className="serif">Sudden OCD after a sore throat</dt><dd>think strep</dd></div>
+            <div><dt className="serif">Rage with nightmares or urinary urgency</dt><dd>think Bartonella</dd></div>
+            <div><dt className="serif">Meltdowns after hunger, exercise or sweets</dt><dd>think blood-sugar swings</dd></div>
+          </dl>
           <a className="teaser" href={BEHAVIORS}>
             <span><span className="mono" style={{ color: 'var(--dusk2)' }}>Read the guide</span><br /><span className="serif" style={{ fontSize: 'var(--t-h3)' }}>Behaviors are a clue: rage, food refusal, tics, sleep and more</span></span>
             <span aria-hidden style={{ fontSize: 'var(--t-h3)' }}>→</span>
@@ -243,11 +283,11 @@ export default function PlanBForAutism() {
         <div className="wrap">
           <p className="mono" style={{ color: 'var(--lilac)' }}>Everything is free</p>
           <h2 className="serif">One family file. <em>Every tool.</em></h2>
-          <div className="cards">
-            <a className="card" href={`${APP}/signup?from=${FROM}`} style={{ color: 'var(--ink)' }}><span className="mono k">01 · Free</span><h3>Your child’s Synthesis</h3><p>Every lab and record, read together, so the clues line up. Questions and tests to bring to your doctor.</p></a>
-            <a className="card" href={`${APP}/ask?from=${FROM}`} style={{ color: 'var(--ink)' }}><span className="mono k">02 · Free</span><h3>Minta, any hour</h3><p>Your troubleshooter for the hard nights, built for these kids.</p></a>
-            <a className="card" href={`${APP}/signup?from=${FROM}&next=/tracker`} style={{ color: 'var(--ink)' }}><span className="mono k">03 · Free</span><h3>A one-minute tracker</h3><p>See what helps and what sets off a flare, on a chart you can show the doctor.</p></a>
-            <a className="card" href="https://planbforpans.com/get-app" style={{ color: 'var(--ink)' }}><span className="mono k">04 · Free</span><h3>Get the app</h3><p>Plan B on your phone, in the App Store and Google Play.</p></a>
+          <div className="file">
+            <a className="tab" href={`${APP}/signup?from=${FROM}`}><span className="serif">Your child’s Synthesis</span><span>Every lab and record read together, with questions and tests for your doctor.</span></a>
+            <a className="tab" href={`${APP}/ask?from=${FROM}`}><span className="serif">Minta, any hour</span><span>Your troubleshooter for the hard nights.</span></a>
+            <a className="tab" href={`${APP}/signup?from=${FROM}&next=/tracker`}><span className="serif">A one-minute tracker</span><span>What helps and what sets off a flare, on a chart for the doctor.</span></a>
+            <a className="tab" href="https://planbforpans.com/get-app"><span className="serif">The app</span><span>App Store and Google Play.</span></a>
           </div>
           <p style={{ marginTop: 22, color: 'var(--ink-soft)' }}>Want a second set of eyes? <a href="https://planbforpans.com/case-review" style={{ color: 'var(--peach)' }}>A Case Review with Rachel</a> goes through your child’s whole story with you.</p>
           <p style={{ marginTop: 10, color: 'var(--ink-soft)' }}>What happens next: biology first, then whatever your child needs. <a href="https://planbforpans.com/#care-path" style={{ color: 'var(--peach)' }}>See the two-phase care path →</a></p>
