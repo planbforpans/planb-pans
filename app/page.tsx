@@ -9,6 +9,7 @@ import CarePath from './_components/CarePath'
 import Manifesto from './_components/Manifesto'
 import WhyTracking from './_components/WhyTracking'
 import TrackReward from './_components/TrackReward'
+import ShareLadder from './_components/ShareLadder'
 
 export default function Home() {
   const revealRef = useRef<HTMLElement | null>(null)
@@ -380,6 +381,9 @@ export default function Home() {
         ))}
       </section>
 
+
+      {/* SHARE PLAN B (Rachel, 2026-11-29): "incentivize people to share and help us grow." */}
+      <ShareLadder fig="Fig. 06" />
 
       {/* PRIVACY PROMISE — three lines */}
       <section
