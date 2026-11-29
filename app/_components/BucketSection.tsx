@@ -25,7 +25,7 @@ function BucketFill() {
         <clipPath id="beaker-clip"><path d="M 60 78 L 60 300 Q 60 312 72 312 L 188 312 Q 200 312 200 300 L 200 78 Z" /></clipPath>
       </defs>
 
-      <text x="130" y="22" textAnchor="middle" fontFamily="var(--mono)" fontSize="8.5" fill="var(--sand-dark)" letterSpacing="2.4">FIG. 01 — TOTAL LOAD</text>
+      <text x="130" y="22" textAnchor="middle" fontFamily="var(--mono)" fontSize="8.5" fill="var(--sand-dark)" letterSpacing="2.4">FIG. 06 — TOTAL LOAD</text>
       <line x1="70" x2="190" y1="32" y2="32" stroke="var(--sand)" strokeWidth="0.6" />
 
       {/* liquid at the brim */}
@@ -96,12 +96,12 @@ export default function BucketSection() {
           </div>
           <div>
             <p className="eyebrow" style={{ marginBottom: 24 }}>
-              § 01 · The problem
+              Fig. 06 · The problem
             </p>
             <h2
               className="serif"
               style={{
-                fontSize: 'clamp(36px, 5.4vw, 68px)',
+                fontSize: 'var(--t-h2)',
                 lineHeight: 1.02,
                 fontWeight: 300,
                 letterSpacing: '-0.02em',
@@ -119,7 +119,7 @@ export default function BucketSection() {
             </h2>
             <p
               style={{
-                fontSize: 18,
+                fontSize: 'var(--t-body)',
                 lineHeight: 1.7,
                 color: 'var(--ink-soft)',
                 marginTop: 30,

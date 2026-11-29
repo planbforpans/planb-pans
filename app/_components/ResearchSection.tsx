@@ -183,7 +183,7 @@ function Constellation() {
           bottom: 0,
           left: 0,
           fontFamily: 'var(--mono)',
-          fontSize: 10,
+          fontSize: 'var(--t-label)',
           color: 'var(--mute)',
           letterSpacing: '0.08em',
         }}
@@ -196,7 +196,7 @@ function Constellation() {
           bottom: 0,
           right: 0,
           fontFamily: 'var(--mono)',
-          fontSize: 10,
+          fontSize: 'var(--t-label)',
           color: 'var(--mute)',
           letterSpacing: '0.08em',
         }}
@@ -236,12 +236,12 @@ export default function ResearchSection() {
         >
           <div>
             <p className="eyebrow" style={{ marginBottom: 24 }}>
-              § 03 · The research
+              Fig. 08 · The research
             </p>
             <h2
               className="serif"
               style={{
-                fontSize: 'clamp(38px, 5.4vw, 70px)',
+                fontSize: 'var(--t-h2)',
                 lineHeight: 1,
                 fontWeight: 300,
                 letterSpacing: '-0.02em',
@@ -259,7 +259,7 @@ export default function ResearchSection() {
           <div>
             <p
               style={{
-                fontSize: 17,
+                fontSize: 'var(--t-body)',
                 lineHeight: 1.85,
                 color: 'var(--ink-soft)',
                 fontWeight: 300,
@@ -273,7 +273,7 @@ export default function ResearchSection() {
             </p>
             <p
               style={{
-                fontSize: 17,
+                fontSize: 'var(--t-body)',
                 lineHeight: 1.85,
                 color: 'var(--ink-soft)',
                 fontWeight: 300,
@@ -288,7 +288,7 @@ export default function ResearchSection() {
             <p
               className="serif"
               style={{
-                fontSize: 26,
+                fontSize: 'var(--t-h3)',
                 fontStyle: 'italic',
                 color: 'var(--ink)',
                 margin: '28px 0 0',

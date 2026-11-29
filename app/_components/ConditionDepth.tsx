@@ -9,46 +9,46 @@ const APP = 'https://app.planbforpans.com'
 
 const DX_CSS = `
 .ck-list { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 8px 18px; }
-.ck-list label { display: flex; gap: 12px; align-items: flex-start; padding: 12px 14px; border: 1px solid var(--sand); background: var(--cream); cursor: pointer; min-height: 48px; font-size: 15.5px; line-height: 1.45; color: var(--ink); }
+.ck-list label { display: flex; gap: 12px; align-items: flex-start; padding: 12px 14px; border: 1px solid var(--sand); background: var(--cream); cursor: pointer; min-height: 48px; font-size:var(--t-body); line-height: 1.45; color: var(--ink); }
 .ck-list input { width: 20px; height: 20px; accent-color: var(--teal); flex: none; margin: 1px 0 0; }
 .ck-list label:has(input:checked) { border-color: var(--teal); background: var(--cream-light); }
 .ck-out { margin-top: 18px; border-inline-start: 3px solid var(--teal); padding: 10px 0 10px 18px; }
-.ck-n { font-family: var(--font-display); font-size: clamp(26px, 3vw, 36px); margin: 0 0 6px; color: var(--ink); }
+.ck-n { font-family: var(--font-display); font-size:var(--t-h2); margin: 0 0 6px; color: var(--ink); }
 .ck-n em { color: var(--teal); }
 .ck-meter { display: flex; gap: 4px; margin: 0 0 12px; }
 .ck-meter span { flex: 1; height: 6px; background: var(--sand); }
 .ck-meter span.on { background: var(--teal); }
 .cmp { width: 100%; border-collapse: collapse; }
-.cmp th { text-align: start; font-family: var(--font-mono); font-size: 10.5px; letter-spacing: .14em; text-transform: uppercase; color: var(--sand-dark); font-weight: 500; padding: 0 12px 10px 0; }
+.cmp th { text-align: start; font-family: var(--font-mono); font-size:var(--t-label); letter-spacing: .14em; text-transform: uppercase; color: var(--sand-dark); font-weight: 500; padding: 0 12px 10px 0; }
 .cmp th.b { color: var(--teal); }
-.cmp td { border-top: 1px solid var(--sand); padding: 14px 12px 14px 0; vertical-align: top; font-size: 15.5px; line-height: 1.55; color: var(--ink-soft); }
-.cmp td:first-child { font-family: var(--font-display); font-size: 18px; color: var(--ink); width: 22%; }
+.cmp td { border-top: 1px solid var(--sand); padding: 14px 12px 14px 0; vertical-align: top; font-size:var(--t-body); line-height: 1.55; color: var(--ink-soft); }
+.cmp td:first-child { font-family: var(--font-display); font-size:var(--t-body); color: var(--ink); width: 22%; }
 .cmp td.b { color: var(--ink); }
 .mx { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 48px); align-items: center; }
 .mx-plate { border: 1px solid var(--sand); background: var(--cream); padding: 16px; }
 .mx-plate svg { width: 100%; height: auto; display: block; }
 .dr { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 12px; }
 .dr div { border: 1px solid var(--sand); background: var(--cream); padding: 18px 20px; }
-.dr q { display: block; font-family: var(--font-display); font-size: 22px; line-height: 1.25; color: var(--ink); quotes: none; margin: 0 0 10px; }
-.dr p { margin: 0; font-size: 15px; line-height: 1.6; color: var(--ink-soft); }
-.dr p b { font-family: var(--font-mono); font-weight: 500; font-size: 10px; letter-spacing: .14em; text-transform: uppercase; color: var(--teal); display: block; margin-bottom: 4px; }
+.dr q { display: block; font-family: var(--font-display); font-size:var(--t-h3); line-height: 1.25; color: var(--ink); quotes: none; margin: 0 0 10px; }
+.dr p { margin: 0; font-size:var(--t-body); line-height: 1.6; color: var(--ink-soft); }
+.dr p b { font-family: var(--font-mono); font-weight: 500; font-size:var(--t-label); letter-spacing: .14em; text-transform: uppercase; color: var(--teal); display: block; margin-bottom: 4px; }
 .rs { margin: 0; padding-inline-start: 22px; }
-.rs li { margin: 0 0 12px; font-size: 15px; line-height: 1.55; color: var(--ink-soft); }
+.rs li { margin: 0 0 12px; font-size:var(--t-body); line-height: 1.55; color: var(--ink-soft); }
 .rs li span { display: block; color: var(--ink); }
 .fq details { border-top: 1px solid var(--sand); }
 .fq details:last-child { border-bottom: 1px solid var(--sand); }
-.fq summary { cursor: pointer; list-style: none; padding: 16px 32px 16px 0; font-family: var(--font-display); font-size: clamp(19px, 2vw, 23px); color: var(--ink); position: relative; min-height: 44px; }
+.fq summary { cursor: pointer; list-style: none; padding: 16px 32px 16px 0; font-family: var(--font-display); font-size:var(--t-h3); color: var(--ink); position: relative; min-height: 44px; }
 .fq summary::-webkit-details-marker { display: none; }
-.fq summary::after { content: "+"; position: absolute; right: 4px; top: 14px; color: var(--teal); font-family: var(--font-mono); font-size: 20px; }
+.fq summary::after { content: "+"; position: absolute; right: 4px; top: 14px; color: var(--teal); font-family: var(--font-mono); font-size:var(--t-h3); }
 .fq details[open] summary::after { content: "–"; }
-.fq details p { margin: 0 0 18px; font-size: 15.5px; line-height: 1.65; color: var(--ink-soft); max-width: 760px; }
+.fq details p { margin: 0 0 18px; font-size:var(--t-body); line-height: 1.65; color: var(--ink-soft); max-width: 760px; }
 @media (max-width: 760px) {
   .mx { grid-template-columns: 1fr; }
   .cmp thead { display: none; }
   .cmp tr { display: block; border-top: 1px solid var(--sand); padding: 12px 0; }
   .cmp td { display: block; border: 0; padding: 3px 0; width: auto !important; }
-  .cmp td.b::before { content: "Body-driven: "; font-family: var(--font-mono); font-size: 10px; letter-spacing: .12em; text-transform: uppercase; color: var(--teal); }
-  .cmp td.t::before { content: "More typical: "; font-family: var(--font-mono); font-size: 10px; letter-spacing: .12em; text-transform: uppercase; color: var(--sand-dark); }
+  .cmp td.b::before { content: "Body-driven: "; font-family: var(--font-mono); font-size:var(--t-label); letter-spacing: .12em; text-transform: uppercase; color: var(--teal); }
+  .cmp td.t::before { content: "More typical: "; font-family: var(--font-mono); font-size:var(--t-label); letter-spacing: .12em; text-transform: uppercase; color: var(--sand-dark); }
 }
 `
 
@@ -96,7 +96,7 @@ export function SelfCheck({ fig, c }: { fig: string; c: Condition }) {
           <p className="fx-p" style={{ margin: 0 }}>The more you checked, the more it’s worth looking at the body. Bring this list and the dates to your doctor, and start with the strep swabs and titers above.</p>
           <div style={{ display: 'flex', gap: 22, flexWrap: 'wrap', alignItems: 'center', marginTop: 18 }}>
             <a href={`${APP}/signup?from=${c.k}&next=/tracker`} className="cta-teal">Start the free tracker</a>
-            <a href={`${APP}/signup?from=${c.k}`} className="link-sweep" style={{ color: 'var(--ink)', fontSize: 14.5 }}>Or start your free Synthesis &rarr;</a>
+            <a href={`${APP}/signup?from=${c.k}`} className="link-sweep" style={{ color: 'var(--ink)', fontSize: 'var(--t-small)' }}>Or start your free Synthesis &rarr;</a>
           </div>
         </div>
       </div>
@@ -198,7 +198,7 @@ export function Research({ fig, c }: { fig: string; c: Condition }) {
         <Head fig={fig} title="The research behind it" by="Published, peer-reviewed" />
         <h2 className="fx-title">Not a theory we made up. <em>Here’s where it comes from.</em></h2>
         <ol className="rs">
-          {list.map(([t, href]) => <li key={href}><span>{t}</span><a className="fx-link" style={{ minHeight: 32, fontSize: 14 }} href={href} target="_blank" rel="noopener">Read it →</a></li>)}
+          {list.map(([t, href]) => <li key={href}><span>{t}</span><a className="fx-link" style={{ minHeight: 32, fontSize: 'var(--t-small)' }} href={href} target="_blank" rel="noopener">Read it →</a></li>)}
         </ol>
         <p className="fx-note">Much of the science is still young. Plan B for PANS follows children night by night to help fill in what isn’t known yet.</p>
       </div>

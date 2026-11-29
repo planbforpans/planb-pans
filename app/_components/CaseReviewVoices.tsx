@@ -50,32 +50,33 @@ export function CaseReviewLong({ dark = false }: { dark?: boolean }) {
   return (
     <section style={{ padding: 'clamp(44px,7vw,80px) 24px', background: dark ? '#203f3e' : '#FFFFFF' }}>
       <figure style={{ maxWidth: 720, margin: '0 auto' }}>
-        <p style={{ color: dark ? '#9fd0c6' : teal, fontFamily: 'var(--font-mono)', fontSize: 11, letterSpacing: '0.2em', textTransform: 'uppercase', fontWeight: 400, margin: '0 0 16px' }}>One mother, after her Case Review</p>
+        <p style={{ color: dark ? '#9fd0c6' : teal, fontFamily: 'var(--font-mono)', fontSize: 'var(--t-label)', letterSpacing: '0.2em', textTransform: 'uppercase', fontWeight: 400, margin: '0 0 16px' }}>One mother, after her Case Review</p>
         <blockquote style={{ margin: 0 }}>
           {CASE_REVIEW_LONG.text.split('\n\n').map((para, i) => (
-            <p key={i} style={{ fontFamily: i === 0 ? 'var(--font-display), Georgia, serif' : undefined, fontSize: i === 0 ? 'clamp(20px,2.8vw,25px)' : 17, lineHeight: 1.65, color: fg, margin: '0 0 16px' }}>{i === 0 ? '“' : ''}{para}{i === CASE_REVIEW_LONG.text.split('\n\n').length - 1 ? '”' : ''}</p>
+            <p key={i} style={{ fontSize: 'var(--t-body)', lineHeight: 1.7, color: fg, margin: '0 0 16px' }}>{i === 0 ? '“' : ''}{para}{i === CASE_REVIEW_LONG.text.split('\n\n').length - 1 ? '”' : ''}</p>
           ))}
         </blockquote>
-        <figcaption style={{ fontSize: 15, color: sub, fontWeight: 600 }}>— {CASE_REVIEW_LONG.who}</figcaption>
+        <figcaption style={{ fontSize: 'var(--t-small)', color: sub, fontWeight: 600 }}>— {CASE_REVIEW_LONG.who}</figcaption>
       </figure>
     </section>
   )
 }
 
-export default function CaseReviewVoices({ dark = false, title = 'After a Case Review, in their words' }: { dark?: boolean; title?: string }) {
-  const rest = CASE_REVIEW_VOICES // all equal cards, 3 across (Rachel 2026-11-19: 'even it out')
+export default function CaseReviewVoices({ dark = false, title = 'After a Case Review, in their words', withoutLong = false }: { dark?: boolean; title?: string; withoutLong?: boolean }) {
+  // withoutLong: the page also shows the full letter, so its excerpt card would repeat it.
+  const rest = withoutLong ? CASE_REVIEW_VOICES.filter((v) => v.who !== CASE_REVIEW_LONG.who) : CASE_REVIEW_VOICES // all equal cards, 3 across (Rachel 2026-11-19: 'even it out')
   const fg = dark ? '#F3F7F6' : ink
   const sub = dark ? '#B9CCC9' : soft
   const accent = dark ? '#9fd0c6' : teal
   return (
     <section style={{ padding: 'clamp(44px,7vw,80px) 24px', background: dark ? '#203f3e' : '#F5F7F6' }}>
       <div style={{ maxWidth: 980, margin: '0 auto' }}>
-        <p style={{ color: accent, fontFamily: 'var(--font-mono)', fontSize: 11, letterSpacing: '0.2em', textTransform: 'uppercase', fontWeight: 400, margin: '0 0 18px', textAlign: 'center' }}>{title}</p>
+        <p style={{ color: accent, fontFamily: 'var(--font-mono)', fontSize: 'var(--t-label)', letterSpacing: '0.2em', textTransform: 'uppercase', fontWeight: 400, margin: '0 0 18px', textAlign: 'center' }}>{title}</p>
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 280px), 1fr))', gap: 16 }}>
           {rest.map((v) => (
             <figure key={v.quote} style={{ margin: 0, padding: '20px 22px', borderRadius: 12, background: dark ? 'rgba(255,255,255,0.07)' : '#FFFFFF', border: dark ? 'none' : '1px solid #E1E5E4' }}>
-              <blockquote style={{ fontSize: 16.5, lineHeight: 1.6, color: fg, margin: '0 0 10px', fontStyle: 'italic' }}>&ldquo;{v.quote}&rdquo;</blockquote>
-              <figcaption style={{ fontSize: 13.5, color: sub }}>{v.who}</figcaption>
+              <blockquote style={{ fontSize: 'var(--t-body)', lineHeight: 1.6, color: fg, margin: '0 0 10px', fontStyle: 'italic' }}>&ldquo;{v.quote}&rdquo;</blockquote>
+              <figcaption style={{ fontSize: 'var(--t-small)', color: sub }}>{v.who}</figcaption>
             </figure>
           ))}
         </div>

@@ -96,7 +96,7 @@ export function SiteFooter() {
             className="mono"
             style={{
               marginTop: 16,
-              fontSize: 10,
+              fontSize: 11,
               letterSpacing: '0.28em',
               textTransform: 'uppercase',
               color: 'var(--sand-dark)',
@@ -137,7 +137,7 @@ export function SiteFooter() {
             className="mono"
             style={{
               marginTop: 22,
-              fontSize: 10,
+              fontSize: 11,
               letterSpacing: '0.28em',
               textTransform: 'uppercase',
               color: 'var(--teal)',

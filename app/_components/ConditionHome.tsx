@@ -6,7 +6,7 @@
 // care path, tracker, the research band, Minta, voices. The site header and footer come from the layout.
 import { useEffect, Fragment } from 'react'
 import { VOICES } from './voices'
-import CaseReviewVoices, { CaseReviewLong } from './CaseReviewVoices'
+import { CaseReviewLong } from './CaseReviewVoices'
 import CarePath from './CarePath'
 import WhyTracking from './WhyTracking'
 import TrackReward from './TrackReward'
@@ -25,16 +25,16 @@ const STREP_ON: Record<ConditionKey, string[]> = {
 
 const CSS = `
 .tx { width: 100%; border-collapse: collapse; margin-top: 8px; }
-.tx td { border-top: 1px solid var(--sand); padding: 16px 14px 16px 0; vertical-align: top; font-size: 15.5px; line-height: 1.6; color: var(--ink-soft); }
-.tx td:first-child { width: 38%; color: var(--ink); font-family: var(--font-display); font-size: 19px; line-height: 1.3; }
-.tx code { display: block; font-family: var(--font-mono); font-size: 11px; color: var(--sand-dark); margin-top: 4px; }
-.cx-note { border-inline-start: 3px solid var(--teal); padding: 6px 0 6px 16px; margin: 22px 0 0; font-size: 15.5px; color: var(--ink-soft); max-width: 780px; }
-.cx-warn { border: 1px solid var(--ink); background: var(--cream-light); padding: 14px 18px; margin: 18px 0 0; font-size: 15px; color: var(--ink); max-width: 780px; }
+.tx td { border-top: 1px solid var(--sand); padding: 16px 14px 16px 0; vertical-align: top; font-size:var(--t-body); line-height: 1.6; color: var(--ink-soft); }
+.tx td:first-child { width: 38%; color: var(--ink); font-family: var(--font-display); font-size:var(--t-h3); line-height: 1.3; }
+.tx code { display: block; font-family: var(--font-mono); font-size:var(--t-label); color: var(--sand-dark); margin-top: 4px; }
+.cx-note { border-inline-start: 3px solid var(--teal); padding: 6px 0 6px 16px; margin: 22px 0 0; font-size:var(--t-body); color: var(--ink-soft); max-width: 780px; }
+.cx-warn { border: 1px solid var(--ink); background: var(--cream-light); padding: 14px 18px; margin: 18px 0 0; font-size:var(--t-body); color: var(--ink); max-width: 780px; }
 .cx-reads { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; }
 .cx-reads a { display: block; border: 1px solid var(--sand); background: var(--cream-light); padding: 18px; text-decoration: none; color: var(--ink); transition: border-color .2s; }
 .cx-reads a:hover { border-color: var(--teal); }
-.cx-reads b { display: block; font-family: var(--font-display); font-weight: 500; font-size: 21px; line-height: 1.2; margin: 6px 0; }
-.cx-reads span { font-size: 14.5px; color: var(--ink-soft); }
+.cx-reads b { display: block; font-family: var(--font-display); font-weight: 500; font-size:var(--t-h3); line-height: 1.2; margin: 6px 0; }
+.cx-reads span { font-size:var(--t-small); color: var(--ink-soft); }
 @media (max-width: 760px) { .tx td { display: block; width: auto !important; padding: 4px 0; } .tx td:first-child { padding-top: 16px; } .tx td + td { border-top: 0; padding-bottom: 16px; } }
 `
 
@@ -89,7 +89,7 @@ export default function ConditionHome({ k }: { k: ConditionKey }) {
           <p className="cover-dek rise delay-4">{c.dek} <strong>Often it&rsquo;s the same pattern as PANS, just quieter.</strong></p>
           <div className="rise delay-5" style={{ display: 'flex', gap: 26, flexWrap: 'wrap', alignItems: 'center', justifyContent: 'center' }}>
             <a href={`${APP}/signup${from}`} rel="noopener" className="cta-teal">Start your free Synthesis</a>
-            <a href="#how" className="link-sweep" style={{ color: 'var(--ink)', fontSize: 14.5 }}>How it works &darr;</a>
+            <a href="#how" className="link-sweep" style={{ color: 'var(--ink)', fontSize: 'var(--t-small)' }}>How it works &darr;</a>
           </div>
           <p className="rise delay-5 cover-creds">We&apos;re not doctors. Everything we give you is made to take to yours.</p>
         </div>
@@ -110,7 +110,6 @@ export default function ConditionHome({ k }: { k: ConditionKey }) {
 
       <TrackReward from={`${k}-track7`} />
 
-      <CaseReviewVoices dark />
 
       <StrepConnection fig="Fig. 02" signs={STREP_ON[k]} />
       <SelfCheck fig="Fig. 03" c={c} />
@@ -201,7 +200,7 @@ export default function ConditionHome({ k }: { k: ConditionKey }) {
           <CarePath fig="Fig. 10" />
           <div className="how-cta">
             <a href={`${APP}/signup${from}`} rel="noopener" className="cta-teal">Start your free Synthesis</a>
-            <a href={`${APP}/sample-synthesis-2`} rel="noopener" className="link-sweep" style={{ color: 'var(--ink)', fontSize: 14.5 }}>See a sample Synthesis &rarr;</a>
+            <a href={`${APP}/sample-synthesis-2`} rel="noopener" className="link-sweep" style={{ color: 'var(--ink)', fontSize: 'var(--t-small)' }}>See a sample Synthesis &rarr;</a>
           </div>
         </div>
       </section>
@@ -235,27 +234,27 @@ export default function ConditionHome({ k }: { k: ConditionKey }) {
             </ul>
             <a href={`${APP}/signup${from}&next=/tracker`} className="cta-teal">Start the free tracker</a>
             <p style={{ marginTop: 18 }}>
-              <a href="/learning" className="link-sweep" style={{ color: 'var(--ink)', fontSize: 14.5 }}>What we&rsquo;re learning from tracking &rarr;</a>
+              <a href="/learning" className="link-sweep" style={{ color: 'var(--ink)', fontSize: 'var(--t-small)' }}>What we&rsquo;re learning from tracking &rarr;</a>
             </p>
           </div>
         </div>
       </section>
 
-      <section style={{ padding: 'clamp(56px,8vw,96px) 24px', background: 'var(--teal)', color: '#FFFFFF' }}>
+      <section style={{ padding: 'clamp(56px,8vw,96px) 24px', background: 'var(--cream-light)', color: 'var(--ink)', borderTop: '1px solid var(--rule)', borderBottom: '1px solid var(--rule)' }}>
         <div className="pb-container" style={{ maxWidth: 780, margin: '0 auto', textAlign: 'center' }}>
-          <p style={{ fontSize: 12, letterSpacing: '0.2em', textTransform: 'uppercase', fontWeight: 700, color: '#cfe3df', margin: '0 0 20px' }}>
+          <p className="eyebrow" style={{ margin: '0 0 24px' }}>
             We are the research
           </p>
-          <p className="serif" style={{ fontSize: 'clamp(30px,5vw,54px)', lineHeight: 1.12, margin: '0 0 26px' }}>
+          <p className="serif" style={{ fontSize: 'var(--t-h2)', lineHeight: 1.12, margin: '0 0 24px' }}>
             The more families track, <em>the more we learn.</em>
           </p>
-          <p style={{ fontSize: 19, lineHeight: 1.7, color: '#d9e2e1', margin: '0 0 8px' }}>
+          <p style={{ fontSize: 'var(--t-body)', lineHeight: 1.7, color: 'var(--ink-soft)', margin: '0 0 8px' }}>
             Much is still unknown about how infections and the immune system change a child&apos;s brain.
           </p>
-          <p style={{ fontSize: 19, lineHeight: 1.7, color: '#efe6e3', margin: '0 0 22px' }}>
+          <p style={{ fontSize: 'var(--t-body)', lineHeight: 1.7, color: 'var(--ink-soft)', margin: '0 0 24px' }}>
             Every family that tracks helps us find what makes symptoms rise and fall, and the way out.
           </p>
-          <p className="serif" style={{ fontSize: 'clamp(21px,3vw,28px)', fontStyle: 'italic', color: 'var(--teal-light)', margin: 0 }}>
+          <p className="serif" style={{ fontSize: 'var(--t-h3)', fontStyle: 'italic', color: 'var(--teal)', margin: 0 }}>
             Together, we pull each other out.
           </p>
         </div>
@@ -267,16 +266,16 @@ export default function ConditionHome({ k }: { k: ConditionKey }) {
         <div className="bloom-float" style={{ position: 'absolute', top: -180, right: -160, width: 520, height: 520, borderRadius: '50%', background: 'radial-gradient(circle, rgba(31,107,107,0.10) 0%, transparent 70%)', pointerEvents: 'none' }} />
         <div className="pb-container reveal" style={{ maxWidth: 900, textAlign: 'center', position: 'relative', zIndex: 1 }}>
           <p className="eyebrow" style={{ color: 'var(--teal)', fontWeight: 600, marginBottom: 22 }}>Try Minta &middot; Free sample &middot; No sign-up</p>
-          <h2 className="serif" style={{ fontSize: 'clamp(40px, 6vw, 68px)', fontWeight: 300, letterSpacing: '-0.022em', lineHeight: 1.05, margin: '0 0 24px', color: 'var(--ink)' }}>
+          <h2 className="serif" style={{ fontSize: 'var(--t-h2)', fontWeight: 300, letterSpacing: '-0.022em', lineHeight: 1.05, margin: '0 0 24px', color: 'var(--ink)' }}>
             Ask Minta <em style={{ color: 'var(--teal)', fontStyle: 'italic', fontWeight: 400 }}>anything.</em>
           </h2>
-          <p style={{ fontSize: 'clamp(17px, 1.9vw, 20px)', lineHeight: 1.7, color: 'var(--ink-soft)', fontWeight: 300, maxWidth: 680, margin: '0 auto 44px' }}>{c.minta}</p>
+          <p style={{ fontSize: 'var(--t-body)', lineHeight: 1.7, color: 'var(--ink-soft)', fontWeight: 300, maxWidth: 680, margin: '0 auto 44px' }}>{c.minta}</p>
           <div style={{ display: 'flex', gap: 14, flexWrap: 'wrap', justifyContent: 'center' }}>
             <a href={`${APP}/ask${from}&q=${encodeURIComponent(c.mintaQ)}`} rel="noopener" className="cta-teal" style={{ textDecoration: 'none', display: 'inline-block' }}>Ask Minta about your child&rsquo;s {c.name === 'Constipation' ? 'constipation' : c.name} &rarr;</a>
-            <a href={`${APP}/try${from}`} rel="noopener" className="link-sweep" style={{ color: 'var(--ink)', fontSize: 14.5, alignSelf: 'center' }}>Or ask anything &rarr;</a>
+            <a href={`${APP}/try${from}`} rel="noopener" className="link-sweep" style={{ color: 'var(--ink)', fontSize: 'var(--t-small)', alignSelf: 'center' }}>Or ask anything &rarr;</a>
           </div>
-          <p style={{ marginTop: 26, fontSize: 12, color: 'var(--sand-dark)', fontStyle: 'italic', lineHeight: 1.6 }}>Minta is an AI and can be wrong. Plan B is not a doctor and this isn&rsquo;t medical advice. In an emergency, call 911 or 988.</p>
-          <p style={{ marginTop: 10, fontSize: 14 }}><a href="/minta" style={{ color: 'var(--teal)', textDecoration: 'underline', textUnderlineOffset: 4 }}>Who is Minta? &rarr;</a></p>
+          <p style={{ marginTop: 26, fontSize: 'var(--t-small)', color: 'var(--sand-dark)', fontStyle: 'italic', lineHeight: 1.6 }}>Minta is an AI and can be wrong. Plan B is not a doctor and this isn&rsquo;t medical advice. In an emergency, call 911 or 988.</p>
+          <p style={{ marginTop: 10, fontSize: 'var(--t-small)' }}><a href="/minta" style={{ color: 'var(--teal)', textDecoration: 'underline', textUnderlineOffset: 4 }}>Who is Minta? &rarr;</a></p>
         </div>
       </section>
 

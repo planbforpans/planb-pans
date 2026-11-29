@@ -293,7 +293,7 @@ export default function MethodSection() {
               className="eyebrow"
               style={{ color: 'var(--teal-light)', marginBottom: 22 }}
             >
-              § 02 · The method
+              Fig. 02 · The method
             </p>
             <h2
               className="serif"

@@ -28,11 +28,11 @@ export default function ResearchPage({ findings, studies, trials }: Props) {
           <p className="eyebrow" style={{ marginBottom: 18 }}>Fig. 05 · Studies you can join</p>
           <h2
             className="serif"
-            style={{ fontSize: 'clamp(28px, 4vw, 44px)', fontWeight: 300, letterSpacing: '-0.02em', lineHeight: 1.08, color: 'var(--ink)', margin: '0 0 16px' }}
+            style={{ fontSize: 'var(--t-h2)', fontWeight: 300, letterSpacing: '-0.02em', lineHeight: 1.08, color: 'var(--ink)', margin: '0 0 16px' }}
           >
             Recruiting trials for children.
           </h2>
-          <p style={{ fontSize: 16, lineHeight: 1.7, color: 'var(--ink-soft)', fontWeight: 300, maxWidth: 720, margin: '0 0 32px' }}>
+          <p style={{ fontSize: 'var(--t-body)', lineHeight: 1.7, color: 'var(--ink-soft)', fontWeight: 300, maxWidth: 720, margin: '0 0 32px' }}>
             Recruiting studies relevant to our kids. Status and eligibility change, so always confirm at the link before counting on a study.
           </p>
           {trials ? <EngineTrials trials={trials.trials} topics={trials.topics} updated={trials.updated_at} /> : <div style={{ display: 'grid', gap: 14 }}>
@@ -56,15 +56,15 @@ export default function ResearchPage({ findings, studies, trials }: Props) {
                 style={{ display: 'block', textDecoration: 'none', background: 'var(--cream-light)', border: '1px solid var(--rule)', borderRadius: 8, padding: '18px 20px' }}
               >
                 <div style={{ display: 'flex', justifyContent: 'space-between', gap: 12, marginBottom: 6 }}>
-                  <span style={{ color: 'var(--teal)', fontSize: 12, fontWeight: 600, letterSpacing: '0.1em', textTransform: 'uppercase' }}>{t.tag}</span>
-                  {t.nct && <span style={{ fontSize: 12, color: 'var(--ink-soft)' }}>{t.nct}</span>}
+                  <span className="eyebrow">{t.tag}</span>
+                  {t.nct && <span style={{ fontSize: 'var(--t-small)', color: 'var(--ink-soft)' }}>{t.nct}</span>}
                 </div>
-                <p style={{ fontSize: 17, fontWeight: 500, color: 'var(--ink)', margin: '0 0 6px', lineHeight: 1.35 }}>{t.title}</p>
-                <p style={{ fontSize: 14.5, color: 'var(--ink-soft)', margin: 0, lineHeight: 1.55 }}>{t.why}</p>
+                <p style={{ fontSize: 'var(--t-body)', fontWeight: 500, color: 'var(--ink)', margin: '0 0 6px', lineHeight: 1.35 }}>{t.title}</p>
+                <p style={{ fontSize: 'var(--t-small)', color: 'var(--ink-soft)', margin: 0, lineHeight: 1.55 }}>{t.why}</p>
               </a>
             ))}
           </div>}
-          <p style={{ fontSize: 13, color: 'var(--ink-soft)', fontStyle: 'italic', marginTop: 20 }}>
+          <p style={{ fontSize: 'var(--t-small)', color: 'var(--ink-soft)', fontStyle: 'italic', marginTop: 20 }}>
             Not an endorsement or medical advice — talk with your clinical team about whether a trial fits your child.
           </p>
         </div>
@@ -78,12 +78,12 @@ export default function ResearchPage({ findings, studies, trials }: Props) {
           <p className="eyebrow" style={{ marginBottom: 18 }}>Fig. 07 · Minta reads the field · updated monthly</p>
           <h2
             className="serif"
-            style={{ fontSize: 'clamp(30px, 4.5vw, 52px)', fontWeight: 300, letterSpacing: '-0.02em', lineHeight: 1.05, color: 'var(--ink)', margin: '0 0 16px' }}
+            style={{ fontSize: 'var(--t-h2)', fontWeight: 300, letterSpacing: '-0.02em', lineHeight: 1.05, color: 'var(--ink)', margin: '0 0 16px' }}
           >
             Minta reads the field every day — so your child&apos;s plan reflects the{' '}
             <em style={{ color: 'var(--teal)' }}>newest science, not a textbook from years ago.</em>
           </h2>
-          <p style={{ fontSize: 17, lineHeight: 1.7, color: 'var(--ink-soft)', fontWeight: 300, maxWidth: 740, margin: '0 0 34px' }}>
+          <p style={{ fontSize: 'var(--t-body)', lineHeight: 1.7, color: 'var(--ink-soft)', fontWeight: 300, maxWidth: 740, margin: '0 0 34px' }}>
             This is what separates Minta from a regular AI chatbot. Generic AI is frozen at its training
             date and knows nothing about your child. Minta is <strong style={{ color: 'var(--ink)' }}>continuously
             fed the newest PANS, Lyme, mold, and methylation research</strong> — and she carries your whole
@@ -113,15 +113,15 @@ export default function ResearchPage({ findings, studies, trials }: Props) {
                 style={{ display: 'block', textDecoration: 'none', background: 'var(--cream-light)', border: '1px solid var(--rule)', borderRadius: 8, padding: '18px 20px' }}
               >
                 <div style={{ display: 'flex', justifyContent: 'space-between', gap: 12, marginBottom: 6 }}>
-                  <span style={{ color: 'var(--teal)', fontSize: 12, fontWeight: 600, letterSpacing: '0.1em', textTransform: 'uppercase' }}>{f.tag}</span>
-                  <span style={{ fontSize: 12, color: 'var(--ink-soft)' }}>{f.date}</span>
+                  <span className="eyebrow">{f.tag}</span>
+                  <span style={{ fontSize: 'var(--t-small)', color: 'var(--ink-soft)' }}>{f.date}</span>
                 </div>
-                <p style={{ fontSize: 17, fontWeight: 500, color: 'var(--ink)', margin: '0 0 6px', lineHeight: 1.35 }}>{f.title}</p>
-                <p style={{ fontSize: 14.5, color: 'var(--ink-soft)', margin: 0, lineHeight: 1.55 }}>{f.why}</p>
+                <p style={{ fontSize: 'var(--t-body)', fontWeight: 500, color: 'var(--ink)', margin: '0 0 6px', lineHeight: 1.35 }}>{f.title}</p>
+                <p style={{ fontSize: 'var(--t-small)', color: 'var(--ink-soft)', margin: 0, lineHeight: 1.55 }}>{f.why}</p>
               </a>
             ))}
           </div>
-          <p style={{ fontSize: 13, color: 'var(--ink-soft)', fontStyle: 'italic', marginTop: 20 }}>
+          <p style={{ fontSize: 'var(--t-small)', color: 'var(--ink-soft)', fontStyle: 'italic', marginTop: 20 }}>
             Updated as new research lands. Educational only — not medical advice.
           </p>
         </div>
@@ -134,8 +134,8 @@ export default function ResearchPage({ findings, studies, trials }: Props) {
       <section
         style={{
           padding: '120px 24px',
-          background: '#1F2424',
-          color: 'var(--cream)',
+          background: 'var(--cream-light)',
+          color: 'var(--ink)',
           borderTop: '1px solid var(--rule)',
           borderBottom: '1px solid var(--rule)',
         }}
@@ -143,19 +143,19 @@ export default function ResearchPage({ findings, studies, trials }: Props) {
         <div className="pb-container" style={{ maxWidth: 1200 }}>
           <p
             className="eyebrow"
-            style={{ color: 'var(--teal-light)', marginBottom: 22 }}
+            style={{ marginBottom: 24 }}
           >
-            § What makes it smarter
+            What makes it smarter
           </p>
           <h2
             className="serif"
             style={{
-              fontSize: 'clamp(36px, 5.6vw, 62px)',
+              fontSize: 'var(--t-h2)',
               fontWeight: 300,
               letterSpacing: '-0.02em',
               lineHeight: 1,
-              color: 'var(--cream)',
-              marginBottom: 44,
+              color: 'var(--ink)',
+              marginBottom: 40,
               maxWidth: 800,
             }}
           >
@@ -194,16 +194,16 @@ export default function ResearchPage({ findings, studies, trials }: Props) {
               <div
                 key={c.n}
                 style={{
-                  borderTop: '1px solid rgba(246,241,231,0.15)',
+                  borderTop: '1px solid var(--rule)',
                   paddingTop: 20,
                 }}
               >
                 <p
                   className="serif"
                   style={{
-                    fontSize: 44,
+                    fontSize: 'var(--t-h2)',
                     lineHeight: 0.9,
-                    color: 'var(--teal-light)',
+                    color: 'var(--teal)',
                     fontWeight: 300,
                     letterSpacing: '-0.02em',
                     margin: 0,
@@ -215,10 +215,10 @@ export default function ResearchPage({ findings, studies, trials }: Props) {
                 <p
                   className="serif"
                   style={{
-                    fontSize: 22,
+                    fontSize: 'var(--t-h3)',
                     fontWeight: 400,
                     lineHeight: 1.2,
-                    color: 'var(--cream)',
+                    color: 'var(--ink)',
                     margin: 0,
                     marginBottom: 10,
                   }}
@@ -227,8 +227,8 @@ export default function ResearchPage({ findings, studies, trials }: Props) {
                 </p>
                 <p
                   style={{
-                    fontSize: 13,
-                    color: '#bbb3a2',
+                    fontSize: 'var(--t-small)',
+                    color: 'var(--ink-soft)',
                     lineHeight: 1.7,
                     fontWeight: 300,
                     margin: 0,
@@ -256,7 +256,7 @@ export default function ResearchPage({ findings, studies, trials }: Props) {
           <h2
             className="serif"
             style={{
-              fontSize: 'clamp(32px, 5vw, 48px)',
+              fontSize: 'var(--t-h2)',
               fontWeight: 300,
               letterSpacing: '-0.02em',
               lineHeight: 1.05,
