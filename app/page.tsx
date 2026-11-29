@@ -168,7 +168,7 @@ export default function Home() {
           <CarePath fig="Fig. 03" />
           <div className="how-cta">
             <a href="https://app.planbforpans.com/signup" rel="noopener" className="cta-teal">Start your free Synthesis</a>
-            <a href="/sample-synthesis" className="link-sweep" style={{ color: 'var(--ink)', fontSize: 'var(--t-small)' }}>See a sample Synthesis &rarr;</a>
+            <a href="/sample-synthesis" className="link-sweep" style={{ color: 'var(--ink)', fontSize: 'var(--t-small)' }}>View a free sample synthesis &rarr;</a>
           </div>
         </div>
       </section>

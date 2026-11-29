@@ -85,16 +85,17 @@ function Hero() {
     <header className="ss-hero graph-paper">
       <div className="ss-in ss-hero-grid">
         <div>
-          <p className="ss-kick ss-rise" style={{ ['--d' as string]: '0ms' }}>A sample synthesis · invented child</p>
-          <h1 className="ss-h1 ss-rise" style={{ ['--d' as string]: '90ms' }}>
-            This is what you get back. <em>Wren&rsquo;s, start to finish.</em>
+          <p className="ss-eyebrow ss-rise" style={{ ['--d' as string]: '0ms' }}><span>Free Sample Synthesis</span></p>
+          <h1 className="ss-h1 ss-h1-free ss-rise" style={{ ['--d' as string]: '90ms' }}>
+            Every family who completes an intake receives a synthesis like this <em>&mdash; free.</em>
           </h1>
-          <p className="ss-lede ss-rise" style={{ ['--d' as string]: '180ms' }}>
-            Her whole story on one line. Every night you tracked, drawn as a chart. Every lab, read against its own range and against the last one.
-            Then what stands out, what&rsquo;s missing and why, the tests to ask for with codes, and what to do next.
-          </p>
+          <div className="ss-explain ss-rise" style={{ ['--d' as string]: '180ms' }}>
+            <p>A synthesis brings your child&rsquo;s full history, lab results and daily tracking into one written report.</p>
+            <p>It highlights key findings, identifies gaps in testing, lists recommended tests with billing codes and rationale, and outlines next steps.</p>
+            <p>It is designed to support your conversations with your child&rsquo;s physician. It is not medical advice.</p>
+          </div>
           <div className="ss-ctas ss-rise" style={{ ['--d' as string]: '270ms' }}>
-            <a href={SIGNUP} className="cta-teal">Get your child&rsquo;s free synthesis</a>
+            <a href={SIGNUP} className="cta-teal">Start your free intake</a>
             <a href="#story" className="link-sweep ss-jump">Read Wren&rsquo;s &darr;</a>
           </div>
           <p className="ss-fine ss-rise" style={{ ['--d' as string]: '340ms' }}>
@@ -116,10 +117,13 @@ function Hero() {
           <p className="ss-card-v">Flares went from {FLARES[0].days} nights to {FLARES[1].days}.</p>
         </aside>
       </div>
-      <nav className="ss-in ss-toc" aria-label="On this page">
-        {[['short', 'The short version'], ['story', 'Her story'], ['nights', 'The nights'], ['labs', 'The labs'], ['theories', 'Theories'], ['missing', 'What’s missing'], ['tests', 'Tests to ask for'], ['tree', 'If you see…'], ['next', 'Next steps']].map(([h, l]) => (
-          <a key={h} href={`#${h}`}>{l}</a>
-        ))}
+      <nav className="ss-in ss-key ss-rise" style={{ ['--d' as string]: '400ms' }} aria-label="What is in this sample">
+        <p className="ss-key-t">What you are looking at</p>
+        <ol>
+          {[['story', 'Timeline', 'Her story, birth to now'], ['nights', 'Patterns', 'What the flares follow'], ['labs', 'Labs', 'Every result, in order'], ['next', 'Next steps', 'What to ask for and do']].map(([h, l, d], i) => (
+            <li key={h}><a href={`#${h}`}><span className="ss-key-n">0{i + 1}</span><span className="ss-key-l">{l}</span><span className="ss-key-d">{d}</span></a></li>
+          ))}
+        </ol>
       </nav>
     </header>
   )
@@ -171,7 +175,7 @@ function Story() {
       <div className="ss-in">
         <div className="ss-fighead">
           <p className="ss-fign">Fig. 01</p>
-          <p className="ss-figl">Her story, in order</p>
+          <p className="ss-figl">Wren&rsquo;s story, birth to now</p>
         </div>
         <div className="stl-head">
           <h2 className="ss-h2">Everything that happened, <em>on one line.</em></h2>
@@ -245,7 +249,7 @@ function Nights() {
   }).join(' ')
   const months = ['2026-09-01', '2026-10-01', '2026-11-01'].filter((d) => T(d) >= t0)
   return (
-    <Fig id="nights" n="02" label="Every night you tracked" title={<>What the flares <em>actually follow.</em></>}
+    <Fig id="nights" n="02" label="How Wren’s nights went" title={<>What the flares <em>actually follow.</em></>}
       intro={<>Each night a parent taps a few ratings. Minta draws them as one &ldquo;hard day&rdquo; line and marks what happened around it: illnesses in red, changes at home in teal.</>}>
       <div className="ss-stats">
         <div className="ss-fade" style={{ ['--d' as string]: '60ms' }}><b>{FLARES[0].days} → {FLARES[1].days}</b><span>nights per flare, October to November</span></div>
@@ -353,7 +357,7 @@ function Labs() {
   const [pick, setPick] = useState<number | null>(null)
   const cur = pick != null ? DRAWS[pick] : null
   return (
-    <Fig id="labs" n="03" label="Every test, on one line" title={<>Her labs, <em>birth to today.</em></>}
+    <Fig id="labs" n="03" label="What the labs show" title={<>Her labs, <em>birth to today.</em></>}
       intro={<>Every lab day on file, placed on her life. Then each result tested more than once, drawn against the lab&rsquo;s own normal range, so you can see what&rsquo;s getting better as well as what isn&rsquo;t.</>}>
       <div ref={box.ref} className="ss-plate">
         <svg viewBox={`0 0 ${W} 100`} width="100%" height={100} role="img" aria-label={`${DRAWS.length} lab days between birth and today`} style={{ display: 'block', overflow: 'visible' }}>
@@ -459,7 +463,7 @@ function Tests() {
   const ess = TESTS.filter((t) => t.tier === 'Essential').length
   const rec = TESTS.length - ess
   return (
-    <Fig id="tests" n="06" label="Tests to ask for" title={<>Each test with its codes, <em>and a reason to fight for it.</em></>} tint
+    <Fig id="tests" n="06" label="What to ask for" title={<>Each test with its codes, <em>and a reason to fight for it.</em></>} tint
       intro={<>Not a generic list. Each test names the finding in Wren&rsquo;s own record that calls for it, what the result would change, and a sentence to say if the answer is no. Her doctor picks the final codes.</>}>
       <div className="ss-mix" aria-label={`${ess} essential, ${rec} recommended`}>
         <div className="ss-grow" style={{ flex: ess, background: 'var(--teal-deep)', ['--d' as string]: '100ms' }}>{ess} essential</div>
@@ -515,7 +519,7 @@ function Tree() {
 
 function Next() {
   return (
-    <Fig id="next" n="08" label="The path" title={<>{STEPS.length} steps, <em>in order.</em></>} tint>
+    <Fig id="next" n="08" label="What to do next" title={<>{STEPS.length} steps, <em>in order.</em></>} tint>
       <div className="ss-two">
         <ol className="ss-path">
           {STEPS.map((s, i) => (
@@ -543,13 +547,13 @@ function Cta() {
     <section className="ss-cta">
       <div className="ss-in">
         <p className="ss-kick">Your child&rsquo;s turn</p>
-        <h2 className="ss-h2">Get your child&rsquo;s free synthesis.</h2>
+        <h2 className="ss-h2">Complete the free intake to receive <em>your child&rsquo;s synthesis.</em></h2>
         <p className="ss-lede">
-          Upload the labs and records you already have, tell Minta the story from birth, and track a few nights.
-          Your child&rsquo;s synthesis comes back in this same shape: the timeline, the charts, the gaps and the tests. It&rsquo;s free.
+          Upload the labs and records you already have, share your child&rsquo;s history from birth with Minta, and track a few days.
+          Your child&rsquo;s synthesis follows this same format: the timeline, the charts, the gaps in testing and the recommended tests. There is no cost.
         </p>
         <div className="ss-ctas">
-          <a href={SIGNUP} className="cta-teal">Get your child&rsquo;s free synthesis</a>
+          <a href={SIGNUP} className="cta-teal">Start your free intake</a>
           <a href="/minta" className="link-sweep ss-jump">Or talk to Minta first &rarr;</a>
         </div>
         <p className="ss-disc">
@@ -561,6 +565,39 @@ function Cta() {
   )
 }
 
+function MidCta() {
+  return (
+    <aside className="ss-mid" aria-label="Free sample">
+      <div className="ss-in ss-mid-in">
+        <p className="ss-mid-t"><span className="ss-mid-k">Free Sample Synthesis</span>Every family who completes an intake receives one like this, free.</p>
+        <a href={SIGNUP} className="cta-teal">Start your free intake</a>
+      </div>
+    </aside>
+  )
+}
+
+function Sticky() {
+  const [show, setShow] = useState(false)
+  const [closed, setClosed] = useState(false)
+  useEffect(() => {
+    const on = () => {
+      const end = document.querySelector('.ss-cta')
+      const nearEnd = end ? end.getBoundingClientRect().top < window.innerHeight : false
+      setShow(window.scrollY > 700 && !nearEnd)
+    }
+    on()
+    window.addEventListener('scroll', on, { passive: true })
+    return () => window.removeEventListener('scroll', on)
+  }, [])
+  if (closed) return null
+  return (
+    <div className={`ss-sticky${show ? ' on' : ''}`} aria-hidden={!show}>
+      <a href={SIGNUP} tabIndex={show ? 0 : -1}>Sample synthesis &middot; <b>Start your free intake &rarr;</b></a>
+      <button type="button" onClick={() => setClosed(true)} aria-label="Dismiss" tabIndex={show ? 0 : -1}>&times;</button>
+    </div>
+  )
+}
+
 export default function SampleSynthesis() {
   return (
     <main className="ss">
@@ -568,6 +605,7 @@ export default function SampleSynthesis() {
       <Hero />
       <Short />
       <Story />
+      <MidCta />
       <Nights />
       <Labs />
       <Theories />
@@ -576,6 +614,7 @@ export default function SampleSynthesis() {
       <Tree />
       <Next />
       <Cta />
+      <Sticky />
     </main>
   )
 }
@@ -607,6 +646,34 @@ const CSS = `
 .ss-card-dl dd { margin: 2px 0 0; font-family: var(--font-display); font-size: 30px; color: var(--teal); line-height: 1.1; }
 .ss-card-k { font-family: var(--font-mono); font-size: 10px; letter-spacing: .16em; text-transform: uppercase; color: var(--sand-dark); margin: 12px 0 2px; }
 .ss-card-v { font-size: 15px; line-height: 1.45; margin: 0; }
+.ss-eyebrow { margin: 0; }
+.ss-eyebrow span { display: inline-block; font-family: var(--font-mono); font-size: var(--t-label); letter-spacing: .22em; text-transform: uppercase; color: var(--paper); background: var(--teal); padding: 7px 12px 6px; }
+.ss-h1-free { font-size: clamp(34px, 4.6vw, 60px); line-height: 1.06; }
+.ss-h1-free em { display: inline; }
+.ss-explain { max-width: 620px; margin: 0 0 28px; border-left: 2px solid var(--teal); padding-left: 18px; }
+.ss-explain p { font-size: 17px; line-height: 1.6; color: var(--ink-soft); margin: 0 0 10px; }
+.ss-explain p:last-child { margin: 0; color: var(--ink); }
+.ss-key { margin-top: clamp(32px, 5vw, 56px); }
+.ss-key-t { font-family: var(--font-mono); font-size: var(--t-label); letter-spacing: .2em; text-transform: uppercase; color: var(--sand-dark); margin: 0 0 10px; }
+.ss-key ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px; background: var(--sand); border: 1px solid var(--sand); }
+.ss-key a { display: grid; grid-template-columns: auto 1fr; column-gap: 10px; align-items: baseline; background: var(--paper); padding: 14px 16px; text-decoration: none; color: var(--ink); height: 100%; box-sizing: border-box; min-height: 44px; }
+.ss-key a:hover { background: var(--cream-light); }
+.ss-key a:hover .ss-key-l { color: var(--teal); }
+.ss-key-n { font-family: var(--font-mono); font-size: 11px; color: var(--teal); grid-row: span 2; }
+.ss-key-l { font-family: var(--font-display); font-size: 22px; line-height: 1.15; }
+.ss-key-d { font-size: 13px; color: var(--sand-dark); line-height: 1.4; }
+.ss-mid { padding: 0 16px; background: var(--cream-light); }
+.ss-mid-in { display: flex; flex-wrap: wrap; gap: 14px 28px; align-items: center; justify-content: space-between; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--ink); padding: 22px 0; }
+.ss-mid-t { margin: 0; font-family: var(--font-display); font-size: clamp(20px, 2.4vw, 26px); line-height: 1.3; max-width: 680px; }
+.ss-mid-k { display: block; font-family: var(--font-mono); font-size: var(--t-label); letter-spacing: .2em; text-transform: uppercase; color: var(--teal); margin-bottom: 6px; }
+.ss-sticky { position: fixed; left: 50%; bottom: max(14px, env(safe-area-inset-bottom)); z-index: 60; display: flex; align-items: center; background: var(--ink); color: var(--paper); box-shadow: 0 8px 24px rgba(0,0,0,.18); transform: translate(-50%, 140%); opacity: 0; transition: transform .35s cubic-bezier(.2,.7,.2,1), opacity .35s; max-width: calc(100vw - 32px); pointer-events: none; }
+.ss-sticky.on { transform: translate(-50%, 0); opacity: 1; pointer-events: auto; }
+.ss-sticky a { color: var(--paper); text-decoration: none; font-family: var(--font-mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; padding: 12px 6px 12px 16px; min-height: 44px; display: inline-flex; align-items: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ss-sticky a b { color: var(--teal-light, #7fd1c7); font-weight: 600; margin-left: .4em; }
+.ss-sticky button { background: none; border: 0; color: var(--paper); opacity: .6; font-size: 20px; line-height: 1; padding: 0 14px; min-height: 44px; cursor: pointer; }
+.ss-sticky button:hover { opacity: 1; }
+@media (max-width: 860px) { .ss-key ol { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 420px) { .ss-sticky a { font-size: 11px; letter-spacing: .04em; } }
 .ss-toc { display: flex; flex-wrap: wrap; gap: 8px; margin-top: clamp(32px, 5vw, 56px); }
 .ss-toc a { font-family: var(--font-mono); font-size: var(--t-label); letter-spacing: .08em; text-transform: uppercase; color: var(--ink); border: 1px solid var(--sand); background: var(--paper); padding: 9px 12px; text-decoration: none; min-height: 36px; display: inline-flex; align-items: center; }
 .ss-toc a:hover { border-color: var(--teal); color: var(--teal); }
@@ -819,6 +886,6 @@ const CSS = `
 @media print {
   .ss-rise, .ss .ss-fade, .ss .ss-pop, .ss .ss-fadein, .ss .stl-card { opacity: 1 !important; animation: none !important; transform: none !important; translate: none !important; }
   .ss .ss-draw { stroke-dashoffset: 0 !important; animation: none !important; }
-  .ss-toc, .ss-ctas { display: none; }
+  .ss-toc, .ss-ctas, .ss-sticky, .ss-mid { display: none; }
 }
 `

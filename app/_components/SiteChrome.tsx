@@ -22,7 +22,7 @@ export function SiteHeader() {
         <nav className="site-nav">
           <HeaderLang />
           <a href="/start" className="strong">Start Here</a>
-          <a href="/sample-synthesis" className="strong">See a Synthesis</a>
+          <a href="/sample-synthesis" className="strong">Free sample synthesis</a>
           <a href="/minta">Meet Minta</a>
           <a href="/daily-tracker#install">The Tracker</a>
           <a href="/case-review">Book a Case Review</a>
