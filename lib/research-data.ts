@@ -11,7 +11,7 @@ export type Trial = { nct: string; title: string; status: string; phase: string;
 
 async function get<T>(path: string, revalidate: number): Promise<T | null> {
   try {
-    const res = await fetch(`${APP_ORIGIN}${path}`, { next: { revalidate } })
+    const res = await fetch(`${APP_ORIGIN}${path}`, { next: { revalidate }, signal: AbortSignal.timeout(8000) })
     if (!res.ok) return null
     return (await res.json()) as T
   } catch {

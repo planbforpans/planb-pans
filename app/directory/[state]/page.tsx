@@ -5,7 +5,7 @@ import ProviderCard from '../_components/ProviderCard'
 import s from '../directory.module.css'
 
 export const dynamicParams = false
-export const revalidate = 600
+export const revalidate = 3600
 
 export function generateStaticParams() {
   const params = statesWithProviders().map((st) => ({ state: st.slug }))

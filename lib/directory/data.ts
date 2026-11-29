@@ -71,29 +71,83 @@ export type Summary = { count: number; avg: number | null }
 // Reviews live in the app's database (app.planbforpans.com). Fetched on the
 // server with ISR so Google indexes them; the client component refreshes them
 // with the viewer's own cookie to know if they're signed in.
-export async function fetchReviews(slug: string): Promise<{ reviews: Review[]; summary: Summary }> {
+//
+// ONE request for every provider, never one per page. On 11/29 the build
+// pre-rendered all ~520 /directory/p/* pages and each called the app once; the
+// burst coincided with Supabase going unreachable and every app route timing
+// out. Now every page reads one bulk response (?all=1), shared through the Next
+// data cache and coalesced in-module, and anything that goes wrong renders the
+// page without reviews instead of failing the build or retrying.
+const EMPTY_SUMMARY: Summary = { count: 0, avg: null }
+const FETCH_TIMEOUT_MS = 8000
+const REVALIDATE = 3600
+const COALESCE_MS = 60_000
+const IS_BUILD = process.env.NEXT_PHASE === 'phase-production-build'
+
+type Bulk = { reviews: Record<string, Review[]>; summaries: Record<string, Summary> }
+
+async function getJson<T>(path: string, tags: string[]): Promise<T | null> {
   try {
-    const res = await fetch(`${APP_ORIGIN}/api/directory/reviews?provider=${encodeURIComponent(slug)}`, {
-      next: { revalidate: 600, tags: [`reviews:${slug}`] },
+    const res = await fetch(`${APP_ORIGIN}${path}`, {
+      next: { revalidate: REVALIDATE, tags },
+      signal: AbortSignal.timeout(FETCH_TIMEOUT_MS),
     })
-    if (!res.ok) throw new Error(String(res.status))
-    const data = await res.json()
-    return { reviews: data.reviews ?? [], summary: data.summary ?? { count: 0, avg: null } }
+    if (!res.ok) return null
+    return (await res.json()) as T
   } catch {
-    return { reviews: [], summary: { count: 0, avg: null } }
+    return null
   }
 }
 
-export async function fetchSummaries(): Promise<Record<string, Summary>> {
-  try {
-    const res = await fetch(`${APP_ORIGIN}/api/directory/reviews?summary=1`, {
-      next: { revalidate: 600, tags: ['reviews:summary'] },
-    })
-    if (!res.ok) throw new Error(String(res.status))
-    return (await res.json()).summaries ?? {}
-  } catch {
-    return {}
+let bulkMemo: { at: number; p: Promise<Bulk | null> } | null = null
+
+export function fetchAllReviews(): Promise<Bulk | null> {
+  const now = Date.now()
+  if (!bulkMemo || now - bulkMemo.at > COALESCE_MS) {
+    bulkMemo = {
+      at: now,
+      p: getJson<Partial<Bulk>>('/api/directory/reviews?all=1', ['reviews:all']).then((d) =>
+        d && d.reviews && typeof d.reviews === 'object' ? { reviews: d.reviews, summaries: d.summaries ?? {} } : null,
+      ),
+    }
   }
+  return bulkMemo.p
+}
+
+// Fallback for an app that predates ?all=1: one provider at a time with a
+// couple in flight at most, and never during a build.
+const MAX_IN_FLIGHT = 2
+let inFlight = 0
+const waiting: (() => void)[] = []
+async function limited<T>(fn: () => Promise<T>): Promise<T> {
+  if (inFlight >= MAX_IN_FLIGHT) await new Promise<void>((r) => waiting.push(r))
+  inFlight++
+  try {
+    return await fn()
+  } finally {
+    inFlight--
+    waiting.shift()?.()
+  }
+}
+
+export async function fetchReviews(slug: string): Promise<{ reviews: Review[]; summary: Summary }> {
+  const bulk = await fetchAllReviews()
+  if (bulk) return { reviews: bulk.reviews[slug] ?? [], summary: bulk.summaries[slug] ?? EMPTY_SUMMARY }
+  if (IS_BUILD) return { reviews: [], summary: EMPTY_SUMMARY }
+  const one = await limited(() =>
+    getJson<{ reviews?: Review[]; summary?: Summary }>(
+      `/api/directory/reviews?provider=${encodeURIComponent(slug)}&public=1`,
+      [`reviews:${slug}`],
+    ),
+  )
+  return { reviews: one?.reviews ?? [], summary: one?.summary ?? EMPTY_SUMMARY }
+}
+
+export async function fetchSummaries(): Promise<Record<string, Summary>> {
+  const bulk = await fetchAllReviews()
+  if (bulk) return bulk.summaries
+  const d = await getJson<{ summaries?: Record<string, Summary> }>('/api/directory/reviews?summary=1', ['reviews:summary'])
+  return d?.summaries ?? {}
 }
 
 export function displayCredentials(p: Provider) {
