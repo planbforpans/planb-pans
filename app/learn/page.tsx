@@ -24,6 +24,7 @@ type Item = { title: string; blurb: string; href?: string }
 const CONDITIONS: [string, string][] = [
   ...CONDITION_LINKS.map((l): [string, string] => [l.seeing, conditionHref(l.k)]),
   ['Autism and the body', '/for-autism'],
+  ['My child doesn’t speak', '/for-autism/non-speakers'],
 ]
 
 // A section can render its items flat (items) OR grouped under small, quiet
@@ -83,6 +84,7 @@ const SECTIONS: Section[] = [
         label: 'Start here',
         items: [
           { title: 'Why Treatment Isn’t Working', blurb: 'The missed drivers behind relapse — mold, Lyme, methylation — and what to investigate next.', href: '/pans-treatment-not-working.html' },
+          { title: 'Interventions for Non-Speakers', blurb: 'Plan B is the research hub for non-speaking children: AAC and play-based therapy now, the medical checks in order, the immune branch, leucovorin, and what failed in trials, graded by evidence and updated as new studies come out.', href: '/for-autism/non-speakers' },
           { title: 'Is it autism or PANS?', blurb: 'They overlap, get confused, and can coexist. How the two differ, why the timeline matters most, and why an autism label should never block a PANS workup.', href: '/is-it-autism-or-pans.html' },
         ],
       },

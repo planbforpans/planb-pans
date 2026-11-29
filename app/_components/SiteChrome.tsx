@@ -188,6 +188,7 @@ export function SiteFooter() {
             style={{ marginTop: 14, display: 'flex', gap: 18, flexWrap: 'wrap', justifyContent: 'center', fontSize: 13, fontWeight: 500 }}
           >
             <a href="/for-autism" style={{ color: 'var(--teal)', textDecoration: 'none' }}>Plan B for Autism</a>
+            <a href="/for-autism/non-speakers" style={{ color: 'var(--teal)', textDecoration: 'none' }}>Interventions for non-speakers</a>
             {CONDITION_LINKS.map((l) => (
               <a key={l.k} href={conditionHref(l.k)} style={{ color: 'var(--teal)', textDecoration: 'none' }}>{l.name}</a>
             ))}
