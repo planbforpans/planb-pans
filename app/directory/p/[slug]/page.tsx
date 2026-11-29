@@ -1,14 +1,16 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
-import { allProviders, cityLine, displayCredentials, fetchReviews, providerBySlug, stateSlug, STATES } from '@/lib/directory/data'
+import { cityLine, displayCredentials, fetchReviews, providerBySlug, stateSlug, STATES } from '@/lib/directory/data'
 import Reviews from '../../_components/Reviews'
 import s from '../../directory.module.css'
 
-export const dynamicParams = false
-export const revalidate = 600
+// Rendered on first visit, then cached (ISR), instead of all ~520 at build
+// time: a build must never fan out to the app. Unknown slugs 404 below.
+export const dynamicParams = true
+export const revalidate = 3600
 
-export function generateStaticParams() {
-  return allProviders.map((p) => ({ slug: p.slug }))
+export function generateStaticParams(): { slug: string }[] {
+  return []
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
