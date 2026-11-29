@@ -213,7 +213,7 @@ function Closing() {
       Questions about this Disclaimer? Email{' '}
       <a href="mailto:rachel@planbforpans.com" style={{ color: teal, fontStyle: 'normal' }}>rachel@planbforpans.com</a>. See
       also our <a href="/terms" style={{ color: teal, fontStyle: 'normal' }}>Terms of Service</a> and{' '}
-      <a href="/privacy" style={{ color: teal, fontStyle: 'normal' }}>Privacy Policy</a>.
+      <a href="https://app.planbforpans.com/privacy" style={{ color: teal, fontStyle: 'normal' }}>Privacy Policy</a>.
     </p>
   )
 }

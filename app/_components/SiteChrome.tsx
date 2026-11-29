@@ -254,7 +254,7 @@ export function SiteFooter() {
             <Link href="/disclaimer" style={{ color: 'var(--sand-dark)' }}>
               Disclaimer
             </Link>
-            <Link href="/privacy" style={{ color: 'var(--sand-dark)' }}>
+            <Link href="https://app.planbforpans.com/privacy" style={{ color: 'var(--sand-dark)' }}>
               Privacy
             </Link>
             <Link href="/terms" style={{ color: 'var(--sand-dark)' }}>

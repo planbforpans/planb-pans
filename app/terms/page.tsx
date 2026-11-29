@@ -53,7 +53,7 @@ export default function TermsPage() {
             These Terms of Service (&ldquo;Terms&rdquo;) govern your access to and use of Plan B&apos;s website,
             applications, and services (collectively, the &ldquo;Service&rdquo;). Please read them carefully,{' '}
             <span style={strong}>together with our <a href="/disclaimer" style={{ color: teal }}>Medical &amp;
-            Informational Disclaimer</a> and <a href="/privacy" style={{ color: teal }}>Privacy Policy</a>, which
+            Informational Disclaimer</a> and <a href="https://app.planbforpans.com/privacy" style={{ color: teal }}>Privacy Policy</a>, which
             are incorporated into these Terms by reference.</span>
           </p>
         </div>
@@ -313,7 +313,7 @@ function Closing() {
     <p style={{ marginTop: 56, paddingTop: 28, borderTop: `1px solid ${rule}`, fontSize: 14, lineHeight: 1.8, fontStyle: 'italic', color: muted, fontWeight: 300 }}>
       By creating an account or using Plan B for PANS, you acknowledge that you have read and agree to these Terms,
       the <a href="/disclaimer" style={{ color: teal, fontStyle: 'normal' }}>Disclaimer</a>, and the{' '}
-      <a href="/privacy" style={{ color: teal, fontStyle: 'normal' }}>Privacy Policy</a>.
+      <a href="https://app.planbforpans.com/privacy" style={{ color: teal, fontStyle: 'normal' }}>Privacy Policy</a>.
     </p>
   )
 }
