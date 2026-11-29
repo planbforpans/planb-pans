@@ -9,6 +9,7 @@ import { VOICES } from './voices'
 import CaseReviewVoices, { CaseReviewLong } from './CaseReviewVoices'
 import CarePath from './CarePath'
 import WhyTracking from './WhyTracking'
+import TrackReward from './TrackReward'
 import { CONDITIONS, type ConditionKey } from './conditions'
 import { FiguresStyle, StrepConnection, EarlySigns, BugPersonalities } from './ConditionFigures'
 import { DepthStyle, SelfCheck, Compare, Mechanism, DoctorReplies, Research, Faq } from './ConditionDepth'
@@ -106,6 +107,8 @@ export default function ConditionHome({ k }: { k: ConditionKey }) {
           </div>
         </div>
       </div>
+
+      <TrackReward from={`${k}-track7`} />
 
       <CaseReviewVoices dark />
 

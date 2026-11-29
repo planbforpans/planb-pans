@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import { languageAlternates } from '@/lib/locales'
 import HeaderLang from '../_components/HeaderLang'
 import WhyTracking from '../_components/WhyTracking'
+import TrackReward from '../_components/TrackReward'
 import { CONDITION_LINKS, conditionHref } from '../_components/conditions'
 
 // Plan B for Autism (Rachel, 2026-11-19). Served at planbforautism.com/.org via middleware rewrite.
@@ -136,6 +137,8 @@ export default function PlanBForAutism() {
           <div className="girl"><img src="/kid-cover.png" alt="" /></div>
         </div>
       </header>
+
+      <TrackReward from="autism-track7" />
 
       <section className="manifesto">
         <div className="wrap">

@@ -9,6 +9,7 @@
 //   --langs es,fr                  only these languages (default: all nine)
 //   --prune                        drop phrases no page shows any more
 //   --dry-run                      list what would be translated, translate nothing
+//   --only phrases.json            translate only these phrases (a JSON array), leave the rest
 //
 // How it works: every page in lib/locales.ts LOCALIZED_PATHS is fetched in English
 // and split into phrases exactly the way the site renders them (one React text
@@ -41,6 +42,7 @@ const BASE = opt('base', 'http://localhost:3000').replace(/\/$/, '')
 const LANGS = (opt('langs', '') || ALL.join(',')).split(',').filter(Boolean)
 const DRY = args.includes('--dry-run')
 const PRUNE = args.includes('--prune')
+const ONLY = opt('only', '') ? new Set(JSON.parse(fs.readFileSync(opt('only', ''), 'utf8'))) : null
 
 // The page list lives in lib/locales.ts; read it from there so it is never duplicated.
 const localesTs = fs.readFileSync(path.join(ROOT, 'lib/locales.ts'), 'utf8')
@@ -130,7 +132,7 @@ async function main() {
     const file = path.join(DIR, `${lang}.json`)
     const dict = readJson(file)
     const overrides = readJson(path.join(DIR, 'overrides', `${lang}.json`))
-    const missing = all.filter((s) => !(s in dict) && !(s in overrides))
+    const missing = all.filter((s) => !(s in dict) && !(s in overrides) && (!ONLY || ONLY.has(s)))
     console.log(`${lang}: ${missing.length} to translate`)
     if (DRY || !missing.length) {
       if (PRUNE && !DRY) writeJson(file, Object.fromEntries(Object.entries(dict).filter(([k]) => all.includes(k))))

@@ -2,6 +2,7 @@
 
 import { useSyncExternalStore } from 'react'
 import WhyTracking from './WhyTracking'
+import TrackReward from './TrackReward'
 
 // "Get the Plan B app" (Rachel, 2026-11-28): the store listings replace the old
 // "add to home screen" steps everywhere on the site. Store badges first (iPhone:
@@ -52,7 +53,7 @@ const useDevice = () => useSyncExternalStore(subscribe, readDevice, () => null)
 
 // ── Copy (mirrors planb-app insight-tiers.ts) ────────────────────────────────
 const UNLOCK = [
-  { key: 'families', icon: 'users', label: 'Week 1', nights: '7 nights', seg: [1], title: 'Families like yours', line: "How many families share your child's signs, and what they have in common." },
+  { key: 'families', icon: 'users', label: 'Week 1', nights: '7 nights', seg: [1], title: 'Behind-the-scenes secrets: what families like yours are finding', line: "How many families share your child's signs, and what they have in common." },
   { key: 'infections', icon: 'flask', label: 'Week 2', nights: '14 nights', seg: [2], title: 'Which behaviors go with which infections', line: 'Patterns across families, like rage that shows up alongside strep, or OCD alongside Mycoplasma.' },
   { key: 'flares', icon: 'flame', label: 'Week 2–3', nights: '14–21 nights', seg: [2, 3], title: 'How long flares last, and what went with shorter ones', line: 'What was logged before flares, how long they tend to run, and what families were doing when they ended sooner.' },
   { key: 'tried', icon: 'spark', label: 'Week 3', nights: '21 nights', seg: [3], title: 'What other parents tried for rage, OCD, sleep and food, and what moved', line: 'What families like yours tried, and how those symptoms changed in the weeks after.' },
@@ -192,21 +193,23 @@ export default function GetTheApp() {
         </div>
       </section>
 
-      <WhatYouUnlock fig="Fig. 02 · Group insights" />
+      <TrackReward fig="Fig. 02 · For families who track" from="getapp-track7" storeDirect />
 
-      <WhyTracking fig="Fig. 03" cta={false} />
+      <WhatYouUnlock fig="Fig. 03 · Group insights" />
+
+      <WhyTracking fig="Fig. 04" cta={false} />
 
       <section className="ga-sec">
         <div className="ga-in ga-two">
           <div className="ga-panel">
-            <p className="ga-fig">Fig. 04 &middot; Every night</p>
+            <p className="ga-fig">Fig. 05 &middot; Every night</p>
             <h2 className="ga-h2">Minta checks in every day</h2>
             <ul className="ga-list">
               {CHECKIN.map((c) => <li key={c.icon}><span className="ga-ic is-teal"><Icon name={c.icon} /></span><span className={c.icon === 'phone' ? 'ga-strong' : ''}>{c.text}</span></li>)}
             </ul>
           </div>
           <div className="ga-panel">
-            <p className="ga-fig">Fig. 05 &middot; What Minta reads back</p>
+            <p className="ga-fig">Fig. 06 &middot; What Minta reads back</p>
             <h2 className="ga-h2">Minta&rsquo;s daily insights</h2>
             <ol className="ga-ins">
               {INSIGHTS.map((t, i) => <li key={t}><span className="ga-n">{String(i + 1).padStart(2, '0')}</span><span>{t}</span></li>)}
@@ -217,7 +220,7 @@ export default function GetTheApp() {
 
       <section className="ga-sec">
         <div className="ga-in">
-          <p className="ga-fig">Fig. 06 &middot; Just for your family</p>
+          <p className="ga-fig">Fig. 07 &middot; Just for your family</p>
           <h2 className="ga-h2">Keep logging, and these are yours</h2>
           <div className="ga-gifts">
             <div><span className="ga-ic"><Icon name="file" /></span><h3>A free updated synthesis</h3><p>Every 3 months, with 40 nights in 90 days.</p></div>
