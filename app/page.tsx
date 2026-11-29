@@ -10,6 +10,7 @@ import Manifesto from './_components/Manifesto'
 import WhyTracking from './_components/WhyTracking'
 import TrackReward from './_components/TrackReward'
 import ShareLadder from './_components/ShareLadder'
+import NonspeakerBanner from './_components/NonspeakerBanner'
 
 export default function Home() {
   const revealRef = useRef<HTMLElement | null>(null)
@@ -76,6 +77,8 @@ export default function Home() {
           <p className="rise delay-5 cover-creds">We&apos;re not doctors. Everything we give you is made to take to yours.</p>
         </div>
       </section>
+
+      <NonspeakerBanner />
 
       {/* Patient-monitor strip — medical flair (Oct 13). Illustrative readings. */}
       <div className="monitor" aria-hidden="true">

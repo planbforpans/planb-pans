@@ -140,6 +140,15 @@ export default function PlanBForAutism() {
         </div>
       </header>
 
+      <section style={{ padding: '28px 0' }}>
+        <div className="wrap">
+          <a className="teaser" href="/for-autism/non-speakers" style={{ marginTop: 0, borderColor: 'var(--teal)' }}>
+            <span><span className="mono" style={{ color: 'var(--dusk2)' }}>New · Plan B is the research hub for non-speaking children</span><br /><span className="serif" style={{ fontSize: 'var(--t-h3)' }}>Interventions for non-speakers →</span><br /><span style={{ fontSize: 'var(--t-small)', color: 'var(--ink-soft)' }}>AAC, the medical checks in order, the immune branch and leucovorin, graded by evidence. Updated as new studies come out.</span></span>
+            <span aria-hidden style={{ fontSize: 'var(--t-h3)' }}>→</span>
+          </a>
+        </div>
+      </section>
+
       <TrackReward from="autism-track7" />
 
       <section className="manifesto">
@@ -184,7 +193,7 @@ export default function PlanBForAutism() {
           <p style={{ maxWidth: 760 }}>Many autistic children also carry something treatable in the body that makes everything harder. These are the patterns parents tell us about most:</p>
           <ul className="signs">
             <li><b>A sudden change</b>, or one that crept in: rage, fear, rituals or tics that appeared fast, or that flare with each illness</li>
-            <li><b>Lost words or skills</b> after being sick</li>
+            <li><b>Lost words or skills</b> after being sick. See <a href="/for-autism/non-speakers" style={{ color: 'var(--teal)' }}>Interventions for non-speakers</a></li>
             <li><b>Constipation</b> that never really goes away</li>
             <li><b>Sleep</b> that falls apart, or 2am wakings</li>
             <li><b>Food</b> narrowing to a few safe things, or new fears about eating</li>
@@ -262,6 +271,7 @@ export default function PlanBForAutism() {
           <div className="fam">
             <a href="https://planbforpans.com">Plan B for PANS</a>
             <a href="https://planbforpans.com/for-autism">Plan B for Autism</a>
+            <a href="https://planbforpans.com/for-autism/non-speakers">Interventions for non-speakers</a>
             {CONDITION_LINKS.map((l) => <a key={l.k} href={conditionHref(l.k)}>{l.name}</a>)}
             <a href="https://askminta.org">Ask Minta</a>
             <a href="https://unheardtrees.org">The Unheard Trees</a>
