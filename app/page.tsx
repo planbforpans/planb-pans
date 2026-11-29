@@ -3,12 +3,11 @@
 import { useEffect, useRef, useState, Fragment } from 'react'
 import BucketSection from './_components/BucketSection'
 import { VOICES } from './_components/voices'
-import CaseReviewVoices, { CaseReviewLong } from './_components/CaseReviewVoices'
+import { CaseReviewLong } from './_components/CaseReviewVoices'
 import WelcomeVideo from './_components/WelcomeVideo'
 import CarePath from './_components/CarePath'
 import Manifesto from './_components/Manifesto'
 import WhyTracking from './_components/WhyTracking'
-import { WhatYouUnlock } from './_components/GetTheApp'
 import TrackReward from './_components/TrackReward'
 
 export default function Home() {
@@ -71,7 +70,7 @@ export default function Home() {
           </h1>
           <div className="rise delay-5" style={{ display: 'flex', gap: 26, flexWrap: 'wrap', alignItems: 'center', justifyContent: 'center' }}>
             <a href="https://app.planbforpans.com/signup" rel="noopener" className="cta-teal">Start your free Synthesis</a>
-            <a href="#how" className="link-sweep" style={{ color: 'var(--ink)', fontSize: 14.5 }}>How it works &darr;</a>
+            <a href="#how" className="link-sweep" style={{ color: 'var(--ink)', fontSize: 'var(--t-small)' }}>How it works &darr;</a>
           </div>
           <p className="rise delay-5 cover-creds">We&apos;re not doctors. Everything we give you is made to take to yours.</p>
         </div>
@@ -93,8 +92,8 @@ export default function Home() {
 
       <TrackReward from="home-track7" />
 
-      {/* Rachel, 2026-11-14 / 11-17: Case Review quotes, front and center, right under the hero. */}
-      <CaseReviewVoices dark />
+      {/* Case Review voices are told once on this page: the full letter and "In
+          parents' words" below. The dark quote band here repeated both (2026-11-28). */}
 
       {/* HOW IT WORKS — Oct 13 2026 restructure. Rachel: "people are confused
           when they come to the site… we want to really push the tracker,
@@ -165,23 +164,22 @@ export default function Home() {
               </svg>
             </div>
           </div>
-          <CarePath />
+          <CarePath fig="Fig. 03" />
           <div className="how-cta">
             <a href="https://app.planbforpans.com/signup" rel="noopener" className="cta-teal">Start your free Synthesis</a>
-            <a href="https://app.planbforpans.com/sample-synthesis-2" rel="noopener" className="link-sweep" style={{ color: 'var(--ink)', fontSize: 14.5 }}>See a sample Synthesis &rarr;</a>
+            <a href="https://app.planbforpans.com/sample-synthesis-2" rel="noopener" className="link-sweep" style={{ color: 'var(--ink)', fontSize: 'var(--t-small)' }}>See a sample Synthesis &rarr;</a>
           </div>
         </div>
       </section>
 
       {/* WE ARE THE RESEARCH — closing statement right after the care path (Rachel, 2026-11-26). */}
-      <Manifesto fig="Fig. 03" />
+      <Manifesto fig="Fig. 04" />
 
       {/* WHY TRACKING BEHAVIOR MATTERS (Rachel, 2026-11-28): behavior is the clue, tracking is the unlock. */}
-      <WhyTracking fig="Fig. 04" />
+      <WhyTracking fig="Fig. 05" />
 
-      {/* WHAT YOU UNLOCK WHEN YOU TRACK (Rachel, 2026-11-28: "People need to know the
-          benefits they get by tracking, the GROUP ANALYTICS"). */}
-      <WhatYouUnlock fig="Fig. 05 · Group insights" cta />
+      {/* "What you unlock when you track" (the group analytics) is told once, by
+          TrackReward right under the hero: the same weeks, the same nights. */}
 
       {/* THE TRACKER — shown, not described. */}
       <section className="tracker-show reveal">
@@ -216,7 +214,7 @@ export default function Home() {
             </ul>
             <a href="/get-app" className="cta-teal">Get the Plan B app</a>
             <p style={{ marginTop: 18 }}>
-              <a href="/learning" className="link-sweep" style={{ color: 'var(--ink)', fontSize: 14.5 }}>What we&rsquo;re learning from tracking &rarr;</a>
+              <a href="/learning" className="link-sweep" style={{ color: 'var(--ink)', fontSize: 'var(--t-small)' }}>What we&rsquo;re learning from tracking &rarr;</a>
             </p>
           </div>
         </div>
@@ -227,21 +225,18 @@ export default function Home() {
           had to assemble the point themselves. Everything below now serves this
           one: the protocol is a miracle when it works, and the families it fails
           fall off the end of the map. That is who this is for. */}
-      <section style={{ padding: 'clamp(56px,8vw,96px) 24px', background: 'var(--teal)', color: '#FFFFFF' }}>
+      <section style={{ padding: 'clamp(56px,8vw,96px) 24px', background: 'var(--cream-light)', color: 'var(--ink)', borderTop: '1px solid var(--rule)', borderBottom: '1px solid var(--rule)' }}>
         <div className="pb-container" style={{ maxWidth: 780, margin: '0 auto', textAlign: 'center' }}>
-          <p style={{ fontSize: 12, letterSpacing: '0.2em', textTransform: 'uppercase', fontWeight: 700, color: '#cfe3df', margin: '0 0 20px' }}>
+          <p className="eyebrow" style={{ margin: '0 0 24px' }}>
             Why Plan B for PANS exists
           </p>
-          <p className="serif" style={{ fontSize: 'clamp(30px,5vw,54px)', lineHeight: 1.12, margin: '0 0 26px' }}>
-            When there&apos;s no 911 to call, there&apos;s <em>Plan B for PANS.</em>
-          </p>
-          <p style={{ fontSize: 19, lineHeight: 1.7, color: '#d9e2e1', margin: '0 0 8px' }}>
+          <p style={{ fontSize: 'var(--t-body)', lineHeight: 1.7, color: 'var(--ink-soft)', margin: '0 0 8px' }}>
             PANS has a protocol. When it works, it&apos;s a miracle.
           </p>
-          <p style={{ fontSize: 19, lineHeight: 1.7, color: '#efe6e3', margin: '0 0 22px' }}>
+          <p style={{ fontSize: 'var(--t-body)', lineHeight: 1.7, color: 'var(--ink-soft)', margin: '0 0 24px' }}>
             It cured my daughter. It did nothing for my son.
           </p>
-          <p className="serif" style={{ fontSize: 'clamp(21px,3vw,28px)', fontStyle: 'italic', color: 'var(--teal-light)', margin: 0 }}>
+          <p className="serif" style={{ fontSize: 'var(--t-h3)', fontStyle: 'italic', color: 'var(--teal)', margin: 0 }}>
             Plan B for PANS is for the second group.
           </p>
         </div>
@@ -294,7 +289,7 @@ export default function Home() {
           <h2
             className="serif"
             style={{
-              fontSize: 'clamp(40px, 6vw, 68px)',
+              fontSize: 'var(--t-h2)',
               fontWeight: 300,
               letterSpacing: '-0.022em',
               lineHeight: 1.05,
@@ -309,7 +304,7 @@ export default function Home() {
           </h2>
           <p
             style={{
-              fontSize: 'clamp(17px, 1.9vw, 20px)',
+              fontSize: 'var(--t-body)',
               lineHeight: 1.7,
               color: 'var(--ink-soft)',
               fontWeight: 300,
@@ -339,7 +334,7 @@ export default function Home() {
           <p
             style={{
               marginTop: 26,
-              fontSize: 12,
+              fontSize: 'var(--t-small)',
               color: 'var(--sand-dark)',
               fontStyle: 'italic',
               lineHeight: 1.6,
@@ -347,7 +342,7 @@ export default function Home() {
           >
             Ask as many questions as you need. No data saved. No sign-up. Just a real read.
           </p>
-          <p style={{ marginTop: 10, fontSize: 14 }}>
+          <p style={{ marginTop: 10, fontSize: 'var(--t-small)' }}>
             <a href="/minta" style={{ color: 'var(--teal)', textDecoration: 'underline', textUnderlineOffset: 4 }}>Who is Minta? &rarr;</a>
           </p>
         </div>
@@ -433,7 +428,7 @@ export default function Home() {
                 <p
                   className="serif"
                   style={{
-                    fontSize: 22,
+                    fontSize: 'var(--t-h3)',
                     fontWeight: 400,
                     letterSpacing: '-0.01em',
                     color: 'var(--teal)',
@@ -445,7 +440,7 @@ export default function Home() {
                 </p>
                 <p
                   style={{
-                    fontSize: 14,
+                    fontSize: 'var(--t-small)',
                     lineHeight: 1.75,
                     color: 'var(--ink-soft)',
                     fontWeight: 300,
@@ -458,7 +453,7 @@ export default function Home() {
           </div>
           <p
             style={{
-              fontSize: 13,
+              fontSize: 'var(--t-small)',
               color: 'var(--sand-dark)',
               textAlign: 'center',
               marginTop: 28,
@@ -493,7 +488,7 @@ export default function Home() {
           <h2
             className="serif"
             style={{
-              fontSize: 'clamp(28px, 4.4vw, 42px)',
+              fontSize: 'var(--t-h2)',
               fontWeight: 300,
               letterSpacing: '-0.018em',
               lineHeight: 1.1,
@@ -505,7 +500,7 @@ export default function Home() {
           </h2>
           <p
             style={{
-              fontSize: 15,
+              fontSize: 'var(--t-body)',
               lineHeight: 1.75,
               color: 'var(--ink-soft)',
               fontWeight: 300,
@@ -529,11 +524,11 @@ export default function Home() {
           </p>
           <h2
             className="serif"
-            style={{ fontSize: 'clamp(28px, 4.4vw, 42px)', fontWeight: 300, letterSpacing: '-0.018em', lineHeight: 1.1, marginBottom: 18, color: 'var(--ink)' }}
+            style={{ fontSize: 'var(--t-h2)', fontWeight: 300, letterSpacing: '-0.018em', lineHeight: 1.1, marginBottom: 18, color: 'var(--ink)' }}
           >
             Volunteer with <em style={{ color: 'var(--teal)' }}>Plan B for PANS.</em>
           </h2>
-          <p style={{ fontSize: 15.5, lineHeight: 1.75, color: 'var(--ink-soft)', fontWeight: 300, maxWidth: 580, margin: '0 auto 26px' }}>
+          <p style={{ fontSize: 'var(--t-body)', lineHeight: 1.75, color: 'var(--ink-soft)', fontWeight: 300, maxWidth: 580, margin: '0 auto 26px' }}>
             We&apos;re a very small nonprofit doing big work. Grants, software, design, outreach, research,
             clinical review, supporting other parents: tell us what you&apos;re good at and how much time you
             have. A few hours a month makes a real difference.
@@ -564,7 +559,7 @@ function NewsletterForm() {
       <p
         className="serif"
         style={{
-          fontSize: 18,
+          fontSize: 'var(--t-body)',
           fontStyle: 'italic',
           color: 'var(--teal)',
           fontWeight: 400,
@@ -595,7 +590,7 @@ function NewsletterForm() {
         style={{
           flex: '1 1 220px',
           padding: '14px 16px',
-          fontSize: 15,
+          fontSize: 'var(--t-body)',
           border: '1px solid var(--sand)',
           borderRadius: 4,
           background: 'var(--paper)',
@@ -632,7 +627,7 @@ function InstallCard({ device, steps }: { device: string; steps: React.ReactNode
       <ol
         style={{
           fontFamily: 'var(--font-inter)',
-          fontSize: 15,
+          fontSize: 'var(--t-body)',
           color: 'var(--ink)',
           lineHeight: 1.9,
           paddingInlineStart: 22,

@@ -121,16 +121,16 @@ const CSS = `
 section.tr{padding:clamp(56px,7vw,96px) 24px;background:var(--cream,#fff);color:var(--ink)}
 .tr-in{max-width:1200px;margin:0 auto;border-top:1px solid var(--ink);padding-top:20px}
 .tr-head{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:baseline;margin:0 0 18px}
-.tr-fig{font-family:var(--font-mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--teal);margin:0}
-.tr-by{font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--sand-dark);margin:0}
-section.tr h2.tr-title{font-family:var(--font-display);font-weight:400;font-size:clamp(34px,5vw,62px);line-height:1.02;letter-spacing:-.02em;margin:0 0 16px;max-width:900px;color:var(--ink)}
+.tr-fig{font-family:var(--font-mono);font-size:var(--t-label);letter-spacing:.2em;text-transform:uppercase;color:var(--teal);margin:0}
+.tr-by{font-family:var(--font-mono);font-size:var(--t-label);letter-spacing:.14em;text-transform:uppercase;color:var(--sand-dark);margin:0}
+section.tr h2.tr-title{font-family:var(--font-display);font-weight:400;font-size:var(--t-h2);line-height:1.02;letter-spacing:-.02em;margin:0 0 16px;max-width:900px;color:var(--ink)}
 section.tr h2.tr-title em{color:var(--teal)}
-.tr-sub{font-family:var(--font-display);font-size:clamp(19px,2.4vw,24px);line-height:1.4;color:var(--ink-soft);margin:0 0 clamp(26px,4vw,40px);max-width:760px}
+.tr-sub{font-family:var(--font-display);font-size:var(--t-h3);line-height:1.4;color:var(--ink-soft);margin:0 0 clamp(26px,4vw,40px);max-width:760px}
 .tr-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:0;align-items:stretch;border-top:1px solid var(--sand);border-bottom:1px solid var(--sand)}
 .tr-plate{margin:0;padding:16px 0 14px;border-inline-end:1px solid var(--sand);padding-inline-end:clamp(0px,2vw,24px)}
 .tr-plate-h{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0 0 8px}
-.tr-k{font-family:var(--font-mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--sand-dark)}
-.tr-ill{font-family:var(--font-mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--signal);border:1px solid var(--signal);padding:3px 7px;border-radius:2px}
+.tr-k{font-family:var(--font-mono);font-size:var(--t-label);letter-spacing:.12em;text-transform:uppercase;color:var(--sand-dark)}
+.tr-ill{font-family:var(--font-mono);font-size:var(--t-label);letter-spacing:.16em;text-transform:uppercase;color:var(--signal);border:1px solid var(--signal);padding:3px 7px;border-radius:2px}
 .tr-plate svg{width:100%;height:auto;display:block;overflow:visible}
 .tr-tag{font-family:var(--font-mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;fill:var(--sand-dark)}
 .tr-line{fill:none;stroke:var(--ink);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:520;stroke-dashoffset:520}
@@ -141,24 +141,24 @@ section.tr h2.tr-title em{color:var(--teal)}
 .tr.on .tr-open{opacity:1}
 .tr-lead{fill:none;stroke:var(--teal);stroke-width:1.2;stroke-dasharray:140;stroke-dashoffset:140}
 .tr.on .tr-lead{animation:trDraw .7s 2.3s ease-out forwards}
-.tr-cap{font-size:13px;line-height:1.55;color:var(--sand-dark);font-style:italic;margin:10px 0 0}
+.tr-cap{font-size:var(--t-small);line-height:1.55;color:var(--sand-dark);font-style:italic;margin:10px 0 0}
 .tr-list-w{padding:16px 0 14px;padding-inline-start:clamp(18px,2.6vw,32px)}
-.tr-list-h{font-family:var(--font-mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--teal);margin:0 0 8px}
+.tr-list-h{font-family:var(--font-mono);font-size:var(--t-label);letter-spacing:.12em;text-transform:uppercase;color:var(--teal);margin:0 0 8px}
 .tr-list{list-style:none;margin:0;padding:0}
 .tr-list li{display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;padding:14px 0;border-top:1px solid var(--sand);opacity:0;transform:translateY(8px);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.7,.2,1)}
 .tr-list li:first-child{border-top:1px solid var(--ink)}
 .tr.on .tr-list li{opacity:1;transform:none}
-.tr-n{font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;color:var(--sand-dark);padding-top:3px}
+.tr-n{font-family:var(--font-mono);font-size:var(--t-label);letter-spacing:.14em;color:var(--sand-dark);padding-top:3px}
 .tr-list li.is-open .tr-n{color:var(--teal)}
-.tr-tagline{font-family:var(--font-mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--sand-dark);margin:0 0 4px}
+.tr-tagline{font-family:var(--font-mono);font-size:var(--t-label);letter-spacing:.14em;text-transform:uppercase;color:var(--sand-dark);margin:0 0 4px}
 .tr-list li.is-open .tr-tagline{color:var(--teal)}
-section.tr .tr-list h3{font-family:var(--font-display);font-weight:500;font-size:clamp(21px,2.2vw,25px);line-height:1.16;margin:0 0 4px;color:var(--ink)}
-.tr-line-t{font-size:15px;line-height:1.55;color:var(--ink-soft);margin:0}
-.tr-keep{font-family:var(--font-display);font-style:italic;font-size:clamp(18px,2vw,21px);color:var(--teal);margin:6px 0 0;padding-top:12px;border-top:1px solid var(--sand)}
+section.tr .tr-list h3{font-family:var(--font-display);font-weight:500;font-size:var(--t-h3);line-height:1.16;margin:0 0 4px;color:var(--ink)}
+.tr-line-t{font-size:var(--t-body);line-height:1.55;color:var(--ink-soft);margin:0}
+.tr-keep{font-family:var(--font-display);font-style:italic;font-size:var(--t-h3);color:var(--teal);margin:6px 0 0;padding-top:12px;border-top:1px solid var(--sand)}
 .tr-cta{display:flex;flex-wrap:wrap;gap:12px 22px;align-items:center;margin-top:clamp(24px,3.6vw,34px)}
 section.tr a.cta-teal{color:#fff}
-section.tr a.tr-alt{color:var(--ink);font-size:14.5px}
-.tr-note{font-size:13px;line-height:1.55;color:var(--sand-dark);font-style:italic;margin:14px 0 0}
+section.tr a.tr-alt{color:var(--ink);font-size:var(--t-small)}
+.tr-note{font-size:var(--t-small);line-height:1.55;color:var(--sand-dark);font-style:italic;margin:14px 0 0}
 @keyframes trDraw{to{stroke-dashoffset:0}}
 @media (max-width:860px){.tr-grid{grid-template-columns:1fr}.tr-plate{border-inline-end:0;padding-inline-end:0;border-bottom:1px solid var(--sand)}.tr-list-w{padding-inline-start:0}}
 @media (max-width:760px){section.tr{padding-left:16px;padding-right:16px}.tr-cta .cta-teal{width:100%;text-align:center}.tr-cta{justify-content:center}}
