@@ -14,6 +14,9 @@ import CaseReviewVoices, { CaseReviewLong } from '../_components/CaseReviewVoice
 //  - Not a clinician. Everything is educational and goes to their own doctor.
 //  - States where the money goes — Ad Grants requires nonprofits to explain
 //    how proceeds support the mission, and /packages does not.
+//  - 2026-11-28: price, what you get, the 14-day refund promise and a quiet
+//    booking link sit in the first two phone screens (they were ~8 screens
+//    down, under every testimonial). Most testimonials now follow "What happens".
 
 export const metadata = {
   title: 'The Case Review | Plan B for PANS',
@@ -31,9 +34,9 @@ const BOOK = 'https://app.planbforpans.com/book/case-review?source=website-case-
 const SIGNUP = 'https://app.planbforpans.com/signup'
 
 const STEPS: [string, string][] = [
-  ['You send everything', 'Every lab, every discharge summary, every portal screenshot, the protocol someone put your child on two years ago. Photographs of paper are fine. There is no tidy format and you do not need to organise it first.'],
+  ['You send everything', 'Every lab, every discharge summary, every portal screenshot, the protocol someone put your child on two years ago. Photographs of paper are fine. There is no tidy format and you do not need to organize it first.'],
   ['Rachel reads all of it', 'Birth to now, in order, as one story rather than a stack of appointments. What was abnormal, what was trending the wrong way, what was ordered and never resulted, and what has never been run at all.'],
-  ['You talk', 'An hour, on the phone. You fill in what no record holds — what the pregnancy was like, what changed and when, what helped for a fortnight and then stopped.'],
+  ['You talk', 'An hour, on the phone. You fill in what no record holds — what the pregnancy was like, what changed and when, what helped for two weeks and then stopped.'],
   ['You get it in writing', 'Not notes from a call. A document you can hand to somebody.'],
 ]
 
@@ -46,18 +49,33 @@ const DELIVERABLES: [string, string][] = [
 export default function Page() {
   return (
     <main style={{ background: cream, color: ink, fontFamily: 'var(--font-body)' }}>
-      <section style={{ maxWidth: 760, margin: '0 auto', padding: '86px 24px 10px' }}>
+      <section style={{ maxWidth: 760, margin: '0 auto', padding: 'clamp(36px, 7vw, 86px) 24px 10px' }}>
         <p style={{ fontFamily: 'var(--font-mono)', fontSize: 12, letterSpacing: '.22em', textTransform: 'uppercase', color: soft, marginBottom: 18 }}>
           When you are stuck
         </p>
         <h1 style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(38px, 7vw, 62px)', lineHeight: 1.08, fontWeight: 500, margin: 0 }}>
           The Case&nbsp;Review
         </h1>
-        <p style={{ fontSize: 21, lineHeight: 1.55, marginTop: 26, maxWidth: 640 }}>
+        <p style={{ fontSize: 'clamp(18px, 2.6vw, 21px)', lineHeight: 1.55, marginTop: 20, maxWidth: 640 }}>
           Rachel reads your child&rsquo;s whole record &mdash; birth to now, every lab, every
           protocol, everything you have already tried &mdash; and works out what is still
           unanswered and what to do about it next.
         </p>
+        <div style={{ marginTop: 24, maxWidth: 640, background: '#FFFFFF', border: `1px solid ${rule}`, borderInlineStart: `4px solid ${teal}`, padding: '20px 22px' }}>
+          <p style={{ margin: 0, display: 'flex', alignItems: 'baseline', gap: 10, flexWrap: 'wrap' }}>
+            <span style={{ fontFamily: 'var(--font-display)', fontSize: 34, lineHeight: 1, fontWeight: 500 }}>$400</span>
+            <span style={{ fontSize: 15, color: soft }}>one Case Review, everything included</span>
+          </p>
+          <p style={{ fontSize: 16.5, lineHeight: 1.55, margin: '12px 0 0' }}>
+            Rachel reads the whole record, you talk for an hour, and you leave with a decision tree, a written plan with the insurance codes, and a letter for your doctor.
+          </p>
+          <p style={{ fontSize: 16, lineHeight: 1.55, margin: '12px 0 0', color: teal }}>
+            &ldquo;If it isn&rsquo;t worth it to you, tell me within 14 days and I&rsquo;ll refund you in full.&rdquo; &mdash; Rachel
+          </p>
+          <p style={{ margin: '14px 0 0', fontSize: 16 }}>
+            <a href={BOOK} style={{ color: teal, fontWeight: 600 }}>Book a Case Review &rarr;</a>
+          </p>
+        </div>
         <p style={{ fontSize: 17, lineHeight: 1.6, marginTop: 18, color: soft, maxWidth: 640 }}>
           Most families never need this. <a href={SIGNUP} style={{ color: teal }}>The vault, the
           tracker, Minta and your synthesis are free</a>, and for a lot of people that is
@@ -66,9 +84,6 @@ export default function Page() {
           the whole thing at once.
         </p>
       </section>
-
-      <CaseReviewVoices />
-      <CaseReviewLong />
 
       <section style={{ maxWidth: 760, margin: '0 auto', padding: '48px 24px 0' }}>
         <h2 style={{ fontFamily: 'var(--font-display)', fontSize: 30, fontWeight: 500, margin: '0 0 26px' }}>What happens</h2>
@@ -83,6 +98,8 @@ export default function Page() {
         ))}
       </section>
 
+      <CaseReviewVoices />
+
       <section style={{ background: '#FFFFFF', borderTop: `1px solid ${rule}`, borderBottom: `1px solid ${rule}`, margin: '20px 0 0' }}>
         <div style={{ maxWidth: 760, margin: '0 auto', padding: '56px 24px' }}>
           <h2 style={{ fontFamily: 'var(--font-display)', fontSize: 30, fontWeight: 500, margin: '0 0 8px' }}>What you are left holding</h2>
@@ -95,6 +112,8 @@ export default function Page() {
           ))}
         </div>
       </section>
+
+      <CaseReviewLong />
 
       <section style={{ maxWidth: 760, margin: '0 auto', padding: '56px 24px 0' }}>
         <h2 style={{ fontFamily: 'var(--font-display)', fontSize: 30, fontWeight: 500, margin: '0 0 20px' }}>What it is not</h2>
@@ -129,6 +148,9 @@ export default function Page() {
             A Case Review is <strong>$400</strong>, and includes the hour on the phone and the
             three documents. After your Case Review, going over new labs is a <a href="https://calendly.com/rachel-planbforpans/new-meeting" style={{ color: teal }}><strong>Lab Review, $250</strong></a>.{' '}
             <a href="/packages" style={{ color: teal }}>What everything costs</a>.
+          </p>
+          <p style={{ fontSize: 16, lineHeight: 1.6, margin: '0 0 18px', color: teal }}>
+            If it isn&rsquo;t worth it to you, tell me within 14 days and I&rsquo;ll refund you in full.
           </p>
           <a href={BOOK} style={{ display: 'inline-block', padding: '14px 26px', background: teal, color: '#fff', textDecoration: 'none', fontSize: 16, fontWeight: 600 }}>
             Book a Case Review
