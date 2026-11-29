@@ -34,6 +34,7 @@ const ROUTES: { path: string; priority: number }[] = [
   { path: '/directory/review-policy', priority: 0.3 },
   { path: '/podcast', priority: 0.6 },
   // /minta-classes is password-gated — deliberately excluded from the sitemap.
+  { path: '/share', priority: 0.6 },
   { path: '/donate', priority: 0.6 },
   { path: '/vote', priority: 0.5 },
   { path: '/waitlist', priority: 0.6 },

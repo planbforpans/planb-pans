@@ -241,6 +241,9 @@ export function SiteFooter() {
             <Link href="/practitioners" style={{ color: 'var(--sand-dark)' }}>
               Practitioners
             </Link>
+            <Link href="/share" style={{ color: 'var(--sand-dark)' }}>
+              Share Plan B
+            </Link>
             <a
               href="https://app.planbforpans.com/volunteer"
               rel="noopener"
