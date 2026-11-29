@@ -19,7 +19,7 @@ const FINE: [string, string][] = [
   ['The first person to invite a family gets the credit', 'And it never changes. If two parents send the same family, the first one counts.'],
   ['When rewards arrive', 'Minta credits land right after their first real night of tracking. Case Reviews are checked by Rachel first, then she emails you to book.'],
   ['A few free Case Reviews each month', 'Rachel schedules a few free ones each month. Past that, you are first on the wait-list for next month.'],
-  ['Minta credits', 'Free credits don’t expire for 12 months. They have no cash value.'],
+  ['Minta credits', 'Credits don’t expire. They have no cash value.'],
   ['What doesn’t count', 'Your own family, a second account, a shared household, or a test account. Anything that looks like the same person is held for Rachel to check.'],
   ['You see a number, never a name', 'You only see how many families joined. Never who signed up. And we don’t tell them it was you.'],
   ['Mistakes', 'If we get a count wrong, in either direction, Plan B may correct it.'],
