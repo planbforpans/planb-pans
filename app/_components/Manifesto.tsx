@@ -12,8 +12,8 @@ type Counter = { families_tracking: number; nights_logged: number } | null
 const APP = process.env.NEXT_PUBLIC_APP_ORIGIN || 'https://app.planbforpans.com'
 
 const css = `
-.mf{position:relative;padding:clamp(64px,10vw,120px) 16px;background-color:var(--paper,#fff);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px),linear-gradient(var(--grid-major) 1px,transparent 1px),linear-gradient(90deg,var(--grid-major) 1px,transparent 1px);background-size:16px 16px,16px 16px,80px 80px,80px 80px;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);overflow:hidden}
-.mf-in{max-width:980px;margin:0 auto}
+.mf{position:relative;padding:clamp(64px,10vw,120px) 24px;background-color:var(--paper,#fff);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px),linear-gradient(var(--grid-major) 1px,transparent 1px),linear-gradient(90deg,var(--grid-major) 1px,transparent 1px);background-size:16px 16px,16px 16px,80px 80px,80px 80px;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);overflow:hidden}
+.mf-in{max-width:1200px;margin:0 auto}
 .mf-fig{display:flex;justify-content:space-between;gap:12px;font-family:var(--font-mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--teal);margin:0 0 26px;padding-bottom:10px;border-bottom:1px solid var(--rule)}
 .mf-fig span:last-child{color:var(--mute)}
 .mf h2{font-family:var(--serif);font-weight:400;font-size:clamp(52px,12vw,124px);line-height:.9;letter-spacing:-.035em;margin:0;color:var(--ink)}

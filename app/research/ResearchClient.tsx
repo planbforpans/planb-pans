@@ -24,8 +24,8 @@ export default function ResearchPage({ findings, studies, trials }: Props) {
 
       {/* CLINICAL TRIALS — relevant PANS/PANDAS studies families can look into */}
       <section style={{ padding: 'clamp(56px, 8vw, 96px) 24px', borderBottom: '1px solid var(--rule)' }}>
-        <div className="pb-container" style={{ maxWidth: 920 }}>
-          <p className="eyebrow" style={{ marginBottom: 18 }}>Fig. 04 · Studies you can join</p>
+        <div className="pb-container" style={{ maxWidth: 1200 }}>
+          <p className="eyebrow" style={{ marginBottom: 18 }}>Fig. 05 · Studies you can join</p>
           <h2
             className="serif"
             style={{ fontSize: 'clamp(28px, 4vw, 44px)', fontWeight: 300, letterSpacing: '-0.02em', lineHeight: 1.08, color: 'var(--ink)', margin: '0 0 16px' }}
@@ -74,8 +74,8 @@ export default function ResearchPage({ findings, studies, trials }: Props) {
 
       {/* MINTA READS THE FIELD — hand-picked new papers (the monthly research radar) */}
       <section style={{ padding: 'clamp(56px, 8vw, 96px) 24px', borderBottom: '1px solid var(--rule)' }}>
-        <div className="pb-container" style={{ maxWidth: 920 }}>
-          <p className="eyebrow" style={{ marginBottom: 18 }}>Fig. 06 · Minta reads the field · updated monthly</p>
+        <div className="pb-container" style={{ maxWidth: 1200 }}>
+          <p className="eyebrow" style={{ marginBottom: 18 }}>Fig. 07 · Minta reads the field · updated monthly</p>
           <h2
             className="serif"
             style={{ fontSize: 'clamp(30px, 4.5vw, 52px)', fontWeight: 300, letterSpacing: '-0.02em', lineHeight: 1.05, color: 'var(--ink)', margin: '0 0 16px' }}
@@ -140,7 +140,7 @@ export default function ResearchPage({ findings, studies, trials }: Props) {
           borderBottom: '1px solid var(--rule)',
         }}
       >
-        <div className="pb-container" style={{ maxWidth: 1000 }}>
+        <div className="pb-container" style={{ maxWidth: 1200 }}>
           <p
             className="eyebrow"
             style={{ color: 'var(--teal-light)', marginBottom: 22 }}

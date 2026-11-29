@@ -8,7 +8,6 @@ import WelcomeVideo from './_components/WelcomeVideo'
 import CarePath from './_components/CarePath'
 import Manifesto from './_components/Manifesto'
 import WhyTracking from './_components/WhyTracking'
-import { WhatYouUnlock } from './_components/GetTheApp'
 import TrackReward from './_components/TrackReward'
 
 export default function Home() {
@@ -165,7 +164,7 @@ export default function Home() {
               </svg>
             </div>
           </div>
-          <CarePath />
+          <CarePath fig="Fig. 03" />
           <div className="how-cta">
             <a href="https://app.planbforpans.com/signup" rel="noopener" className="cta-teal">Start your free Synthesis</a>
             <a href="https://app.planbforpans.com/sample-synthesis-2" rel="noopener" className="link-sweep" style={{ color: 'var(--ink)', fontSize: 14.5 }}>See a sample Synthesis &rarr;</a>
@@ -174,14 +173,13 @@ export default function Home() {
       </section>
 
       {/* WE ARE THE RESEARCH — closing statement right after the care path (Rachel, 2026-11-26). */}
-      <Manifesto fig="Fig. 03" />
+      <Manifesto fig="Fig. 04" />
 
       {/* WHY TRACKING BEHAVIOR MATTERS (Rachel, 2026-11-28): behavior is the clue, tracking is the unlock. */}
-      <WhyTracking fig="Fig. 04" />
+      <WhyTracking fig="Fig. 05" />
 
-      {/* WHAT YOU UNLOCK WHEN YOU TRACK (Rachel, 2026-11-28: "People need to know the
-          benefits they get by tracking, the GROUP ANALYTICS"). */}
-      <WhatYouUnlock fig="Fig. 05 · Group insights" cta />
+      {/* "What you unlock when you track" (the group analytics) is told once, by
+          TrackReward right under the hero: the same weeks, the same nights. */}
 
       {/* THE TRACKER — shown, not described. */}
       <section className="tracker-show reveal">

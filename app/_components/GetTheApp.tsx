@@ -7,8 +7,8 @@ import TrackReward from './TrackReward'
 // "Get the Plan B app" (Rachel, 2026-11-28): the store listings replace the old
 // "add to home screen" steps everywhere on the site. Store badges first (iPhone:
 // App Store first; Android: Google Play first; computer: both and a QR to the
-// smart link), then "What you unlock when you track" (the group analytics), then
-// why it matters, Minta, and the family's own rewards.
+// smart link), then Track 7 nights (what tracking unlocks), then why it matters,
+// Minta, and the family's own rewards.
 //
 // The unlock cards, Minta lines and nights mirror the app (planb-app
 // src/lib/insight-tiers.ts UNLOCK_CARDS, MINTA_CHECKIN, MINTA_INSIGHTS, GOLD_EXTRA),
@@ -195,21 +195,19 @@ export default function GetTheApp() {
 
       <TrackReward fig="Fig. 02" from="getapp-track7" storeDirect />
 
-      <WhatYouUnlock fig="Fig. 03 · Group insights" />
-
-      <WhyTracking fig="Fig. 04" cta={false} />
+      <WhyTracking fig="Fig. 03" cta={false} />
 
       <section className="ga-sec">
         <div className="ga-in ga-two">
           <div className="ga-panel">
-            <p className="ga-fig">Fig. 05 &middot; Every night</p>
+            <p className="ga-fig">Fig. 04 &middot; Every night</p>
             <h2 className="ga-h2">Minta checks in every day</h2>
             <ul className="ga-list">
               {CHECKIN.map((c) => <li key={c.icon}><span className="ga-ic is-teal"><Icon name={c.icon} /></span><span className={c.icon === 'phone' ? 'ga-strong' : ''}>{c.text}</span></li>)}
             </ul>
           </div>
           <div className="ga-panel">
-            <p className="ga-fig">Fig. 06 &middot; What Minta reads back</p>
+            <p className="ga-fig">Fig. 05 &middot; What Minta reads back</p>
             <h2 className="ga-h2">Minta&rsquo;s daily insights</h2>
             <ol className="ga-ins">
               {INSIGHTS.map((t, i) => <li key={t}><span className="ga-n">{String(i + 1).padStart(2, '0')}</span><span>{t}</span></li>)}
@@ -220,7 +218,7 @@ export default function GetTheApp() {
 
       <section className="ga-sec">
         <div className="ga-in">
-          <p className="ga-fig">Fig. 07 &middot; Just for your family</p>
+          <p className="ga-fig">Fig. 06 &middot; Just for your family</p>
           <h2 className="ga-h2">Keep logging, and these are yours</h2>
           <div className="ga-gifts">
             <div><span className="ga-ic"><Icon name="file" /></span><h3>A free updated synthesis</h3><p>Every 3 months, with 40 nights in 90 days.</p></div>
@@ -295,10 +293,11 @@ const CSS = `
 .ga-ins li{display:grid;grid-template-columns:36px minmax(0,1fr);gap:10px;align-items:baseline;padding:12px 0;border-top:1px solid var(--sand);font-size:16px;line-height:1.5;color:var(--ink)}
 .ga-n{font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;color:var(--teal)}
 .ga-gifts{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.ga-gifts>div{background:#FFF7E3;padding:18px}
-.ga-gifts h3{font-family:var(--font-display);font-weight:500;font-size:clamp(22px,2.4vw,27px);margin:12px 0 4px;color:var(--ink)}
+.ga-gifts>div{border:1px solid var(--sand);padding:24px}
+.ga-gifts h3{font-family:var(--font-display);font-weight:500;font-size:clamp(22px,2.4vw,27px);margin:16px 0 8px;color:var(--ink)}
 .ga-gifts p{margin:0;font-size:15px;line-height:1.5;color:var(--ink-soft)}
 .ga-fallback{margin:clamp(28px,4vw,44px) 0 0;font-size:14.5px;color:var(--ink-soft);text-align:center}
+.ga-gifts .ga-ic{border-color:var(--teal);color:var(--teal)}
 @keyframes gaRise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 @media (max-width:760px){.ga-hero,.ga-sec{padding-left:16px;padding-right:16px}.ga-cards,.ga-two,.ga-gifts{grid-template-columns:1fr}.ga-card:last-child{grid-column:auto}.ga-card-body{grid-template-columns:36px minmax(0,1fr);gap:12px}.ga-ic{width:36px;height:36px}.ga-cta .cta-teal{width:100%;text-align:center}}
 @media (prefers-reduced-motion:reduce){.ga-card{animation:none}}

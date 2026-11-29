@@ -8,7 +8,7 @@ const APP = process.env.NEXT_PUBLIC_APP_ORIGIN || 'https://app.planbforpans.com'
 
 const css = `
 .hub{padding:clamp(56px,8vw,96px) 16px;border-bottom:1px solid var(--rule)}
-.hub-in{max-width:920px;margin:0 auto}
+.hub-in{max-width:1200px;margin:0 auto}
 .hub-fig{display:flex;justify-content:space-between;gap:12px;font-family:var(--font-mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--teal);margin:0 0 18px;padding-bottom:10px;border-bottom:1px solid var(--rule)}
 .hub-fig span:last-child{color:var(--mute)}
 .hub h2{font-family:var(--serif);font-weight:300;font-size:clamp(32px,5.4vw,56px);letter-spacing:-.02em;line-height:1.04;color:var(--ink);margin:0 0 14px}
@@ -58,7 +58,7 @@ export function Patterns({ weeks, counter }: { weeks: FindingsWeek[]; counter: C
   return (
     <section className="hub" id="patterns">
       <div className="hub-in">
-        <p className="hub-fig"><span>Fig. 02 &middot; The patterns</span><span>Updated weekly</span></p>
+        <p className="hub-fig"><span>Fig. 03 &middot; The patterns</span><span>Updated weekly</span></p>
         <h2>{latest.length ? <>This week&apos;s <em>patterns.</em></> : <>What we&apos;ve learned <em>so far.</em></>}</h2>
         <p className="hub-lede">What families tracking together are learning, week by week. Anonymous, aggregate, and public.</p>
         {counter && (
@@ -90,7 +90,7 @@ export function OurStudies({ studies }: { studies: Study[] | null }) {
   return (
     <section className="hub" id="our-studies" style={{ background: 'var(--cream-light)' }}>
       <div className="hub-in">
-        <p className="hub-fig"><span>Fig. 03 &middot; Our studies</span><span>Run by parents</span></p>
+        <p className="hub-fig"><span>Fig. 04 &middot; Our studies</span><span>Run by parents</span></p>
         <h2>Plan B studies <em>you can join.</em></h2>
         <p className="hub-lede">Documented child by child, always alongside your child&apos;s own doctor. Joining is free.</p>
         <div className="hub-studies">
@@ -145,7 +145,7 @@ export function Vote() {
     <section className="hub" id="vote">
       <div className="hub-in hub-vote">
         <div>
-          <p className="hub-fig" style={{ border: 0, padding: 0 }}><span>Fig. 05 &middot; Vote</span></p>
+          <p className="hub-fig" style={{ border: 0, padding: 0 }}><span>Fig. 06 &middot; Vote</span></p>
           <h2 style={{ margin: 0 }}>Vote what we <em>study next.</em></h2>
         </div>
         <a href="/vote" className="cta-teal">Cast your vote &rarr;</a>

@@ -50,7 +50,7 @@ export function CaseReviewLong({ dark = false }: { dark?: boolean }) {
   return (
     <section style={{ padding: 'clamp(44px,7vw,80px) 24px', background: dark ? '#203f3e' : '#FFFFFF' }}>
       <figure style={{ maxWidth: 720, margin: '0 auto' }}>
-        <p style={{ color: dark ? '#9fd0c6' : teal, fontSize: 12, letterSpacing: '0.16em', textTransform: 'uppercase', fontWeight: 700, margin: '0 0 16px' }}>One mother, after her Case Review</p>
+        <p style={{ color: dark ? '#9fd0c6' : teal, fontFamily: 'var(--font-mono)', fontSize: 11, letterSpacing: '0.2em', textTransform: 'uppercase', fontWeight: 400, margin: '0 0 16px' }}>One mother, after her Case Review</p>
         <blockquote style={{ margin: 0 }}>
           {CASE_REVIEW_LONG.text.split('\n\n').map((para, i) => (
             <p key={i} style={{ fontFamily: i === 0 ? 'var(--font-display), Georgia, serif' : undefined, fontSize: i === 0 ? 'clamp(20px,2.8vw,25px)' : 17, lineHeight: 1.65, color: fg, margin: '0 0 16px' }}>{i === 0 ? '“' : ''}{para}{i === CASE_REVIEW_LONG.text.split('\n\n').length - 1 ? '”' : ''}</p>
@@ -70,7 +70,7 @@ export default function CaseReviewVoices({ dark = false, title = 'After a Case R
   return (
     <section style={{ padding: 'clamp(44px,7vw,80px) 24px', background: dark ? '#203f3e' : '#F5F7F6' }}>
       <div style={{ maxWidth: 980, margin: '0 auto' }}>
-        <p style={{ color: accent, fontSize: 12, letterSpacing: '0.16em', textTransform: 'uppercase', fontWeight: 700, margin: '0 0 18px', textAlign: 'center' }}>{title}</p>
+        <p style={{ color: accent, fontFamily: 'var(--font-mono)', fontSize: 11, letterSpacing: '0.2em', textTransform: 'uppercase', fontWeight: 400, margin: '0 0 18px', textAlign: 'center' }}>{title}</p>
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 280px), 1fr))', gap: 16 }}>
           {rest.map((v) => (
             <figure key={v.quote} style={{ margin: 0, padding: '20px 22px', borderRadius: 12, background: dark ? 'rgba(255,255,255,0.07)' : '#FFFFFF', border: dark ? 'none' : '1px solid #E1E5E4' }}>
