@@ -462,7 +462,7 @@ export default function Home() {
           >
             Read the full{' '}
             <a
-              href="/privacy"
+              href="https://app.planbforpans.com/privacy"
               style={{ color: 'var(--teal)', textDecoration: 'underline' }}
             >
               privacy policy

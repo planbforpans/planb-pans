@@ -17,6 +17,11 @@ const nextConfig = {
       // sees. Ad Grants rejection 2026-10-29 cited "copied text". One canonical
       // money page now: /packages. 301 so link equity and existing links follow.
       { source: '/pricing', destination: '/packages', permanent: true },
+      // One privacy policy (2026-11-29): the app's, at app.planbforpans.com/privacy.
+      // The site's own copy had drifted from it. 308 so search engines and old
+      // links move for good; /delete-my-data follows so both live in one place.
+      { source: '/privacy', destination: 'https://app.planbforpans.com/privacy', permanent: true },
+      { source: '/delete-my-data', destination: 'https://app.planbforpans.com/delete-my-data', permanent: true },
       { source: '/tree', destination: '/tree.html', permanent: false },
       { source: '/map', destination: '/tree.html', permanent: false },
       // THE TRACKER LINK, STRAIGHT THROUGH. Rachel, 2026-11-05: "Can you make

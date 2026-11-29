@@ -153,7 +153,7 @@ export default function MintaClient() {
             </div>
             <div>
               <h3 className="serif" style={{ fontSize: 26, fontWeight: 400, margin: '0 0 8px' }}>Your child&rsquo;s privacy</h3>
-              <p style={{ margin: 0, fontSize: 15.5, lineHeight: 1.65, color: 'var(--ink-soft)', fontWeight: 300 }}>Your child&rsquo;s file is used only to help your family. We never sell it. <a href="/privacy" style={{ color: 'var(--teal)' }}>Privacy policy</a>.</p>
+              <p style={{ margin: 0, fontSize: 15.5, lineHeight: 1.65, color: 'var(--ink-soft)', fontWeight: 300 }}>Your child&rsquo;s file is used only to help your family. We never sell it. <a href="https://app.planbforpans.com/privacy" style={{ color: 'var(--teal)' }}>Privacy policy</a>.</p>
             </div>
           </div>
         </div>
