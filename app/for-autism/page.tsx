@@ -135,6 +135,7 @@ export default function PlanBForAutism() {
               <a className="btn p" href={`${APP}/ask?from=${FROM}`}>Ask Minta now</a>
               <a className="btn g" href={`${APP}/signup?from=${FROM}`}>Start your child’s free Synthesis</a>
             </div>
+            <p className="r d3" style={{ margin: '18px 0 0' }}><a href="/for-autism/non-speakers" style={{ color: 'var(--teal)', fontWeight: 600, textUnderlineOffset: 4 }}>Interventions for non-speakers →</a></p>
           </div>
           <div className="girl"><img src="/kid-cover.png" alt="" /></div>
         </div>

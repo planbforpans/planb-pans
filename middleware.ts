@@ -9,6 +9,7 @@ import { isLocalizedPath, localeFromSlug, localePath, splitLocale } from './lib/
 const TREE_HOSTS = new Set(['unheardtrees.org', 'www.unheardtrees.org', 'unheardtrees.com', 'www.unheardtrees.com', 'theunheardtreesproject.com', 'www.theunheardtreesproject.com'])
 
 const AUTISM_HOSTS = new Set(['planbforautism.com', 'www.planbforautism.com', 'planbforautism.org', 'www.planbforautism.org'])
+const AUTISM_SUBPAGES = new Set(['/non-speakers'])
 
 const OCD_HOSTS = new Set(['planbforocd.com', 'www.planbforocd.com', 'planbforocd.org', 'www.planbforocd.org'])
 
@@ -86,6 +87,19 @@ export function middleware(req: NextRequest) {
     if (req.nextUrl.pathname === '/') return NextResponse.rewrite(new URL('/unheard-trees', req.url))
     return NextResponse.next()
   }
+  // Pages under /for-autism/ get short addresses on planbforautism.com (planbforautism.com/non-speakers),
+  // and the long address redirects there. On every other host the short address goes to /for-autism/<page>.
+  const pathname = req.nextUrl.pathname
+  if (AUTISM_SUBPAGES.has(pathname)) {
+    const to = req.nextUrl.clone()
+    to.pathname = `/for-autism${pathname}`
+    return AUTISM_HOSTS.has(host) ? NextResponse.rewrite(to) : NextResponse.redirect(to, 308)
+  }
+  if (AUTISM_HOSTS.has(host) && pathname.startsWith('/for-autism/') && AUTISM_SUBPAGES.has(pathname.slice('/for-autism'.length))) {
+    const to = req.nextUrl.clone()
+    to.pathname = pathname.slice('/for-autism'.length)
+    return NextResponse.redirect(to, 308)
+  }
   if (AUTISM_HOSTS.has(host)) {
     const routed = localeRouting(req, '/for-autism')
     if (routed) return routed
@@ -147,6 +161,8 @@ export const config = {
     // Pages with a translated version (lib/locales.ts LOCALIZED_PATHS), plus
     // condition pages that may join them, and every /{locale} address.
     '/for-autism',
+    '/for-autism/non-speakers',
+    '/non-speakers',
     '/for-ocd',
     '/for-arfid',
     '/for-adhd',
