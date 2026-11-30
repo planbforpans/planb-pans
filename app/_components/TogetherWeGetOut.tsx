@@ -6,7 +6,7 @@ import { useEffect, useState } from 'react'
 // homepage explains it: after the five steps, before the reviews. It replaces the separate research-engine
 // band and the "We are the research" manifesto. The figure: many families' dotted nights, each one a
 // small heartbeat, joining into one path out. The live count is aggregate only and stays hidden until
-// the app returns a real number.
+// the app returns a real number and says public counts are on (public_counts_visible, 500+ Pathfinders).
 
 type Counter = { families_tracking: number; nights_logged: number } | null
 
@@ -55,7 +55,7 @@ export default function TogetherWeGetOut() {
   useEffect(() => {
     fetch(`${APP}/api/public/findings?limit=1`)
       .then((r) => r.json())
-      .then((d) => { if (d?.counter && typeof d.counter.families_tracking === 'number' && d.counter.families_tracking > 0) setCounter(d.counter) })
+      .then((d) => { if (d?.public_counts_visible === true && d.counter && typeof d.counter.families_tracking === 'number' && d.counter.families_tracking > 0) setCounter(d.counter) })
       .catch(() => {})
   }, [])
   useEffect(() => {

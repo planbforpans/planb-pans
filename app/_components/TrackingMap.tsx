@@ -30,6 +30,8 @@ export const LOW_NUDGE = 'Tracking is light tonight. Share Plan B with one paren
 // itself: the app's /api/public/totals says map_public once 50+ families log a
 // night and 4+ states have 5+ tracking families, and FoundingTotals swaps itself
 // for this map. NEXT_PUBLIC_MAP_PUBLIC=on forces it on (previews, overrides).
+// Even then it draws nothing until the app says public counts are on
+// (public_counts_visible: 500+ Pathfinders, Rachel 2026-11-30).
 export const MAP_PUBLIC = process.env.NEXT_PUBLIC_MAP_PUBLIC === 'on'
 
 export function mapLine(m: Pick<MapData, 'families_tracking' | 'logged_tonight' | 'countries'>): string {
@@ -85,17 +87,20 @@ export default function TrackingMap({ fig = 'Fig. 06' }: { fig?: string }) {
       return
     }
     let live = true
-    fetch(`${APP}/api/public/tracking-map`).then((r) => (r.ok ? r.json() : null)).then((j) => { if (live && j && typeof j.low === 'boolean') setM(j) }).catch(() => {})
+    fetch(`${APP}/api/public/tracking-map`).then((r) => (r.ok ? r.json() : null)).then((j) => { if (live && j && j.public_counts_visible === true && typeof j.low === 'boolean') setM(j) }).catch(() => {})
     return () => { live = false }
   }, [])
 
   useEffect(() => {
+    if (!m) return
     const el = ref.current
     if (!el || typeof IntersectionObserver === 'undefined') { Promise.resolve().then(() => setOn(true)); return }
     const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { setOn(true); io.disconnect() } }, { threshold: 0.15 })
     io.observe(el)
     return () => io.disconnect()
-  }, [])
+  }, [m])
+
+  if (!m) return null
 
   const byState = new Map((m?.regions || []).filter((r) => r.code.startsWith('US-')).map((r) => [r.code.slice(3), r]))
   const abroad = (m?.regions || []).filter((r) => !r.code.startsWith('US-'))

@@ -5,7 +5,8 @@ import { useEffect, useState } from 'react'
 // "We are the research." (Rachel, 2026-11-26.) Closing statement after the
 // care path on the homepage, and the opening of /research. The counter is
 // aggregate only (families tracking in the last 30 days, nights logged), read
-// from the app's public endpoint; it stays hidden until there is a real number.
+// from the app's public endpoint; it stays hidden until there is a real number and
+// the app says public counts are on (public_counts_visible, 500+ Pathfinders).
 
 type Counter = { families_tracking: number; nights_logged: number } | null
 
@@ -38,7 +39,7 @@ export default function Manifesto({ fig = 'Fig. 05', as = 'h2', showLinks = true
   useEffect(() => {
     fetch(`${APP}/api/public/findings?limit=1`)
       .then((r) => r.json())
-      .then((d) => { if (d?.counter && typeof d.counter.families_tracking === 'number') setCounter(d.counter) })
+      .then((d) => { if (d?.public_counts_visible === true && d.counter && typeof d.counter.families_tracking === 'number') setCounter(d.counter) })
       .catch(() => {})
   }, [])
   useEffect(() => {

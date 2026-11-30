@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect, useState } from 'react'
-import TrackingMap from './TrackingMap'
+import TrackingMap, { MAP_PUBLIC } from './TrackingMap'
 
 // "Big, true totals" (Rachel, 2026-11-29), shown while the tracking map stays
 // private: all-time real families, children and lab reports read, rounded down
@@ -9,20 +9,29 @@ import TrackingMap from './TrackingMap'
 // or weekly counts on the website yet. The same response carries map_public
 // (computed by the app: 50+ families tonight and 4+ states with 5+ tracking
 // families); when it is true this section becomes the tracking map, on its own.
+//
+// Until 500 Pathfinders (Rachel, 2026-11-30) the app answers public_counts_visible:
+// false and leaves the counts out. Then this line shows growth instead of size
+// (growth.line, e.g. "Pathfinders grew 40% in the past month", only when the app
+// says it may), or the neutral line. Never a number of families or nights.
 
 const APP = process.env.NEXT_PUBLIC_APP_ORIGIN || 'https://app.planbforpans.com'
+export const NEUTRAL_LINE = 'Every family who tracks adds to what we’re learning.'
 
 export default function FoundingTotals() {
   const [line, setLine] = useState<string | null>(null)
-  const [failed, setFailed] = useState(false)
   const [mapOn, setMapOn] = useState(false)
 
   useEffect(() => {
     let live = true
     fetch(`${APP}/api/public/totals`)
       .then((r) => (r.ok ? r.json() : null))
-      .then((j) => { if (!live) return; if (j && typeof j.line === 'string') { setLine(j.line); setMapOn(j.map_public === true) } else setFailed(true) })
-      .catch(() => { if (live) setFailed(true) })
+      .then((j) => {
+        if (!live) return
+        if (j && j.public_counts_visible === true && typeof j.line === 'string') { setLine(j.line); setMapOn(MAP_PUBLIC || j.map_public === true) }
+        else setLine(typeof j?.growth?.line === 'string' && j.growth.line ? j.growth.line : NEUTRAL_LINE)
+      })
+      .catch(() => { if (live) setLine(NEUTRAL_LINE) })
     return () => { live = false }
   }, [])
 
@@ -32,11 +41,9 @@ export default function FoundingTotals() {
     <section className="ft" aria-labelledby="ft-title">
       <style dangerouslySetInnerHTML={{ __html: CSS }} />
       <div className="ft-in">
-        {!failed && (
-          <p className={`ft-totals${line ? ' on' : ''}`} aria-live="polite">
-            {line || ' '}
-          </p>
-        )}
+        <p className={`ft-totals${line ? ' on' : ''}`} aria-live="polite">
+          {line || ' '}
+        </p>
         <h2 className="ft-title" id="ft-title">Be one of the first <em>1,000 families.</em></h2>
         <a href="/get-app" rel="noopener" className="cta-teal" data-track="totals.start_tracking">Start tracking tonight &mdash; free</a>
       </div>

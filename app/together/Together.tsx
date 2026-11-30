@@ -9,18 +9,26 @@ import SNAPSHOT from '@/lib/learning-snapshot.json'
 // region at 5+, otherwise "other"; no towns, no names, no free text. The page
 // never computes anything itself: it shows the app's numbers, or the dated
 // snapshot (lib/learning-snapshot.json) when the app is unreachable.
+//
+// Until 500 Pathfinders (Rachel, 2026-11-30) the app sends public_counts_visible:
+// false and no totals or map. The page then shows no counts and no map: one growth
+// line when the app gives one (growth.line), otherwise the neutral line. The
+// snapshot is hidden the same way. Findings (with their n) and wins always show.
 
 const APP = process.env.NEXT_PUBLIC_APP_ORIGIN || 'https://app.planbforpans.com'
 const START = '/get-app'
+const NEUTRAL_LINE = 'Every family who tracks adds to what we’re learning.'
 
 type Area = { code: string; name: string; families: number; states?: string[] }
 type Pattern = { id: string; title: string; headline: string; body: string; n: number; unit: string; tag: string; kind: 'better' | 'hard' | 'pattern' }
 type Win = { id: string; line: string; n: number; unit: string }
 type Data = {
   note: string
-  totals: { pathfinders: number | null; nights: number | null; children: string; lab_reports: string; families: string }
-  map: { regions: Area[]; areas: Area[]; other_states: number; unknown: number; outside_us: number | null; countries_outside_us: number; states_count: number }
+  totals: { pathfinders: number | null; nights: number | null; children: string; lab_reports: string; families: string } | null
+  map: { regions: Area[]; areas: Area[]; other_states: number; unknown: number; outside_us: number | null; countries_outside_us: number; states_count: number } | null
   map_public: boolean
+  public_counts_visible?: boolean
+  growth?: { line: string | null } | null
   patterns: Pattern[]
   wins: Win[]
   members: { findings: number; breakdowns: number }
@@ -59,16 +67,16 @@ export default function Together() {
     let on = true
     fetch(`${APP}/api/public/learning`)
       .then((r) => (r.ok ? r.json() : null))
-      .then((j) => { if (on && j && j.totals && j.map && Array.isArray(j.patterns)) { setD(j); setLive(true) } })
+      .then((j) => { if (on && j && Array.isArray(j.patterns)) { setD(j); setLive(true) } })
       .catch(() => {})
     return () => { on = false }
   }, [])
 
-  const t = d.totals, m = d.map
-  const byState = new Map(m.regions.map((r) => [r.code.slice(3), r]))
+  const counts = d.public_counts_visible === true && d.totals && d.map ? { t: d.totals, m: d.map } : null
+  const byState = new Map((counts?.m.regions || []).map((r) => [r.code.slice(3), r]))
   const areaOf = new Map<string, Area>()
-  for (const a of m.areas) for (const s of a.states || []) areaOf.set(s, a)
-  const other = m.other_states + m.unknown
+  for (const a of counts?.m.areas || []) for (const s of a.states || []) areaOf.set(s, a)
+  const other = counts ? counts.m.other_states + counts.m.unknown : 0
   const asOf = new Date(d.updated_at).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })
 
   return (
@@ -78,7 +86,7 @@ export default function Together() {
           <p className="tg-serial"><span className="tag">Field notes</span><span className="muted">From every family who tracks</span></p>
           <h1>What we&rsquo;re learning, <em>together.</em></h1>
           <p className="tg-lede">
-            <strong>{fmt(t.pathfinders)} Pathfinders across {m.states_count} states.</strong> A Pathfinder is a parent who logs their child&rsquo;s nights. Put together, with names removed, those nights and labs show patterns no single family could see alone.
+            <strong>{counts ? `${fmt(counts.t.pathfinders)} Pathfinders across ${counts.m.states_count} states.` : d.growth?.line || NEUTRAL_LINE}</strong> A Pathfinder is a parent who logs their child&rsquo;s nights. Put together, with names removed, those nights and labs show patterns no single family could see alone.
           </p>
           <svg className="tg-trail" viewBox="0 0 640 90" aria-hidden="true">
             <path d="M4 70 C 90 70, 110 22, 190 26 S 300 78, 380 60 S 500 10, 636 18" />
@@ -87,13 +95,14 @@ export default function Together() {
         </div>
       </header>
 
+      {counts && (<>
       <section className="tg-section tg-totals" aria-label="Totals">
         <div className="tg-wrap">
           <dl className="tg-stats">
-            <div><dt>Pathfinders</dt><dd>{fmt(t.pathfinders)}</dd><span>families who have logged a night</span></div>
-            <div><dt>Nights logged</dt><dd>{fmt(t.nights)}</dd><span>by Pathfinders, all time</span></div>
-            <div><dt>Children</dt><dd>{t.children}</dd><span>in Plan B</span></div>
-            <div><dt>Lab reports read</dt><dd>{t.lab_reports}</dd><span>page by page</span></div>
+            <div><dt>Pathfinders</dt><dd>{fmt(counts.t.pathfinders)}</dd><span>families who have logged a night</span></div>
+            <div><dt>Nights logged</dt><dd>{fmt(counts.t.nights)}</dd><span>by Pathfinders, all time</span></div>
+            <div><dt>Children</dt><dd>{counts.t.children}</dd><span>in Plan B</span></div>
+            <div><dt>Lab reports read</dt><dd>{counts.t.lab_reports}</dd><span>page by page</span></div>
           </dl>
         </div>
       </section>
@@ -103,7 +112,7 @@ export default function Together() {
           <p className="tg-eyebrow">Fig. 01 &mdash; Pathfinders by state</p>
           <h2 id="tg-map-h">Where Pathfinders <em>are.</em></h2>
           <div className="tg-map">
-            <svg viewBox={`0 0 ${12 * P - G} ${8 * P - G}`} role="img" aria-label={`Map of Pathfinders. ${[...m.regions, ...m.areas].map((a) => `${a.name}: ${a.families}`).join(', ')}.`}>
+            <svg viewBox={`0 0 ${12 * P - G} ${8 * P - G}`} role="img" aria-label={`Map of Pathfinders. ${[...counts.m.regions, ...counts.m.areas].map((a) => `${a.name}: ${a.families}`).join(', ')}.`}>
               {TILES.map(([s, c, r], i) => {
                 const st = byState.get(s), a = areaOf.get(s)
                 const fill = st ? 'var(--ink)' : a ? AREA_FILL[a.code] : 'var(--sand-light)'
@@ -117,10 +126,10 @@ export default function Together() {
             </svg>
             <div className="tg-legend">
               <ol>
-                {m.regions.map((r) => <li key={r.code}><i style={{ background: 'var(--ink)' }} /><span>{r.name}</span><b>{r.families}</b></li>)}
-                {m.areas.map((a) => <li key={a.code}><i style={{ background: AREA_FILL[a.code] }} /><span>{m.regions.length ? `Rest of the ${a.name}` : `The ${a.name}`}</span><b>{a.families}</b></li>)}
+                {counts.m.regions.map((r) => <li key={r.code}><i style={{ background: 'var(--ink)' }} /><span>{r.name}</span><b>{r.families}</b></li>)}
+                {counts.m.areas.map((a) => <li key={a.code}><i style={{ background: AREA_FILL[a.code] }} /><span>{counts.m.regions.length ? `Rest of the ${a.name}` : `The ${a.name}`}</span><b>{a.families}</b></li>)}
                 {other > 0 && <li><i className="empty" /><span>Other states, or not given</span><b>{other}</b></li>}
-                {m.countries_outside_us > 0 && <li><i className="empty" /><span>Outside the US</span><b>{m.outside_us ?? `${m.countries_outside_us} ${m.countries_outside_us === 1 ? 'country' : 'countries'}`}</b></li>}
+                {counts.m.countries_outside_us > 0 && <li><i className="empty" /><span>Outside the US</span><b>{counts.m.outside_us ?? `${counts.m.countries_outside_us} ${counts.m.countries_outside_us === 1 ? 'country' : 'countries'}`}</b></li>}
               </ol>
               <p className="tg-cap">A state lights up on its own at 5 Pathfinders. Until then it is counted in its region, and a region shows at 5. Only the state a family enters, never a town or a name.</p>
             </div>
@@ -129,6 +138,7 @@ export default function Together() {
       </section>
 
       {d.map_public && <TrackingMap fig="Fig. 02 · Tonight" />}
+      </>)}
 
       <section className="tg-section alt" aria-labelledby="tg-pat-h">
         <div className="tg-wrap">

@@ -5,11 +5,11 @@
    "week_end": "2026-12-06",
    "label": "Nov 30 – Dec 6, 2026 · so far",
    "current": true,
-   "headline": "41 Pathfinders so far",
+   "headline": "This week so far",
    "lines": [
     "Nothing new has reached 5 families yet this week."
    ],
-   "watching": "Illness before a flare. It shows once 5 families have logged 14 or more nights; fewer than 5 have so far. Two weeks of nightly logs is what it takes.",
+   "watching": "Illness before a flare. It shows once 5 families have logged 14 or more nights. Two weeks of nightly logs is what it takes.",
    "note": null,
    "generated_at": "2026-11-30T17:24:15.834Z",
    "frozen": false
@@ -21,16 +21,15 @@
    "current": false,
    "headline": "7 findings published",
    "lines": [
-    "5 new Pathfinders logged a first night, for 41 in all.",
-    "30 nights logged by 13 families.",
     "Published: Rage and strep; Leaving a moldy space; A fast answer from ibuprofen; Antibiotic gains often come back; Low ferritin and mood swings; Strep and bathroom trouble; Gut bacteria and mood."
    ],
-   "watching": "Illness before a flare. It shows once 5 families have logged 14 or more nights; fewer than 5 have so far. Two weeks of nightly logs is what it takes.",
+   "watching": "Illness before a flare. It shows once 5 families have logged 14 or more nights. Two weeks of nightly logs is what it takes.",
    "note": null,
    "generated_at": "2026-11-30T17:24:15.834Z",
    "frozen": false
   }
  ],
  "note": "Early patterns, not proof. Combined numbers only, names and identifying details removed. Any group under 5 families is left out. Not medical advice: talk with your child’s doctor.",
- "updated_at": "2026-11-30T17:24:15.834Z"
+ "updated_at": "2026-11-30T17:24:15.834Z",
+ "public_counts_visible": false
 }
