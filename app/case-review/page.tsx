@@ -1,4 +1,5 @@
 import CaseReviewVoices, { CaseReviewLong } from '../_components/CaseReviewVoices'
+import { Compare, PACKET_CSS, PacketThumbs } from './Packet'
 // The Case Review — what it IS. Built 28 Oct 2026.
 //
 // Rachel: "I can't find the case review." She was right, and it predated the
@@ -17,11 +18,16 @@ import CaseReviewVoices, { CaseReviewLong } from '../_components/CaseReviewVoice
 //  - 2026-11-28: price, what you get, the 14-day refund promise and a quiet
 //    booking link sit in the first two phone screens (they were ~8 screens
 //    down, under every testimonial). Most testimonials now follow "What happens".
+//  - 2026-11-29 (Rachel): the old intro ("Most families never need this…") was
+//    "not a good sell", and "You get it in writing" undersold it. Now: for
+//    families done wasting time; Rachel works as a medical investigator (her
+//    approach, not a license); the parent leaves equipped to advocate. The free
+//    tools get one line. The packet is shown, with an invented child (Wren).
 
 export const metadata = {
   title: 'The Case Review | Plan B for PANS',
   description:
-    'What a Case Review is: Rachel reads your child’s whole record — birth to now, every lab, every protocol — and builds a decision tree, a written plan, and a letter your doctor can act on.',
+    'For families done wasting time who want to get to the bottom of it. Rachel works your child’s whole case like a medical investigator — every lab, every note, birth to now — and hands you the findings in writing: a decision tree, the tests to order with codes and the words to use, doctor letters, who to see and why.',
 }
 
 const ink = '#1F2424'
@@ -34,40 +40,48 @@ const BOOK = 'https://app.planbforpans.com/book/case-review?source=website-case-
 const SIGNUP = 'https://app.planbforpans.com/signup'
 
 const STEPS: [string, string][] = [
-  ['You send everything', 'Every lab, every discharge summary, every portal screenshot, the protocol someone put your child on two years ago. Photographs of paper are fine. There is no tidy format and you do not need to organize it first.'],
-  ['Rachel reads all of it', 'Birth to now, in order, as one story rather than a stack of appointments. What was abnormal, what was trending the wrong way, what was ordered and never resulted, and what has never been run at all.'],
-  ['You talk', 'An hour, on the phone. You fill in what no record holds — what the pregnancy was like, what changed and when, what helped for two weeks and then stopped.'],
-  ['You get it in writing', 'Not notes from a call. A document you can hand to somebody.'],
-]
-
-const DELIVERABLES: [string, string][] = [
-  ['A decision tree', 'It starts from what you actually see in your child, not from a lab value. Each branch names the one test that settles that question — and what changes depending on the answer. So you are not ordering forty tests. You are ordering the next one.'],
-  ['A written plan', 'Everything still worth running, each row with its insurance code and the reason it is there, in the order it should happen — and what can go on one blood draw instead of four.'],
-  ['A letter for your doctor', 'Written to be handed over or pasted into a portal message. It says what was found, what it may mean, and what is being asked for, in the language a clinician reads.'],
+  ['You send everything', 'Every lab, every discharge summary, every portal screenshot, the protocol someone put your child on two years ago. Photographs of paper are fine. There is no tidy format and you do not need to organize it first. If records are missing, Rachel writes the requests for you.'],
+  ['Rachel works the case', 'Birth to now, in order, as one story rather than a stack of appointments. What was abnormal, what was trending the wrong way, what was ordered and never resulted, what was tried and what happened after, and what has never been run at all.'],
+  ['You talk', 'An hour, on the phone. You fill in what no record holds — what the pregnancy was like, what changed and when, what helped for two weeks and then stopped. You ask everything you have been saving up.'],
+  ['You walk away with the packet', 'The findings, in writing, and everything you need to act on them yourself. Then Rachel checks in afterward, and Minta has the whole review loaded.'],
 ]
 
 export default function Page() {
   return (
-    <main style={{ background: cream, color: ink, fontFamily: 'var(--font-body)' }}>
+    <main style={{ background: cream, color: ink, fontFamily: 'var(--font-body)', overflowX: 'clip' }}>
+      <style>{PACKET_CSS}</style>
       <section style={{ maxWidth: 760, margin: '0 auto', padding: 'clamp(36px, 7vw, 86px) 24px 10px' }}>
         <p style={{ fontFamily: 'var(--font-mono)', fontSize: 'var(--t-small)', letterSpacing: '.22em', textTransform: 'uppercase', color: soft, marginBottom: 18 }}>
-          When you are stuck
+          The Case Review
         </p>
-        <h1 style={{ fontFamily: 'var(--font-display)', fontSize: 'var(--t-display)', lineHeight: 1.08, fontWeight: 500, margin: 0 }}>
-          The Case&nbsp;Review
+        <h1 style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(36px, 6vw, 68px)', lineHeight: 1.06, fontWeight: 500, margin: 0 }}>
+          For families who are done wasting time and want to get to the bottom of&nbsp;it.
         </h1>
-        <p style={{ fontSize: 'var(--t-body)', lineHeight: 1.55, marginTop: 20, maxWidth: 640 }}>
-          Rachel reads your child&rsquo;s whole record &mdash; birth to now, every lab, every
-          protocol, everything you have already tried &mdash; and works out what is still
-          unanswered and what to do about it next.
-        </p>
+        <div style={{ marginTop: 26, maxWidth: 660, borderInlineStart: `2px solid ${teal}`, paddingInlineStart: 20 }}>
+          <p style={{ fontSize: 'var(--t-body)', lineHeight: 1.6, margin: 0 }}>
+            I work as a medical investigator. I take your child&rsquo;s whole case &mdash; every
+            lab, every note, every record, the birth-to-now timeline, everything that was tried
+            and what happened after &mdash; and work it the way an investigator works a case:
+            what fits, what doesn&rsquo;t, what was never checked, and why.
+          </p>
+          <p style={{ fontSize: 'var(--t-body)', lineHeight: 1.6, margin: '14px 0 0' }}>
+            Then I hand you the findings in writing, and I teach you to use them: exactly which
+            tests to ask for, the codes, the reason for each one, the words to use when a doctor
+            pushes back, who to see and why, and the options beyond the standard &mdash; phage,
+            homeopathy, biomagnetism, supplements &mdash; in the order they make sense. You walk
+            out able to advocate for your child, not dependent on us.
+          </p>
+          <p style={{ fontSize: 'var(--t-body)', lineHeight: 1.6, margin: '14px 0 0', color: soft }}>
+            I walked this road with my own children. &mdash; <span style={{ color: ink }}>Rachel</span>
+          </p>
+        </div>
         <div style={{ marginTop: 24, maxWidth: 640, background: '#FFFFFF', border: `1px solid ${rule}`, borderInlineStart: `4px solid ${teal}`, padding: '20px 22px' }}>
           <p style={{ margin: 0, display: 'flex', alignItems: 'baseline', gap: 10, flexWrap: 'wrap' }}>
             <span style={{ fontFamily: 'var(--font-display)', fontSize: 'var(--t-h2)', lineHeight: 1, fontWeight: 500 }}>$400</span>
             <span style={{ fontSize: 'var(--t-body)', color: soft }}>one Case Review, everything included</span>
           </p>
           <p style={{ fontSize: 'var(--t-body)', lineHeight: 1.55, margin: '12px 0 0' }}>
-            Rachel reads the whole record, you talk for an hour, and you leave with a decision tree, a written plan with the insurance codes, and a letter for your doctor.
+            Rachel works the whole case, you talk for an hour, and you leave with the full packet: action items, a decision tree, the tests to order with codes and what to say, doctor letters, your timeline, who to see and why. <a href="#packet" style={{ color: teal }}>See what&rsquo;s in it</a>.
           </p>
           <p style={{ fontSize: 'var(--t-body)', lineHeight: 1.55, margin: '12px 0 0', color: teal }}>
             &ldquo;If it isn&rsquo;t worth it to you, tell me within 14 days and I&rsquo;ll refund you in full.&rdquo; &mdash; Rachel
@@ -77,11 +91,7 @@ export default function Page() {
           </p>
         </div>
         <p style={{ fontSize: 'var(--t-body)', lineHeight: 1.6, marginTop: 18, color: soft, maxWidth: 640 }}>
-          Most families never need this. <a href={SIGNUP} style={{ color: teal }}>The vault, the
-          tracker, Minta and your synthesis are free</a>, and for a lot of people that is
-          enough to get moving. This is for when it is not &mdash; when the labs will not
-          get ordered, when the plan is not working, or when nobody has ever looked at
-          the whole thing at once.
+          For many families, <a href={SIGNUP} style={{ color: teal }}>the free synthesis, tracker and Minta</a> are enough. This is the deeper read.
         </p>
       </section>
 
@@ -100,17 +110,30 @@ export default function Page() {
 
       <CaseReviewVoices withoutLong />
 
-      <section style={{ background: '#FFFFFF', borderTop: `1px solid ${rule}`, borderBottom: `1px solid ${rule}`, margin: '20px 0 0' }}>
-        <div style={{ maxWidth: 760, margin: '0 auto', padding: '56px 24px' }}>
-          <h2 style={{ fontFamily: 'var(--font-display)', fontSize: 'var(--t-h2)', fontWeight: 500, margin: '0 0 8px' }}>What you are left holding</h2>
-          <p style={{ fontSize: 'var(--t-body)', color: soft, margin: '0 0 30px' }}>Three documents. Yours to keep, and to hand to anyone.</p>
-          {DELIVERABLES.map(([h, b]) => (
-            <div key={h} style={{ marginBottom: 26 }}>
-              <h3 style={{ fontSize: 'var(--t-h3)', fontWeight: 700, margin: '0 0 7px', color: teal }}>{h}</h3>
-              <p style={{ fontSize: 'var(--t-body)', lineHeight: 1.6, color: soft, margin: 0 }}>{b}</p>
-            </div>
-          ))}
+      <section id="packet" style={{ background: 'var(--cream-light)', borderTop: `1px solid ${rule}`, borderBottom: `1px solid ${rule}`, margin: '20px 0 0', scrollMarginTop: 80 }}>
+        <div style={{ maxWidth: 1180, margin: '0 auto', padding: 'clamp(48px, 7vw, 88px) 16px' }}>
+          <p style={{ fontFamily: 'var(--font-mono)', fontSize: 'var(--t-label)', letterSpacing: '.2em', textTransform: 'uppercase', color: teal, margin: '0 0 12px' }}>What you walk away with</p>
+          <h2 style={{ fontFamily: 'var(--font-display)', fontSize: 'var(--t-h2)', fontWeight: 500, margin: '0 0 12px', maxWidth: 820 }}>The findings, and everything you need to fight for your child with them.</h2>
+          <p style={{ fontSize: 'var(--t-body)', lineHeight: 1.6, color: soft, margin: '0 0 12px', maxWidth: 700 }}>
+            About thirty pages, written for your child alone. Yours to keep, and to hand to any doctor. Every page is built so that you can act on it yourself.
+          </p>
+          <p style={{ fontFamily: 'var(--font-mono)', fontSize: 'var(--t-label)', letterSpacing: '.14em', textTransform: 'uppercase', color: 'var(--signal)', margin: '0 0 36px' }}>Sample — fictional child. &ldquo;Wren&rdquo; is invented.</p>
+          <PacketThumbs />
+          <p style={{ margin: '44px 0 0' }}>
+            <a href="/case-review/sample" style={{ display: 'inline-block', padding: '14px 26px', border: `1px solid ${ink}`, color: ink, textDecoration: 'none', fontSize: 'var(--t-body)', fontWeight: 600, background: '#fff' }}>
+              See a sample packet, page by page &rarr;
+            </a>
+          </p>
         </div>
+      </section>
+
+      <section style={{ maxWidth: 1180, margin: '0 auto', padding: 'clamp(48px, 7vw, 88px) 16px 0' }}>
+        <p style={{ fontFamily: 'var(--font-mono)', fontSize: 'var(--t-label)', letterSpacing: '.2em', textTransform: 'uppercase', color: teal, margin: '0 0 12px' }}>Two different things</p>
+        <h2 style={{ fontFamily: 'var(--font-display)', fontSize: 'var(--t-h2)', fontWeight: 500, margin: '0 0 12px', maxWidth: 820 }}>The free synthesis reads your labs. The Case Review works the whole case.</h2>
+        <p style={{ fontSize: 'var(--t-body)', lineHeight: 1.6, color: soft, margin: '0 0 30px', maxWidth: 700 }}>
+          The synthesis is a good first read, and it is free. The Case Review is a person &mdash; one who has done this for her own family and does it for families every week &mdash; reading everything, finding what is missing, and handing you a plan you can carry into any office.
+        </p>
+        <Compare />
       </section>
 
       <CaseReviewLong />
@@ -119,7 +142,8 @@ export default function Page() {
         <h2 style={{ fontFamily: 'var(--font-display)', fontSize: 'var(--t-h2)', fontWeight: 500, margin: '0 0 20px' }}>What it is not</h2>
         <p style={{ fontSize: 'var(--t-body)', lineHeight: 1.65, color: soft }}>
           Rachel is not a doctor. A Case Review is not a diagnosis, not a prescription and
-          not a second opinion from a physician. Nothing in it is medical advice. It is a
+          not a second opinion from a physician. &ldquo;Medical investigator&rdquo; describes how she
+          works, not a license. Nothing in it is medical advice. It is a
           careful read of a record and a set of questions worth asking, written so that you
           can take them to your child&rsquo;s own clinicians &mdash; who remain the people who
           decide what is tested and what is treated.
@@ -146,7 +170,7 @@ export default function Page() {
         <div style={{ border: `1px solid ${rule}`, background: '#FFFFFF', padding: '30px 28px' }}>
           <p style={{ fontSize: 'var(--t-body)', lineHeight: 1.6, margin: '0 0 18px' }}>
             A Case Review is <strong>$400</strong>, and includes the hour on the phone and the
-            three documents. After your Case Review, going over new labs is a <a href="https://calendly.com/rachel-planbforpans/new-meeting" style={{ color: teal }}><strong>Lab Review, $250</strong></a>.{' '}
+            whole packet. After your Case Review, going over new labs is a <a href="https://calendly.com/rachel-planbforpans/new-meeting" style={{ color: teal }}><strong>Lab Review, $250</strong></a>.{' '}
             <a href="/packages" style={{ color: teal }}>What everything costs</a>.
           </p>
           <p style={{ fontSize: 'var(--t-body)', lineHeight: 1.6, margin: '0 0 18px', color: teal }}>
