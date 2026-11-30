@@ -15,6 +15,7 @@ export default function StepPage({
   n,
   title,
   what,
+  intro,
   how,
   fig,
   figLabel,
@@ -34,6 +35,7 @@ export default function StepPage({
   n: number
   title: ReactNode
   what: ReactNode
+  intro?: ReactNode
   how: HowStep[]
   fig: ReactNode
   figLabel: string
@@ -76,6 +78,7 @@ export default function StepPage({
             <p className="stp-of">Step {n} of 5</p>
             <h1>{title}</h1>
             <p className="stp-what">{what}</p>
+            {intro && <div className="stp-intro">{intro}</div>}
           </div>
         </div>
       </header>
@@ -163,6 +166,12 @@ const STEP_CSS = `
 .stp-head h1{font-family:var(--font-display);font-weight:400;font-size:var(--t-display);line-height:1;letter-spacing:-.025em;margin:0;max-width:16ch;animation:stpRise .8s .16s ease both}
 .stp-head h1 em{color:var(--teal)}
 .stp-what{font-family:var(--font-display);font-size:clamp(20px,2.3vw,27px);line-height:1.4;color:var(--ink-soft);margin:22px 0 0;max-width:40ch;animation:stpRise .8s .26s ease both}
+.stp-intro{grid-column:2;margin:22px 0 0;max-width:60ch;animation:stpRise .8s .34s ease both}
+.stp-intro ul{list-style:none;margin:0 0 18px;padding:0}
+.stp-intro li{font-family:var(--font-display);font-size:clamp(19px,2vw,23px);line-height:1.35;color:var(--ink);padding:10px 0 10px 26px;border-top:1px solid var(--sand);position:relative}
+.stp-intro li:last-child{border-bottom:1px solid var(--sand)}
+.stp-intro li::before{content:"→";position:absolute;left:2px;top:10px;color:var(--teal);font-family:var(--font-mono);font-size:15px}
+.stp-intro p{margin:0;font-size:var(--t-body);line-height:1.6;color:var(--ink-soft);border-inline-start:3px solid var(--teal);padding-inline-start:16px}
 @keyframes stpRise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 .stp-sec{padding:clamp(64px,8vw,112px) 24px;border-bottom:1px solid var(--sand)}
 .stp-sec.alt{background:var(--cream-light)}
@@ -210,6 +219,7 @@ const STEP_CSS = `
 .stp-hero,.stp-sec,.stp-detail{padding-left:16px;padding-right:16px}
 .stp-grid{grid-template-columns:1fr}
 .stp-head{grid-template-columns:1fr}
+.stp-intro{grid-column:auto}
 .stp-num{grid-row:auto;font-size:76px;margin:0 0 10px}
 .stp-rail a span{display:none}
 .stp-rail li.is-now a span{display:inline}

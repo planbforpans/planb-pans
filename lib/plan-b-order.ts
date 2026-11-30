@@ -58,7 +58,7 @@ export const PLAN_B_ORDER: OrderStep[] = [
   { title: 'The Tracker', short: 'Tracker', tag: 'Free', line: `One minute a night. Behaviors are symptoms. ${FIRST_PATTERN}`, cta: 'Start tracking', href: '/get-app' },
   { title: 'Your free Synthesis', short: 'Synthesis', tag: 'Free', line: 'Upload your child’s labs and records. Minta reads them all together and writes what she sees.', cta: 'Upload labs', href: `${APP}/signup` },
   { title: 'Additional labs', short: 'Labs', tag: 'Codes + reasons', line: 'Order the missing tests. Each comes with its code, why it matters, and where to get it.', cta: 'See a sample', href: '/sample-synthesis' },
-  { title: 'Case Review, if you want it', short: 'Case Review', tag: 'Rachel, birth to now', line: 'Rachel goes through your child’s whole record herself.', cta: 'What a Case Review is', href: '/case-review' },
+  { title: 'Case Review, if you want it', short: 'Case Review', tag: 'A human hand', line: 'Want a human hand on your child’s case? Book with Rachel.', cta: 'What a Case Review is', href: '/case-review' },
   { title: 'Keep troubleshooting with Minta and tracking until you’re out', short: 'Minta', tag: 'Together', line: 'Track every night, add new labs as they come in, and ask Minta when you’re stumped.', cta: 'Ask Minta', href: `${APP}/try` },
 ]
 
@@ -81,3 +81,15 @@ export function absolute(href: string, origin = 'https://planbforpans.com'): str
 export const STEP_PAGES: readonly string[] = ['/daily-tracker', '/synthesis', '/labs', '/case-review', '/minta']
 
 export const STEP_NAV = PLAN_B_ORDER.map((s, i) => ({ n: i + 1, label: s.short, href: STEP_PAGES[i] }))
+
+// How the Case Review is pitched, everywhere (Rachel, 2026-11-30: "If you need a human hand, if you want to
+// turbocharge healing, if you want to leave no stone unturned, book with me. Once AI catches up to the Case Review
+// they will no longer be offered, but right now, it's still better."). Never undersell it, never a hard sell.
+export const CASE_REVIEW_LEAD = 'Want a human hand on your child’s case? Book with Rachel.'
+export const CASE_REVIEW_FOR = [
+  'For when you want to turbocharge healing.',
+  'For when you want to leave no stone unturned.',
+  'For when you need someone to go through every record, every lab, every note, with you.',
+]
+export const CASE_REVIEW_HONEST =
+  'Our free AI tools get better every week. One day they’ll do what a Case Review does, and when they do, we’ll stop offering Case Reviews. Right now, a human still does it better.'

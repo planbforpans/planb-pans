@@ -49,7 +49,7 @@ export default function Page() {
       getNote={<>What each test finds, what it costs and where to order it: <a href="/tests">The Tests &rarr;</a></>}
       cost={<p><b style={{ color: 'var(--ink)' }}>Plan B’s help is free.</b> The lab bills for the test itself. Many are covered by insurance; direct prices are listed on <a href="/tests" style={{ color: 'var(--teal)' }}>The Tests</a>.</p>}
       cta={{ label: 'Upload your results', href: `${APP}/labs`, ext: true }}
-      next={<>Want someone to work the whole case, birth to now? That’s a Case Review, if you want it.</>}
+      next={<>Want a human hand on your child’s case? That’s a Case Review with Rachel, if you want it.</>}
     />
   )
 }

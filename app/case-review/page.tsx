@@ -7,6 +7,7 @@ import { SHOWCASE_CSS } from './showcase-css'
 import { EXTRA_SHEETS, FoundStrip, RESEARCH_CSS } from './Research'
 import { EXTRA_DOCS, FAMILY_QUOTES, MONTHLY_CAPACITY, RACHEL_VIDEO_URL } from './packet-data'
 import { hand } from './hand'
+import { CASE_REVIEW_FOR, CASE_REVIEW_HONEST } from '@/lib/plan-b-order'
 // The Case Review — what it IS. Built 28 Oct 2026.
 //
 // Rachel: "I can't find the case review." She was right, and it predated the
@@ -38,7 +39,7 @@ import { hand } from './hand'
 export const metadata = {
   title: 'The Case Review | Plan B for PANS',
   description:
-    'For families done wasting time who want to get to the bottom of it. Rachel works your child’s whole case the way a detective works a case — every lab, every note, birth to now — and hands you the findings in writing: a decision tree, the tests to order with codes and the words to use, doctor letters, who to see and why.',
+    'Want a human hand on your child’s case? Book with Rachel: for when you want to turbocharge healing and leave no stone unturned. Rachel works your child’s whole case the way a detective works a case — every lab, every note, birth to now — and hands you the findings in writing: a decision tree, the tests to order with codes and the words to use, doctor letters, who to see and why.',
 }
 
 const ink = '#1F2424'
@@ -63,7 +64,7 @@ const WHO_FOR: string[] = [
 
 const HOW: HowStep[] = [
   { h: 'You send everything.', p: 'Every lab, every discharge summary, every portal screenshot. Photos of paper are fine, and nothing needs organizing. If records are missing, Rachel writes the requests for you.' },
-  { h: 'Rachel researches first.', p: 'Birth to now, in order, as one story: what was abnormal, what was never run, what was tried and what happened after, plus the latest studies on what she finds.' },
+  { h: 'Rachel researches first.', p: 'She works the case like a medical detective. Birth to now, in order, as one story: what was abnormal, what was never run, what was tried and what happened after, plus the latest studies on what she finds.' },
   { h: 'You talk, 90 minutes to 3 hours.', p: 'You fill in what no record holds and ask everything you’ve been saving up.' },
   { h: 'More research, then the packet.', p: 'She chases the open questions, sends the findings in writing, and checks in afterward. Minta has the whole review loaded.' },
 ]
@@ -125,8 +126,9 @@ export default function Page() {
     <StepPage
       n={4}
       className={hand.variable}
-      title={<>Case Review, <em>if you want it.</em></>}
-      what="For families who are done wasting time and want to get to the bottom of it: Rachel works your child’s whole case, birth to now, like a medical detective."
+      title={<>Want a human hand <em>on your child’s case?</em></>}
+      what="Book a Case Review with Rachel."
+      intro={<><ul>{CASE_REVIEW_FOR.map((l) => <li key={l}>{l}</li>)}</ul><p>{CASE_REVIEW_HONEST}</p></>}
       how={HOW}
       fig={<BirthToNowFig />}
       figLabel="Birth to now"
