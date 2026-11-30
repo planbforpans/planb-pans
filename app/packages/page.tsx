@@ -59,7 +59,7 @@ const TIERS: Tier[] = [
     price: '$400',
     name: 'The Case Review',
     eyebrow: 'The one paid service · book + pay in one step',
-    body: 'Want a human hand on your child\u2019s case? Book with Rachel. For when you want to turbocharge healing, leave no stone unturned, or need someone to go through every record, every lab, every note, with you. She works the case like a medical detective: research before, 90 minutes to 3 hours together, more research after, and the findings in writing, with the tests to run and their insurance codes. A fresh, dated Synthesis when the new results come in. Our free AI tools get better every week. One day they\u2019ll do what a Case Review does, and when they do, we\u2019ll stop offering Case Reviews. Right now, a human still does it better.',
+    body: 'Want a human hand on your child\u2019s case? Book with Rachel \u2014 for when you want to turbocharge healing, leave no stone unturned, or have someone go through every record, lab and note with you. Rachel brings your Synthesis and every lab together into the full picture: what\u2019s going on, why, and a clear path forward. She works the case like a medical detective: research before, 90 minutes to 3 hours together, more research after, and the findings in writing, with the tests to run and their insurance codes. A fresh, dated Synthesis when the new results come in. AI is getting close. It isn\u2019t there yet. When you want the most accurate read on your child\u2019s case, a Case Review with Rachel is still the better choice.',
     cta: 'Book a Case Review \u2014 $400 \u2192',
     href: CASE_REVIEW_CAL,
     accent: teal,

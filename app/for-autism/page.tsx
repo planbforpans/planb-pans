@@ -209,7 +209,7 @@ export default function PlanBForAutism() {
             <a className="tab" href="https://planbforpans.com/get-app"><span className="serif">The app</span><span>App Store and Google Play.</span></a>
           </div>
           <p style={{ marginTop: 22, color: 'var(--ink-soft)' }}>Want a second set of eyes? <a href="https://planbforpans.com/case-review" style={{ color: 'var(--peach)' }}>A Case Review with Rachel</a> goes through your child’s whole story with you.</p>
-          <p style={{ marginTop: 10, color: 'var(--ink-soft)' }}>What happens next: biology first, then whatever your child needs. <a href="https://planbforpans.com/#care-path" style={{ color: 'var(--peach)' }}>See the two-phase care path →</a></p>
+          <p style={{ marginTop: 10, color: 'var(--ink-soft)' }}>What happens next: biology first, then what your child needs. <a href="https://planbforpans.com/#care-path" style={{ color: 'var(--peach)' }}>See the two-phase care path →</a></p>
         </div>
       </section>
 
