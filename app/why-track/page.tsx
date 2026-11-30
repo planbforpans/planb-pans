@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import NumberedPage from '../_components/NumberedPage'
 import PrivacyPromise from '../_components/PrivacyPromise'
 import { POSITIONING, POSITIONING_LINE, POSITIONING_WHY, SEEN_SO_FAR_LABEL, SEEN_HEADLINE, SEEN_LINE } from '@/lib/plan-b-order'
-import { LADDER_LINE, LADDER_HOW, BEACON_LINE, RUNGS } from '@/lib/pathfinder-ladder'
+import { LADDER_LINE, LADDER_HOW, NAMES_LINE, NAMES } from '@/lib/pathfinder-ladder'
 
 // /why-track (Rachel, 2026-11-29): "We have to explain on our pages why
 // behaviors lead us out, why tracking is essential, and why everyone's info,
@@ -86,7 +86,7 @@ export default function WhyTrack() {
               <li><b>Memory blurs.</b> After a hard month, the bad nights run together and the good ones are forgotten.</li>
               <li><b>A doctor believes a pattern on a page.</b> &ldquo;Rage three nights after every cold&rdquo; lands differently with the dates next to it.</li>
               <li><b>One minute a night is enough.</b> A few taps: how today went, sleep, anything new, anyone sick at home. Or let Minta call you and just talk.</li>
-              <li><b>Seven nights shows your child&rsquo;s first pattern.</b> Keep going, and it gets clearer.</li>
+              <li><b>Three nights gives a first look at your child&rsquo;s trends.</b> At seven, full analytics: what comes before flares, and what helps.</li>
             </ul>
           ),
         },
@@ -136,12 +136,12 @@ export default function WhyTrack() {
                 <p className="np-box-h">The Pathfinder ladder</p>
                 <p><b>{LADDER_LINE}</b></p>
                 <p>{LADDER_HOW}</p>
-                <ol className="np-ladder" aria-label="The five ranks and the nights for each">
-                  {RUNGS.map((r) => (
-                    <li key={r.rank}><span>{r.nights}</span><b>{r.rank}</b></li>
+                <ol className="np-ladder" aria-label="Names you earn as nights get better">
+                  {NAMES.map((n) => (
+                    <li key={n.name}><span>{n.when}</span><b>{n.name}</b></li>
                   ))}
                 </ol>
-                <p style={{ margin: 0 }}>{BEACON_LINE}</p>
+                <p style={{ margin: 0 }}>{NAMES_LINE}</p>
               </div>
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: '14px 26px', alignItems: 'center' }}>
                 <a href="/get-app" className="cta-teal">Start the Tracker &mdash; free</a>

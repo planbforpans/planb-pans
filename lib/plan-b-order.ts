@@ -34,7 +34,7 @@ export const FREE_EXCEPT_ONE = 'The tools are free. Rachel’s Lab Review and Ca
 // The Lab Review booking link (restored from /packages before PR #38 removed it).
 export const LAB_REVIEW_BOOK = 'https://calendly.com/rachel-planbforpans/new-meeting'
 
-export const FIRST_PATTERN = 'Track 7 nights → your child’s first pattern.'
+export const FIRST_PATTERN = 'Track 3 nights → a first look at your child’s trends; 7 → full analytics.'
 
 export const RACHEL_EMAIL = 'mailto:rachel@planbforpans.com'
 export const STUCK_LINE = 'Stuck, or want to turbocharge healing?'

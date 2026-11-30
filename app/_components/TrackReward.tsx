@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { APP_STORE_URL } from './GetTheApp'
 import { StepLabel, StepNext, StepStyles } from './StepRail'
-import { LADDER_WITH_PERKS, BEACON_LINE, LADDER_KEEP } from '@/lib/pathfinder-ladder'
+import { UNLOCKS, NAMES_LINE, LADDER_KEEP } from '@/lib/pathfinder-ladder'
 
 // "On the website we have to specifically tell families: when they track for
 // seven days they get rewarded with our behind-the-scenes research." / "They
@@ -23,8 +23,8 @@ export const FLOW = [
   { h: 'Behaviors are symptoms.', p: 'The rage, the sudden fears, the tics, the not sleeping, the refusing food. In PANS, these aren’t “bad behavior.” They’re signs of what’s happening in your child’s body, often an infection or inflammation.' },
   { h: 'That makes them clues, and the unlock.', p: 'When you write them down, patterns appear: the meltdowns that follow a cold, the bad week after a sibling’s strep, the evenings that crash after a long school day, what changed when a medicine started or stopped. Labs give a snapshot. Behaviors, tracked night after night, show the movie.' },
   { h: 'It takes one minute a night.', p: 'A few taps: how today went, sleep, anything new, anyone sick at home. Or let Minta call you and just talk.' },
-  { h: 'Track 7 nights and you’ll see your child’s first pattern.', p: 'And you join the families who see what we’re finding before anyone else: which behaviors go with which infections, what other parents tried, and what moved.' },
-  { h: 'Every night moves you up the Pathfinder ladder.', p: `${LADDER_KEEP} Every night you log helps your child, and helps the next family find their way faster.` },
+  { h: 'Track 3 nights for a first look at your child’s trends. At 7, full analytics.', p: 'And you join the families who see what we’re finding before anyone else: which behaviors go with which infections, what other parents tried, and what moved.' },
+  { h: 'Every night unlocks more.', p: `${LADDER_KEEP} Every night you log helps your child, and helps the next family find their way faster.` },
 ]
 
 const APP = process.env.NEXT_PUBLIC_APP_ORIGIN || 'https://app.planbforpans.com'
@@ -86,7 +86,7 @@ export default function TrackReward({
           ? <StepLabel n={step} />
           : <div className="tr-head"><p className="tr-fig">{`${fig} — ${showTracker ? 'Behaviors are symptoms' : 'What 7 nights unlocks'}`}</p><p className="tr-by">For families who track</p></div>}
         <h2 className="tr-title" id={`tr-title-${part}`}>
-          {showTracker ? <>Behaviors are symptoms. <em>And they&rsquo;re the unlock.</em></> : <>Track 7 nights. <em>See your child&rsquo;s first pattern.</em></>}
+          {showTracker ? <>Behaviors are symptoms. <em>And they&rsquo;re the unlock.</em></> : <>Track 7 nights. <em>See your child&rsquo;s full analytics.</em></>}
         </h2>
         <p className="tr-sub">{lead.p}</p>
 
@@ -115,7 +115,7 @@ export default function TrackReward({
             <div className="tr-grid">
               <figure className="tr-plate">
                 <div className="tr-plate-h"><span className="tr-k">One child, night by night</span><span className="tr-ill">Illustration</span></div>
-                <svg viewBox="0 0 452 306" direction="ltr" style={{ direction: 'ltr' }} role="img" aria-label="Illustration: seven nights of one child's symptoms logged; on the seventh night the first pattern opens.">
+                <svg viewBox="0 0 452 306" direction="ltr" style={{ direction: 'ltr' }} role="img" aria-label="Illustration: seven nights of one child's symptoms logged; on the seventh night the full analytics open.">
                   <defs>
                     <pattern id={`tr-grid-${part}`} width="13" height="13" patternUnits="userSpaceOnUse"><path d="M13 0 H0 V13" fill="none" stroke="var(--sand-light)" strokeWidth="1" /></pattern>
                   </defs>
@@ -147,20 +147,19 @@ export default function TrackReward({
               </figure>
 
               <div className="tr-list-w">
-                <p className="tr-list-h">The Pathfinder ladder</p>
+                <p className="tr-list-h">What unlocks as you track</p>
                 <ol className="tr-list">
-                  {LADDER_WITH_PERKS.map((r, i) => (
-                    <li key={r.rank} className={r.nights === 7 ? 'is-open' : ''} style={{ transitionDelay: `${1.9 + i * 0.14}s` }}>
+                  {UNLOCKS.map((r, i) => (
+                    <li key={r.unlock} className={r.nights === 7 ? 'is-open' : ''} style={{ transitionDelay: `${1.9 + i * 0.14}s` }}>
                       <span className="tr-n">{String(i + 1).padStart(2, '0')}</span>
                       <div>
-                        <p className="tr-tagline">{r.nights} {r.nights === 1 ? 'night' : 'nights'}</p>
-                        <h3>{r.rank}</h3>
-                        <p className="tr-line-t">{r.unlock}</p>
+                        <p className="tr-tagline">{r.every ?? `${r.nights} ${r.nights === 1 ? 'night' : 'nights'}`}</p>
+                        <h3>{r.unlock}</h3>
                       </div>
                     </li>
                   ))}
                 </ol>
-                <p className="tr-beacon"><b>Beacon</b> {BEACON_LINE.replace(/^Beacon /, '')}</p>
+                <p className="tr-beacon"><b>Pathfinder · Trailblazer · Beacon</b> {NAMES_LINE}</p>
               </div>
             </div>
             <div className="tr-keep-w">

@@ -10,7 +10,7 @@ import { TRACKER_START } from '@/lib/plan-b-order'
 export const metadata: Metadata = {
   title: 'Step 1: The Tracker | Plan B for PANS',
   description:
-    'Step 1 of Plan B for PANS: track your child’s nights. Behaviors are symptoms. One minute a night, or let Minta call you. Track 7 nights and see your child’s first pattern. Free.',
+    'Step 1 of Plan B for PANS: track your child’s nights. Behaviors are symptoms. One minute a night, or let Minta call you. 3 nights: a first look at your child’s trends. 7 nights: your child’s full analytics. Free.',
   alternates: { canonical: '/daily-tracker' },
 }
 
@@ -23,14 +23,14 @@ export default function Page() {
       how={[
         { h: 'One minute before bed.', p: 'A few taps: how today went, sleep, food, anything new, anyone sick at home. Or talk it through out loud, or let Minta call you at the time you choose.' },
         { h: 'Note what changed.', p: 'A new supplement, a dose, a cold in the house. The rage, the fears, the tics and the not eating are clues, and so is what came before them.' },
-        { h: 'Seven nights: your child’s first pattern.', p: 'What moves together on the rough days, like the meltdowns that follow a cold, or the bad week after a sibling’s strep.' },
-        { h: 'Keep going, and climb the ladder.', p: 'Every night counts: Scout at 7 nights, Navigator at 30, Guide at 90, Mapmaker at 365, and Beacon when you say your child is doing much better. Ranks count every night you’ve ever logged, so a missed night never takes anything away.' },
+        { h: 'Three nights: a first look. Seven: your child’s full analytics.', p: 'At 7 nights: what comes before the flares, and what helps, like the meltdowns that follow a cold, or the bad week after a sibling’s strep.' },
+        { h: 'Keep going. Every night unlocks more.', p: 'Unlocks count every night you’ve ever logged, so a missed night never takes anything away. Your name changes when your child’s nights get better: Pathfinder, then Trailblazer, then Beacon (the full path is below).' },
       ]}
       fig={<PhoneFig />}
       figLabel="One night, logged"
       getTitle={<>Become a <em>Pathfinder.</em></>}
       get={[
-        <><b>Your child’s first pattern</b> after 7 nights, and what families like yours are finding.</>,
+        <><b>A first look at your child’s trends</b> after 3 nights, and <b>full analytics</b> at 7, plus what families like yours are finding.</>,
         <><b>A sharper read on the triggers.</b> Every night you track sharpens Minta’s best guess at your child’s biggest triggers (a guess, not a diagnosis: talk with your doctor).</>,
         <><b>What’s working</b>, night by night: which treatments help, and which don’t.</>,
         <><b>A record for the doctor</b> of what changed, and when.</>,

@@ -62,7 +62,7 @@ const CHECKIN = [
   { icon: 'phone', text: 'Free in the app. Phone calls use credits, about 30¢ a call.' },
 ]
 const INSIGHTS = [
-  'Night 3: the first pattern in your own child’s nights',
+  'Night 3: a first look at your child’s trends',
   'What moved this week',
   'Flares, and what was going on as they eased',
   'A Sunday recap of the week',
@@ -173,7 +173,7 @@ export default function GetTheApp() {
           <p className="ga-fig">Fig. 06 &middot; Just for your family</p>
           <h2 className="ga-h2">Keep logging, and these are yours</h2>
           <div className="ga-gifts">
-            <div><span className="ga-ic"><Icon name="file" /></span><h3>{PERK_UPDATE.rank}</h3><p>Every 3 months, with 40 nights in 90 days. Between Navigator and Guide on the Pathfinder ladder.</p></div>
+            <div><span className="ga-ic"><Icon name="file" /></span><h3>{PERK_UPDATE.title}</h3><p>{PERK_UPDATE.line}</p></div>
             <div><span className="ga-ic"><Icon name="gift" /></span><h3>{PERK_BRACELET.title}</h3><p>{PERK_BRACELET.line}</p></div>
             <div><span className="ga-ic"><Icon name="layers" /></span><h3>Every night counts</h3><p>{LADDER_HOW}</p></div>
             <div><span className="ga-ic"><Icon name="spark" /></span><h3>Beacon</h3><p>{BEACON_LINE}</p></div>
