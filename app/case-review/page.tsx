@@ -39,11 +39,17 @@ const cream = '#FFFFFF'
 const BOOK = 'https://app.planbforpans.com/book/case-review?source=website-case-review'
 const SIGNUP = 'https://app.planbforpans.com/signup'
 
+const TIME: [string, string, string][] = [
+  ['Before', 'Research', 'She reads everything and looks up the latest studies on what she finds'],
+  ['The session', '90 min – 3 hours', 'With Rachel, on your child’s case'],
+  ['After', 'More research', 'On the open questions, then follow-up in writing'],
+]
+
 const STEPS: [string, string][] = [
   ['You send everything', 'Every lab, every discharge summary, every portal screenshot, the protocol someone put your child on two years ago. Photographs of paper are fine. There is no tidy format and you do not need to organize it first. If records are missing, Rachel writes the requests for you.'],
-  ['Rachel works the case', 'Birth to now, in order, as one story rather than a stack of appointments. What was abnormal, what was trending the wrong way, what was ordered and never resulted, what was tried and what happened after, and what has never been run at all.'],
-  ['You talk', 'An hour, on the phone. You fill in what no record holds — what the pregnancy was like, what changed and when, what helped for two weeks and then stopped. You ask everything you have been saving up.'],
-  ['You walk away with the packet', 'The findings, in writing, and everything you need to act on them yourself. Then Rachel checks in afterward, and Minta has the whole review loaded.'],
+  ['Rachel researches the case', 'Birth to now, in order, as one story rather than a stack of appointments. What was abnormal, what was trending the wrong way, what was ordered and never resulted, what was tried and what happened after, and what has never been run at all. She looks up the latest studies on what she finds.'],
+  ['You talk', '90 minutes to 3 hours, with Rachel. You fill in what no record holds — what the pregnancy was like, what changed and when, what helped for two weeks and then stopped. You ask everything you have been saving up.'],
+  ['Rachel researches again, and you get the packet', 'After the call she researches the open questions, then sends the findings in writing, with everything you need to act on them yourself. She checks in afterward, and Minta has the whole review loaded.'],
 ]
 
 export default function Page() {
@@ -62,7 +68,9 @@ export default function Page() {
             I work as a medical investigator. I take your child&rsquo;s whole case &mdash; every
             lab, every note, every record, the birth-to-now timeline, everything that was tried
             and what happened after &mdash; and work it the way an investigator works a case:
-            what fits, what doesn&rsquo;t, what was never checked, and why.
+            what fits, what doesn&rsquo;t, what was never checked, and why. I research it
+            before we talk, we spend 90 minutes to 3 hours on it together, and I research
+            the open questions again afterward.
           </p>
           <p style={{ fontSize: 'var(--t-body)', lineHeight: 1.6, margin: '14px 0 0' }}>
             Then I hand you the findings in writing, and I teach you to use them: exactly which
@@ -80,8 +88,17 @@ export default function Page() {
             <span style={{ fontFamily: 'var(--font-display)', fontSize: 'var(--t-h2)', lineHeight: 1, fontWeight: 500 }}>$400</span>
             <span style={{ fontSize: 'var(--t-body)', color: soft }}>one Case Review, everything included</span>
           </p>
+          <ol style={{ listStyle: 'none', margin: '16px 0 0', padding: 0, display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))', gap: 1, background: rule, border: `1px solid ${rule}` }}>
+            {TIME.map(([k, big, small]) => (
+              <li key={k} style={{ background: 'var(--cream-light)', padding: '10px 12px' }}>
+                <span style={{ display: 'block', fontFamily: 'var(--font-mono)', fontSize: 'var(--t-label)', letterSpacing: '.14em', textTransform: 'uppercase', color: soft }}>{k}</span>
+                <span style={{ display: 'block', fontFamily: 'var(--font-display)', fontSize: 'clamp(20px, 2.4vw, 26px)', lineHeight: 1.15, color: teal, margin: '3px 0 2px' }}>{big}</span>
+                <span style={{ display: 'block', fontSize: 14, lineHeight: 1.4, color: soft }}>{small}</span>
+              </li>
+            ))}
+          </ol>
           <p style={{ fontSize: 'var(--t-body)', lineHeight: 1.55, margin: '12px 0 0' }}>
-            Rachel works the whole case, you talk for an hour, and you leave with the full packet: action items, a decision tree, the tests to order with codes and what to say, doctor letters, your timeline, who to see and why. <a href="#packet" style={{ color: teal }}>See what&rsquo;s in it</a>.
+            Rachel researches the whole case, you talk for 90 minutes to 3 hours, and you leave with the full packet: action items, a decision tree, the tests to order with codes and what to say, doctor letters, your timeline, who to see and why. <a href="#packet" style={{ color: teal }}>See what&rsquo;s in it</a>.
           </p>
           <p style={{ fontSize: 'var(--t-body)', lineHeight: 1.55, margin: '12px 0 0', color: teal }}>
             &ldquo;If it isn&rsquo;t worth it to you, tell me within 14 days and I&rsquo;ll refund you in full.&rdquo; &mdash; Rachel
@@ -169,8 +186,8 @@ export default function Page() {
       <section style={{ maxWidth: 760, margin: '0 auto', padding: '46px 24px 96px' }}>
         <div style={{ border: `1px solid ${rule}`, background: '#FFFFFF', padding: '30px 28px' }}>
           <p style={{ fontSize: 'var(--t-body)', lineHeight: 1.6, margin: '0 0 18px' }}>
-            A Case Review is <strong>$400</strong>, and includes the hour on the phone and the
-            whole packet. After your Case Review, going over new labs is a <a href="https://calendly.com/rachel-planbforpans/new-meeting" style={{ color: teal }}><strong>Lab Review, $250</strong></a>.{' '}
+            A Case Review is <strong>$400</strong>, and includes the research before and after, the 90-minute-to-3-hour
+            session, and the whole packet. After your Case Review, going over new labs is a <a href="https://calendly.com/rachel-planbforpans/new-meeting" style={{ color: teal }}><strong>Lab Review, $250</strong></a>.{' '}
             <a href="/packages" style={{ color: teal }}>What everything costs</a>.
           </p>
           <p style={{ fontSize: 'var(--t-body)', lineHeight: 1.6, margin: '0 0 18px', color: teal }}>

@@ -213,6 +213,7 @@ export function PacketThumbs() {
 }
 
 const ROWS: Array<[string, string, string]> = [
+  ['Time on your child', 'An automated read, drafted in minutes', 'Research before the call, a 90-minute-to-3-hour session, and more research after on the open questions'],
   ['Who does it', 'AI, drafted from what you uploaded', 'Rachel, personally — a parent who walked this road with her own children'],
   ['What gets read', 'The labs you uploaded and your intake answers', 'Everything: every lab, every note, discharge summaries, portal messages, the birth-to-now story, every treatment and what happened after'],
   ['What’s missing', 'Flags gaps in what was uploaded', 'Finds what’s missing and why — never done, ordered but never resulted, unread, remembered with no page, too old — and the right move for each'],
@@ -221,7 +222,7 @@ const ROWS: Array<[string, string, string]> = [
   ['Your doctors', '—', 'Gentle letters written as a team, ready to paste into a portal'],
   ['Who to see', '—', 'Named practitioners and clinics, and why each one fits your child'],
   ['Beyond the standard', '—', 'The whole map — phage, homeopathy, biomagnetism, supplements — and the order to try them in'],
-  ['Talking it through', 'Minta, any time', 'An hour on the phone with Rachel, follow-up afterward, and Minta with the whole review loaded'],
+  ['Talking it through', 'Minta, any time', '90 minutes to 3 hours with Rachel, follow-up in writing afterward, and Minta with the whole review loaded'],
 ]
 
 export function Compare() {
@@ -231,12 +232,12 @@ export function Compare() {
         <div className="cr-cmp-col">
           <div className="cr-stack cr-stack-1" aria-hidden="true"><i /></div>
           <p className="cr-cmp-name">The free synthesis</p>
-          <p className="cr-cmp-tag">An AI-drafted read · free</p>
+          <p className="cr-cmp-tag">An automated read · free</p>
         </div>
         <div className="cr-cmp-col on">
           <div className="cr-stack" aria-hidden="true">{DOCS.map((d) => <i key={d.id} />)}</div>
           <p className="cr-cmp-name">The Case Review</p>
-          <p className="cr-cmp-tag">Rachel works the whole case · $400</p>
+          <p className="cr-cmp-tag">Research + a 90 min – 3 hr session · $400</p>
         </div>
       </div>
       {ROWS.map(([k, a, b], i) => (

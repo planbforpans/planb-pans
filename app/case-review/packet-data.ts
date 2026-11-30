@@ -19,7 +19,7 @@ export const DOCS: Array<{ id: DocId; title: string; pages: string; what: string
   { id: 'map', title: 'The Whole Map', pages: '3 pages', what: 'Options beyond the standard — homeopathy, biomagnetism, phage, targeted supplements — each with a verdict for this child and where it fits in the order.' },
   { id: 'who', title: 'Who to See, and Why', pages: '1 page', what: 'The kind of clinician for each open question, why that one, and what to bring. In a real review these are named people.' },
   { id: 'records', title: 'Records Request', pages: '1 page', what: 'A ready-to-send records release for each office, so the missing pages come to you.' },
-  { id: 'follow', title: 'After the Call', pages: 'ongoing', what: 'Rachel checks in afterward, and Minta has the whole review loaded, so you can ask anything between visits.' },
+  { id: 'follow', title: 'After the Call', pages: 'ongoing', what: 'Rachel researches the open questions after the call and follows up in writing. Minta has the whole review loaded, so you can ask anything between visits.' },
 ]
 
 export const ACTION_SECTIONS: Array<{ n: string; h: string; items: string[]; red?: string }> = [
@@ -189,7 +189,7 @@ today, sent electronically to this address:
 A signed release is attached. Thank you so much.`
 
 export const FOLLOW = [
-  { when: 'After the call', what: 'The packet, in writing, and the call summary loaded into Minta' },
+  { when: 'After the call', what: 'Rachel researches the open questions, then sends the packet in writing; the call summary is loaded into Minta' },
   { when: 'Weeks 1–4', what: 'Rachel checks in on the swabs, the draw and the letter' },
   { when: 'Any time', what: 'Ask Minta anything: what a result means, what to ask the doctor, why this week was hard' },
   { when: 'When results land', what: 'Upload them; Rachel reads them against this plan' },
