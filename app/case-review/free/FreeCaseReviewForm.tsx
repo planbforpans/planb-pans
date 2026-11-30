@@ -34,7 +34,7 @@ const SHIP: Array<[string, string, string]> = [
 ]
 
 const CONSENT = [
-  ['podcast', 'If selected, I agree that my child’s case may be discussed on the Plan B podcast, with names and identifying details changed. I can withdraw at any time before recording.'],
+  ['podcast', 'If selected, I agree that my child’s case may be discussed as a Case File on Plan B for PANS, the podcast, with names and identifying details changed. I can withdraw at any time before recording.'],
   ['not_advice', 'I understand this is education, not medical advice, and that I keep my child’s doctor in every decision.'],
   ['prep', 'If selected, I will share records privately and do a short preparation call with Rachel.'],
 ] as const

@@ -41,7 +41,7 @@ const TILES: Tile[] = [
     icon: <svg viewBox="0 0 64 40" {...S}><circle cx="20" cy="13" r="5.5" /><circle cx="44" cy="13" r="5.5" /><circle cx="32" cy="17" r="6.5" /><path d="M10 36 a10 10 0 0 1 16 -8 M54 36 a10 10 0 0 0 -16 -8 M20 38 a12 12 0 0 1 24 0" /></svg>,
   },
   {
-    n: '08', title: 'Podcast', line: 'New research made usable, plus the Free Case Review of the week (podcast).', href: '/podcast', cta: 'Listen',
+    n: '08', title: 'Podcast', line: 'Plan B for PANS, the podcast: new research made usable, and Case Files, one free Case Review a week.', href: '/podcast', cta: 'Listen',
     icon: <svg viewBox="0 0 64 40" {...S}><rect x="26" y="3" width="12" height="21" rx="6" /><path d="M20 17 a12 12 0 0 0 24 0 M32 29 V36 M25 37 H39" /><path d="M12 12 a22 22 0 0 0 0 14 M52 12 a22 22 0 0 1 0 14" stroke="var(--teal-light)" /></svg>,
   },
 ]
@@ -147,6 +147,60 @@ export default function EverythingInPlanB({ compact = false }: { compact?: boole
           <p className="eip-tag">The tools are free. A parent-built 501(c)(3) nonprofit. <em className="tagline">Together we get out.</em></p>
           <p className="eip-cr">Want Rachel to work your case? <a href="/case-review">Case Review &rarr;</a></p>
         </div>
+      </div>
+    </section>
+  )
+}
+
+// "Also free" (2026-11-30 clean pass, "say each thing once"): the homepage's five steps already explain the
+// tracker, the Synthesis and Minta, so the homepage shows only the tools the steps don't: one slim strip,
+// the same drawings, one line each.
+const ALSO = ['04', '05', '06', '07', '08']
+
+const ALSO_CSS = `
+.af{padding:clamp(56px,7vw,96px) 24px;background:var(--cream-light);border-bottom:1px solid var(--sand)}
+.af-in{max-width:1200px;margin:0 auto}
+.af-k{font-family:var(--font-mono);font-size:var(--t-label);letter-spacing:.2em;text-transform:uppercase;color:var(--teal);margin:0 0 18px;border-top:1px solid var(--ink);padding-top:16px}
+.af-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(14px,2vw,28px)}
+.af-list a{display:flex;flex-direction:column;gap:6px;min-height:44px;color:var(--ink);text-decoration:none}
+.af-ic{width:52px;height:32px;color:var(--teal);transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.af-ic svg{width:100%;height:100%;display:block}
+.af-list a:hover .af-ic{transform:translateX(4px)}
+.af-h{display:inline;font-family:var(--font-display);font-size:var(--t-h3);line-height:1.1;margin:4px 0 0}
+.af-list a:hover .af-h{color:var(--teal)}
+.af-l{font-size:var(--t-small);line-height:1.5;color:var(--ink-soft);margin:0}
+.af-soon{font-family:var(--font-mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--sand-dark);margin-left:6px;vertical-align:middle}
+@media (max-width:980px){.af-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:540px){.af{padding-left:16px;padding-right:16px}.af-list{grid-template-columns:1fr}.af-list a{display:grid;grid-template-columns:52px minmax(0,1fr);gap:0 14px}.af-ic{grid-row:span 2}.af-h{margin:0}}
+`
+
+const ALSO_LINE: Record<string, string> = {
+  '04': 'PANS-literate doctors, with parent reviews.',
+  '05': 'Infections, labs and treatments, and how to get each.',
+  '06': 'New research in plain language.',
+  '07': 'Families like yours, in the app. Included with your Synthesis.',
+  '08': 'Case Files: one free Case Review a week.',
+}
+
+export function AlsoFree() {
+  return (
+    <section className="af" aria-labelledby="af-title">
+      <style dangerouslySetInnerHTML={{ __html: ALSO_CSS }} />
+      <div className="af-in">
+        <p className="af-k" id="af-title">Also free in Plan B</p>
+        <ul className="af-list">
+          {TILES.filter((t) => ALSO.includes(t.n)).map((t) => (
+            <li key={t.n}>
+              <a href={t.href} {...(t.href?.startsWith('http') ? { rel: 'noopener' } : {})}>
+                <span className="af-ic" aria-hidden="true">{t.icon}</span>
+                <span>
+                  <span className="af-h">{t.title}</span>{t.soon && <span className="af-soon">Soon</span>}
+                  <p className="af-l">{ALSO_LINE[t.n]}</p>
+                </span>
+              </a>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   )
