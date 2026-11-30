@@ -39,6 +39,8 @@
     return t.split(/(?<=[.!?][”"’)]?)\s+(?=[A-Z“"(])/).map(function (x) { return x.trim() }).filter(Boolean)
   }
   var VAGUE = /\b(this (page|map|split|entry|is parent education)|here[’']s|below|above|read (it|this)|bring it to your team|not medical advice|start at the top|tap to)\b/i
+  // Never lift a "stop it" line out of context without the doctor in it.
+  var UNSAFE = function (x) { return /\b(stop|quit|discontinue)\b/i.test(x) && !/doctor|clinician|practitioner|pediatrician/i.test(x) }
   var sentence = function (t, max) {
     t = (t || '').replace(/\s+/g, ' ').trim()
     var m = t.match(/^(.{20,}?[.!?])(?=\s+[A-Z“"(]|$)/)
@@ -142,7 +144,7 @@
   var used = {}
   heads.forEach(function (h, i) {
     if (!h.id) {
-      var base = (h.textContent || 's').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 48) || 's' + i
+      var base = (h.textContent || 's').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 80) || 's' + i
       var id = base
       var k = 2
       while (used[id] || doc.getElementById(id)) id = base + '-' + k++
@@ -163,7 +165,7 @@
       if (p.closest('.card, .src, .cta') || !(bottomH.compareDocumentPosition(p) & 4)) return
       sentences(p.textContent).forEach(function (x) {
         x = x.replace(/^(But|So|And|Yet)\s+(\S)/, function (_, c, l) { return l.toUpperCase() })
-        if (x.length >= 30 && x.length <= 260 && !VAGUE.test(x)) bottom.push(x)
+        if (x.length >= 30 && x.length <= 260 && !VAGUE.test(x) && !UNSAFE(x)) bottom.push(x)
       })
     })
   }
@@ -190,7 +192,7 @@
       })
       for (var j = 0; j < ps.length; j++) {
         var s = sentence(ps[j].textContent, 230)
-        if (s && !VAGUE.test(s) && !/^(read|see)\b/i.test(s) && !know.some(function (k) { return k.text === s })) { know.push({ text: s, href: '#' + h.id, from: (h.textContent || '').replace(/\s+/g, ' ').trim() }); break }
+        if (s && !VAGUE.test(s) && !UNSAFE(s) && !/^(read|see)\b/i.test(s) && !know.some(function (k) { return k.text === s })) { know.push({ text: s, href: '#' + h.id, from: (h.textContent || '').replace(/\s+/g, ' ').trim() }); break }
       }
     }
   }
