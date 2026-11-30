@@ -1,85 +1,305 @@
+'use client'
+
+import { useEffect, type ReactNode } from 'react'
 import { VOICES } from './_components/voices'
 import WelcomeVideo from './_components/WelcomeVideo'
-import { NumberedSteps } from './_components/NumberedPage'
-import PlanBTrack from './_components/PlanBTrack'
-import { INTRO_STEP_CONTENT } from './_components/introSteps'
-import TrackingMap from './_components/TrackingMap'
+import CarePath from './_components/CarePath'
+import SynthesisPreview from './_components/SynthesisPreview'
+import StepRail, { INTRO_STEPS, StepStyles } from './_components/StepRail'
+import TrackingMap, { MAP_PUBLIC } from './_components/TrackingMap'
 import FoundingTotals from './_components/FoundingTotals'
+import { AlsoFree } from './_components/EverythingInPlanB'
+import TogetherWeGetOut from './_components/TogetherWeGetOut'
+import { PLAN_B_ORDER, POSITIONING, POSITIONING_LINE, TRACKER_START } from '@/lib/plan-b-order'
 
-// Same flag as TrackingMap's MAP_PUBLIC, read here because a constant imported from a client module is not its value in a server component.
-const MAP_PUBLIC = process.env.NEXT_PUBLIC_MAP_PUBLIC === 'on'
+// HOMEPAGE. Rachel, 2026-11-30: "Nothing that isn't deliberate and on task", and "it kind of says the
+// same thing three times." Each idea has exactly one home:
+//   hero (the cover she loves + her headline + one button)
+//   -> the five steps, in lib/plan-b-order.ts order, each with its drawing (Case Review is step 4, quiet)
+//   -> "Also free" (only the tools the steps don't explain)
+//   -> "Together we get out" (the one place the research idea is explained)
+//   -> Rachel's video -> three parents' words -> the totals and the last button -> slim footer.
+// The overview list of the steps is now only the sticky step indicator (StepRail).
 
-// HOMEPAGE, STREAMLINED (Rachel, 2026-11-29: "The homepage is still super
-// confusing", "STREAMLINED is the name of the game"). Only: the hero (what Plan
-// B is + one button), the five steps in order (each a headline, one sentence,
-// one link), the Plan B track, three parent reviews, and the footer.
-// Everything that used to live here has its own page now: the care path and
-// the bucket -> /method; the data promise -> /why-track; "We are the research"
-// -> /research; the long Case Review letter and the reviews block ->
-// /case-review; the newsletter and volunteer -> /stay-in-touch; the referral
-// ladder -> /share; the full tracker story -> /why-track.
-
-const SIGNUP = 'https://app.planbforpans.com/signup'
+const APP = 'https://app.planbforpans.com'
+const SIGNUP = `${APP}/signup`
 
 const CSS = `
-.hh{padding:clamp(40px,8vw,112px) 24px clamp(56px,9vw,128px);background:var(--cream,#fff);border-bottom:1px solid var(--rule)}
-.hh-in{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:clamp(24px,5vw,72px);align-items:center}
-.hh-kick{font-family:var(--font-mono);font-size:var(--t-label);letter-spacing:.2em;text-transform:uppercase;color:var(--teal);margin:0 0 20px}
-.hh h1{font-family:var(--font-display);font-weight:300;font-size:clamp(34px,5.4vw,68px);line-height:1;letter-spacing:-.03em;margin:0 0 32px;color:var(--ink)}
-.hh h1 em{color:var(--teal)}
-.hh-sub{font-family:var(--font-display);font-size:var(--t-h3);line-height:1.4;color:var(--ink-soft);margin:-12px 0 30px;max-width:640px}
-.hh-cta{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center}
-.hh-note{margin:26px 0 0;font-size:var(--t-small);color:var(--sand-dark)}
-.hh-art img{width:100%;height:auto;display:block}
-.hh-link{color:var(--ink);font-size:var(--t-small)}
-.np-body p.fine{font-size:var(--t-small);color:var(--sand-dark);margin-top:-4px}
-.np-body a.go{color:var(--teal);font-weight:600;text-decoration:underline;text-decoration-color:var(--teal-light);text-underline-offset:5px}
-@media (max-width:820px){.hh{padding:64px 16px 72px}.hh-in{grid-template-columns:1fr}.hh-art{display:none}.hh-cta .cta-teal{width:100%;text-align:center}}
+.hs{padding:clamp(72px,9vw,128px) 24px;border-bottom:1px solid var(--sand);background:var(--cream)}
+.hs.alt{background:var(--cream-light)}
+.hs-in{max-width:1200px;margin:0 auto}
+.hs-intro{font-family:var(--font-mono);font-size:var(--t-label);letter-spacing:.2em;text-transform:uppercase;color:var(--teal);margin:0 0 clamp(28px,4vw,44px)}
+.hs-head{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 clamp(20px,3vw,40px);align-items:end;border-top:1px solid var(--ink);padding-top:22px;margin:0 0 clamp(32px,4.5vw,56px)}
+.hs-num{font-family:var(--font-display);font-weight:300;font-size:clamp(72px,10vw,140px);line-height:.8;letter-spacing:-.04em;color:var(--teal);margin:0;grid-row:span 3;align-self:start}
+.hs-head .step-label{margin:0 0 10px}
+.hs-head h2{font-family:var(--font-display);font-weight:400;font-size:var(--t-h2);line-height:1.02;letter-spacing:-.02em;margin:0;color:var(--ink);max-width:880px}
+.hs-head h2 em{color:var(--teal)}
+.hs-line{font-family:var(--font-display);font-size:var(--t-h3);line-height:1.4;color:var(--ink-soft);margin:16px 0 0;max-width:46ch}
+.hs-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,88px);align-items:center}
+.hs-copy p{font-size:var(--t-body);line-height:1.7;color:var(--ink-soft);margin:0 0 18px;max-width:62ch}
+.hs-copy p b{color:var(--ink)}
+.hs-copy ul{list-style:none;padding:0;margin:0 0 28px;max-width:62ch}
+.hs-copy li{position:relative;padding:14px 0 14px 26px;border-top:1px solid var(--sand);font-size:var(--t-body);line-height:1.6;color:var(--ink-soft)}
+.hs-copy li:last-child{border-bottom:1px solid var(--sand)}
+.hs-copy li::before{content:'+';position:absolute;left:2px;top:13px;font-family:var(--font-mono);color:var(--teal)}
+.hs-copy li b{color:var(--ink)}
+.hs-cta{display:flex;flex-wrap:wrap;gap:14px 26px;align-items:center;margin-top:8px}
+.hs-cta a.link-sweep{color:var(--ink);font-size:var(--t-small);padding:12px 0}
+.hs-copy p.hs-fine{font-size:var(--t-small);color:var(--sand-dark);font-style:italic;margin-top:22px}
+.hs-fig{border:1px solid var(--sand);background:var(--paper,#fff);padding:clamp(16px,2.4vw,26px)}
+.hs-fig-h{font-family:var(--font-mono);font-size:var(--t-label);letter-spacing:.16em;text-transform:uppercase;color:var(--sand-dark);margin:0 0 10px;display:flex;justify-content:space-between;gap:10px}
+.hs-fig-h span:first-child{color:var(--teal)}
+.hs-cp{margin-top:clamp(48px,6vw,80px)}
+.hs a.tl{color:var(--teal);text-decoration:underline;text-underline-offset:4px;display:inline-block;padding:10px 0}
+.hv p.pv a{display:inline-block;padding:12px 0}
+@media (max-width:900px){.hs-cp .cp-tools a{min-height:44px;display:inline-flex;align-items:center}.hs-cp a{min-height:44px;display:inline-flex;align-items:center}}
+.hs-sp{display:flex;flex-direction:column;gap:14px}
+.cr-fig .yr{fill:none;stroke:var(--ink);stroke-width:1.2}
+.cr-fig .tick{stroke:var(--sand-dark);stroke-width:1}
+.cr-fig .doc{fill:var(--paper,#fff);stroke:var(--sand-dark);stroke-width:1}
+.cr-fig .lens{fill:rgba(156,199,195,.18);stroke:var(--teal);stroke-width:1.6}
+.cr-fig text{font-family:var(--font-mono);font-size:9px;letter-spacing:.12em;text-transform:uppercase;fill:var(--sand-dark)}
+.hv{padding:clamp(72px,9vw,128px) 24px;background:var(--cream-light);border-bottom:1px solid var(--sand)}
+.hv .eyebrow{text-align:center;margin:0 0 clamp(28px,4vw,44px)}
+.hv .voices-feature{margin-bottom:0}
+@media (max-width:900px){
+.hs,.hv{padding-left:16px;padding-right:16px}
+.hs-grid{grid-template-columns:1fr}
+.hs-head{grid-template-columns:1fr}
+.hs-num{grid-row:auto;font-size:72px;margin:0 0 12px}
+.hv .voices-feature{grid-template-columns:1fr;padding:0}
+}
 `
 
+function StepHead({ n, title, line }: { n: number; title: ReactNode; line?: ReactNode }) {
+  const s = INTRO_STEPS[n - 1]
+  return (
+    <header className="hs-head">
+      <p className="hs-num" aria-hidden="true">{String(n).padStart(2, '0')}</p>
+      <p className="step-label"><b>{n}</b><span>{s.long}</span><span className="of">&middot; Step {n} of {INTRO_STEPS.length}</span></p>
+      <h2>{title}</h2>
+      {line && <p className="hs-line">{line}</p>}
+    </header>
+  )
+}
+
 export default function Home() {
+  useEffect(() => {
+    if (typeof window === 'undefined') return
+    const io = new IntersectionObserver(
+      entries => {
+        entries.forEach(e => {
+          if (e.isIntersecting) e.target.classList.add('in-view')
+        })
+      },
+      { threshold: 0.14, rootMargin: '-40px 0px' },
+    )
+    document.querySelectorAll('.reveal, .reveal-stagger').forEach(el => io.observe(el))
+    return () => io.disconnect()
+  }, [])
+
   return (
     <main style={{ background: 'var(--cream)' }}>
       <style dangerouslySetInnerHTML={{ __html: CSS }} />
-      <WelcomeVideo />
+      <StepStyles />
+      <StepRail />
 
-      <section className="hh">
-        <div className="hh-in">
-          <div>
-            <p className="hh-kick">A non-profit for PANS, PANDAS &amp; autism families</p>
-            <h1>
-              We think PANS, PANDAS, autism, ADHD, tics and ARFID are often <em>an immune system flare.</em>
-            </h1>
-            <p className="hh-sub">Find what&rsquo;s driving it, calm it, and track what moves. <span className="tagline">Together we get out.</span></p>
-            <div className="hh-cta">
-              <a href={SIGNUP} rel="noopener" className="cta-teal">Start free</a>
-              <a href="#step-1" className="link-sweep hh-link">How it works &darr;</a>
-            </div>
-            <p className="hh-note">We&rsquo;re not doctors. Everything we give you is made to take to yours.</p>
+      {/* HERO: the magazine cover (Oct 13 2026, restored 2026-11-29: "Loved the other one"), Rachel's
+          own headline under the masthead, the one supporting line, one button. */}
+      <section className="cover">
+        <div className="cover-top">
+          <span>The PANS &amp; PANDAS Issue</span>
+          <span className="cover-top-mid">A non-profit research lab</span>
+          <span>No. 01 &middot; Free for families</span>
+        </div>
+        <div className="cover-stage">
+          <div className="cover-field" aria-hidden="true" />
+          <p className="cover-mast" aria-hidden="true">Plan B<span className="mast-for">for PANS</span></p>
+          <div className="cover-kid fade delay-2">
+            <img src="/kid-cover.png" alt="Silhouette of a child — Plan B for PANS" width={900} height={1200} fetchPriority="high" />
+            <span className="scan" aria-hidden="true" />
+            {[
+              { top: '24%', left: '52%', t: 'OCD', d: '1.6s' },
+              { top: '36%', left: '40%', t: 'ARFID', d: '2.1s' },
+              { top: '48%', left: '58%', t: 'Rage', d: '2.6s' },
+            ].map((c) => (
+              <span key={c.t} className="datapoint" style={{ top: c.top, left: c.left, animationDelay: c.d }}><i />{c.t}</span>
+            ))}
           </div>
-          <div className="hh-art" aria-hidden="true">
-            <img src="/kid-cover.png" alt="" width={900} height={1200} fetchPriority="high" />
+          <svg className="trace" viewBox="0 0 1200 80" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M0 50 L300 50 L330 50 L345 18 L360 72 L372 40 L385 50 L620 50 L640 50 L652 30 L664 64 L676 50 L1200 50" />
+          </svg>
+        </div>
+
+        <div className="cover-promise">
+          <p className="eyebrow rise delay-3" style={{ marginBottom: 18 }}>A non-profit for PANS, PANDAS &amp; autism families</p>
+          <h1 className="rise delay-3 cover-thesis">{POSITIONING}</h1>
+          <p className="cover-dek cover-thesis-line rise delay-4">{POSITIONING_LINE}</p>
+          <div className="rise delay-5">
+            <a href={`${TRACKER_START}&from=home-hero`} rel="noopener" className="cta-teal">Start free</a>
           </div>
         </div>
       </section>
 
-      <NumberedSteps
-        steps={INTRO_STEP_CONTENT}
-      />
+      {/* STEP 1: THE TRACKER. The phone, shown not described. */}
+      <section className="hs alt tracker-show reveal" id="step-1">
+        <div className="hs-in">
+          <p className="hs-intro" id="how">How Plan B works &middot; five steps, in order</p>
+          <StepHead n={1} title={<>The tracker <em>is</em> Plan B.</>} line="Behaviors are symptoms. Become a Pathfinder: track your child’s nights." />
+          <div className="tracker-in" style={{ maxWidth: 'none' }}>
+            <div className="phone" aria-hidden="true">
+              <div className="phone-screen">
+                <p className="ph-date">Tonight &middot; Tue</p>
+                <p className="ph-title">How was today?</p>
+                {[
+                  { k: 'Rage', v: 3, w: 30 },
+                  { k: 'Sleep', v: 7, w: 70 },
+                  { k: 'Food', v: 6, w: 60 },
+                  { k: 'Tics', v: 2, w: 20 },
+                ].map((r, i) => (
+                  <div key={r.k} className="ph-row">
+                    <span>{r.k}</span><b>{r.v}</b>
+                    <div className="ph-track"><i style={{ ['--w' as string]: `${r.w}%`, animationDelay: `${0.3 + i * 0.25}s` }} /></div>
+                  </div>
+                ))}
+                <p className="ph-note">+ Started magnesium, 100 mg</p>
+                <div className="ph-spark">{[8, 7, 8, 6, 7, 5, 6, 4, 5, 3, 4, 3, 2, 3].map((h, i) => <span key={i} style={{ height: `${h * 10}%`, animationDelay: `${1.4 + i * 0.05}s` }} />)}</div>
+                <p className="ph-saved">Saved ✓ &nbsp;14 nights in a row</p>
+              </div>
+            </div>
+            <div className="tracker-copy hs-copy">
+              <ul>
+                <li><b>One minute before bed.</b> A few taps, or let Minta call you and just talk.</li>
+                <li><b>Patterns one bad week hides:</b> the meltdowns after a cold, the bad week after a sibling&rsquo;s strep.</li>
+                <li><b>What&rsquo;s working</b>, night by night: which treatments help, and which don&rsquo;t.</li>
+                <li><b>7 nights: your child&rsquo;s first pattern</b>, and a look behind the scenes at what families like yours are finding.</li>
+              </ul>
+              <div className="hs-cta">
+                <a href="/get-app" className="cta-teal">Get the Plan B app</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
 
-      <PlanBTrack />
+      {/* STEP 2: YOUR FREE SYNTHESIS, shown (Rachel: "We want to show what the synthesis is too"). */}
+      <section className="hs how reveal" id="step-2">
+        <div className="hs-in">
+          <StepHead n={2} title={<>See the <em>whole picture.</em></>} line={PLAN_B_ORDER[1].line} />
+          <div className="hs-grid">
+            <div className="hs-copy">
+              <p>One read of every lab, every doctor&rsquo;s note and every year of the story: what may be driving it, what&rsquo;s been missed, and what to ask for next.</p>
+              <div className="hs-fig">
+                <p className="hs-fig-h"><span>Fig. 02 &middot; Connecting the dots</span><span>Illustration</span></p>
+                <svg className="fig-svg" viewBox="0 0 300 150" aria-hidden="true">
+                  {[[40, 36], [80, 104], [120, 56], [170, 116], [210, 46], [250, 92], [60, 76], [150, 28], [230, 128], [100, 132], [190, 84], [270, 36]].map(([x, y], i) => <circle key={i} className="dot" cx={x} cy={y} r="3.2" style={{ animationDelay: `${i * 0.07}s` }} />)}
+                  <path className="draw link" d="M120 56 L150 28 L210 46 L190 84 L120 56" />
+                  {[[120, 56], [150, 28], [210, 46], [190, 84]].map(([x, y], i) => <circle key={i} className="hit" cx={x} cy={y} r="5.5" style={{ animationDelay: `${1.5 + i * 0.15}s` }} />)}
+                </svg>
+              </div>
+              <div className="hs-cta" style={{ marginTop: 28 }}>
+                <a href={`${SIGNUP}?from=home-synthesis`} rel="noopener" className="cta-teal">Get your free Synthesis</a>
+                <a href="/sample-synthesis" className="link-sweep">See a full sample &rarr;</a>
+              </div>
+            </div>
+            <div className="hs-sp">
+              <SynthesisPreview />
+            </div>
+          </div>
+        </div>
+      </section>
 
-      <section className="voices" aria-label="In parents' words">
-        <p className="eyebrow" style={{ textAlign: 'center', marginBottom: 14 }}>In parents&apos; words</p>
+      {/* STEP 3: ADDITIONAL LABS. The tubes, then the care path (biology first). */}
+      <section className="hs alt how reveal" id="step-3">
+        <div className="hs-in">
+          <StepHead n={3} title={<>Fill the gaps. <em>Biology first.</em></>} line={PLAN_B_ORDER[2].line} />
+          <div className="hs-grid">
+            <div className="hs-copy">
+              <p>If your doctor pushes back, your Synthesis tells you what to say.</p>
+            </div>
+            <div className="hs-fig">
+              <p className="hs-fig-h"><span>Fig. 03 &middot; What&rsquo;s still missing</span><span>Illustration</span></p>
+              <svg className="fig-svg tubes" viewBox="0 0 300 150" aria-hidden="true">
+                {[0, 1, 2, 3, 4, 5].map((i) => {
+                  const x = 34 + i * 44
+                  const missing = i === 2 || i === 4
+                  return (
+                    <g key={i}>
+                      <rect x={x} y="20" width="22" height="104" rx="11" className="tube" />
+                      <rect x={x - 3} y="14" width="28" height="10" rx="2" className={missing ? 'cap cap-miss' : 'cap'} />
+                      {!missing && <rect x={x + 2} y="44" width="18" height="78" rx="9" className="liquid" style={{ animationDelay: `${0.2 + i * 0.15}s` }} />}
+                      {missing && <text x={x + 11} y="140" textAnchor="middle" className="miss">to run</text>}
+                    </g>
+                  )
+                })}
+              </svg>
+            </div>
+          </div>
+          <div className="hs-cp">
+            <CarePath fig="Fig. 04" />
+          </div>
+        </div>
+      </section>
+
+      {/* STEP 4: THE CASE REVIEW. Always present, always quiet: one line, one plain link, no price. */}
+      <section className="hs how reveal" id="step-4">
+        <div className="hs-in">
+          <StepHead n={4} title={<>Case Review, <em>if you want it.</em></>} />
+          <div className="hs-grid">
+            <div className="hs-copy">
+              <p>{PLAN_B_ORDER[3].line.replace(/\.$/, '')}, birth to now. <a href="/case-review" className="tl">What a Case Review is</a>.</p>
+            </div>
+            <div className="hs-fig">
+              <p className="hs-fig-h"><span>Fig. 05 &middot; Birth to now</span><span>Illustration</span></p>
+              <svg className="fig-svg cr-fig" viewBox="0 0 300 120" aria-hidden="true">
+                <line className="yr" x1="16" y1="84" x2="284" y2="84" />
+                {[0, 1, 2, 3, 4, 5, 6, 7, 8].map((i) => <line key={i} className="tick" x1={16 + i * 33.5} y1="80" x2={16 + i * 33.5} y2="88" />)}
+                {[[30, 50], [74, 40], [118, 56], [160, 36], [204, 48], [246, 42]].map(([x, y], i) => <rect key={i} className="doc" x={x} y={y} width="18" height="24" rx="1" />)}
+                <circle className="lens" cx="170" cy="50" r="26" />
+                <line className="lens" x1="189" y1="69" x2="206" y2="86" />
+                <text x="16" y="108">Birth</text>
+                <text x="284" y="108" textAnchor="end">Now</text>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* STEP 5: KEEP TROUBLESHOOTING WITH MINTA AND TRACKING. */}
+      <section className="hs alt" id="step-5">
+        <div className="hs-in">
+          <StepHead n={5} title={<>Ask Minta <em>anything.</em> Keep tracking until you&rsquo;re out.</>} line={PLAN_B_ORDER[4].line} />
+          <div className="hs-copy">
+            <p>A symptom, a modality, a bad night: ask in your own words. Minta answers in plain English, with your child&rsquo;s labs and nights in front of her.</p>
+            <div className="hs-cta">
+              <a href={`${APP}/try`} rel="noopener" className="cta-teal">Ask Minta now</a>
+            </div>
+            <p className="hs-fine">Free to try, no sign-up. After that you pay only for your own use: the AI&rsquo;s cost, plus 25% to keep Minta running.</p>
+          </div>
+        </div>
+      </section>
+
+      <AlsoFree />
+
+      <TogetherWeGetOut />
+
+      <WelcomeVideo />
+
+      {/* PARENT VOICES: three, verbatim (voices.ts). */}
+      <section className="hv voices">
+        <p className="eyebrow">In parents&apos; words</p>
         <div className="voices-feature">
           {[VOICES[0], VOICES[1], VOICES[3]].map((v) => (
             <figure key={v.quote}><blockquote>&ldquo;{v.quote}&rdquo;</blockquote><figcaption>{v.who}</figcaption></figure>
           ))}
         </div>
+        <p className="pv" style={{ textAlign: 'center', fontSize: 'var(--t-small)', color: 'var(--sand-dark)', margin: 'clamp(36px,5vw,56px) auto 0', maxWidth: '62ch', padding: '0 16px' }}>
+          Your child&rsquo;s data is yours: never sold, deleted on request, shared only if you opt in.{' '}
+          <a href={`${APP}/privacy`} style={{ color: 'var(--teal)', textDecoration: 'underline' }}>Privacy</a>
+        </p>
       </section>
 
-      {/* Rachel, 2026-11-29: the true totals and "Be one of the first 1,000 families" (PR #36). The map stays
-          private until MAP_PUBLIC is on. */}
+      {/* The true totals and the last button; becomes the tracking map once the app says map_public. */}
       {MAP_PUBLIC ? <TrackingMap fig="Fig. 06" /> : <FoundingTotals />}
     </main>
   )

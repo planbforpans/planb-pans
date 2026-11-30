@@ -1,20 +1,21 @@
 'use client'
 
 import { useEffect, useState } from 'react'
+import { PLAN_B_ORDER } from '@/lib/plan-b-order'
 
 // "Keep it deliberate. It's a lot to take in, so we need to go step by step."
 // (Rachel, 2026-11-29.) Every feature is introduced in order, each step earning
-// the next: Plan B → Minta → the tracker → rewards → the Case Review. Used on
-// the homepage and /start. The rail shows a parent where they are; each step
+// the next: the Tracker → the Synthesis → labs → a Case Review if wanted → Minta. Used on
+// the homepage (the five steps of lib/plan-b-order.ts). The rail shows a parent where they are; each step
 // ends with a gentle link down to the next.
 
-export const INTRO_STEPS = [
-  { n: 1, id: 'step-1', label: 'Plan B', long: 'What Plan B is' },
-  { n: 2, id: 'step-2', label: 'Minta', long: 'Meet Minta' },
-  { n: 3, id: 'step-3', label: 'The tracker', long: 'Behaviors are symptoms' },
-  { n: 4, id: 'step-4', label: 'Rewards', long: 'What tracking unlocks' },
-  { n: 5, id: 'step-5', label: 'Case Review', long: 'The Case Review' },
-] as const
+// Derived from the one shared order, so the rail can never drop a step (Case Review included).
+export const INTRO_STEPS: readonly RailStep[] = PLAN_B_ORDER.map((s, i) => ({
+  n: i + 1,
+  id: `step-${i + 1}`,
+  label: s.short,
+  long: i === 4 ? 'Keep troubleshooting with Minta' : s.title,
+}))
 
 const CSS = `
 .sr{position:fixed;z-index:40;pointer-events:none;opacity:0;transition:opacity .4s ease}
@@ -30,11 +31,13 @@ const CSS = `
 .sr a.is-done .sr-dot{border-color:var(--teal-light);color:var(--teal)}
 .sr a.is-now{color:var(--teal)}
 .sr a.is-now .sr-dot{background:var(--teal);border-color:var(--teal);color:#fff}
-.sr-mob{display:none;left:50%;bottom:14px;transform:translateX(-50%);background:rgba(255,255,255,.96);border:1px solid var(--sand);border-radius:999px;padding:8px 14px;box-shadow:0 10px 30px -18px rgba(35,31,30,.5);align-items:center;gap:10px;font-family:var(--font-mono);font-size:var(--t-label);letter-spacing:.12em;text-transform:uppercase;color:var(--ink);white-space:nowrap}
-.sr-mob .sr-pips{display:flex;gap:5px}
-.sr-mob .sr-pips i{width:7px;height:7px;border-radius:50%;background:var(--sand);display:block}
-.sr-mob .sr-pips i.d{background:var(--teal-light)}
-.sr-mob .sr-pips i.n{background:var(--teal)}
+.sr-mob{display:none;left:50%;bottom:12px;transform:translateX(-50%);background:rgba(255,255,255,.97);border:1px solid var(--sand);border-radius:999px;padding:0 14px 0 4px;box-shadow:0 10px 30px -18px rgba(35,31,30,.5);align-items:center;gap:6px;font-family:var(--font-mono);font-size:var(--t-label);letter-spacing:.1em;text-transform:uppercase;color:var(--ink);white-space:nowrap}
+.sr-mob .sr-pips{display:flex}
+.sr-mob .sr-pips a{width:38px;height:44px;display:grid;place-items:center;color:var(--sand-dark)}
+.sr-mob .sr-pips a span{width:24px;height:24px;border-radius:50%;border:1px solid var(--sand);display:grid;place-items:center;font-size:10px;letter-spacing:0;background:#fff}
+.sr-mob .sr-pips a.is-done span{border-color:var(--teal-light);color:var(--teal)}
+.sr-mob .sr-pips a.is-now span{background:var(--teal);border-color:var(--teal);color:#fff}
+.sr-mob .sr-now{min-width:60px;max-width:calc(100vw - 250px);overflow:hidden;text-overflow:ellipsis}
 @media (max-width:1479px){.sr-desk{display:none}.sr-mob{display:flex}}
 [id^="step-"]{scroll-margin-top:72px}
 @media (prefers-reduced-motion:reduce){.sr,.sr-dot,.sr-desk a span:last-child{transition:none}}
@@ -111,10 +114,14 @@ export default function StepRail({ steps = INTRO_STEPS }: { steps?: readonly Rai
           </a>
         ))}
       </nav>
-      <div className={`sr sr-mob${now ? ' on' : ''}`} aria-hidden="true">
-        <span className="sr-pips">{steps.map((s, i) => <i key={s.id} className={i + 1 === now ? 'n' : i + 1 < now ? 'd' : ''} />)}</span>
-        <span>{cur ? `${cur.n} of ${steps.length} · ${cur.label}` : ''}</span>
-      </div>
+      <nav className={`sr sr-mob${now ? ' on' : ''}`} aria-label="Steps">
+        <span className="sr-pips">
+          {steps.map((s, i) => (
+            <a key={s.id} href={`#${s.id}`} className={cls(i)} aria-label={`Step ${s.n}: ${s.long}`} aria-current={i + 1 === now ? 'step' : undefined}><span>{s.n}</span></a>
+          ))}
+        </span>
+        <span className="sr-now" aria-hidden="true">{cur ? cur.label : ''}</span>
+      </nav>
     </>
   )
 }

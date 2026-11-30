@@ -37,7 +37,6 @@ const orgJsonLd = {
   description:
     'A non-profit clinical synthesis engine for PANS, PANDAS, autism, and severe dysregulation. When the standard system runs out of answers, Plan B for PANS helps families keep going.',
   sameAs: [
-    'https://www.facebook.com/groups/1329989715405433/',
     'https://www.facebook.com/planbforpans',
     'https://www.instagram.com/planbforpans/',
   ],

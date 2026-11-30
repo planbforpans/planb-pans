@@ -9,22 +9,19 @@
 // $200 / $375 / $200, plus token packs, plus a free orientation — five choices
 // on one screen. The orientation is gone entirely.
 //
-// Now ONE PATH, three rungs:
-//   1. Free — vault, daily tracking, AI synthesis (Rachel-reviewed)
-//   2. The Case Review — $400. The one human product. Absorbs the old
-//      $200 Roadmap / second synthesis, which is what the $375 package was
-//      really selling and what Lupita's $400 already covered.
-//   3. Chat with Rachel — $100/hr. Follow-ups, AFTER a Case Review, never
-//      instead of one.
+// Now (Rachel, 2026-11-30, option A): the free tools, Minta (pay only for your own usage, at cost
+// + 25%), and the Case Review — $400, the one paid service. The Lab Review and the hourly calls
+// came off the site.
 // Prices must stay in sync with /api/synthesis-checkout in planb-app.
 //
 
 import CaseReviewVoices from '../_components/CaseReviewVoices'
+import { FREE_EXCEPT_ONE } from '@/lib/plan-b-order'
 
 export const metadata = {
   title: 'What it costs | Plan B for PANS',
   description:
-    'One path. Your records, your tracking and your synthesis are free. The Case Review is the one paid thing — Rachel herself, reading your whole record with you.',
+    'Everything at Plan B is free, except a Case Review with Rachel, and Minta, where you pay only for your own usage at cost plus 25%.',
 }
 
 const ink = '#1F2424'
@@ -39,7 +36,6 @@ const APP = 'https://app.planbforpans.com'
 // Case Review has its own dedicated event; the package + results-plan use the
 // base scheduling page until they get their own event slugs.
 const CASE_REVIEW_CAL = 'https://app.planbforpans.com/book/case-review?source=website-pricing'
-const CONSULT_CAL = 'https://calendly.com/rachel-planbforpans/one-hour-with-rachel'
 
 const PACKS: { price: string; covers: string; note: string }[] = [
   { price: '$20', covers: 'A starter top-up', note: 'Try it and see how far it takes you' },
@@ -62,33 +58,13 @@ const TIERS: Tier[] = [
   {
     price: '$400',
     name: 'The Case Review',
-    eyebrow: 'The one paid thing · book + pay in one step',
+    eyebrow: 'The one paid service · book + pay in one step',
     body: 'Your free Synthesis is a strong start, but it only knows what is in your child\u2019s file. The Case Review is Rachel herself. She goes through your child\u2019s whole record, birth to now, with a fine-toothed comb. She built the system behind every Synthesis, so she knows exactly where it can go wrong, and she catches and corrects any inconsistency. Together you work out the possible triggers and the order of operations: what to do first, what can wait, and what could make things worse if done too early. You leave with a clean, complete timeline of your child\u2019s illness, the full list of bloodwork still to run with its insurance codes, and an updated Synthesis when the results come in. She sets you up with the tracker and keeps tabs on you after. No stone left unturned. It is a crash course in your own child\u2019s health, with someone who has walked this road beside you.',
     cta: 'Book a Case Review \u2014 $400 \u2192',
     href: CASE_REVIEW_CAL,
     accent: teal,
     featured: true,
-    badge: 'Step 2',
-  },
-  {
-    price: '$250',
-    name: 'Lab Review',
-    eyebrow: 'New labs to go over · after a Case Review',
-    body: 'When new results come back after your Case Review, Rachel goes over every page against your child\u2019s whole record: what changed, what it means, what is still missing, and what to do next. You get a written read and a one-page handout to bring to your doctor.',
-    cta: 'Book a Lab Review \u2014 $250 \u2192',
-    href: 'https://calendly.com/rachel-planbforpans/new-meeting',
-    accent: teal,
-    badge: 'After that',
-  },
-  {
-    price: '$100',
-    name: 'Need more time with Rachel?',
-    eyebrow: 'An hour, as often as you need · after a Case Review',
-    body: 'If this is your first time booking, you want the Case Review above, not this \u2014 an hour on the phone without Rachel having read the whole record first is the weak version of it. Once you have had a Case Review, this is how you keep going: a flare that came out of nowhere, a decision you are stuck on, the next stage of the plan. And the hour is yours to use however suits you \u2014 all in one go, or broken into several short calls as questions come up.',
-    cta: 'Book an hour \u2014 $100 \u2192',
-    href: CONSULT_CAL,
-    accent: gold,
-    badge: 'After that',
+    badge: 'Step 4',
   },
 ]
 
@@ -103,10 +79,9 @@ export default function PricingPage() {
             One path. The first part is free.
           </h1>
           <p style={{ fontSize: 18, lineHeight: 1.7, color: soft, maxWidth: 680, margin: 0 }}>
-            Your records, your daily tracking and your <strong style={{ color: ink }}>synthesis</strong> are free, and
-            they come first for everybody &mdash; everything below is built on your child&rsquo;s uploaded record.
-            From there one thing is paid: <strong style={{ color: ink }}>the Case Review</strong>, which is Rachel
-            herself going through your child&rsquo;s whole record with you. Most families never buy anything else.
+            <strong style={{ color: ink }}>{FREE_EXCEPT_ONE}</strong> Your records, your daily tracking and your
+            synthesis are free, and they come first for everybody. The Case Review is Rachel herself going through
+            your child&rsquo;s whole record with you.
           </p>
           <div style={{ marginTop: 22 }}>
             <a href={`${APP}/signup`} style={{ display: 'inline-block', background: teal, color: '#FFFFFF', fontSize: 16, fontWeight: 700, padding: '14px 32px', borderRadius: 9, textDecoration: 'none' }}>Start free →</a>
@@ -117,9 +92,9 @@ export default function PricingPage() {
       {/* Bucket 1 — Work with Rachel */}
       <section style={{ padding: 'clamp(44px, 7vw, 80px) 24px clamp(20px, 3vw, 30px)' }}>
         <div className="pb-container" style={{ maxWidth: 1040, margin: '0 auto' }}>
-          <p style={{ color: gold, fontSize: 12, letterSpacing: '0.14em', textTransform: 'uppercase', fontWeight: 700, margin: '0 0 12px' }}>Step 2 &middot; when you&rsquo;d rather not do it alone</p>
+          <p style={{ color: gold, fontSize: 12, letterSpacing: '0.14em', textTransform: 'uppercase', fontWeight: 700, margin: '0 0 12px' }}>Step 4 &middot; when you&rsquo;d rather not do it alone</p>
 
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: 18 }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 760px)', gap: 18 }}>
             {TIERS.map((t) => (
               <div
                 key={t.name}
@@ -161,8 +136,8 @@ export default function PricingPage() {
           <p style={{ fontSize: 13.5, color: soft, lineHeight: 1.6, margin: '18px 0 0', maxWidth: 720 }}>
             Your first synthesis is free and self-serve. Working with Rachel is the human-reviewed path — the{' '}
             <strong style={{ color: ink }}>results plan</strong> is built from your real test results, and a full plan
-            only comes from one she has read by hand. All three options above are booked and paid in one step through
-            Calendly. Always meant to bring to your child&rsquo;s doctor, not replace them.
+            only comes from one she has read by hand. The Case Review is booked and paid in one step.
+            Always meant to bring to your child&rsquo;s doctor, not replace them.
           </p>
         </div>
       </section>
@@ -213,7 +188,7 @@ export default function PricingPage() {
       {/* Bucket 2 — Minta tokens */}
       <section style={{ padding: 'clamp(20px, 4vw, 40px) 24px clamp(20px, 3vw, 32px)' }}>
         <div className="pb-container" style={{ maxWidth: 960, margin: '0 auto' }}>
-          <p style={{ color: teal, fontSize: 12, letterSpacing: '0.14em', textTransform: 'uppercase', fontWeight: 700, margin: '0 0 8px' }}>Minta AI — pay only for what you use</p>
+          <p style={{ color: teal, fontSize: 12, letterSpacing: '0.14em', textTransform: 'uppercase', fontWeight: 700, margin: '0 0 8px' }}>Minta AI — pay only for your own usage</p>
           <p style={{ fontSize: 15.5, color: soft, lineHeight: 1.7, margin: '0 0 14px', maxWidth: 720 }}>
             Everyone gets a <strong style={{ color: ink }}>free taste</strong> of Minta. After that, you cover your own
             usage: no subscription, and nobody profits. Here&rsquo;s the honest part:{' '}
@@ -224,7 +199,7 @@ export default function PricingPage() {
           <p style={{ fontSize: 15.5, color: soft, lineHeight: 1.7, margin: '0 0 22px', maxWidth: 720 }}>
             So be prepared: <strong style={{ color: ink }}>a top-up buys fewer messages than a normal chatbot would</strong>,
             because this isn&rsquo;t small talk. It&rsquo;s a specialist reading your kid&rsquo;s full file each time. What you pay
-            covers what it costs us to run, plus a little that keeps Plan B for PANS going for the next family. Every answer stays saved in your vault to keep.
+            is what your own usage costs us to run, plus 25%. Nothing more. Every answer stays saved in your vault to keep.
           </p>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: 18 }}>
             {PACKS.map((p) => (
@@ -274,9 +249,9 @@ export default function PricingPage() {
           <h2 style={{ fontFamily: 'var(--font-display)', fontSize: 28, fontWeight: 500, margin: '0 0 16px' }}>Where the money goes</h2>
           <p style={{ fontSize: 16.5, lineHeight: 1.65, color: soft, margin: 0 }}>
             Plan B for PANS is a <strong style={{ color: ink }}>501(c)(3) nonprofit</strong> (EIN 42&#8209;2258077).
-            The Case Review is the only thing we charge for, and it is what pays for everything
-            that is free &mdash; the vault, the daily tracker, Minta, and the synthesis every
-            family gets without being asked for anything. Every dollar goes back into the hours,
+            The Case Review is the one service we charge for (Minta top-ups only cover your own
+            usage, at cost plus 25%), and it is what pays for everything that is free &mdash; the
+            vault, the daily tracker, and the synthesis every family gets without being asked for anything. Every dollar goes back into the hours,
             the lab&#8209;reading and the software. Nobody takes a dividend.
           </p>
         </div>

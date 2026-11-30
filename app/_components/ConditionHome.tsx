@@ -8,7 +8,7 @@ import { useEffect, Fragment } from 'react'
 import { VOICES } from './voices'
 import { CaseReviewLong } from './CaseReviewVoices'
 import PlanBTrack from './PlanBTrack'
-import { THESIS } from '@/lib/plan-b-order'
+import { POSITIONING } from '@/lib/plan-b-order'
 import TrackReward from './TrackReward'
 import { CONDITIONS, type ConditionKey } from './conditions'
 import { FiguresStyle, StrepConnection, EarlySigns, BugPersonalities } from './ConditionFigures'
@@ -92,7 +92,7 @@ export default function ConditionHome({ k }: { k: ConditionKey }) {
             <a href={`${APP}/signup${from}`} rel="noopener" className="cta-teal">Start your free Synthesis</a>
             <a href="#how" className="link-sweep" style={{ color: 'var(--ink)', fontSize: 'var(--t-small)' }}>How it works &darr;</a>
           </div>
-          <p className="rise delay-5 cover-creds" style={{ fontStyle: 'normal', color: 'var(--ink)' }}>{THESIS}</p>
+          <p className="rise delay-5 cover-creds" style={{ fontStyle: 'normal', color: 'var(--ink)' }}>{POSITIONING}</p>
           <p className="rise delay-5 cover-creds">We&apos;re not doctors. Everything we give you is made to take to yours.</p>
         </div>
       </section>

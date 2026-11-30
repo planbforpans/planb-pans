@@ -183,7 +183,7 @@ export default function Page() {
           </p>
         </div>
         <p style={{ fontSize: 'var(--t-small)', margin: '12px 0 0', color: soft }}>
-          Each week Rachel does one free Case Review on the Plan B podcast. <a href="/case-review/free" style={{ color: teal }}>Apply for the free Case Review of the week &rarr;</a>
+          Each week Rachel does one free Case Review as a Case File on Plan B for PANS, the podcast. <a href="/case-review/free" style={{ color: teal }}>Apply to be a Case File &rarr;</a>
         </p>
         <MorningAfter />
         <p style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(22px, 2.6vw, 28px)', lineHeight: 1.3, marginTop: 22, maxWidth: 640 }}>
@@ -313,7 +313,7 @@ export default function Page() {
           </p>
           <Contrast />
           <p style={{ fontSize: 'var(--t-body)', lineHeight: 1.6, margin: '12px 0 0' }}>
-            Research before and after, the 90-minute-to-3-hour session, and the whole packet. After your Case Review, going over new labs is a <a href="https://calendly.com/rachel-planbforpans/new-meeting" style={{ color: teal }}><strong>Lab Review, $250</strong></a>.{' '}
+            Research before and after, the 90-minute-to-3-hour session, and the whole packet.{' '}
             <a href="/packages" style={{ color: teal }}>What everything costs</a>.
           </p>
           <Capacity />
