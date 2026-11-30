@@ -4,12 +4,13 @@ import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useEffect, useRef, type ReactNode } from 'react'
 import HeaderLang from './HeaderLang'
-import { STEP_NAV } from '@/lib/plan-b-order'
+import { CASE_REVIEW_TAB, STEP_NAV } from '@/lib/plan-b-order'
 import { COMMUNITY, MORE } from './site-links'
 
-// The top nav is the five steps, numbered, in order (Rachel, 2026-11-30: "We want parents to fully understand how
-// the five steps work. Everything else is extra."). Community sits after them; everything else waits under More.
-// Under 1100px the whole nav folds into one Menu button whose first block is the five steps.
+// The top nav is the four steps, numbered, in order (Rachel, 2026-11-30: "We want parents to fully understand how
+// the steps work. Everything else is extra."), then the Case Review as its own unnumbered tab ("Skip step 4 and put
+// the Case Review in a tab"), then Community; everything else waits under More.
+// Under 1100px the whole nav folds into one Menu button whose first block is the four steps, then the Case Review.
 
 // A <details> that closes on a click outside it, on Escape, and when the page changes.
 function Fold({ className, summary, label, children }: { className: string; summary: ReactNode; label: string; children: ReactNode }) {
@@ -47,6 +48,9 @@ export default function SiteNav() {
       <b>{s.n}</b>{s.label}
     </Link>
   ))
+  const caseReview = (
+    <Link href={CASE_REVIEW_TAB.href} className="nav-tab" aria-current={on(CASE_REVIEW_TAB.href) ? 'page' : undefined}>{CASE_REVIEW_TAB.label}</Link>
+  )
   const more = MORE.map((m) => (
     <Link key={m.href} href={m.href} aria-current={on(m.href) ? 'page' : undefined}>{m.t}</Link>
   ))
@@ -54,6 +58,7 @@ export default function SiteNav() {
     <>
       <nav className="site-nav" aria-label="Main">
         <span className="nav-steps">{steps}</span>
+        {caseReview}
         <a href={COMMUNITY} rel="noopener" className="nav-extra">Community</a>
         <Fold className="nav-more" label="More pages" summary={<>More<i aria-hidden="true" /></>}>
           <div className="nav-more-list">{more}</div>
@@ -62,8 +67,9 @@ export default function SiteNav() {
       </nav>
       <Fold className="nav-menu" label="Menu" summary={<><span className="nav-burger" aria-hidden="true"><i /><i /><i /></span><span className="nav-menu-t">Menu</span></>}>
         <div className="nav-panel">
-          <p className="nav-panel-h">How Plan B works &middot; five steps</p>
+          <p className="nav-panel-h">How Plan B works &middot; four steps</p>
           <div className="nav-panel-steps">{steps}</div>
+          <div className="nav-panel-cr">{caseReview}</div>
           <p className="nav-panel-h">Also</p>
           <div className="nav-panel-more">
             <a href={COMMUNITY} rel="noopener">Community</a>

@@ -62,15 +62,19 @@ export const PLAN_B_ORDER: OrderStep[] = [
   { title: 'The Tracker', short: 'Tracker', tag: 'Free', line: `One minute a night. Behaviors are symptoms. ${FIRST_PATTERN}`, cta: 'Start tracking', href: '/get-app' },
   { title: 'Your free Synthesis', short: 'Synthesis', tag: 'Free', line: 'Upload your child’s labs and records. Minta reads them all together and writes what she sees.', cta: 'Upload labs', href: `${APP}/signup` },
   { title: 'Additional labs', short: 'Labs', tag: 'Codes + reasons', line: 'Get every test from your Synthesis done and uploaded, so we see the full picture of what’s going on. A Lab Review with Rachel, if you want a human read.', cta: 'See a sample', href: '/sample-synthesis' },
-  { title: 'Case Review, if you want it', short: 'Case Review', tag: 'A human hand', line: 'Want a human hand on your child’s case? Book with Rachel — for when you want to turbocharge healing, leave no stone unturned, or have someone go through every record, lab and note with you.', cta: 'What a Case Review is', href: '/case-review' },
   { title: 'Keep troubleshooting with Minta and tracking until you’re out', short: 'Minta', tag: 'Together', line: 'Track every night, add new labs as they come in, and ask Minta when you’re stumped.', cta: 'Ask Minta', href: `${APP}/try` },
 ]
 
-// Rachel, 2026-11-30: "It skips the Case Review sometimes." Every list of the order has all five steps, and step 4
-// is always the Case Review. This fails the build (and lib/__tests__/plan-b-order.test.mjs) if the order drifts.
-export function checkOrder(order: readonly { title: string }[] = PLAN_B_ORDER): void {
-  if (order.length !== 5) throw new Error(`PLAN_B_ORDER must have exactly 5 steps, has ${order.length}`)
-  if (!/^Case Review/.test(order[3].title)) throw new Error(`PLAN_B_ORDER step 4 must be the Case Review, is "${order[3].title}"`)
+// Rachel, 2026-11-30: "Skip step 4 and put the Case Review in a tab." The order is four steps — Tracker, Synthesis,
+// Labs, Minta — and the Case Review is never one of them; it has its own top-nav tab (CASE_REVIEW_TAB). This fails
+// the build (and lib/__tests__/plan-b-order.test.mjs) if the order drifts.
+export const STEP_SHORTS = ['Tracker', 'Synthesis', 'Labs', 'Minta'] as const
+export function checkOrder(order: readonly { title: string; short?: string }[] = PLAN_B_ORDER): void {
+  if (order.length !== STEP_SHORTS.length) throw new Error(`PLAN_B_ORDER must have exactly ${STEP_SHORTS.length} steps, has ${order.length}`)
+  order.forEach((s, i) => {
+    if (/Case Review/.test(s.title) || /Case Review/.test(s.short ?? '')) throw new Error(`The Case Review is a tab, not a step: "${s.title}"`)
+    if (s.short !== undefined && s.short !== STEP_SHORTS[i]) throw new Error(`PLAN_B_ORDER step ${i + 1} must be ${STEP_SHORTS[i]}, is "${s.short}"`)
+  })
 }
 checkOrder()
 
@@ -79,10 +83,14 @@ export function absolute(href: string, origin = 'https://planbforpans.com'): str
   return href.startsWith('/') ? `${origin}${href}` : href
 }
 
-// Each step's own page (Rachel, 2026-11-30: "We want parents to fully understand how the five steps work.
-// Everything else is extra."). The top nav is these five, numbered, in this order; every step page links to the
-// one before and after it. /tracker stays the straight-through link into the app, so step 1 lives at /daily-tracker.
-export const STEP_PAGES: readonly string[] = ['/daily-tracker', '/synthesis', '/labs', '/case-review', '/minta']
+// Each step's own page (Rachel, 2026-11-30: "We want parents to fully understand how the steps work.
+// Everything else is extra."). The top nav is these four, numbered, in this order, then the Case Review tab; every
+// step page links to the one before and after it (Labs -> Minta, never through the Case Review). /tracker stays the
+// straight-through link into the app, so step 1 lives at /daily-tracker.
+export const STEP_PAGES: readonly string[] = ['/daily-tracker', '/synthesis', '/labs', '/minta']
+
+// The Case Review's own top-nav tab: not numbered, right after the steps.
+export const CASE_REVIEW_TAB = { label: 'Case Review', href: '/case-review' }
 
 export const STEP_NAV = PLAN_B_ORDER.map((s, i) => ({ n: i + 1, label: s.short, href: STEP_PAGES[i] }))
 

@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react'
 
 // "They need to understand the TOGETHER we get out concept." (Rachel, 2026-11-30.) The one place the
-// homepage explains it: after the five steps, before the reviews. It replaces the separate research-engine
+// homepage explains it: after the four steps, before the reviews. It replaces the separate research-engine
 // band and the "We are the research" manifesto. The figure: many families' dotted nights, each one a
 // small heartbeat, joining into one path out. The live count is aggregate only and stays hidden until
 // the app returns a real number.

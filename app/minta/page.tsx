@@ -3,15 +3,15 @@ import StepPage from '../_components/StepPage'
 import { MintaChatFig } from '../_components/StepFigures'
 import { RACHEL_EMAIL, STUCK_CTA, STUCK_LINE } from '@/lib/plan-b-order'
 
-// Step 5 of 5: keep troubleshooting with Minta and keep tracking until you're out (Rachel, 2026-11-30).
+// Step 4 of 4: keep troubleshooting with Minta and keep tracking until you're out (Rachel, 2026-11-30).
 // Pricing truth: free to start, then you pay only for your own usage (the AI's cost + 25%).
 
 const APP = 'https://app.planbforpans.com'
 
 export const metadata: Metadata = {
-  title: 'Step 5: Minta | Plan B for PANS',
+  title: 'Step 4: Minta | Plan B for PANS',
   description:
-    'Step 5 of Plan B for PANS: keep troubleshooting with Minta, the PANS-trained AI guide built into the tracker, and keep tracking until you’re out. Free to try; then you pay only for your own usage.',
+    'Step 4 of Plan B for PANS: keep troubleshooting with Minta, the PANS-trained AI guide built into the tracker, and keep tracking until you’re out. Free to try; then you pay only for your own usage.',
   alternates: { canonical: '/minta' },
 }
 
@@ -25,7 +25,7 @@ const ASK = [
 export default function Page() {
   return (
     <StepPage
-      n={5}
+      n={4}
       title={<>Ask Minta. <em>Keep tracking until you’re out.</em></>}
       what="Minta is Plan B’s PANS-trained AI guide, built into the tracker: ask her anything, any time, with your child’s labs and nights in front of her."
       how={[

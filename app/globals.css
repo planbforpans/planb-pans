@@ -515,8 +515,8 @@ html, body { overflow-x: clip; }
 .tagline { font-family: var(--font-display); font-style: italic; font-weight: 400; color: var(--teal); letter-spacing: 0; }
 .site-logo-tag { display: block; font-size: 13px; line-height: 1; margin-top: 5px; white-space: nowrap; }
 .site-logo { font-family: var(--font-display); font-size: 25px; font-weight: 500; letter-spacing: -0.02em; color: var(--ink); line-height: 1; margin: 0; white-space: nowrap; }
-/* Top nav = the five steps, numbered, then Community and More (2026-11-30, app/_components/SiteNav.tsx).
-   Under 1100px it folds into one Menu button; the panel's first block is the five steps. */
+/* Top nav = the four steps, numbered, then the Case Review tab, Community and More (2026-11-30, app/_components/SiteNav.tsx).
+   Under 1100px it folds into one Menu button; the panel's first block is the four steps. */
 .site-nav { display: flex; align-items: center; gap: 12px; margin-left: auto; }
 .site-nav a, .nav-more > summary { font-family: var(--font-body); font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-soft); white-space: nowrap; display: inline-flex; align-items: center; min-height: 44px; }
 .site-nav a:hover, .nav-more > summary:hover { color: var(--teal); opacity: 1; }
@@ -527,7 +527,8 @@ html, body { overflow-x: clip; }
 .site-nav a.nav-step:hover b { border-color: var(--teal); }
 .site-nav a.nav-step[aria-current="page"], .nav-panel a.nav-step[aria-current="page"] { color: var(--teal); }
 .nav-step[aria-current="page"] b { background: var(--teal); border-color: var(--teal); color: #fff; }
-.site-nav a.nav-extra { border-inline-start: 1px solid var(--sand); padding-inline-start: 14px; }
+.site-nav a.nav-tab, .site-nav a.nav-extra { border-inline-start: 1px solid var(--sand); padding-inline-start: 14px; }
+.site-nav a.nav-tab[aria-current="page"] { color: var(--teal); box-shadow: inset 0 -2px 0 var(--teal); }
 .nav-more { position: relative; }
 .nav-more > summary, .nav-menu > summary { list-style: none; cursor: pointer; gap: 6px; }
 .nav-more > summary::-webkit-details-marker, .nav-menu > summary::-webkit-details-marker { display: none; }
@@ -556,6 +557,10 @@ html, body { overflow-x: clip; }
   .nav-panel-steps { display: grid; margin: 0 0 18px; border-top: 1px solid var(--ink); }
   .nav-panel-steps a.nav-step { display: flex; align-items: center; gap: 14px; min-height: 52px; border-bottom: 1px solid var(--sand); font-family: var(--font-display); font-size: 22px; color: var(--ink); text-decoration: none; }
   .nav-panel-steps .nav-step b { width: 30px; height: 30px; font-size: 12px; }
+  .nav-panel-steps { margin-bottom: 0; }
+  .nav-panel-cr { margin: 0 0 18px; }
+  .nav-panel-cr a.nav-tab { display: flex; align-items: center; min-height: 52px; padding-inline-start: 44px; border-bottom: 1px solid var(--ink); font-family: var(--font-display); font-size: 22px; color: var(--ink); text-decoration: none; }
+  .nav-panel-cr a.nav-tab[aria-current="page"] { color: var(--teal); }
   .nav-panel-more { display: grid; grid-template-columns: 1fr 1fr; gap: 0 16px; border-top: 1px solid var(--sand); }
   .nav-panel-more a { display: flex; align-items: center; min-height: 44px; font-size: 14px; color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--sand-light); }
   .nav-panel-more a[aria-current="page"] { color: var(--teal); }
