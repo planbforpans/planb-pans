@@ -53,7 +53,28 @@ const CSS = `
 .hs a.tl{color:var(--teal);text-decoration:underline;text-underline-offset:4px;display:inline-block;padding:10px 0}
 .hv p.pv a{display:inline-block;padding:12px 0}
 @media (max-width:900px){.hs-cp .cp-tools a{min-height:44px;display:inline-flex;align-items:center}.hs-cp a{min-height:44px;display:inline-flex;align-items:center}}
-.hs-sp{display:flex;flex-direction:column;gap:14px}
+.syn-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);grid-template-areas:"note card" "facts card" "cta card";grid-template-rows:auto auto 1fr;gap:0 clamp(32px,6vw,88px);align-items:start}
+.syn-nolabs{grid-area:note;margin:0 0 28px;padding:14px 18px;border-left:3px solid var(--teal);background:var(--cream-light);font-size:var(--t-body);line-height:1.6;color:var(--ink-soft);max-width:52ch}
+.syn-nolabs b{color:var(--ink);display:block;font-family:var(--font-display);font-weight:500;font-size:20px;margin-bottom:2px}
+.syn-card{grid-area:card}
+.syn-facts{grid-area:facts;list-style:none;margin:0 0 28px;padding:0;max-width:52ch}
+.syn-facts li{position:relative;padding:12px 0 12px 26px;border-top:1px solid var(--sand);font-size:var(--t-body);line-height:1.5;color:var(--ink-soft)}
+.syn-facts li:last-child{border-bottom:1px solid var(--sand)}
+.syn-facts li::before{content:'+';position:absolute;left:2px;top:11px;font-family:var(--font-mono);color:var(--teal)}
+.syn-facts li b{color:var(--ink)}
+.syn-cta{grid-area:cta;margin-top:0}
+@media (max-width:900px){
+.hs.syn{padding-top:40px;padding-bottom:36px}
+.syn .hs-line{font-size:18px;line-height:1.4;margin-top:10px}
+.syn .hs-head{margin-bottom:16px;padding-top:16px}
+.syn .hs-num{display:none}
+.syn-grid{grid-template-columns:1fr;grid-template-areas:"note" "card" "facts" "cta";grid-template-rows:auto}
+.syn-nolabs{margin-bottom:16px;padding:9px 12px;font-size:var(--t-small);line-height:1.5}
+.syn-nolabs b{font-size:18px}
+.syn-facts{display:flex;flex-wrap:wrap;gap:4px 14px;margin:16px 0 8px}
+.syn-facts li,.syn-facts li:last-child{border:0;padding:0 0 0 16px;font-size:var(--t-small)}
+.syn-facts li::before{top:0}
+}
 .cr-fig .yr{fill:none;stroke:var(--ink);stroke-width:1.2}
 .cr-fig .tick{stroke:var(--sand-dark);stroke-width:1}
 .cr-fig .doc{fill:var(--paper,#fff);stroke:var(--sand-dark);stroke-width:1}
@@ -182,28 +203,24 @@ export default function Home() {
         </div>
       </section>
 
-      {/* STEP 2: YOUR FREE SYNTHESIS, shown (Rachel: "We want to show what the synthesis is too"). */}
-      <section className="hs how reveal" id="step-2">
+      {/* STEP 2: YOUR FREE SYNTHESIS. Rachel, 2026-11-30: "Right now it looks like decoration." So: one plain
+          sentence, the no-labs door right under it, a real cut of a sample (tests to ask for most prominent),
+          three facts, one button. Turnaround is the app's own promise once the records are in ("usually within a
+          day or two": planb-app GenerateMySynthesisButton and the synthesis "Almost ready" page). */}
+      <section className="hs how reveal syn" id="step-2">
         <div className="hs-in">
-          <StepHead n={2} title={<>See the <em>whole picture.</em></>} line={PLAN_B_ORDER[1].line} />
-          <div className="hs-grid">
-            <div className="hs-copy">
-              <p>One read of every lab, every doctor&rsquo;s note and every year of the story: what may be driving it, what&rsquo;s been missed, and what to ask for next.</p>
-              <div className="hs-fig">
-                <p className="hs-fig-h"><span>Fig. 02 &middot; Connecting the dots</span><span>Illustration</span></p>
-                <svg className="fig-svg" viewBox="0 0 300 150" aria-hidden="true">
-                  {[[40, 36], [80, 104], [120, 56], [170, 116], [210, 46], [250, 92], [60, 76], [150, 28], [230, 128], [100, 132], [190, 84], [270, 36]].map(([x, y], i) => <circle key={i} className="dot" cx={x} cy={y} r="3.2" style={{ animationDelay: `${i * 0.07}s` }} />)}
-                  <path className="draw link" d="M120 56 L150 28 L210 46 L190 84 L120 56" />
-                  {[[120, 56], [150, 28], [210, 46], [190, 84]].map(([x, y], i) => <circle key={i} className="hit" cx={x} cy={y} r="5.5" style={{ animationDelay: `${1.5 + i * 0.15}s` }} />)}
-                </svg>
-              </div>
-              <div className="hs-cta" style={{ marginTop: 28 }}>
-                <a href={`${SIGNUP}?from=home-synthesis`} rel="noopener" className="cta-teal">Get your free Synthesis</a>
-                <a href="/sample-synthesis" className="link-sweep">See a full sample &rarr;</a>
-              </div>
-            </div>
-            <div className="hs-sp">
-              <SynthesisPreview />
+          <StepHead n={2} title={<>Every test your child needs, <em>and how to order it.</em></>} line="Upload your child’s labs. We read every one together — and tell you what’s off, what’s changing, and what’s missing." />
+          <div className="syn-grid">
+            <p className="syn-nolabs"><b>No labs yet? Start anyway.</b> Even if all you have is behaviors, Minta reads your child&rsquo;s story and tracking and tells you which tests to ask for first.</p>
+            <div className="syn-card"><SynthesisPreview /></div>
+            <ul className="syn-facts">
+              <li><b>Free</b></li>
+              <li>Every lab, every date, read together</li>
+              <li>Usually a day or two once your records are in</li>
+            </ul>
+            <div className="hs-cta syn-cta">
+              <a href={`${SIGNUP}?from=home-synthesis`} rel="noopener" className="cta-teal">Start free</a>
+              <a href="/sample-synthesis" className="link-sweep">See a full sample &rarr;</a>
             </div>
           </div>
         </div>
