@@ -35,7 +35,7 @@ export default function Page() {
           h: 'Or order them yourself.',
           p: <>Much of the bloodwork can be ordered online and drawn at a Labcorp or Quest site: {DIRECT.map(([t, h], i) => <span key={h}>{i ? ', ' : ''}<a href={h} rel="noopener" target="_blank">{t}</a></span>)}. Check each lab’s rules for children. Specialty tests, like full tick-borne panels, may need a clinician; a PANS-literate telehealth visit can order them.</>,
         },
-        { h: 'Upload the results.', p: 'Add them in the app. Minta reads them alongside everything else, and they’re on file for what comes next.' },
+        { h: 'Upload the results.', p: 'You’ll get a fresh, dated Synthesis that reads them with everything else.' },
       ]}
       fig={<TubesFig />}
       figLabel="What’s still missing"

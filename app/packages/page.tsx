@@ -59,7 +59,7 @@ const TIERS: Tier[] = [
     price: '$400',
     name: 'The Case Review',
     eyebrow: 'The one paid service · book + pay in one step',
-    body: 'Want a human hand on your child\u2019s case? Book with Rachel. For when you want to turbocharge healing, leave no stone unturned, or need someone to go through every record, every lab, every note, with you. She works the case like a medical detective: research before, 90 minutes to 3 hours together, more research after, and the findings in writing, with the tests to run and their insurance codes. Our free AI tools get better every week. One day they\u2019ll do what a Case Review does, and when they do, we\u2019ll stop offering Case Reviews. Right now, a human still does it better.',
+    body: 'Want a human hand on your child\u2019s case? Book with Rachel. For when you want to turbocharge healing, leave no stone unturned, or need someone to go through every record, every lab, every note, with you. She works the case like a medical detective: research before, 90 minutes to 3 hours together, more research after, and the findings in writing, with the tests to run and their insurance codes. A fresh, dated Synthesis when the new results come in. Our free AI tools get better every week. One day they\u2019ll do what a Case Review does, and when they do, we\u2019ll stop offering Case Reviews. Right now, a human still does it better.',
     cta: 'Book a Case Review \u2014 $400 \u2192',
     href: CASE_REVIEW_CAL,
     accent: teal,
