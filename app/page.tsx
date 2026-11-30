@@ -41,7 +41,7 @@ export default function Home() {
       <section className="hh">
         <div className="hh-in">
           <div>
-            <p className="hh-kick">A non-profit &middot; Together we get out</p>
+            <p className="hh-kick">A non-profit for PANS, PANDAS &amp; autism families</p>
             <h1>
               We think PANS, PANDAS, autism, ADHD, tics and ARFID are often <em>an immune system flare.</em>
             </h1>
