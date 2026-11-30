@@ -14,7 +14,8 @@ import { CONDITION_LINKS, conditionHref } from '../_components/conditions'
 import { hand } from '../case-review/hand'
 import ChapterRail from './ChapterRail'
 import { CoverFigure, DepthFigure, DriversFigure, EngineFigure, OnsetFigure, RailsFigure, TallyFigure } from './figures'
-import { NUMBER, PARTS, numbered, type Group, type Item } from './guide'
+import { NUMBER, PARTS, START, numbered, type Group, type Item } from './guide'
+import { readingMinutes } from './reading'
 import { ICONS, type IconName } from './icons'
 import './learn.css'
 
@@ -40,6 +41,11 @@ function Icon({ name, className }: { name: IconName; className?: string }) {
   )
 }
 
+const mins = (href: string) => {
+  const m = readingMinutes(href)
+  return m ? ` · ${m} min` : ''
+}
+
 const where = (href: string) => (href.startsWith('https://app.') ? 'In the app' : href.includes('#') ? 'On the map' : 'Site page')
 
 function Card({ it }: { it: Item }) {
@@ -49,7 +55,7 @@ function Card({ it }: { it: Item }) {
       <a className="fg-card" href={it.href}>
         <span className="fg-card-top">
           <Icon name={it.icon} className="fg-icon" />
-          <span className="fg-card-n">{n ? `Ch. ${pad(n)}` : where(it.href)}</span>
+          <span className="fg-card-n">{n ? `Ch. ${pad(n)}` : where(it.href)}{mins(it.href)}</span>
         </span>
         <span className="fg-t">{it.title}</span>
         <span className="fg-b">{it.blurb}</span>
@@ -115,7 +121,7 @@ export default function LearnPage() {
               The hardest moment is when the standard path stops working and no one tells you what&rsquo;s left. This is what&rsquo;s left, in the order a family meets it.
             </p>
             <div className="fg-cover-cta fg-rise d4">
-              <a className="cta-teal" href="#behaviors">Begin at chapter 01</a>
+              <a className="cta-teal" href="#start">Start with five chapters</a>
               <a className="link-sweep" href="/tree.html">Or open the whole Map &rarr;</a>
             </div>
           </div>
@@ -125,10 +131,37 @@ export default function LearnPage() {
         </div>
       </header>
 
+      <section id="start" className="fg-start" aria-labelledby="fg-start-h">
+        <div className="fg-wrap">
+          <div className="fg-start-head">
+            <p className="fg-fig">Start here</p>
+            <h2 id="fg-start-h">The five chapters most parents need.</h2>
+            <p className="fg-lede">Read these first, in order. Each one opens with the short version: one sentence, three things to know, what to do next. The full chapter is one tap away when you want it.</p>
+          </div>
+          <ol className="fg-start-list">
+            {START.map((s, i) => {
+              const n = NUMBER[s.href]
+              const m = readingMinutes(s.href)
+              return (
+                <li key={s.href} style={{ ['--i' as string]: i }}>
+                  <a href={s.href}>
+                    <span className="fg-start-n">{pad(i + 1)}</span>
+                    <Icon name={s.icon} className="fg-start-icon" />
+                    <span className="fg-start-t">{s.title}</span>
+                    <span className="fg-start-l">{s.line}</span>
+                    <span className="fg-start-m">{m ? `${m} min` : ''}{n ? ` · Ch. ${pad(n)}` : ''}</span>
+                  </a>
+                </li>
+              )
+            })}
+          </ol>
+        </div>
+      </section>
+
       <section className="fg-parts" aria-labelledby="fg-parts-h">
         <div className="fg-wrap">
           <div className="fg-parts-top">
-            <span id="fg-parts-h">Contents</span>
+            <span id="fg-parts-h">The full library</span>
             <span>Six parts · read in order, or start anywhere</span>
           </div>
           <ol className="fg-tiles">
@@ -197,15 +230,22 @@ export default function LearnPage() {
                 <figcaption><span>Fig. {pad(i + 1)}</span> {figures[p.id].caption}</figcaption>
               </figure>
             </header>
-            <Groups groups={p.groups} compact={p.id === 'research'} />
-            {p.also && (
-              <div className="fg-also">
-                <p className="fg-fig">Also in this part</p>
-                <ul>
-                  {p.also.map(([t, href]) => <li key={href}><a href={href}>{t}</a></li>)}
-                </ul>
-              </div>
-            )}
+            <details className="fg-open">
+              <summary>
+                <span className="fg-open-show">Show all {p.id === 'research' ? `${itemsIn(p)} answers` : `${chaptersIn(p)} chapters`} in {p.short}</span>
+                <span className="fg-open-hide">Hide the chapters in {p.short}</span>
+                <span className="fg-open-icons" aria-hidden="true">{p.groups.flatMap((g) => g.items).slice(0, 5).map((it, k) => <Icon key={k} name={it.icon} />)}</span>
+              </summary>
+              <Groups groups={p.groups} compact={p.id === 'research'} />
+              {p.also && (
+                <div className="fg-also">
+                  <p className="fg-fig">Also in this part</p>
+                  <ul>
+                    {p.also.map(([t, href]) => <li key={href}><a href={href}>{t}</a></li>)}
+                  </ul>
+                </div>
+              )}
+            </details>
           </div>
         </section>
       ))}

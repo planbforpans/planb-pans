@@ -4,7 +4,9 @@
 // Built once at deploy from app/learn/guide.ts, so the order lives in one place.
 
 import { ICON_ATTRS, ICONS } from '../icons'
-import { PARTS, numbered } from '../guide'
+import { PARTS, START, numbered } from '../guide'
+import { readingMinutes } from '../reading'
+import { SUMMARIES } from '../summaries'
 
 export const dynamic = 'force-static'
 
@@ -18,11 +20,14 @@ export function GET() {
       part: c.part,
       title: c.title,
       icon: c.icon,
+      min: readingMinutes(c.href),
+      sum: SUMMARIES[c.href] ?? null,
+      start: START.findIndex((x) => x.href === c.href) + 1 || null,
       next: next ? { href: next.href, title: next.title, n: next.n, part: next.part } : null,
     }
   })
   PARTS.forEach((p, pi) => (p.also ?? []).forEach(([title, href]) => {
-    if (!pages[href]) pages[href] = { part: pi, title, icon: p.icon, next: null }
+    if (!pages[href]) pages[href] = { part: pi, title, icon: p.icon, min: readingMinutes(href), sum: SUMMARIES[href] ?? null, next: null }
   }))
   const data = {
     total: chapters.length,

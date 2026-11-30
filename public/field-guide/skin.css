@@ -255,3 +255,58 @@ html.fgx body > div[style*="max-width:760px"] a { color: var(--fgx-teal) !import
 /* Pages that centered their copy: one left edge in the column. */
 html.fgx .fgx-col :is(div, p, section, h2, h3, li)[style*="text-align:center"], html.fgx .fgx-col .carry, html.fgx .fgx-col .carry p { text-align: start !important; }
 html.fgx .fgx-col .carry p, html.fgx .fgx-col .moneynote { max-width: none !important; margin-left: 0 !important; margin-right: 0 !important; }
+
+/* ── The short view (2026-11-30: "dense and overwhelming") ─────────── */
+html.fgx .fgx-sv { max-width: 700px; }
+html.fgx .fgx-sv .fgx-short { margin-top: 8px !important; }
+html.fgx .fgx-sv .fgx-short p { font-family: var(--fgx-display); font-size: 21px !important; line-height: 1.45 !important; }
+html.fgx .fgx-h { font-family: var(--fgx-mono); font-size: 11px !important; letter-spacing: .2em; text-transform: uppercase; color: var(--fgx-teal) !important; margin: 0 0 12px !important; }
+html.fgx .fgx-know { margin-top: 30px; }
+html.fgx .fgx-know ol { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--fgx-ink); }
+html.fgx .fgx-know li { display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 12px; margin: 0; padding: 14px 0; border-bottom: 1px solid var(--fgx-rule); color: var(--fgx-ink); font-size: 17px; line-height: 1.55; }
+html.fgx .fgx-kn { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; border: 1px solid var(--fgx-teal); color: var(--fgx-teal); font-family: var(--fgx-mono); font-size: 12px; margin-top: 1px; }
+html.fgx .fgx-from { display: inline-block; font-family: var(--fgx-mono); font-size: 10.5px; letter-spacing: .1em; text-transform: uppercase; text-decoration: none; color: var(--fgx-mute); margin-left: 4px; }
+html.fgx .fgx-from:hover { color: var(--fgx-teal); }
+html.fgx .fgx-do { margin-top: 30px; }
+html.fgx .fgx-do ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+html.fgx .fgx-do li { margin: 0; padding: 14px 16px 15px; border: 1px solid var(--fgx-rule); border-left: 3px solid var(--fgx-teal); background: var(--fgx-white); color: var(--fgx-ink); font-size: 16.5px; line-height: 1.55; display: grid; gap: 4px; }
+html.fgx .fgx-do li.fgx-do-track { border-left-color: var(--fgx-teal-light); }
+html.fgx .fgx-do-k { font-family: var(--fgx-mono); font-size: 10.5px; letter-spacing: .18em; text-transform: uppercase; color: var(--fgx-teal); }
+html.fgx .fgx-do a { font-weight: 600; white-space: nowrap; }
+
+/* The full chapter, collapsed until asked for. */
+html.fgx .fgx-full { border-top: 1px solid var(--fgx-ink); }
+html.fgx .fgx-full-sum { list-style: none; cursor: pointer; max-width: 1180px; margin: 0 auto; padding: 0 16px; }
+@media (min-width: 700px) { html.fgx .fgx-full-sum { padding: 0 28px; } }
+html.fgx .fgx-full-sum::-webkit-details-marker { display: none; }
+html.fgx .fgx-full-sum > span { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 60px; margin: 28px 0; border: 1px solid var(--fgx-ink); font-family: var(--fgx-mono); font-size: 12px; letter-spacing: .18em; text-transform: uppercase; color: var(--fgx-ink); transition: background .2s, color .2s; }
+html.fgx .fgx-full-sum:hover > span, html.fgx .fgx-full-sum:focus-visible > span { background: var(--fgx-teal); border-color: var(--fgx-teal); color: #fff; }
+html.fgx .fgx-full-sum:focus-visible { outline: none; }
+html.fgx .fgx-full-sum i { font-style: normal; font-size: 14px; }
+html.fgx .fgx-full-hide, html.fgx .fgx-full[open] .fgx-full-show { display: none !important; }
+html.fgx .fgx-full[open] .fgx-full-hide { display: flex !important; }
+html.fgx .fgx-full[open] .fgx-full-sum > span { margin-bottom: 0; border-color: var(--fgx-rule); color: var(--fgx-mute); }
+html.fgx .fgx-full:not([open]) + .fgx-end .fgx-next { border-top-color: var(--fgx-rule); }
+html.fgx .fgx-body.fgx-solo { grid-template-columns: minmax(0, 760px); }
+html.fgx .fgx-body.fgx-solo + * { margin-left: 0; }
+
+/* The page's own opening, at the top of the full chapter. */
+html.fgx .fgx-intro { padding: 40px 0 8px; }
+html.fgx .fgx-intro .lead { font-size: 18.5px !important; line-height: 1.65 !important; color: var(--fgx-soft) !important; margin: 0 0 18px !important; text-align: start !important; max-width: none !important; }
+html.fgx .fgx-intro p[style*="border-left"] { font-family: var(--fgx-display) !important; font-style: italic; font-size: 19px !important; line-height: 1.45 !important; color: var(--fgx-ink) !important; border-left: 2px solid var(--fgx-teal) !important; padding: 2px 0 2px 16px !important; margin: 22px 0 0 !important; }
+html.fgx .fgx-intro .eyebrow { display: none; }
+html.fgx .pb-short.fgx-pbshort { max-width: none !important; margin: 8px 0 0 !important; padding: 18px 22px !important; background: var(--fgx-tint) !important; border: 0 !important; border-left: 3px solid var(--fgx-teal) !important; border-radius: 0 !important; }
+html.fgx .pb-short.fgx-pbshort p { font-size: 16.5px !important; }
+@media (max-width: 1000px) { html.fgx .fgx-col .fgx-toc-m { margin-top: 24px; } }
+
+/* Glossary: a dotted underline; the plain meaning on hover, focus or tap. */
+html.fgx abbr.fgx-gl { position: relative; text-decoration: none; border-bottom: 1px dotted var(--fgx-teal); cursor: help; }
+html.fgx abbr.fgx-gl::after { content: attr(data-def); position: absolute; left: 0; bottom: calc(100% + 8px); z-index: 30; width: max-content; max-width: min(280px, 78vw); padding: 10px 12px; background: var(--fgx-ink); color: #F3F1EA; font-family: var(--fgx-body); font-size: 13.5px; font-weight: 400; font-style: normal; line-height: 1.45; letter-spacing: 0; text-transform: none; opacity: 0; transform: translateY(4px); pointer-events: none; transition: opacity .15s, transform .15s; }
+html.fgx abbr.fgx-gl:hover::after, html.fgx abbr.fgx-gl:focus::after { opacity: 1; transform: none; }
+html.fgx abbr.fgx-gl:focus { outline: 2px solid var(--fgx-teal-light); outline-offset: 2px; }
+
+@media (max-width: 640px) {
+  html.fgx .fgx-sv .fgx-short p { font-size: 19px !important; }
+  html.fgx .fgx-know li { font-size: 16px; grid-template-columns: 30px minmax(0, 1fr); }
+}
+@media print { html.fgx .fgx-full > *:not(summary) { display: block !important; } html.fgx .fgx-full-sum { display: none; } }

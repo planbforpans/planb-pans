@@ -37,6 +37,15 @@ export type Part = {
 
 const APP = 'https://app.planbforpans.com'
 
+// Start here: the five chapters most parents need first, in order.
+export const START: { href: string; title: string; line: string; icon: IconName }[] = [
+  { href: '/understanding-pans.html', title: 'What PANS is', line: 'It can come on overnight, or creep in and flare with each illness. What the names mean, and the first three steps.', icon: 'brain' },
+  { href: '/behavior-pathogen-map.html', title: 'Behaviors are symptoms', line: 'Rage, OCD, food refusal, night waking: what each one is worth investigating, and why it’s never a verdict.', icon: 'map' },
+  { href: '/pans-and-strep.html', title: 'The first trigger to check: strep', line: 'How strep can inflame the brain, and why one negative swab doesn’t rule it out.', icon: 'chain' },
+  { href: '/testing-map.html', title: 'The first labs to ask for', line: 'One wide first round, then only the branches your results flag.', icon: 'flask' },
+  { href: '/why-track', title: 'How tracking helps', line: 'One minute a night. Tracked nightly, behaviors show what sets off a flare and what calms it.', icon: 'pulse' },
+]
+
 export const PARTS: Part[] = [
   {
     id: 'behaviors',

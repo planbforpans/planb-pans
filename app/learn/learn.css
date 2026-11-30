@@ -215,3 +215,43 @@
   .fg-plate { max-width: 360px; }
   .fg-note { transform: none; box-shadow: none; }
 }
+
+/* ── Start here: five big cards (2026-11-30, "dense and overwhelming") ── */
+.fg-start { padding: clamp(48px, 7vw, 96px) 0; border-bottom: 1px solid var(--rule); scroll-margin-top: 80px; }
+.fg-start-head { max-width: 720px; margin-bottom: clamp(24px, 4vw, 40px); }
+.fg-start h2 { font-size: var(--t-h2); font-weight: 400; line-height: 1.04; letter-spacing: -.02em; margin: 12px 0 14px; }
+.fg-start-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; }
+.fg-start-list li { opacity: 0; animation: fgIn .7s cubic-bezier(.2,.7,.2,1) forwards; animation-delay: calc(.2s + var(--i) * 90ms); }
+.fg-start-list a { display: flex; flex-direction: column; height: 100%; padding: 20px 18px 18px; border: 1px solid var(--sand); border-top: 3px solid var(--teal); background: var(--cream); color: var(--ink); transition: transform .25s, box-shadow .25s, border-color .25s; }
+.fg-start-list a:hover { opacity: 1; transform: translateY(-3px); box-shadow: 0 18px 30px -24px rgba(31,36,36,.55); border-color: var(--teal); }
+.fg-start-n { font-family: var(--font-display); font-weight: 300; font-size: 56px; line-height: .8; letter-spacing: -.04em; color: var(--teal); }
+.fg-start-icon { width: 64px; height: 40px; margin: 18px 0 14px; color: var(--ink); }
+.fg-start-t { font-family: var(--font-display); font-size: clamp(21px, 1.9vw, 25px); line-height: 1.12; margin-bottom: 8px; }
+.fg-start-list a:hover .fg-start-t { color: var(--teal); }
+.fg-start-l { font-size: 14.5px; line-height: 1.55; color: var(--ink-soft); flex: 1; }
+.fg-start-m { margin-top: 16px; padding-top: 10px; border-top: 1px solid var(--rule); font-family: var(--font-mono); font-size: var(--t-label); letter-spacing: .16em; text-transform: uppercase; color: var(--teal); }
+@media (max-width: 1080px) { .fg-start-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 760px) {
+  .fg-start-list { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .fg-start-list a { display: grid; grid-template-columns: 48px minmax(0, 1fr); grid-template-areas: 'n t' 'n l' 'n m'; gap: 2px 14px; padding: 16px; }
+  .fg-start-n { grid-area: n; font-size: 44px; }
+  .fg-start-icon { display: none; }
+  .fg-start-t { grid-area: t; font-size: 21px; }
+  .fg-start-l { grid-area: l; }
+  .fg-start-m { grid-area: m; margin-top: 10px; }
+}
+
+/* ── Each part, collapsed ─────────────────────────── */
+.fg-open > summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 56px; padding: 14px 18px; border: 1px solid var(--ink); font-family: var(--font-mono); font-size: var(--t-label); letter-spacing: .16em; text-transform: uppercase; color: var(--ink); transition: background .2s, color .2s; }
+.fg-open > summary::-webkit-details-marker { display: none; }
+.fg-open > summary:hover, .fg-open > summary:focus-visible { background: var(--teal); color: var(--cream); border-color: var(--teal); outline: none; }
+.fg-open > summary::after { content: '+'; font-size: 20px; line-height: 1; letter-spacing: 0; }
+.fg-open[open] > summary::after { content: '–'; }
+.fg-open-hide, .fg-open[open] .fg-open-show { display: none; }
+.fg-open[open] .fg-open-hide { display: inline; }
+.fg-open-icons { display: flex; gap: 6px; margin-inline-start: auto; }
+.fg-open-icons svg { width: 34px; height: 22px; }
+.fg-open[open] .fg-open-icons { display: none; }
+.fg-open[open] > summary { margin-bottom: clamp(24px, 3vw, 36px); }
+@media (max-width: 760px) { .fg-open-icons { display: none; } }
+@media print { .fg-open > summary { display: none; } }
