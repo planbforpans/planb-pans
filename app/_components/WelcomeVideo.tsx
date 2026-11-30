@@ -31,7 +31,7 @@ export default function WelcomeVideo() {
         />
         <div>
           <p className="wv-k" id="wv-title">Why Plan B exists &middot; Rachel, 2 min</p>
-          <p className="wv-q">PANS has a protocol. It cured my daughter. It did nothing for my son. <em>Plan B is for the second group.</em></p>
+          <p className="wv-q">What worked for one of my kids did nothing for the other. <em>Plan B is for the kids who get stuck.</em></p>
         </div>
       </div>
     </section>

@@ -9,8 +9,9 @@ import { TRACKER_START } from '@/lib/plan-b-order'
 //
 // 2026-11-30 clean pass (Rachel: "Nothing that isn't deliberate and on task"):
 // five links + one button in the header; "Start free" starts at step 1, the
-// tracker. "Together we get out." closes the footer, once. Everything else
-// moved into the slim three-column footer.
+// tracker. "Together we get out." stays tied to the logo (Rachel: it lands
+// hard there); the footer no longer repeats it. Everything else moved into
+// the slim three-column footer.
 
 export function SiteHeader() {
   return (
@@ -21,6 +22,7 @@ export function SiteHeader() {
             Plan B{' '}
             <span style={{ fontStyle: 'italic', color: 'var(--teal)' }}>for PANS</span>
           </p>
+          <span className="tagline site-logo-tag">Together we get out.</span>
         </Link>
         <nav className="site-nav" aria-label="Main">
           <Link href="/method">Method</Link>
@@ -110,7 +112,6 @@ const FOOT_CSS = `
 .sf details[open] summary::after{content:'−'}
 .sf-topics{display:flex;flex-wrap:wrap;gap:4px 18px;padding-bottom:10px}
 .sf-topics a{text-decoration:none;color:var(--teal)}
-.sf-tag{font-family:var(--font-display);font-style:italic;color:var(--teal);font-size:clamp(22px,3vw,28px);line-height:1.2;margin:22px 0 0}
 .sf-disc{background:var(--cream-light);border-top:1px solid var(--ink);padding:16px 24px}
 .sf-disc p{max-width:900px;margin:0 auto;font-size:13px;line-height:1.55;color:var(--ink);text-align:center}
 .sf-disc a{color:var(--teal);text-decoration:underline}
@@ -172,7 +173,6 @@ export function SiteFooter() {
               </p>
             </details>
           </div>
-          <p className="sf-tag tagline">Together we get out.</p>
         </div>
       </footer>
     </>
