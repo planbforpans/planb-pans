@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { autoLang, isLang, parseAcceptLanguage } from './lib/languages'
 import { isLocalizedPath, localeFromSlug, localePath, splitLocale } from './lib/locales'
+import { AUTISM_HOSTS, AUTISM_OWN_SLUGS, AUTISM_SLUGS } from './lib/autism-site'
 
 // Password-gate the private "classes Minta should take" page.
 // HTTP Basic Auth: the browser shows its native password prompt and the page
@@ -8,8 +9,10 @@ import { isLocalizedPath, localeFromSlug, localePath, splitLocale } from './lib/
 // Override the default by setting MINTA_CLASSES_PASSWORD in the environment.
 const TREE_HOSTS = new Set(['unheardtrees.org', 'www.unheardtrees.org', 'unheardtrees.com', 'www.unheardtrees.com', 'theunheardtreesproject.com', 'www.theunheardtreesproject.com'])
 
-const AUTISM_HOSTS = new Set(['planbforautism.com', 'www.planbforautism.com', 'planbforautism.org', 'www.planbforautism.org'])
-const AUTISM_SUBPAGES = new Set(['/non-speakers'])
+// Plan B for Autism's pages (lib/autism-site.ts). OWN: short address redirects to /for-autism/<page>
+// on every other host. ALL: served at the short address on planbforautism.com.
+const AUTISM_SUBPAGES = new Set(AUTISM_OWN_SLUGS.map((s) => `/${s}`))
+const AUTISM_PAGES = new Set(AUTISM_SLUGS.map((s) => `/${s}`))
 
 const OCD_HOSTS = new Set(['planbforocd.com', 'www.planbforocd.com', 'planbforocd.org', 'www.planbforocd.org'])
 
@@ -90,12 +93,16 @@ export function middleware(req: NextRequest) {
   // Pages under /for-autism/ get short addresses on planbforautism.com (planbforautism.com/non-speakers),
   // and the long address redirects there. On every other host the short address goes to /for-autism/<page>.
   const pathname = req.nextUrl.pathname
-  if (AUTISM_SUBPAGES.has(pathname)) {
+  if (AUTISM_HOSTS.has(host) ? AUTISM_PAGES.has(pathname) : AUTISM_SUBPAGES.has(pathname)) {
     const to = req.nextUrl.clone()
     to.pathname = `/for-autism${pathname}`
     return AUTISM_HOSTS.has(host) ? NextResponse.rewrite(to) : NextResponse.redirect(to, 308)
   }
-  if (AUTISM_HOSTS.has(host) && pathname.startsWith('/for-autism/') && AUTISM_SUBPAGES.has(pathname.slice('/for-autism'.length))) {
+  // planbforautism.com has its own robots.txt and sitemap.
+  if (AUTISM_HOSTS.has(host) && (pathname === '/robots.txt' || pathname === '/sitemap.xml')) {
+    return NextResponse.rewrite(new URL(`/for-autism${pathname}`, req.url))
+  }
+  if (AUTISM_HOSTS.has(host) && pathname.startsWith('/for-autism/') && AUTISM_PAGES.has(pathname.slice('/for-autism'.length))) {
     const to = req.nextUrl.clone()
     to.pathname = pathname.slice('/for-autism'.length)
     return NextResponse.redirect(to, 308)
@@ -161,8 +168,20 @@ export const config = {
     // Pages with a translated version (lib/locales.ts LOCALIZED_PATHS), plus
     // condition pages that may join them, and every /{locale} address.
     '/for-autism',
-    '/for-autism/non-speakers',
+    '/for-autism/:path*',
+    // Plan B for Autism short addresses (lib/autism-site.ts AUTISM_SLUGS) and its robots/sitemap.
     '/non-speakers',
+    '/stimming',
+    '/head-banging',
+    '/nonverbal',
+    '/pans-and-autism',
+    '/arfid',
+    '/free-tracker',
+    '/labs',
+    '/about',
+    '/case-review',
+    '/robots.txt',
+    '/sitemap.xml',
     '/for-ocd',
     '/for-arfid',
     '/for-adhd',

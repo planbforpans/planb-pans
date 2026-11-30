@@ -1,7 +1,7 @@
 import { ImageResponse } from 'next/og'
 
 export const runtime = 'nodejs'
-export const alt = 'Plan B for Autism: autism and the body'
+export const alt = 'Plan B for Autism: when a child loses skills they once had, something happened to them'
 export const size = { width: 1200, height: 630 }
 export const contentType = 'image/png'
 
@@ -14,7 +14,7 @@ export default function OpengraphImage() {
           <div style={{ display: 'flex', fontSize: 112, lineHeight: 1.02, letterSpacing: '-0.02em' }}>
             Plan B<span style={{ color: '#2E6E70', fontStyle: 'italic', marginLeft: 26 }}>for Autism</span>
           </div>
-          <div style={{ display: 'flex', fontSize: 40, marginTop: 26, maxWidth: 980, lineHeight: 1.25, opacity: 0.92 }}>We follow children night by night: infections, the immune system, food, sleep and treatments.</div>
+          <div style={{ display: 'flex', fontSize: 40, marginTop: 26, maxWidth: 980, lineHeight: 1.25, opacity: 0.92 }}>When a child loses skills they once had, something happened to them. And what happened can be found.</div>
         </div>
         <div style={{ display: 'flex', fontSize: 22, color: '#2E6E70' }}>planbforautism.com</div>
       </div>
