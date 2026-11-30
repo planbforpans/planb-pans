@@ -58,7 +58,7 @@ const CSS = `
 .syn-intake{grid-area:intake;margin:-12px 0 28px;font-size:var(--t-body);line-height:1.6;color:var(--ink-soft);max-width:52ch}
 .syn-intake b{color:var(--ink);font-weight:600}
 .syn-intake a{color:var(--teal);text-decoration:underline;text-underline-offset:4px}
-.syn-card{grid-area:card}
+.syn-card{grid-area:card;min-width:0}
 .syn-facts{grid-area:facts;list-style:none;margin:0 0 28px;padding:0;max-width:52ch}
 .syn-facts li{position:relative;padding:12px 0 12px 26px;border-top:1px solid var(--sand);font-size:var(--t-body);line-height:1.5;color:var(--ink-soft)}
 .syn-facts li:last-child{border-bottom:1px solid var(--sand)}
@@ -70,7 +70,7 @@ const CSS = `
 .syn .hs-line{font-size:18px;line-height:1.4;margin-top:10px}
 .syn .hs-head{margin-bottom:16px;padding-top:16px}
 .syn .hs-num{display:none}
-.syn-grid{grid-template-columns:1fr;grid-template-areas:"note" "intake" "card" "facts" "cta";grid-template-rows:auto}
+.syn-grid{grid-template-columns:minmax(0,1fr);grid-template-areas:"note" "intake" "card" "facts" "cta";grid-template-rows:auto}
 .syn-nolabs{margin-bottom:16px;padding:9px 12px;font-size:var(--t-small);line-height:1.5}
 .syn-nolabs b{font-size:18px}
 .syn-intake{margin:-6px 0 16px;font-size:var(--t-small);line-height:1.5}

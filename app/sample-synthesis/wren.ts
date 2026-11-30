@@ -5,7 +5,7 @@
 export const KID = { name: 'Wren', age: 9, born: '2017-03-14', today: '2026-11-28' }
 
 export type Kind = 'exposure' | 'illness' | 'behavior' | 'treatment' | 'test' | 'turn'
-export type StoryEvent = { when: string; age: string; kind: Kind; what: string; after?: string; approx?: boolean }
+export type StoryEvent = { when: string; age: string; kind: Kind; what: string; after?: string; approx?: boolean; date: string; short: string }
 
 export const KINDS: Record<Kind, { color: string; label: string }> = {
   exposure: { color: '#B7791F', label: 'Exposure' },
@@ -17,19 +17,41 @@ export const KINDS: Record<Kind, { color: string; label: string }> = {
 }
 
 export const STORY: StoryEvent[] = [
-  { when: 'Pregnancy', age: 'before birth', kind: 'exposure', what: 'Musty basement apartment in the third trimester', after: 'Mom only remembered it when Minta asked.', approx: true },
-  { when: 'Mar 2017', age: '0', kind: 'turn', what: 'Born full term, easy baby', after: 'Slept well, ate everything.' },
-  { when: 'Age 1–2', age: '1', kind: 'behavior', what: 'Constipation starts with whole milk', after: 'On a stool softener for a year. Can be an early sign, not a cause.', approx: true },
-  { when: 'Age 2', age: '2', kind: 'illness', what: 'Four ear infections, three rounds of amoxicillin', after: 'Ear tubes at 2½.' },
-  { when: 'Age 4', age: '4', kind: 'behavior', what: 'Food list narrows to beige foods', after: 'Down to 11 safe foods by age 5.', approx: true },
-  { when: 'Fall 2022', age: '5', kind: 'exposure', what: 'Moves into a rental with a slow roof leak', after: 'Stained ceiling in her bedroom closet.' },
-  { when: 'Jan 2023', age: '5', kind: 'illness', what: 'Strep throat, 10 days of amoxicillin', after: 'Over the next months, hand-washing and "did I touch it?" questions creep in. Not sudden.' },
-  { when: 'Feb 2024', age: '6', kind: 'illness', what: 'Croup and an oral steroid burst', after: 'Two weeks later, her worst stretch yet: rage, bedwetting back, cannot separate.' },
-  { when: 'Aug 2024', age: '7', kind: 'test', what: 'First strep antibodies: ASO high', after: 'Told it was "post-strep" and would pass.' },
-  { when: 'Oct 2024', age: '7', kind: 'treatment', what: 'Azithromycin from a PANS-aware doctor', after: 'Rage eases by about half within three weeks.' },
-  { when: 'Mar 2025', age: '8', kind: 'turn', what: 'Family moves out of the leaking rental', after: 'Sleep improves over the summer.' },
-  { when: 'Jan 2026', age: '8', kind: 'illness', what: 'Brother brings home strep; Wren flares in 48 hours', after: 'Eye-blinking tic appears for the first time.' },
-  { when: 'Sep 2026', age: '9', kind: 'turn', what: 'Starts nightly tracking with Minta', after: '88 nights logged so far.' },
+  { date: '2016-12-15', short: 'Musty basement', when: 'Pregnancy', age: 'before birth', kind: 'exposure', what: 'Musty basement apartment in the third trimester', after: 'Mom only remembered it when Minta asked.', approx: true },
+  { date: '2017-03-14', short: 'Born, easy baby', when: 'Mar 2017', age: '0', kind: 'turn', what: 'Born full term, easy baby', after: 'Slept well, ate everything.' },
+  { date: '2018-06-01', short: 'Constipation', when: 'Age 1–2', age: '1', kind: 'behavior', what: 'Constipation starts with whole milk', after: 'On a stool softener for a year. Can be an early sign, not a cause.', approx: true },
+  { date: '2019-05-01', short: '4 ear infections', when: 'Age 2', age: '2', kind: 'illness', what: 'Four ear infections, three rounds of amoxicillin', after: 'Ear tubes at 2½.' },
+  { date: '2021-06-01', short: 'Beige foods only', when: 'Age 4', age: '4', kind: 'behavior', what: 'Food list narrows to beige foods', after: 'Down to 11 safe foods by age 5.', approx: true },
+  { date: '2022-09-15', short: 'Leaking rental', when: 'Fall 2022', age: '5', kind: 'exposure', what: 'Moves into a rental with a slow roof leak', after: 'Stained ceiling in her bedroom closet.' },
+  { date: '2023-01-09', short: 'Strep throat', when: 'Jan 2023', age: '5', kind: 'illness', what: 'Strep throat, 10 days of amoxicillin', after: 'Over the next months, hand-washing and "did I touch it?" questions creep in. Not sudden.' },
+  { date: '2024-02-06', short: 'Croup + steroid', when: 'Feb 2024', age: '6', kind: 'illness', what: 'Croup and an oral steroid burst', after: 'Two weeks later, her worst stretch yet: rage, bedwetting back, cannot separate.' },
+  { date: '2024-08-20', short: 'ASO high', when: 'Aug 2024', age: '7', kind: 'test', what: 'First strep antibodies: ASO high', after: 'Told it was "post-strep" and would pass.' },
+  { date: '2024-10-07', short: 'Azithromycin', when: 'Oct 2024', age: '7', kind: 'treatment', what: 'Azithromycin from a PANS-aware doctor', after: 'Rage eases by about half within three weeks.' },
+  { date: '2025-03-15', short: 'Moves out', when: 'Mar 2025', age: '8', kind: 'turn', what: 'Family moves out of the leaking rental', after: 'Sleep improves over the summer.' },
+  { date: '2026-01-12', short: 'Brother’s strep', when: 'Jan 2026', age: '8', kind: 'illness', what: 'Brother brings home strep; Wren flares in 48 hours', after: 'Eye-blinking tic appears for the first time.' },
+  { date: '2026-09-03', short: 'Tracking starts', when: 'Sep 2026', age: '9', kind: 'turn', what: 'Starts nightly tracking with Minta', after: '88 nights logged so far.' },
+]
+
+// ---- the showcase timeline: how hard things were, and what ran alongside ----
+// INTENSITY is the parent's recollection (0 calm, 10 hardest) until tracking starts in Sep 2026, then the
+// tracked nights. It creeps in after the 2023 strep (PANS doesn't have to be sudden) and spikes with infections.
+export const INTENSITY: Array<{ d: string; v: number }> = [
+  { d: '2017-03-14', v: 0.4 }, { d: '2018-06-01', v: 1.2 }, { d: '2019-05-01', v: 1.6 }, { d: '2020-06-01', v: 1.3 },
+  { d: '2021-06-01', v: 1.9 }, { d: '2022-09-15', v: 2.0 }, { d: '2023-01-09', v: 2.3 }, { d: '2023-06-01', v: 3.5 },
+  { d: '2023-12-01', v: 4.4 }, { d: '2024-02-01', v: 4.8 }, { d: '2024-02-24', v: 8.6 }, { d: '2024-05-01', v: 7.0 },
+  { d: '2024-09-15', v: 6.2 }, { d: '2024-11-10', v: 3.9 }, { d: '2025-03-15', v: 3.4 }, { d: '2025-09-01', v: 2.8 },
+  { d: '2026-01-05', v: 3.0 }, { d: '2026-01-20', v: 7.4 }, { d: '2026-03-01', v: 5.0 }, { d: '2026-06-01', v: 4.3 },
+  { d: '2026-09-03', v: 4.6 }, { d: '2026-10-07', v: 7.8 }, { d: '2026-10-20', v: 4.4 }, { d: '2026-11-20', v: 6.1 },
+  { d: '2026-11-28', v: 4.0 },
+]
+export type Span = { lane: 'home' | 'care'; row?: number; start: string; end: string; label: string }
+export const SPANS: Span[] = [
+  { lane: 'home', start: '2016-10-15', end: '2017-03-14', label: 'Musty basement' },
+  { lane: 'home', start: '2022-09-15', end: '2025-03-15', label: 'Leaking rental' },
+  { lane: 'care', start: '2018-06-01', end: '2019-06-01', label: 'Stool softener' },
+  { lane: 'care', start: '2024-10-07', end: '2024-12-20', label: 'Azithromycin' },
+  { lane: 'care', start: '2026-11-02', end: '2026-11-28', label: 'Protein' },
+  { lane: 'care', row: 1, start: '2024-09-01', end: '2026-11-28', label: 'Iron + vitamin D' },
 ]
 
 // ---- the nights (tracker) -------------------------------------------------
@@ -82,12 +104,12 @@ export const DRAWS: Draw[] = [
 ]
 
 export type TrendStatus = 'back_in_range' | 'now_out' | 'still_out'
-export type Trend = { name: string; unit: string; lo: number; hi: number; status: TrendStatus; points: Array<{ date: string; v: number }>; note: string }
+export type Trend = { name: string; unit: string; lo: number; hi: number; yMax: number; status: TrendStatus; points: Array<{ date: string; v: number }>; note: string }
 export const TRENDS: Trend[] = [
-  { name: 'ASO (strep antibody)', unit: 'IU/mL', lo: 0, hi: 200, status: 'back_in_range', note: 'Came down after the azithromycin and stayed down.', points: [{ date: '2024-08-20', v: 412 }, { date: '2025-02-11', v: 268 }, { date: '2026-07-15', v: 176 }] },
-  { name: 'Vitamin D, 25-OH', unit: 'ng/mL', lo: 30, hi: 100, status: 'back_in_range', note: 'Up from 18 since the drops started.', points: [{ date: '2024-08-20', v: 18 }, { date: '2025-02-11', v: 27 }, { date: '2026-07-15', v: 41 }] },
-  { name: 'Anti-DNase B', unit: 'U/mL', lo: 0, hi: 375, status: 'now_out', note: 'Rose after her brother’s strep. A second strep antibody, read on its own range.', points: [{ date: '2024-08-20', v: 120 }, { date: '2026-02-03', v: 395 }] },
-  { name: 'Ferritin (iron stores)', unit: 'ng/mL', lo: 20, hi: 200, status: 'still_out', note: 'Barely moving in two years on an iron supplement.', points: [{ date: '2024-08-20', v: 14 }, { date: '2025-02-11', v: 17 }, { date: '2026-07-15', v: 19 }] },
+  { name: 'ASO (strep antibody)', yMax: 500, unit: 'IU/mL', lo: 0, hi: 200, status: 'back_in_range', note: 'Came down after the azithromycin and stayed down.', points: [{ date: '2024-08-20', v: 412 }, { date: '2025-02-11', v: 268 }, { date: '2026-07-15', v: 176 }] },
+  { name: 'Vitamin D, 25-OH', yMax: 60, unit: 'ng/mL', lo: 30, hi: 100, status: 'back_in_range', note: 'Up from 18 since the drops started.', points: [{ date: '2024-08-20', v: 18 }, { date: '2025-02-11', v: 27 }, { date: '2026-07-15', v: 41 }] },
+  { name: 'Anti-DNase B', yMax: 500, unit: 'U/mL', lo: 0, hi: 375, status: 'now_out', note: 'Rose after her brother’s strep. A second strep antibody, read on its own range.', points: [{ date: '2024-08-20', v: 120 }, { date: '2026-02-03', v: 395 }] },
+  { name: 'Ferritin (iron stores)', yMax: 60, unit: 'ng/mL', lo: 20, hi: 200, status: 'still_out', note: 'Barely moving in two years on an iron supplement.', points: [{ date: '2024-08-20', v: 14 }, { date: '2025-02-11', v: 17 }, { date: '2026-07-15', v: 19 }] },
 ]
 
 // ---- theories (exactly one leading) ---------------------------------------
