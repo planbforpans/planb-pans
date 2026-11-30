@@ -58,7 +58,7 @@ export default function SynthesisPreview() {
       </div>
 
       <div className="sx-s">
-        <p className="sx-h"><b>4</b>Tests to order<span>with the codes</span></p>
+        <p className="sx-h"><b>4</b>Tests to order<span>with the insurance codes</span></p>
         <OrderSlip compact />
       </div>
     </figure>

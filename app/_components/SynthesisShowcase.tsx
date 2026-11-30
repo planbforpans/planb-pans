@@ -181,10 +181,10 @@ export function StoryTimeline({ compact = false }: { compact?: boolean }) {
   const L = compact ? 4 : 88, R = compact ? 6 : 22
   const fx = (d: string) => L + frac(d) * (W - L - R)
   const LEVELS = compact ? 2 : 5, LV = compact ? 15 : 19, TOP = compact ? 11 : 14
-  const axisY = compact ? 100 : 212
+  const axisY = compact ? 114 : 212
   const ribbonH = compact ? 52 : 86
-  const laneHome = 262, laneCare = 290, laneLab = compact ? 138 : 340
-  const H = compact ? 152 : 362
+  const laneHome = 262, laneCare = 290, laneLab = compact ? 152 : 340
+  const H = compact ? 166 : 362
 
   const keyShorts = compact ? new Set(['Strep throat', 'Croup + steroid', 'Brother’s strep']) : null
   const labels = useMemo(() => {
@@ -271,12 +271,19 @@ export function StoryTimeline({ compact = false }: { compact?: boolean }) {
             <path d={remembered} fill="none" stroke="var(--ink)" strokeWidth={1.3} strokeDasharray="3 3" strokeOpacity={0.7} />
             <path d={tracked} fill="none" stroke="var(--signal)" strokeWidth={2} />
           </g>
+          {/* Why tracking matters: from here on the line is real nights, not memory. */}
+          <g className="sc-fade" style={{ ['--d' as string]: '1.9s' }}>
+            <rect x={fx(TRACK0)} y={axisY - ribbonH - 10} width={W - R - fx(TRACK0)} height={ribbonH + 10} fill="var(--signal)" fillOpacity={0.07} />
+            <line x1={fx(TRACK0)} x2={fx(TRACK0)} y1={axisY - ribbonH - 10} y2={axisY} stroke="var(--signal)" strokeWidth={1.4} />
+            <path d={`M${fx(TRACK0)},${axisY - ribbonH - 10} H${W - R} v5`} fill="none" stroke="var(--signal)" strokeWidth={1.4} />
+            <text x={W - R} y={axisY - ribbonH - 15} textAnchor="end" className="sc-trk">From here, nightly tracking</text>
+          </g>
           {!compact && (
             <g className="sc-fade" style={{ ['--d' as string]: '1.6s' }}>
               <text x={L - 12} y={axisY - ribbonH + 4} textAnchor="end" className="sc-lane">How hard</text>
               <text x={L - 12} y={axisY - ribbonH + 16} textAnchor="end" className="sc-lane soft">0–10</text>
               <text x={fx('2024-02-24') + 10} y={ry(8.6) + 2} className="sc-hand">her worst stretch</text>
-              <text x={fx(TRACK0) - 6} y={ry(8.4) - 8} textAnchor="end" className="sc-ax">tracked nightly →</text>
+
             </g>
           )}
 
@@ -380,7 +387,7 @@ export function StoryTimeline({ compact = false }: { compact?: boolean }) {
               <span key={k}><LegendSwatch kind={k} />{KLABEL[k]}</span>
             ))}
             <span><svg width="22" height="10" aria-hidden="true"><line x1="1" x2="21" y1="5" y2="5" stroke="var(--ink)" strokeDasharray="3 3" /></svg>Remembered</span>
-            <span><svg width="22" height="10" aria-hidden="true"><line x1="1" x2="21" y1="5" y2="5" stroke="var(--signal)" strokeWidth="2" /></svg>Tracked</span>
+            <span><svg width="22" height="10" aria-hidden="true"><line x1="1" x2="21" y1="5" y2="5" stroke="var(--signal)" strokeWidth="2" /></svg>Nightly tracking</span>
           </div>
           <p className="sc-tl-swipe">Swipe the timeline · tap any marker</p>
         </>
@@ -400,6 +407,8 @@ const TL_CSS = `
 .sc-lane{font-family:var(--font-mono);font-size:9.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;fill:var(--ink)}
 .sc-lane.soft{font-weight:400;fill:var(--sand-dark);letter-spacing:.08em}
 .sc-span{font-family:var(--font-mono);font-size:9.5px;letter-spacing:.04em;fill:var(--ink-soft)}
+.sc-trk{font-family:var(--font-mono);font-size:10.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;fill:var(--signal)}
+.sc-tl.compact .sc-trk{font-size:9px;letter-spacing:.03em}
 .sc-hand{font-family:var(--font-display);font-style:italic;font-size:15px;fill:var(--signal)}
 .sc-lbl{font-family:var(--font-mono);font-size:10.5px;font-weight:600;letter-spacing:.02em;cursor:pointer}
 .sc-tl.compact .sc-lbl{font-size:9.5px}
@@ -720,6 +729,7 @@ export function OrderSlip({ compact = false, open = 'first', printable = false }
           <div className="sc-os-title">
             <p className="org">Plan B for PANS</p>
             <p className="ttl">Lab order worksheet</p>
+            <p className="sub">With the insurance codes your doctor&rsquo;s office needs to order and bill it.</p>
           </div>
           {!compact && <p className="no">No. PB&ndash;SAMPLE&ndash;0001<br />Prepared {prepared}</p>}
         </header>
@@ -733,8 +743,8 @@ export function OrderSlip({ compact = false, open = 'first', printable = false }
           <div className="sc-os-tr th" role="row">
             <span role="columnheader" className="c-box" aria-label="Done" />
             <span role="columnheader">Test</span>
-            <span role="columnheader">CPT</span>
-            <span role="columnheader">ICD-10</span>
+            <span role="columnheader">CPT <small>(insurance billing code)</small></span>
+            <span role="columnheader">ICD-10 <small>(diagnosis code)</small></span>
             {!compact && <span role="columnheader" className="c-pri">Priority</span>}
           </div>
           {rows.map((t, i) => {
@@ -754,8 +764,8 @@ export function OrderSlip({ compact = false, open = 'first', printable = false }
                     {!compact && t.lab && <small className="mono">{t.lab}</small>}
                     {t.chase && <em className="chase">Already ordered &middot; chase it first</em>}
                   </span>
-                  <span role="cell" className="c-code"><i>CPT</i>{t.cpt}</span>
-                  <span role="cell" className="c-code icd"><i>ICD-10</i>{t.icd}</span>
+                  <span role="cell" className="c-code"><i>CPT &middot; billing</i>{t.cpt}</span>
+                  <span role="cell" className="c-code icd"><i>ICD-10 &middot; diagnosis</i>{t.icd}</span>
                   {!compact && <span role="cell" className={`c-pri ${t.tier === 'Essential' ? 'ess' : ''}`}>{t.tier}</span>}
                 </div>
                 {!compact && (
@@ -806,6 +816,12 @@ const OS_CSS = `${MOTION}
 .sc-os-head{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;padding-bottom:10px;border-bottom:2px solid var(--ink);padding-right:130px}
 .sc-os-title .org{font-family:var(--font-mono);font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--teal)}
 .sc-os-title .ttl{font-family:var(--font-display);font-size:clamp(24px,3vw,32px);line-height:1.05;margin-top:2px!important}
+.sc-os-title .sub{font-size:13.5px;line-height:1.4;color:var(--ink-soft);margin-top:4px!important}
+.sc-os.compact .sc-os-title .sub{font-size:12.5px}
+.sc-os-tr.th small{font-weight:400;letter-spacing:.06em;text-transform:none;font-size:10px}
+.sc-os.compact .sc-os-tr.th{display:none}
+.sc-os.compact .c-code i{display:block;white-space:nowrap;font-size:9.5px;color:var(--ink-soft)}
+.sc-os.compact .c-code{font-size:13px}
 .sc-os-head .no{font-family:var(--font-mono);font-size:10px;letter-spacing:.08em;color:var(--sand-dark);text-align:right;line-height:1.6}
 .sc-os-pt{display:flex;flex-wrap:wrap;gap:0;margin:0;border-bottom:1px solid var(--ink)}
 .sc-os-pt div{padding:7px 16px 7px 0;margin-right:16px;border-right:1px solid var(--sand)}
@@ -816,7 +832,7 @@ const OS_CSS = `${MOTION}
 .sc-os-pt .sig{flex:1;min-width:160px}
 .sc-os-pt .sig dd{border-bottom:1px solid var(--ink);height:16px}
 .sc-os-tr{display:grid;grid-template-columns:24px minmax(0,1fr) minmax(0,.62fr) minmax(0,.5fr) 96px;gap:0 12px;align-items:baseline}
-.sc-os.compact .sc-os-tr{grid-template-columns:22px minmax(0,1fr) minmax(0,.7fr) minmax(0,.48fr)}
+.sc-os.compact .sc-os-tr{grid-template-columns:22px minmax(0,1fr) minmax(0,.66fr) minmax(0,.66fr)}
 .sc-os-tr.th{padding:8px 0 6px;border-bottom:1px solid var(--ink)}
 .sc-os-tr.th span{font-family:var(--font-mono);font-size:9.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--sand-dark)}
 .sc-os-row{border-bottom:1px solid var(--sand);padding:10px 0 8px}
@@ -849,6 +865,12 @@ const OS_CSS = `${MOTION}
 .sc-os-print span{font-size:13px;color:var(--sand-dark);font-style:italic}
 @media (max-width:700px){
 .sc-os-head{padding-right:96px}
+.sc-os-title .sub{font-size:13.5px;line-height:1.4;color:var(--ink-soft);margin-top:4px!important}
+.sc-os.compact .sc-os-title .sub{font-size:12.5px}
+.sc-os-tr.th small{font-weight:400;letter-spacing:.06em;text-transform:none;font-size:10px}
+.sc-os.compact .sc-os-tr.th{display:none}
+.sc-os.compact .c-code i{display:block;white-space:nowrap;font-size:9.5px;color:var(--ink-soft)}
+.sc-os.compact .c-code{font-size:13px}
 .sc-os-head .no{display:none}
 .sc-os-stamp{font-size:10px;padding:3px 7px 2px}
 .sc-os-tr,.sc-os.compact .sc-os-tr{grid-template-columns:22px minmax(0,1fr) minmax(0,1fr);gap:2px 10px}
@@ -903,9 +925,13 @@ export default function SynthesisShowcase() {
           </div>
           <div>
             <p className="sc-show-fh"><b>D</b>Tests to order</p>
-            <p className="sc-show-line"><strong>Every test your child needs &mdash; and how to order it.</strong> You get the list when your Synthesis is ready.</p>
+            <p className="sc-show-line"><strong>Every test your child needs, with the insurance codes, and how to order it.</strong> You get the list when your Synthesis is ready.</p>
             <OrderSlip open="first" printable />
           </div>
+        </div>
+        <div className="sc-show-cta">
+          <p><b>Start tracking tonight &mdash; even before your Synthesis.</b> Every night you log makes it sharper, and keeps working after.</p>
+          <a className="cta-teal" href={`https://app.planbforpans.com/signup?from=synthesis-showcase&next=${encodeURIComponent('/tracker')}`} rel="noopener">Start tracking tonight &rarr;</a>
         </div>
         <p className="sc-show-fine">Wren is invented. Every name, date and number here is made up to show the format. <a href="/sample-synthesis">Read her full sample Synthesis &rarr;</a></p>
       </div>
@@ -927,6 +953,9 @@ const SHOW_CSS = `
 .sc-show-line{font-family:var(--font-display);font-size:clamp(18px,2vw,22px);line-height:1.35;color:var(--ink-soft);margin:6px 0 18px;max-width:60ch}
 .sc-show-line strong{color:var(--ink);font-weight:500}
 .sc-show-two{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.4fr);gap:clamp(24px,3.6vw,48px);align-items:start}
+.sc-show-cta{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 28px;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);padding:20px 0;margin:8px 0 18px}
+.sc-show-cta p{margin:0;font-family:var(--font-display);font-size:clamp(19px,2.2vw,24px);line-height:1.35;color:var(--ink-soft);max-width:56ch}
+.sc-show-cta b{color:var(--ink);font-weight:500}
 .sc-show-fine{font-size:var(--t-small);color:var(--sand-dark);margin:6px 0 0}
 .sc-show-fine a{color:var(--teal);text-decoration:underline;text-underline-offset:3px}
 @media (max-width:960px){.sc-show-two{grid-template-columns:minmax(0,1fr)}}

@@ -13,6 +13,9 @@ import { LabTrends, OrderSlip, StoryTimeline } from '../_components/SynthesisSho
 
 const APP = 'https://app.planbforpans.com'
 const SIGNUP = `${APP}/signup?from=sample-synthesis`
+// Rachel, 2026-11-30: "PUSH THE TRACKER" — before the Synthesis and after it. Tracking is the primary ask.
+const TRACK_URL = `${APP}/signup?from=sample-synthesis&next=${encodeURIComponent('/tracker')}`
+const TRACK_LINE = 'Start tracking tonight \u2014 even before your Synthesis. Every night you log makes it sharper, and keeps working after.'
 const useIso = typeof window === 'undefined' ? useEffect : useLayoutEffect
 
 const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
@@ -93,9 +96,10 @@ function Hero() {
             <p>It is designed to support your conversations with your child&rsquo;s physician. It is not medical advice.</p>
           </div>
           <div className="ss-ctas ss-rise" style={{ ['--d' as string]: '270ms' }}>
-            <a href={SIGNUP} className="cta-teal">Start your free intake</a>
+            <a href={TRACK_URL} className="cta-teal">Start tracking tonight &rarr;</a>
             <a href="#story" className="link-sweep ss-jump">Read Wren&rsquo;s &darr;</a>
           </div>
+          <p className="ss-track-line ss-rise" style={{ ['--d' as string]: '300ms' }}>{TRACK_LINE} <a href={SIGNUP}>Or start with your free Synthesis intake.</a></p>
           <p className="ss-fine ss-rise" style={{ ['--d' as string]: '340ms' }}>
             Wren is invented. Every name, date and number on this page is made up to show the format. No real child&rsquo;s information is used.
           </p>
@@ -398,9 +402,10 @@ function Cta() {
           Your child&rsquo;s synthesis follows this same format: the timeline, the charts, the gaps in testing and the recommended tests. There is no cost.
         </p>
         <div className="ss-ctas">
-          <a href={SIGNUP} className="cta-teal">Start your free intake</a>
+          <a href={TRACK_URL} className="cta-teal">Start tracking tonight &rarr;</a>
           <a href="/minta" className="link-sweep ss-jump">Or talk to Minta first &rarr;</a>
         </div>
+        <p className="ss-track-line">{TRACK_LINE} <a href={SIGNUP}>Or start with your free Synthesis intake.</a></p>
         <p className="ss-disc">
           <b>Not medical advice.</b> A synthesis is a map you build with your child&rsquo;s doctor. Plan B, Rachel Johnson and Minta are not doctors, and nothing here is a diagnosis or a promise about any outcome.
           Wren is invented; every detail on this page is made up.
@@ -414,8 +419,11 @@ function MidCta() {
   return (
     <aside className="ss-mid" aria-label="Free sample">
       <div className="ss-in ss-mid-in">
-        <p className="ss-mid-t"><span className="ss-mid-k">Free Sample Synthesis</span>Every family who completes an intake receives one like this, free.</p>
-        <a href={SIGNUP} className="cta-teal">Start your free intake</a>
+        <p className="ss-mid-t"><span className="ss-mid-k">Start tonight</span>{TRACK_LINE}</p>
+        <div className="ss-mid-act">
+          <a href={TRACK_URL} className="cta-teal">Start tracking tonight &rarr;</a>
+          <a href={SIGNUP} className="ss-mid-sec">Or start your free Synthesis</a>
+        </div>
       </div>
     </aside>
   )
@@ -437,7 +445,7 @@ function Sticky() {
   if (closed) return null
   return (
     <div className={`ss-sticky${show ? ' on' : ''}`} aria-hidden={!show}>
-      <a href={SIGNUP} tabIndex={show ? 0 : -1}>Sample synthesis &middot; <b>Start your free intake &rarr;</b></a>
+      <a href={TRACK_URL} tabIndex={show ? 0 : -1}>Sample synthesis &middot; <b>Start tracking tonight &rarr;</b></a>
       <button type="button" onClick={() => setClosed(true)} aria-label="Dismiss" tabIndex={show ? 0 : -1}>&times;</button>
     </div>
   )
@@ -507,6 +515,9 @@ const CSS = `
 .ss-key-n { font-family: var(--font-mono); font-size: 11px; color: var(--teal); grid-row: span 2; }
 .ss-key-l { font-family: var(--font-display); font-size: 22px; line-height: 1.15; }
 .ss-key-d { font-size: 13px; color: var(--sand-dark); line-height: 1.4; }
+.ss-track-line { font-size: 15px; line-height: 1.6; color: var(--ink-soft); margin: 14px 0 0; max-width: 600px; }
+.ss-track-line a, .ss-mid-sec { color: var(--sand-dark); text-decoration: underline; text-underline-offset: 3px; font-size: 14px; }
+.ss-mid-act { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
 .ss-mid { padding: 0 16px; background: var(--cream-light); }
 .ss-mid-in { display: flex; flex-wrap: wrap; gap: 14px 28px; align-items: center; justify-content: space-between; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--ink); padding: 22px 0; }
 .ss-mid-t { margin: 0; font-family: var(--font-display); font-size: clamp(20px, 2.4vw, 26px); line-height: 1.3; max-width: 680px; }
