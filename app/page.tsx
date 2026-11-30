@@ -5,6 +5,7 @@ import { VOICES } from './_components/voices'
 import WelcomeVideo from './_components/WelcomeVideo'
 import CarePath from './_components/CarePath'
 import SynthesisPreview from './_components/SynthesisPreview'
+import SynthesisVideo from './_components/SynthesisVideo'
 import StepRail, { INTRO_STEPS, StepStyles } from './_components/StepRail'
 import FoundingTotals from './_components/FoundingTotals'
 import { AlsoFree } from './_components/EverythingInPlanB'
@@ -216,7 +217,7 @@ export default function Home() {
           <div className="syn-grid">
             <p className="syn-nolabs"><b>No labs yet? Start anyway.</b> Even if all you have is behaviors, Minta reads your child&rsquo;s story and tracking and tells you which tests to ask for first.</p>
             <p className="syn-intake"><b>First, tell us your child&rsquo;s story</b> &mdash; a short intake. <a href={`${APP}/intake`} rel="noopener">Talk it through</a> out loud with Minta, or chat by typing. Whatever&rsquo;s easiest.</p>
-            <div className="syn-card"><SynthesisPreview /></div>
+            <div className="syn-card"><SynthesisVideo compact /><SynthesisPreview /></div>
             <ul className="syn-facts">
               <li><b>Free</b></li>
               <li>Every lab, every date, read together</li>
