@@ -1,234 +1,118 @@
 'use client'
 
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
+import { PHASE_1, PHASE_2, PHASE_LINE } from './care-path-copy'
+
+// The care path: ONE left-to-right sequence with ONE drawing (Rachel, 2026-11-30: the old version "isn't totally
+// clear what should be happening. We have two conflicting images side by side."). Phase 1 is biology first (what the
+// labs and the Synthesis are for); an arrow; Phase 2 is what the child needs to rebuild. Same words everywhere it
+// appears: the homepage (step 3), /labs and /method.
 
 const MARKERS = [
-  { label: 'Infect', from: 22 },
-  { label: 'Immune', from: 120 },
-  { label: 'Inflam', from: 18 },
-  { label: 'Nutrient', from: 124 },
-  { label: 'Mold', from: 28 },
+  { label: 'Infection', from: 26 },
+  { label: 'Immune', from: 150 },
+  { label: 'Inflam.', from: 34 },
+  { label: 'Nutrients', from: 156 },
 ]
-
-type Tool = { t: string; href?: string; note?: boolean }
-
-const BIOLOGY: Tool[] = [
-  { t: 'Infections', href: '/pans-and-strep.html' },
-  { t: 'Lyme & co-infections', href: '/lyme.html' },
-  { t: 'Mold', href: '/mold-protocol.html' },
-  { t: 'IVIG & immune', href: '/ivig.html' },
+const BUILD = [
+  { label: 'Therapy', h: 34 },
+  { label: 'OT/Speech', h: 52 },
+  { label: 'School', h: 70 },
+  { label: 'ERP', h: 88 },
 ]
-
-const GROUPS: { name: string; tools: Tool[]; note?: string }[] = [
-  {
-    name: 'Nervous system & brain',
-    tools: [
-      { t: 'Nervous-system regulation', href: '/nervous-system.html' },
-      { t: 'Brain retraining', href: '/brain-retraining-kids.html' },
-      { t: 'Neurofeedback & biofeedback', href: '/neurofeedback-biofeedback-autism-adhd.html' },
-      { t: 'MeRT', href: '/mert-for-autism.html' },
-      { t: 'Behavioral therapy' },
-    ],
-  },
-  {
-    name: 'Speech & communication',
-    tools: [
-      { t: 'Speech therapy + AAC (talking device/app)' },
-      { t: 'Intensive speech-motor therapy (AMMT · DTTC · PROMPT)' },
-      { t: 'Play-based engagement therapy (JASPER)' },
-    ],
-  },
-  {
-    name: 'Energy & body work',
-    tools: [
-      { t: 'Biomagnetism', href: '/biomagnetism.html' },
-      { t: 'Homeopathy', href: '/homeopathy.html' },
-      { t: 'Craniosacral work' },
-      { t: 'Red light therapy', href: '/red-light-therapy-autism-pans.html' },
-      { t: 'Transcranial photobiomodulation (near-infrared)', href: '/red-light-therapy-autism-pans.html' },
-      { t: 'PEMF' },
-      { t: 'Hyperbaric oxygen (HBOT)', href: '/hbot.html' },
-      { t: 'Methylene blue', href: '/methylene-blue.html' },
-    ],
-  },
-  {
-    name: 'Immune & gut',
-    tools: [
-      { t: 'LDN', href: '/ldn.html' },
-      { t: 'Phage therapy', href: '/phage.html' },
-      { t: 'Peptide therapies', href: '/peptides.html' },
-      { t: 'FMT', href: '/fmt.html' },
-      { t: 'Probiotic enemas', href: '/gut.html' },
-      { t: 'Helminthic therapy', href: '/helminths.html' },
-      { t: 'Ozone (rectal)', href: '/ozone.html', note: true },
-      { t: 'Blood ozone (EBOO)', href: '/eboo.html', note: true },
-    ],
-    note: 'With an experienced practitioner',
-  },
-  {
-    name: 'Nutrition & brain',
-    tools: [{ t: 'Sulforaphane' }, { t: 'CBD (hemp, low THC)' }],
-  },
-  {
-    name: 'With a physician',
-    tools: [
-      { t: 'TruDOSE (own platelets)', note: true },
-      { t: 'Cerebrolysin', href: '/peptides.html', note: true },
-      { t: 'Suramin (clinical trial only)', note: true },
-    ],
-    note: 'With an experienced practitioner',
-  },
-  { name: 'When a child is ready', tools: [{ t: 'Stem cells' }] },
-]
-
-function Tags({ tools, label }: { tools: Tool[]; label: string }) {
-  return (
-    <ul className="cp-tools" aria-label={label}>
-      {tools.map(({ t, href, note }) => {
-        const body = <>{t}{note && <sup className="cp-mark" aria-label="with an experienced practitioner">*</sup>}</>
-        return <li key={t}>{href ? <a href={href}>{body}</a> : <span>{body}</span>}</li>
-      })}
-    </ul>
-  )
-}
 
 const CSS = `
-.cp { margin-top: clamp(56px, 7vw, 96px); border-top: 1px solid var(--ink); padding-top: 20px; }
-.cp-head { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; align-items: baseline; margin: 0 0 18px; }
-.cp-fig { font-family: var(--font-mono); font-size:var(--t-label); letter-spacing: .2em; text-transform: uppercase; color: var(--teal); margin: 0; }
-.cp-by { font-family: var(--font-mono); font-size:var(--t-label); letter-spacing: .14em; text-transform: uppercase; color: var(--sand-dark); margin: 0; }
-.cp-title { font-size:var(--t-h2); margin: 0 0 clamp(28px, 4vw, 44px); max-width: 760px; }
-.cp-title em { color: var(--teal); }
-.cp-grid { display: grid; grid-template-columns: minmax(0, 1fr) 56px minmax(0, 1fr); align-items: stretch; }
-.cp-phase { background: var(--cream); border: 1px solid var(--sand); padding: clamp(20px, 2.4vw, 30px); display: flex; flex-direction: column; }
-.cp-n { font-family: var(--font-mono); font-size:var(--t-label); letter-spacing: .2em; text-transform: uppercase; color: var(--teal); margin: 0 0 8px; }
-.cp-phase h3 { font-size:var(--t-h3); margin: 0 0 12px; }
-.cp-phase > p:not(.cp-n) { font-size:var(--t-body); line-height: 1.65; color: var(--ink-soft); margin: 0 0 20px; }
-.cp-arrow { display: flex; align-items: center; justify-content: center; color: var(--teal); }
-.cp-arrow svg { width: 40px; height: 16px; }
-.cp-arrow .ln { stroke: currentColor; stroke-width: 1.4; fill: none; }
-.cp-tag { font-family: var(--font-mono); font-size: 9.5px; letter-spacing: .14em; text-transform: uppercase; fill: var(--sand-dark); }
-.cp-axis { font-size: 8.5px; letter-spacing: .04em; }
-.cp .band { fill: var(--teal); opacity: .09; }
-.cp .bandline { stroke: var(--teal); stroke-width: .7; stroke-dasharray: 3 3; }
-.cp .was { fill: none; stroke: var(--signal); stroke-width: 1.3; }
-.cp .trail { stroke: var(--sand-dark); stroke-width: .9; stroke-dasharray: 2 3; }
-.cp .now { fill: var(--teal); opacity: 0; transform-box: fill-box; transform-origin: center; }
-.how.in-view .cp .now { animation: pop .5s ease-out forwards; }
-.cp-tools { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 6px; }
-.cp-tools li > * { display: inline-block; font-family: var(--font-mono); font-size:var(--t-label); letter-spacing: .06em; text-transform: uppercase; color: var(--ink); border: 1px solid var(--sand); background: var(--cream-light); padding: 6px 9px; border-radius: 2px; text-decoration: none; }
-.cp-tools li > a { color: var(--teal-deep); border-color: var(--teal-light); background: var(--cream); transition: background .2s, color .2s; }
-.cp-tools li > a:hover, .cp-tools li > a:focus-visible { background: var(--teal); color: #fff; border-color: var(--teal); }
-.cp-mark { color: var(--teal); font-size: 1em; margin-left: 2px; vertical-align: super; line-height: 0; }
-.cp-note { font-size:var(--t-small); color: var(--sand-dark); margin: 8px 0 0; font-style: italic; }
-.cp-note .cp-mark { vertical-align: baseline; font-style: normal; margin: 0 2px 0 0; }
-.cp-bio { margin: auto 0 0; padding-top: 16px; }
-.cp-groups { margin-top: auto; display: grid; gap: 14px; }
-.cp-group { border-top: 1px solid var(--sand); padding-top: 10px; }
-.cp-gname { font-family: var(--font-mono); font-size:var(--t-label); letter-spacing: .16em; text-transform: uppercase; color: var(--sand-dark); margin: 0 0 8px; list-style: none; pointer-events: none; }
-.cp-gname::-webkit-details-marker { display: none; }
-.cp-end { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; border-top: 1px solid var(--sand); padding-top: 12px; }
-.cp-any { font-family: var(--font-mono); font-size:var(--t-label); letter-spacing: .06em; text-transform: uppercase; color: var(--teal); border: 1px dashed var(--teal-light); padding: 6px 9px; border-radius: 2px; }
-.cp-guide { font-size:var(--t-small); color: var(--ink); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--teal-light); }
-.cp-guide:hover { color: var(--teal); }
-.cp-loop { margin-top: 18px; border: 1px dashed var(--teal-light); padding: 18px clamp(18px, 2.4vw, 30px); display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 18px; align-items: center; }
-.cp-loop svg { width: 64px; height: 64px; color: var(--teal); }
-.cp-loop .ring { fill: none; stroke: currentColor; stroke-width: 1.4; stroke-dasharray: 150; stroke-dashoffset: 150; }
-.how.in-view .cp-loop .ring { animation: draw 1.6s cubic-bezier(.4,0,.2,1) .8s forwards; }
-.cp-loop .head { fill: currentColor; }
-.cp-loop p { margin: 0; font-size:var(--t-body); line-height: 1.6; color: var(--ink); }
-.cp-loop p b { font-weight: 600; }
-.cp-steps { font-family: var(--font-mono); font-size:var(--t-label); letter-spacing: .14em; text-transform: uppercase; color: var(--sand-dark); margin: 8px 0 0 !important; }
-.cp-steps span { color: var(--teal); }
-@media (max-width: 760px) {
-  .cp-gname { pointer-events: auto; cursor: pointer; display: flex; justify-content: space-between; align-items: center; margin: 0; padding: 4px 0; color: var(--ink); }
-  .cp-gname::after { content: '+'; font-size:var(--t-body); color: var(--teal); letter-spacing: 0; }
-  .cp-group[open] .cp-gname { margin-bottom: 8px; }
-  .cp-group[open] .cp-gname::after { content: '−'; }
-  .cp-tools li > * { font-size:var(--t-label); padding: 5px 8px; }
-  .cp-grid { grid-template-columns: 1fr; }
-  .cp-arrow { height: 44px; }
-  .cp-arrow svg { transform: rotate(90deg); }
-  .cp-loop { grid-template-columns: 1fr; justify-items: start; }
-  .cp-loop svg { width: 48px; height: 48px; }
+.cp{margin-top:clamp(48px,6vw,80px);border-top:1px solid var(--ink);padding-top:20px}
+.cp-fig{font-family:var(--font-mono);font-size:var(--t-label);letter-spacing:.2em;text-transform:uppercase;color:var(--teal);margin:0 0 14px}
+.cp-title{font-size:var(--t-h2);margin:0 0 clamp(24px,3.5vw,40px);max-width:760px}
+.cp-title em{color:var(--teal)}
+.cp-draw{border:1px solid var(--sand);background:var(--paper,#fff);padding:clamp(12px,2vw,22px)}
+.cp-draw svg{width:100%;height:auto;display:block}
+.cp-draw .band{fill:var(--teal);opacity:.08}
+.cp-draw .bandline{stroke:var(--teal);stroke-width:.8;stroke-dasharray:3 3}
+.cp-draw .base{stroke:var(--ink);stroke-width:1}
+.cp-draw .was{fill:none;stroke:var(--signal);stroke-width:1.4}
+.cp-draw .trail{stroke:var(--sand-dark);stroke-width:1;stroke-dasharray:2 3}
+.cp-draw .now{fill:var(--teal);opacity:0;transform-box:fill-box;transform-origin:center}
+.cp-draw .blk{fill:var(--teal-light);stroke:var(--teal);stroke-width:1;transform:scaleY(0);transform-box:fill-box;transform-origin:bottom}
+.cp-draw .arrow{fill:none;stroke:var(--teal);stroke-width:2;stroke-dasharray:120;stroke-dashoffset:120}
+.cp-draw .divide{stroke:var(--sand);stroke-width:1}
+.cp-draw text{font-family:var(--font-mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;fill:var(--sand-dark)}
+.cp-draw text.ph{fill:var(--teal);font-size:11px;letter-spacing:.16em}
+.cp.on .now{animation:pop .5s ease-out forwards}
+.cp.on .arrow{animation:draw .9s 1.3s ease-out forwards}
+.cp.on .blk{animation:grow .8s cubic-bezier(.2,.7,.2,1) forwards}
+.cp-steps{display:grid;grid-template-columns:minmax(0,1fr) 40px minmax(0,1fr);margin:18px 0 0}
+.cp-step h3{font-family:var(--font-mono);font-size:var(--t-label);letter-spacing:.16em;text-transform:uppercase;color:var(--teal);font-weight:600;margin:0 0 8px}
+.cp-step p{font-size:var(--t-body);line-height:1.6;color:var(--ink);margin:0;max-width:46ch}
+.cp-step.two{grid-column:3}
+.cp-line{margin:22px 0 0;padding-top:14px;border-top:1px solid var(--sand);font-size:var(--t-body);line-height:1.6;color:var(--ink-soft);display:flex;flex-wrap:wrap;gap:6px 18px;align-items:baseline}
+.cp-line a{color:var(--teal);text-decoration:underline;text-underline-offset:3px;display:inline-flex;align-items:center;min-height:44px}
+@media (max-width:760px){
+.cp-steps{grid-template-columns:1fr;gap:18px}
+.cp-step.two{grid-column:auto}
 }
+@media (prefers-reduced-motion:reduce){.cp .now{opacity:1;animation:none}.cp .blk{transform:none;animation:none}.cp .arrow{stroke-dashoffset:0;animation:none}}
 `
 
-export default function CarePath({ fig = "Fig. 02" }: { fig?: string } = {}) {
-  const groupsRef = useRef<HTMLDivElement>(null)
+export default function CarePath({ fig = 'The care path' }: { fig?: string } = {}) {
+  const ref = useRef<HTMLDivElement>(null)
+  const [on, setOn] = useState(false)
   useEffect(() => {
-    if (!window.matchMedia('(max-width: 760px)').matches) return
-    groupsRef.current?.querySelectorAll('details').forEach((d) => { d.open = false })
+    const el = ref.current
+    if (!el || typeof IntersectionObserver === 'undefined') { setOn(true); return }
+    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { setOn(true); io.disconnect() } }, { threshold: 0.2 })
+    io.observe(el)
+    return () => io.disconnect()
   }, [])
   return (
-    <div className="cp" id="care-path">
+    <div className={`cp${on ? ' on' : ''}`} id="care-path" ref={ref}>
       <style dangerouslySetInnerHTML={{ __html: CSS }} />
-      <div className="cp-head">
-        <p className="cp-fig">{fig} &middot; The care path</p>
-        <p className="cp-by">In Rachel&apos;s words</p>
-      </div>
-      <h2 className="cp-title">Two phases. <em>Biology</em> first, then whatever your child needs.</h2>
+      <p className="cp-fig">{fig}</p>
+      <h2 className="cp-title">Biology first. <em>Then what your child needs.</em></h2>
 
-      <div className="cp-grid">
-        <div className="cp-phase">
-          <p className="cp-n">Phase 1</p>
-          <h3>The biology</h3>
-          <p>We start with what the blood and biological labs show: infections, the immune system, inflammation, nutrients, mold. We treat what&apos;s found and retest, until those markers are back in a normal range.</p>
-          <svg viewBox="0 0 300 150" style={{ width: '100%', height: 'auto', display: 'block' }} role="img" aria-label="Five lab markers move from outside the normal range back inside it after treatment and retesting">
-            <rect className="band" x="10" y="52" width="280" height="44" />
-            <line className="bandline" x1="10" x2="290" y1="52" y2="52" />
-            <line className="bandline" x1="10" x2="290" y1="96" y2="96" />
-            <text className="cp-tag" x="286" y="91" textAnchor="end">normal range</text>
-            {MARKERS.map((m, i) => {
-              const x = 30 + i * 50
-              const y = 66 + (i % 3) * 8
-              return (
-                <g key={m.label}>
-                  <line className="trail" x1={x} x2={x} y1={m.from < 74 ? m.from + 5 : m.from - 5} y2={y} />
-                  <circle className="was" cx={x} cy={m.from} r="4.5" />
-                  <circle className="now" cx={x} cy={y} r="4.5" style={{ animationDelay: `${0.6 + i * 0.18}s` }} />
-                  <text className="cp-tag cp-axis" x={x} y="146" textAnchor="middle">{m.label}</text>
-                </g>
-              )
-            })}
-          </svg>
-          <div className="cp-bio"><Tags tools={BIOLOGY} label="Phase 1 guides in the Field Guide" /></div>
-        </div>
-
-        <div className="cp-arrow" aria-hidden="true">
-          <svg viewBox="0 0 40 16"><path className="ln" d="M2 8 H36 M29 2 L36 8 L29 14" /></svg>
-        </div>
-
-        <div className="cp-phase">
-          <p className="cp-n">Phase 2</p>
-          <h3>Whatever your child needs</h3>
-          <p>If symptoms persist once the markers are normal, we add other tools, chosen for your child: homeopathy, behavioral therapy, biomagnetism, phage therapy, craniosacral work, stem cells when a child is ready. Whatever helps.</p>
-          <div className="cp-groups" ref={groupsRef}>
-            {GROUPS.map((g) => (
-              <details className="cp-group" key={g.name} open>
-                <summary className="cp-gname">{g.name}</summary>
-                <Tags tools={g.tools} label={g.name} />
-                {g.note && <p className="cp-note"><span className="cp-mark">*</span> {g.note}</p>}
-              </details>
-            ))}
-            <div className="cp-end">
-              <span className="cp-any">Whatever helps</span>
-              <a className="cp-guide" href="/learn">Every option, deconstructed &rarr; Field Guide</a>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div className="cp-loop">
-        <svg viewBox="0 0 64 64" aria-hidden="true">
-          <path className="ring" d="M32 8 A24 24 0 1 1 12.6 18" />
-          <path className="head" d="M7 14 L17 14 L13 24 Z" />
+      <div className="cp-draw">
+        <svg viewBox="0 0 640 230" role="img" aria-label="Phase 1: four blood markers move from outside the normal range back inside it. An arrow leads to Phase 2: therapies and supports build up, one on another.">
+          <text className="ph" x="20" y="18">Phase 1 &middot; Biology first</text>
+          <text className="ph" x="370" y="18">Phase 2 &middot; What your child needs</text>
+          {/* Phase 1: markers come back into the normal range */}
+          <rect className="band" x="20" y="78" width="270" height="56" />
+          <line className="bandline" x1="20" x2="290" y1="78" y2="78" />
+          <line className="bandline" x1="20" x2="290" y1="134" y2="134" />
+          <text x="286" y="128" textAnchor="end">normal range</text>
+          {MARKERS.map((m, i) => {
+            const x = 50 + i * 66
+            const y = 96 + (i % 2) * 18
+            return (
+              <g key={m.label}>
+                <line className="trail" x1={x} x2={x} y1={m.from < 100 ? m.from + 6 : m.from - 6} y2={y} />
+                <circle className="was" cx={x} cy={m.from} r="5" />
+                <circle className="now" cx={x} cy={y} r="5" style={{ animationDelay: `${0.3 + i * 0.2}s` }} />
+                <text x={x} y="204" textAnchor="middle">{m.label}</text>
+              </g>
+            )
+          })}
+          {/* the one arrow */}
+          <path className="arrow" d="M302 106 H346 M336 96 L346 106 L336 116" />
+          {/* Phase 2: supports build on a calmer base */}
+          <line className="base" x1="370" x2="620" y1="180" y2="180" />
+          {BUILD.map((b, i) => {
+            const x = 378 + i * 62
+            return (
+              <g key={b.label}>
+                <rect className="blk" x={x} y={180 - b.h} width="46" height={b.h} style={{ animationDelay: `${2 + i * 0.18}s` }} />
+                <text x={x + 23} y="204" textAnchor="middle">{b.label}</text>
+              </g>
+            )
+          })}
         </svg>
-        <div>
-          <p><b>We recommend as we go, based on your child&apos;s behavior.</b> Your nightly notes tell us what to try next.</p>
-          <p className="cp-steps">Nightly notes <span>&rarr;</span> behavior <span>&rarr;</span> next step <span>&#8634;</span></p>
-        </div>
       </div>
+
+      <div className="cp-steps">
+        <div className="cp-step"><h3>{PHASE_1.k}</h3><p>{PHASE_1.p}</p></div>
+        <div className="cp-step two"><h3>{PHASE_2.k}</h3><p>{PHASE_2.p}</p></div>
+      </div>
+      <p className="cp-line">{PHASE_LINE} <a href="/learn">Every option, in the Field Guide &rarr;</a></p>
     </div>
   )
 }
