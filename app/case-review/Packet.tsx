@@ -4,13 +4,81 @@
 
 import {
   ACTION_SECTIONS, CALL_DATE, DOCS, FOLLOW, GAPS, GAP_STATES, KID, KINDS, LETTER, MAP, ORDER_TESTS, RECORDS_EMAIL,
-  STORY, TREE_BRANCHES, TREE_TABLE, TREE_TRUNK, UNFINISHED, VERDICTS, WHO, type DocId,
+  STORY, TREE_BRANCHES, TREE_TABLE, TREE_TRUNK, UNFINISHED, VERDICTS, WHO, EXTRA_DOCS, type DocId, type ExtraId,
 } from './packet-data'
 
 const SAMPLE = 'Sample — fictional child'
 
-function Sheet({ id, title, sub, children }: { id: DocId; title: string; sub?: string; children: React.ReactNode }) {
-  const doc = DOCS.find((d) => d.id === id)!
+export type AnyId = DocId | ExtraId
+export type DocMeta = { id: AnyId; title: string; pages: string; what: string }
+const ALL_DOCS: DocMeta[] = [...DOCS, ...EXTRA_DOCS]
+
+// Rachel's margin note, in her hand. Floats so it never covers the text.
+export function Note({ children, left }: { children: React.ReactNode; left?: boolean }) {
+  return <aside className={`cr-note${left ? ' l' : ''}`}><span aria-hidden="true">{left ? '↙' : '↘'}</span> {children}</aside>
+}
+export function Stamp({ children, tone }: { children: React.ReactNode; tone?: 'teal' }) {
+  return <span className={`cr-stamp${tone ? ' ' + tone : ''}`}>{children}</span>
+}
+const chips = (s: string) => s.split(' · ').map((c) => <span key={c}>{c}</span>)
+
+function TreeSvg() {
+  const B = [
+    { x: 100, l: 'Rage after illness', c: [['40', 'Carrier'], ['100', 'Myco'], ['160', 'Antibody']] },
+    { x: 300, l: 'Evening meltdowns', c: [['265', 'Sugar dips'], ['335', 'Iron']] },
+    { x: 500, l: 'Slow creep', c: [['465', 'Tonsils'], ['535', 'Zinc']] },
+  ]
+  let k = 0
+  return (
+    <svg className="cr-treesvg" viewBox="0 0 600 196" role="img" aria-label="Decision tree: what you see, three branches, and the causes each one decides between">
+      <rect x="215" y="4" width="170" height="30" className="cr-ts-trunk" />
+      <text x="300" y="24" textAnchor="middle" className="cr-ts-tt">What you see</text>
+      {B.map((b, bi) => (
+        <g key={b.l}>
+          <path d={`M300 34 C300 52 ${b.x} 44 ${b.x} 66`} pathLength={1} className="cr-ts-line" style={{ ['--d' as string]: `${200 + bi * 180}ms` }} />
+          <rect x={b.x - 78} y="66" width="156" height="28" className="cr-ts-branch cr-ts-pop" style={{ ['--d' as string]: `${600 + bi * 180}ms` }} />
+          <text x={b.x} y="85" textAnchor="middle" className="cr-ts-bt cr-ts-pop" style={{ ['--d' as string]: `${600 + bi * 180}ms` }}>{b.l}</text>
+          {b.c.map(([cx, cl]) => {
+            const d = 1100 + k++ * 120
+            return (
+              <g key={cl}>
+                <path d={`M${b.x} 94 C${b.x} 112 ${cx} 108 ${cx} 128`} pathLength={1} className="cr-ts-line thin" style={{ ['--d' as string]: `${d - 200}ms` }} />
+                <circle cx={cx} cy="136" r="8" className="cr-ts-dot cr-ts-pop" style={{ ['--d' as string]: `${d}ms` }} />
+                <text x={cx} y="162" textAnchor="middle" className="cr-ts-ct cr-ts-pop" style={{ ['--d' as string]: `${d}ms` }}>{cl}</text>
+                <text x={cx} y="178" textAnchor="middle" className="cr-ts-ct2 cr-ts-pop" style={{ ['--d' as string]: `${d + 80}ms` }}>yes / no</text>
+              </g>
+            )
+          })}
+        </g>
+      ))}
+    </svg>
+  )
+}
+
+function TimelineSvg() {
+  const n = STORY.length
+  const x = (i: number) => 22 + i * (556 / (n - 1))
+  return (
+    <svg className="cr-tlsvg" viewBox="0 0 600 120" role="img" aria-label="Wren's timeline from pregnancy to now, as a drawn line with events">
+      <path d="M8 60 C120 56 220 64 320 59 S500 57 592 60" pathLength={1} className="cr-tls-line" />
+      {STORY.map((e, i) => {
+        const up = i % 2 === 0
+        const key = e.what.startsWith('Croup')
+        return (
+          <g key={e.when + e.what} className="cr-ts-pop" style={{ ['--d' as string]: `${400 + i * 90}ms` }}>
+            <line x1={x(i)} x2={x(i)} y1={up ? 44 : 60} y2={up ? 60 : 76} stroke={KINDS[e.kind].color} strokeWidth="1" />
+            <circle cx={x(i)} cy="60" r={key ? 7 : 5} fill={KINDS[e.kind].color} stroke="#fff" strokeWidth="2" />
+            {key && <circle cx={x(i)} cy="60" r="13" fill="none" stroke="var(--ember)" strokeWidth="1.5" strokeDasharray="3 2" />}
+            <text x={x(i)} y={up ? 36 : 92} textAnchor="middle" className="cr-tls-t">{e.when.replace('Pregnancy', 'Preg.')}</text>
+          </g>
+        )
+      })}
+    </svg>
+  )
+}
+
+export function Sheet({ id, title, sub, children }: { id: AnyId; title: string; sub?: string; children: React.ReactNode }) {
+  const doc = ALL_DOCS.find((d) => d.id === id)!
   return (
     <article className="cr-sheet" data-doc={id}>
       <header className="cr-sh-top">
@@ -31,6 +99,8 @@ function Actions() {
       <div className="cr-act">
         {ACTION_SECTIONS.map((s) => (
           <section key={s.n} className="cr-act-s">
+            {s.n === '01' && <Stamp>Start here</Stamp>}
+            {s.n === '04' && <Note>One stick, not four. Ask for child life.</Note>}
             <p className="cr-act-h"><b>{s.n}</b> {s.h}</p>
             <ul>{s.items.map((i) => <li key={i}><span aria-hidden="true">☐</span> {i}</li>)}</ul>
             {s.red && <p className="cr-red">{s.red}</p>}
@@ -44,11 +114,14 @@ function Actions() {
 function Tree() {
   return (
     <Sheet id="tree" title="The Decision Tree" sub="Starts from what you see at home. Each branch: the one deciding test, and what you do if it’s yes and if it’s no.">
+      <TreeSvg />
+      <Note>Say this sentence first. It opens every other door.</Note>
       <div className="cr-trunk"><p className="cr-mini">The trunk — the sentence that opens the door</p><p>{TREE_TRUNK}</p></div>
       {TREE_BRANCHES.map((b, bi) => (
         <section key={b.see} className="cr-branch">
           <p className="cr-branch-see"><span>Branch {bi + 1} · what you see</span>{b.see}</p>
-          <p className="cr-branch-first">First: {b.first}</p>
+          {bi === 0 && <Note left>Film it. A doctor believes ten seconds of video.</Note>}
+          <p className="cr-branch-first">First: <mark className="cr-hl">{b.first}</mark></p>
           <div className="cr-causes">
             {b.causes.map((c) => (
               <div key={c.name} className="cr-cause">
@@ -84,13 +157,15 @@ function Tests() {
       <p className="cr-red">Specimen handling: zinc in a royal-blue trace-element tube, spun promptly. Morning draw, water only since bedtime.</p>
       {ORDER_TESTS.map((t, i) => (
         <section key={t.name} className="cr-test">
+          {i === 0 && <Stamp>Order this first</Stamp>}
+          {i === 3 && <Note>Chase it. Don’t re-order!</Note>}
           <p className="cr-test-n"><b>{i + 1}</b> {t.name}</p>
-          <p className="cr-codes"><span>{t.cpt}</span><span>ICD-10 {t.icd}</span></p>
+          <p className="cr-codes">{chips(t.cpt)}<span className="icd">ICD-10 {t.icd}</span></p>
           <p><i>Why her</i> {t.why}</p>
           <p><i>What it changes</i> {t.changes}</p>
           <div className="cr-push">
             <p><i>If they say</i> {t.ifTheySay}</p>
-            <p><i>You say</i> {t.youSay}</p>
+            <p><i>You say</i> <mark className="cr-hl">{t.youSay}</mark></p>
           </div>
         </section>
       ))}
@@ -101,6 +176,7 @@ function Tests() {
 function Letter() {
   return (
     <Sheet id="letter" title="Letter to the Doctor" sub="Copy and paste into the portal. Gentle and curious on purpose: doctors lean in when they’re asked for advice.">
+      <Note>Asking for advice opens doors. Prodding closes them.</Note>
       <pre className="cr-pre">{LETTER}</pre>
     </Sheet>
   )
@@ -109,12 +185,14 @@ function Letter() {
 function Timeline() {
   return (
     <Sheet id="timeline" title="Birth to Now" sub="One story, in order. Dated where the record dates it; ≈ where it came from your memory.">
+      <TimelineSvg />
+      <Note>The steroid, then her worst stretch. Tell every prescriber.</Note>
       <ol className="cr-tl">
         {STORY.map((e) => (
           <li key={e.when + e.what} style={{ ['--c' as string]: KINDS[e.kind].color }}>
             <span className="cr-tl-w">{e.approx ? '≈ ' : ''}{e.when}</span>
             <span className="cr-tl-k">{KINDS[e.kind].label}</span>
-            <b>{e.what}</b>
+            <b>{e.what.startsWith('Croup') ? <mark className="cr-hl">{e.what}</mark> : e.what}</b>
             {e.after && <span className="cr-tl-a">{e.after}</span>}
           </li>
         ))}
@@ -126,6 +204,7 @@ function Timeline() {
 function Missing() {
   return (
     <Sheet id="missing" title="What’s Missing, and Why" sub="There are five reasons a result can be missing. Only one of them means “order it.”">
+      <Note>Only ONE of these means order it!</Note>
       <div className="cr-five">
         {Object.entries(GAP_STATES).map(([k, s]) => (
           <p key={k} style={{ ['--c' as string]: s.color }}><b>{s.label}</b><span>{s.verb}</span></p>
@@ -145,6 +224,7 @@ function Missing() {
 function WholeMap() {
   return (
     <Sheet id="map" title="The Whole Map" sub="Beyond the standard, for this child: what’s worth it, what waits, and the order. Sequence is the point.">
+      <Stamp tone="teal">Sequence matters</Stamp>
       <div className="cr-map">
         {MAP.map((m) => (
           <div key={m.name} className={`cr-v-${m.v}`}>
@@ -188,16 +268,16 @@ function Follow() {
   )
 }
 
-export const SHEETS: Record<DocId, () => JSX.Element> = {
+export const SHEETS: Record<string, () => JSX.Element> = {
   actions: Actions, tree: Tree, tests: Tests, letter: Letter, timeline: Timeline,
   missing: Missing, map: WholeMap, who: Who, records: Records, follow: Follow,
 }
 
-export function PacketThumbs() {
+export function PacketThumbs({ docs = DOCS, sheets = SHEETS }: { docs?: DocMeta[]; sheets?: Record<string, () => JSX.Element> }) {
   return (
     <div className="cr-thumbs">
-      {DOCS.map((d, i) => {
-        const S = SHEETS[d.id]
+      {docs.map((d, i) => {
+        const S = sheets[d.id]
         return (
           <a key={d.id} href={`/case-review/sample#${d.id}`} className="cr-thumb" style={{ ['--d' as string]: `${i * 70}ms` }}>
             <div className="cr-thumb-paper" aria-hidden="true">
@@ -222,6 +302,7 @@ const ROWS: Array<[string, string, string]> = [
   ['Your doctors', '—', 'Gentle letters written as a team, ready to paste into a portal'],
   ['Who to see', '—', 'Named practitioners and clinics, and why each one fits your child'],
   ['Beyond the standard', '—', 'The whole map — phage, homeopathy, biomagnetism, supplements — and the order to try them in'],
+  ['Extra research', '—', 'Medication interactions, the environment around your home, IEP / 504 accommodations and a letter to the school, when your child needs them'],
   ['Talking it through', 'Minta, any time', '90 minutes to 3 hours with Rachel, follow-up in writing afterward, and Minta with the whole review loaded'],
 ]
 
@@ -252,7 +333,7 @@ export function Compare() {
 }
 
 export const PACKET_CSS = `
-.cr-sheet { background: #fff; color: var(--ink); border: 1px solid var(--sand); padding: 30px 32px 34px; font-size: 14px; line-height: 1.5; box-sizing: border-box; }
+.cr-sheet { position: relative; overflow: hidden; background: #fff; color: var(--ink); border: 1px solid var(--sand); padding: 30px 32px 34px; font-size: 14px; line-height: 1.5; box-sizing: border-box; }
 .cr-sheet i { font-style: normal; font-family: var(--font-mono); font-size: 10px; letter-spacing: .12em; text-transform: uppercase; color: var(--sand-dark); margin-right: 6px; }
 .cr-sh-top { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-family: var(--font-mono); font-size: 10px; letter-spacing: .18em; text-transform: uppercase; color: var(--sand-dark); padding-bottom: 10px; border-bottom: 1px solid var(--ink); }
 .cr-sh-sample { color: var(--signal); }
@@ -266,7 +347,7 @@ export const PACKET_CSS = `
 .cr-act-h { margin: 0 0 4px; font-weight: 700; color: var(--teal); font-size: 14px; }
 .cr-act-h b { font-family: var(--font-mono); font-size: 11px; color: var(--ink); margin-right: 4px; }
 .cr-act ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 3px; font-size: 13px; color: var(--ink-soft); }
-.cr-trunk { background: var(--cream-light); border-inline-start: 3px solid var(--teal); padding: 12px 14px; margin: 0 0 16px; }
+.cr-trunk { display: flow-root; background: var(--cream-light); border-inline-start: 3px solid var(--teal); padding: 12px 14px; margin: 0 0 16px; }
 .cr-trunk p:last-child { margin: 0; font-family: var(--font-display); font-size: 17px; line-height: 1.4; }
 .cr-branch { margin: 0 0 16px; }
 .cr-branch-see { margin: 0; font-weight: 700; font-size: 15px; }
@@ -321,7 +402,38 @@ export const PACKET_CSS = `
 .cr-who span { color: var(--ink-soft); }
 .cr-who em { grid-column: 2; font-style: normal; font-family: var(--font-mono); font-size: 11px; color: var(--teal); }
 .cr-follow b { font-family: var(--font-mono); font-size: 11.5px; letter-spacing: .06em; text-transform: uppercase; color: var(--teal); font-weight: 500; }
+.cr-note { float: right; clear: right; width: 36%; max-width: 230px; margin: 2px -6px 10px 14px; font-family: var(--f-hand), 'Comic Sans MS', cursive; font-size: 17px; line-height: 1.2; color: var(--ember); transform: rotate(-2.5deg); position: relative; z-index: 1; }
+.cr-note.l { float: left; clear: left; margin: 2px 14px 10px -6px; transform: rotate(2deg); }
+.cr-note span { font-family: var(--font-body); font-size: 15px; }
+.cr-stamp { display: inline-block; font-family: var(--font-mono); font-weight: 600; font-size: 11px; letter-spacing: .18em; text-transform: uppercase; color: var(--signal); border: 2px solid var(--signal); padding: 4px 9px 3px; transform: rotate(-5deg); margin: 0 0 8px; opacity: .88; box-shadow: inset 0 0 0 1px rgba(163,36,47,.25); mix-blend-mode: multiply; }
+.cr-stamp.teal { color: var(--teal); border-color: var(--teal); box-shadow: none; }
+.cr-hl { color: inherit; background: linear-gradient(104deg, rgba(255,214,64,0) 0.5%, rgba(255,214,64,.62) 2%, rgba(255,214,64,.5) 97%, rgba(255,214,64,0) 99%); background-repeat: no-repeat; background-size: 100% 78%; background-position: 0 70%; padding: 0 2px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.cr-codes span { border-radius: 3px; border: 1px solid rgba(46,110,112,.25); color: var(--teal-deep); background: rgba(46,110,112,.07) !important; }
+.cr-codes span.icd { border-color: rgba(107,70,193,.28); color: #553C9A; background: rgba(107,70,193,.07) !important; }
+.cr-treesvg, .cr-tlsvg { display: block; width: 100%; height: auto; margin: 0 0 14px; overflow: visible; }
+.cr-ts-trunk { fill: var(--ink); }
+.cr-ts-tt { fill: #fff; font-family: var(--font-mono); font-size: 12px; letter-spacing: .12em; text-transform: uppercase; }
+.cr-ts-line { fill: none; stroke: var(--teal); stroke-width: 1.6; }
+.cr-ts-line.thin { stroke-width: 1; stroke: var(--sand-dark); }
+.cr-ts-branch { fill: #fff; stroke: #6B46C1; stroke-width: 1.2; }
+.cr-ts-bt { fill: #6B46C1; font-family: var(--font-body); font-size: 12.5px; font-weight: 600; }
+.cr-ts-dot { fill: var(--teal); }
+.cr-ts-ct { fill: var(--ink); font-family: var(--font-body); font-size: 12px; font-weight: 600; }
+.cr-ts-ct2 { fill: var(--sand-dark); font-family: var(--font-mono); font-size: 9px; letter-spacing: .08em; text-transform: uppercase; }
+.cr-tls-line { fill: none; stroke: var(--ink); stroke-width: 1.4; stroke-linecap: round; }
+.cr-tls-t { font-family: var(--font-mono); font-size: 9px; fill: var(--ink-soft); }
+@media (prefers-reduced-motion: no-preference) {
+  .cr-ts-line, .cr-tls-line { stroke-dasharray: 1; stroke-dashoffset: 1; animation: crDraw 1.1s cubic-bezier(.4,0,.2,1) forwards; animation-delay: var(--d, 150ms); }
+  .cr-ts-pop { opacity: 0; animation: crPop .5s cubic-bezier(.3,1.4,.5,1) forwards; animation-delay: var(--d, 0ms); transform-box: fill-box; transform-origin: center; }
+  .cr-hl { background-size: 0% 78%; animation: crHl .9s cubic-bezier(.4,0,.2,1) forwards; animation-delay: .9s; }
+  .cr-stamp { animation: crStamp .45s cubic-bezier(.3,1.6,.5,1) both; animation-delay: .7s; }
+}
+@keyframes crDraw { to { stroke-dashoffset: 0; } }
+@keyframes crPop { from { opacity: 0; transform: scale(.4); } to { opacity: 1; transform: none; } }
+@keyframes crHl { to { background-size: 100% 78%; } }
+@keyframes crStamp { from { opacity: 0; transform: rotate(-5deg) scale(1.8); } to { opacity: .88; transform: rotate(-5deg) scale(1); } }
 @media (max-width: 560px) {
+  .cr-note, .cr-note.l { float: none; width: auto; max-width: none; margin: 0 0 10px; font-size: 16px; transform: rotate(-1deg); }
   .cr-sheet { padding: 20px 16px 24px; }
   .cr-sh-t { font-size: 28px; }
   .cr-who div, .cr-follow div { grid-template-columns: 1fr; }

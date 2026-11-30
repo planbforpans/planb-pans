@@ -1,5 +1,10 @@
 import CaseReviewVoices, { CaseReviewLong } from '../_components/CaseReviewVoices'
 import { Compare, PACKET_CSS, PacketThumbs } from './Packet'
+import Showcase from './Showcase'
+import { SHOWCASE_CSS } from './showcase-css'
+import { EXTRA_SHEETS, FoundStrip, RESEARCH_CSS } from './Research'
+import { EXTRA_DOCS } from './packet-data'
+import { hand } from './hand'
 // The Case Review — what it IS. Built 28 Oct 2026.
 //
 // Rachel: "I can't find the case review." She was right, and it predated the
@@ -54,8 +59,8 @@ const STEPS: [string, string][] = [
 
 export default function Page() {
   return (
-    <main style={{ background: cream, color: ink, fontFamily: 'var(--font-body)', overflowX: 'clip' }}>
-      <style>{PACKET_CSS}</style>
+    <main className={hand.variable} style={{ background: cream, color: ink, fontFamily: 'var(--font-body)', overflowX: 'clip' }}>
+      <style>{PACKET_CSS + SHOWCASE_CSS + RESEARCH_CSS}</style>
       <section style={{ maxWidth: 760, margin: '0 auto', padding: 'clamp(36px, 7vw, 86px) 24px 10px' }}>
         <p style={{ fontFamily: 'var(--font-mono)', fontSize: 'var(--t-small)', letterSpacing: '.22em', textTransform: 'uppercase', color: soft, marginBottom: 18 }}>
           The Case Review
@@ -135,6 +140,8 @@ export default function Page() {
             About thirty pages, written for your child alone. Yours to keep, and to hand to any doctor. Every page is built so that you can act on it yourself.
           </p>
           <p style={{ fontFamily: 'var(--font-mono)', fontSize: 'var(--t-label)', letterSpacing: '.14em', textTransform: 'uppercase', color: 'var(--signal)', margin: '0 0 36px' }}>Sample — fictional child. &ldquo;Wren&rdquo; is invented.</p>
+          <Showcase />
+          <h3 style={{ fontFamily: 'var(--font-mono)', fontSize: 'var(--t-label)', letterSpacing: '.2em', textTransform: 'uppercase', color: soft, fontWeight: 500, margin: '0 0 22px', borderTop: `1px solid ${ink}`, paddingTop: 14 }}>Everything in the packet</h3>
           <PacketThumbs />
           <p style={{ margin: '44px 0 0' }}>
             <a href="/case-review/sample" style={{ display: 'inline-block', padding: '14px 26px', border: `1px solid ${ink}`, color: ink, textDecoration: 'none', fontSize: 'var(--t-body)', fontWeight: 600, background: '#fff' }}>
@@ -142,6 +149,25 @@ export default function Page() {
             </a>
           </p>
         </div>
+      </section>
+
+      <section id="research" style={{ maxWidth: 1180, margin: '0 auto', padding: 'clamp(48px, 7vw, 88px) 16px 0', scrollMarginTop: 80 }}>
+        <p style={{ fontFamily: 'var(--font-mono)', fontSize: 'var(--t-label)', letterSpacing: '.2em', textTransform: 'uppercase', color: teal, margin: '0 0 12px' }}>The extra research</p>
+        <h2 style={{ fontFamily: 'var(--font-display)', fontSize: 'var(--t-h2)', fontWeight: 500, margin: '0 0 12px', maxWidth: 860 }}>When the case calls for it, Rachel keeps digging.</h2>
+        <p style={{ fontSize: 'var(--t-body)', lineHeight: 1.6, color: soft, margin: '0 0 12px', maxWidth: 700 }}>
+          Before the call she reads the studies on what she finds. After it, she chases the open questions. And when a child needs it, the packet grows: the medications checked against each other, the environment around your home, the school.
+        </p>
+        <p style={{ fontFamily: 'var(--font-mono)', fontSize: 'var(--t-label)', letterSpacing: '.14em', textTransform: 'uppercase', color: 'var(--signal)', margin: '0 0 36px' }}>Sample — fictional child</p>
+        <PacketThumbs docs={EXTRA_DOCS} sheets={EXTRA_SHEETS} />
+      </section>
+
+      <section style={{ maxWidth: 1180, margin: '0 auto', padding: 'clamp(48px, 7vw, 88px) 16px 0' }}>
+        <p style={{ fontFamily: 'var(--font-mono)', fontSize: 'var(--t-label)', letterSpacing: '.2em', textTransform: 'uppercase', color: teal, margin: '0 0 12px' }}>From real Case Reviews</p>
+        <h2 style={{ fontFamily: 'var(--font-display)', fontSize: 'var(--t-h2)', fontWeight: 500, margin: '0 0 12px', maxWidth: 860 }}>The kind of thing a whole-case read turns up.</h2>
+        <p style={{ fontSize: 'var(--t-body)', lineHeight: 1.6, color: soft, margin: '0 0 30px', maxWidth: 700 }}>
+          Details are changed and generalized. No names, ages, places or dates, and nothing that could point to a family.
+        </p>
+        <FoundStrip />
       </section>
 
       <section style={{ maxWidth: 1180, margin: '0 auto', padding: 'clamp(48px, 7vw, 88px) 16px 0' }}>

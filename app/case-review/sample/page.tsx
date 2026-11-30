@@ -1,6 +1,8 @@
 import type { Metadata } from 'next'
 import { PACKET_CSS, SHEETS } from '../Packet'
-import { DOCS } from '../packet-data'
+import { EXTRA_SHEETS, RESEARCH_CSS } from '../Research'
+import { DOCS, EXTRA_DOCS } from '../packet-data'
+import { hand } from '../hand'
 
 // The sample Case Review packet, page by page. Wren is invented (same child as
 // /sample-synthesis). Prices and booking stay on /case-review.
@@ -34,8 +36,8 @@ const CSS = `
 
 export default function Page() {
   return (
-    <main className="crs">
-      <style>{PACKET_CSS + CSS}</style>
+    <main className={`crs ${hand.variable}`}>
+      <style>{PACKET_CSS + RESEARCH_CSS + CSS}</style>
       <div className="crs-in">
         <header className="crs-hero">
           <p className="crs-k"><a href="/case-review" style={{ color: 'inherit' }}>The Case Review</a> · sample packet</p>
@@ -46,7 +48,7 @@ export default function Page() {
           </p>
           <p className="crs-flag">Sample — fictional child. Wren, 9, is invented. No real family’s record is used.</p>
           <ul className="crs-toc">
-            {DOCS.map((d) => <li key={d.id}><a href={`#${d.id}`}>{d.title}</a></li>)}
+            {[...DOCS, ...EXTRA_DOCS].map((d) => <li key={d.id}><a href={`#${d.id}`}>{d.title}</a></li>)}
           </ul>
         </header>
         {DOCS.map((d) => {
@@ -55,6 +57,20 @@ export default function Page() {
             <section key={d.id} id={d.id} className="crs-doc">
               <S />
               <p className="crs-cap">{d.what}{!['ongoing', '1 page'].includes(d.pages) ? ` In a real packet this runs about ${d.pages}; shown here is the first part.` : ''}</p>
+            </section>
+          )
+        })}
+        <header className="crs-hero" style={{ paddingBottom: 0 }}>
+          <p className="crs-k">The extra research</p>
+          <h2 className="crs-h1" style={{ fontSize: 'clamp(28px, 4.4vw, 44px)' }}>When the case calls for it.</h2>
+          <p className="crs-lede">Research before and after the call, and the pieces a child sometimes needs: medications checked against each other, the environment around the home, the school.</p>
+        </header>
+        {EXTRA_DOCS.map((d) => {
+          const S = EXTRA_SHEETS[d.id]
+          return (
+            <section key={d.id} id={d.id} className="crs-doc">
+              <S />
+              <p className="crs-cap">{d.what}</p>
             </section>
           )
         })}

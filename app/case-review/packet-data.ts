@@ -194,3 +194,109 @@ export const FOLLOW = [
   { when: 'Any time', what: 'Ask Minta anything: what a result means, what to ask the doctor, why this week was hard' },
   { when: 'When results land', what: 'Upload them; Rachel reads them against this plan' },
 ]
+
+// ---- the extra research (beyond the core packet) --------------------------
+export type ExtraId = 'research' | 'meds' | 'environment' | 'iep' | 'school'
+export const EXTRA_DOCS: Array<{ id: ExtraId; title: string; pages: string; what: string }> = [
+  { id: 'research', title: 'Research Notes, Before & After', pages: '4 pages', what: 'The questions her case raised, looked up in the current studies before the call, and the open ones chased down after it.' },
+  { id: 'meds', title: 'Medication Research', pages: '3 pages', what: 'Every current medication — psych meds included — checked against her antibiotics, steroids and supplements, with the questions to bring the prescriber.' },
+  { id: 'environment', title: 'The Environment Around Your Home', pages: '3 pages', what: 'What is near the house and in it: farms and spray seasons, water, mold history, air. What matters for this child, and what doesn’t.' },
+  { id: 'iep', title: 'IEP / 504 Accommodations', pages: '2 pages', what: 'Accommodation requests written around her actual flare pattern, ready for the school meeting.' },
+  { id: 'school', title: 'Letter to the School', pages: '1 page', what: 'A short, warm letter for the teacher and the nurse: what to watch for, what helps, and when to call home.' },
+]
+
+export const RESEARCH_Q: Array<{ when: 'Before' | 'After'; q: string; found: string; src: string }> = [
+  { when: 'Before', q: 'Her ASO came down but anti-DNase B went up. Does that matter?', found: 'The two antibodies rise and fall on different clocks, and one can climb while the other is falling. Read each on its own range, over time.', src: 'Standard serology references; PANS Consortium guidance' },
+  { when: 'Before', q: 'Should the household be swabbed when a child keeps re-flaring?', found: 'Treatment guidelines for PANS discuss looking for strep in close contacts when infections recur. That’s the basis for the household PCR.', src: 'Cooperstock et al., J Child Adolesc Psychopharmacol, 2017' },
+  { when: 'After', q: 'Ferritin barely moved in two years on daily iron. Why?', found: 'Iron taken with milk absorbs poorly, and studies in adults found alternate-day dosing can absorb better than daily. A question for her doctor, not a change to make alone.', src: 'Stoffel et al., Lancet Haematology, 2017' },
+  { when: 'After', q: 'Is the eye-blinking tic likely to stay?', found: 'Tics that arrive with a flare often move with it. The tracker will show whether it fades as the flare does.', src: 'Tracked against her own nights' },
+]
+
+export const MEDS: Array<{ med: string; meta: string; checks: Array<{ with: string; note: string; level: 'ask' | 'watch' | 'ok' }> }> = [
+  {
+    med: 'Sertraline 25 mg', meta: 'Started Sep 2026 by her psychiatrist',
+    checks: [
+      { with: 'Azithromycin', level: 'ask', note: 'Both carry heart-rhythm (QT) cautions. Ask the prescriber whether an ECG is wanted before they overlap.' },
+      { with: 'St. John’s wort, 5-HTP', level: 'ask', note: 'Not with an SSRI (serotonin risk). Neither is in her plan; say so if anyone suggests them.' },
+      { with: 'Dose changes', level: 'watch', note: 'Some children in a flare are sensitive to SSRIs. Log agitation or sleep changes after any dose change and share the chart.' },
+    ],
+  },
+  {
+    med: 'Oral steroids (past)', meta: 'Croup, Feb 2024',
+    checks: [
+      { with: 'Her flare pattern', level: 'watch', note: 'Her worst stretch began two weeks after a steroid burst. Tell any prescriber about this before another course.' },
+    ],
+  },
+  {
+    med: 'Iron drops', meta: 'Daily since 2024',
+    checks: [
+      { with: 'Milk, zinc', level: 'watch', note: 'Space iron away from milk and from a zinc supplement, if one is started.' },
+      { with: 'Some antibiotics', level: 'ok', note: 'Iron blocks absorption of a few antibiotics (not azithromycin). Spacing is the fix if one is ever prescribed.' },
+    ],
+  },
+]
+export const MED_LEVEL: Record<'ask' | 'watch' | 'ok', string> = { ask: 'Ask the prescriber', watch: 'Watch + log', ok: 'Good to know' }
+
+export const ENV: Array<{ k: string; v: string; read: string; level: 'look' | 'fine' | 'past' }> = [
+  { k: 'Farmland within 1 mile', v: 'Two orchards to the east', read: 'Spraying runs roughly April to June. Note on the tracker whether spring is harder; keep windows shut on spray days.', level: 'look' },
+  { k: 'Drinking water', v: 'City water, chloramine', read: 'The utility’s yearly water report shows no violations. Nothing to change.', level: 'fine' },
+  { k: 'Mold history', v: 'Leaking rental, 2022–2025', read: 'Sleep improved after the move. Revisit only if swabs and iron come back clean.', level: 'past' },
+  { k: 'This house', v: 'Built 1998, no water damage seen', read: 'Check under sinks and the attic once with a moisture meter. No testing first.', level: 'fine' },
+  { k: 'Air', v: 'Wood smoke in winter', read: 'A HEPA filter in her bedroom is a cheap, reasonable step.', level: 'look' },
+]
+export const ENV_LEVEL: Record<'look' | 'fine' | 'past', string> = { look: 'Worth a look', fine: 'Fine', past: 'In the past' }
+
+export const IEP: Array<{ pattern: string; ask: string }> = [
+  { pattern: 'Hardest 3+ hours after eating', ask: 'A protein snack at 10 am and 2 pm, and before PE, without asking permission each time' },
+  { pattern: 'Flares follow strep in the house or class', ask: 'The nurse notifies the family the same day when strep is confirmed in her class' },
+  { pattern: 'Checking and hand-washing during flares', ask: 'An unrestricted bathroom and water pass; no penalty for leaving to wash' },
+  { pattern: 'Flare weeks come and go', ask: 'A reduced-workload plan the family can switch on for flare weeks, with extended time on tests' },
+  { pattern: 'Rage when overwhelmed', ask: 'A named quiet space and one trusted adult; a break before consequences' },
+  { pattern: 'Appointments and draws', ask: 'Absences for medical visits excused without make-up penalty' },
+]
+
+export const SCHOOL_LETTER = `Dear Ms. ___ and Nurse ___,
+
+Thank you for everything you already do for Wren. I wanted
+to share a few things that help her, because you see her
+more hours of the day than we do.
+
+Wren has a medical condition where infections, especially
+strep, can bring on hard weeks: more worry, more checking,
+and sometimes rage that isn't like her. It isn't defiance,
+and it passes.
+
+What helps most:
+  - A snack mid-morning and before PE. Hunger makes
+    everything harder for her.
+  - Letting her wash her hands or step out without asking.
+  - A quiet minute with you before anything escalates.
+
+Could you let us know the same day if strep goes around
+the class? It helps us get ahead of it.
+
+We're so grateful to have you on her team.
+
+Warmly,
+Wren's mom`
+
+// ---- the range of the work, from real Case Reviews ------------------------
+// Generalized on purpose: no names, ages, places, dates or rare details. These
+// describe the KIND of thing found, never a specific child.
+export const FOUND: Array<{ verb: string; line: string }> = [
+  { verb: 'Found', line: 'A missed antibody deficiency, after years of labs called “normal”' },
+  { verb: 'Linked', line: 'A child’s flares to a carrier at home, and got the whole family swabbed' },
+  { verb: 'Spotted', line: 'That a steroid given for something else came right before the flares' },
+  { verb: 'Wrote', line: 'IEP accommodations around the afternoon crash' },
+  { verb: 'Chased', line: 'A test that was ordered, never drawn, and sitting in the chart for a year' },
+  { verb: 'Unlocked', line: 'A password-protected lab report nobody had ever read' },
+  { verb: 'Matched', line: 'A psych medication change to the week behavior got worse' },
+  { verb: 'Traced', line: 'Evening meltdowns to blood-sugar dips, not the infection everyone was chasing' },
+  { verb: 'Revived', line: 'A treatment that helped once and was stopped with no outcome recorded' },
+  { verb: 'Pulled in', line: 'Years of missing records with releases written for the family to send' },
+]
+export const COUNTS: Array<{ n: string; k: string }> = [
+  { n: '[N]', k: 'Case Reviews completed' },
+  { n: '[N]', k: 'lab reports read' },
+  { n: '[N]', k: 'pages of records' },
+]
