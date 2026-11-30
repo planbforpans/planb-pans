@@ -183,7 +183,7 @@ export default function Page() {
           </p>
         </div>
         <p style={{ fontSize: 'var(--t-small)', margin: '12px 0 0', color: soft }}>
-          Each week Rachel does one free Case Review on the Plan B podcast. <a href="/case-review/free" style={{ color: teal }}>Apply for the free Case Review of the week &rarr;</a>
+          Each week Rachel does one free Case Review as a Case File on Plan B for PANS, the podcast. <a href="/case-review/free" style={{ color: teal }}>Apply to be a Case File &rarr;</a>
         </p>
         <MorningAfter />
         <p style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(22px, 2.6vw, 28px)', lineHeight: 1.3, marginTop: 22, maxWidth: 640 }}>

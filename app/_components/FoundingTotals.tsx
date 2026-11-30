@@ -37,7 +37,7 @@ export default function FoundingTotals() {
             {line || ' '}
           </p>
         )}
-        <h2 className="ft-title" id="ft-title">Be one of the first 1,000 families. <em>What we learn together starts with you.</em></h2>
+        <h2 className="ft-title" id="ft-title">Be one of the first <em>1,000 families.</em></h2>
         <a href="/get-app" rel="noopener" className="cta-teal" data-track="totals.start_tracking">Start tracking tonight &mdash; free</a>
       </div>
     </section>
