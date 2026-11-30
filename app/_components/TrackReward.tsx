@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { APP_STORE_URL } from './GetTheApp'
 import { StepLabel, StepNext, StepStyles } from './StepRail'
-import { RUNGS, BEACON_LINE, LADDER_KEEP } from '@/lib/pathfinder-ladder'
+import { LADDER_WITH_PERKS, BEACON_LINE, LADDER_KEEP } from '@/lib/pathfinder-ladder'
 
 // "On the website we have to specifically tell families: when they track for
 // seven days they get rewarded with our behind-the-scenes research." / "They
@@ -149,7 +149,7 @@ export default function TrackReward({
               <div className="tr-list-w">
                 <p className="tr-list-h">The Pathfinder ladder</p>
                 <ol className="tr-list">
-                  {RUNGS.map((r, i) => (
+                  {LADDER_WITH_PERKS.map((r, i) => (
                     <li key={r.rank} className={r.nights === 7 ? 'is-open' : ''} style={{ transitionDelay: `${1.9 + i * 0.14}s` }}>
                       <span className="tr-n">{String(i + 1).padStart(2, '0')}</span>
                       <div>

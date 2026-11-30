@@ -3,7 +3,7 @@
 import { useSyncExternalStore } from 'react'
 import WhyTracking from './WhyTracking'
 import TrackReward from './TrackReward'
-import { LADDER_HOW, BEACON_LINE } from '@/lib/pathfinder-ladder'
+import { LADDER_HOW, BEACON_LINE, PERK_UPDATE, PERK_BRACELET } from '@/lib/pathfinder-ladder'
 
 // "Get the Plan B app" (Rachel, 2026-11-28): the store listings replace the old
 // "add to home screen" steps everywhere on the site. Store badges first (iPhone:
@@ -13,9 +13,10 @@ import { LADDER_HOW, BEACON_LINE } from '@/lib/pathfinder-ladder'
 //
 // The Minta lines mirror the app (planb-app src/lib/insight-tiers.ts
 // MINTA_CHECKIN, MINTA_INSIGHTS), word for word. Change them there and here together.
-// 2026-11-30: the old unlock tiers (7/14/21/25 nights), the 40-nights synthesis
-// and the 90-night bracelet are replaced by the Pathfinder ladder
-// (lib/pathfinder-ladder.ts), shown in TrackReward above and Fig. 06 below.
+// 2026-11-30: the old unlock tiers (7/14/21/25 nights) are replaced by the
+// Pathfinder ladder (lib/pathfinder-ladder.ts), shown in TrackReward above and
+// Fig. 06 below. The 40-nights synthesis and the 90-night Healing Bracelet stay,
+// as perks on the ladder.
 //
 // App Store verified 28 Nov 2026 (apps.apple.com/app/id6816483159 -> this
 // canonical listing). Google Play still 404s (internal track), so its badge
@@ -170,8 +171,10 @@ export default function GetTheApp() {
       <section className="ga-sec">
         <div className="ga-in">
           <p className="ga-fig">Fig. 06 &middot; Just for your family</p>
-          <h2 className="ga-h2">Your place on the Pathfinder ladder</h2>
+          <h2 className="ga-h2">Keep logging, and these are yours</h2>
           <div className="ga-gifts">
+            <div><span className="ga-ic"><Icon name="file" /></span><h3>{PERK_UPDATE.rank}</h3><p>Every 3 months, with 40 nights in 90 days. Between Navigator and Guide on the Pathfinder ladder.</p></div>
+            <div><span className="ga-ic"><Icon name="gift" /></span><h3>{PERK_BRACELET.title}</h3><p>{PERK_BRACELET.line}</p></div>
             <div><span className="ga-ic"><Icon name="layers" /></span><h3>Every night counts</h3><p>{LADDER_HOW}</p></div>
             <div><span className="ga-ic"><Icon name="spark" /></span><h3>Beacon</h3><p>{BEACON_LINE}</p></div>
           </div>
