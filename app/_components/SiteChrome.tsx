@@ -25,9 +25,8 @@ export function SiteHeader() {
           <a href="/start" className="strong">Start Here</a>
           <a href="/daily-tracker#install">The Tracker</a>
           <a href="/minta">Minta</a>
-          <a href="/case-review">Case Review</a>
-          <a href="/case-review/free">Free Case Review</a>
           <a href="/podcast">Podcast</a>
+          <a href="https://app.planbforpans.com/community" rel="noopener">Community</a>
           <Link href="/about">About</Link>
           <Link href="/donate">Donate</Link>
           <a href="https://app.planbforpans.com/sign-in" rel="noopener" className="quiet">Sign in</a>
@@ -127,14 +126,12 @@ export function SiteFooter() {
           >
             Donate → Keep Plan B going
           </Link>
-          {/* Rachel, 2026-11-15: Instagram, the public Page and the private group on every page. */}
+          {/* Rachel, 2026-11-15: Instagram and the public Page on every page (the parents' group link came out 2026-11-30). */}
           <p style={{ marginTop: 22, fontSize: 14, color: 'var(--ink)' }}>
             Follow Plan B for PANS:{' '}
             <a href="https://www.instagram.com/planbforpans/" target="_blank" rel="noopener" style={{ color: 'var(--teal)', fontWeight: 600 }}>Instagram</a>
             {' · '}
             <a href="https://www.facebook.com/planbforpans" target="_blank" rel="noopener" style={{ color: 'var(--teal)', fontWeight: 600 }}>Facebook Page</a>
-            {' · '}
-            <a href="https://www.facebook.com/groups/1329989715405433/" target="_blank" rel="noopener" style={{ color: 'var(--teal)', fontWeight: 600 }}>Private parents&rsquo; group</a>
           </p>
           <p
             className="mono"
@@ -230,8 +227,11 @@ export function SiteFooter() {
             <Link href="/podcast" style={{ color: 'var(--sand-dark)' }}>
               Podcast
             </Link>
+            <Link href="/case-review" style={{ color: 'var(--sand-dark)' }}>
+              Case Review
+            </Link>
             <Link href="/case-review/free" style={{ color: 'var(--sand-dark)' }}>
-              Free Case Review
+              Free Case Review of the week (podcast)
             </Link>
             <Link href="/minta" style={{ color: 'var(--sand-dark)' }}>
               Meet Minta
@@ -286,18 +286,6 @@ export function SiteFooter() {
             <Link href="/terms" style={{ color: 'var(--sand-dark)' }}>
               Terms
             </Link>
-            {/* Was the bare numeric-id Facebook page URL — Facebook serves logged-out visitors a
-                "content isn't available" wall on that URL form, which Google's
-                reviewer hit and cited as a non-functional social link. The
-                group URL renders a public preview instead. */}
-            <a
-              href="https://www.facebook.com/groups/1329989715405433/"
-              target="_blank"
-              rel="noopener"
-              style={{ color: 'var(--sand-dark)', textDecoration: 'none' }}
-            >
-              Facebook group (parents)
-            </a>
             <a
               href="https://www.facebook.com/planbforpans"
               target="_blank"

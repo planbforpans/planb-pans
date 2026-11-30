@@ -3,7 +3,7 @@ import NumberedPage from '../_components/NumberedPage'
 import CarePath from '../_components/CarePath'
 import BucketSection from '../_components/BucketSection'
 import DirectoryCard from '../_components/DirectoryCard'
-import { THESIS, FIRST_PATTERN, FREE_CASE_REVIEW, RACHEL_EMAIL, STUCK_LINE, STUCK_CTA } from '@/lib/plan-b-order'
+import { POSITIONING, SEEN_SO_FAR_LABEL, SEEN_HEADLINE, SEEN_LINE, FIRST_PATTERN, FREE_CASE_REVIEW, RACHEL_EMAIL, STUCK_LINE, STUCK_CTA } from '@/lib/plan-b-order'
 
 // /method — The Plan B Method (Rachel, 2026-11-29: "We need to explain the
 // method to our madness, methodically."). The same five stops as everywhere
@@ -26,7 +26,16 @@ export default function Method() {
     <NumberedPage
       kicker="Plan B for PANS · The method"
       title={<>The Plan B <em>Method.</em></>}
-      lede={THESIS}
+      lede={
+        <>
+          {POSITIONING}
+          <span style={{ display: 'block', marginTop: 22, paddingTop: 16, borderTop: '1px solid var(--rule)', fontFamily: 'var(--font-body)', fontSize: 'var(--t-body)', lineHeight: 1.65, color: 'var(--ink-soft)' }}>
+            <span style={{ display: 'block', fontFamily: 'var(--font-mono)', fontSize: 'var(--t-label)', letterSpacing: '.18em', textTransform: 'uppercase', color: 'var(--teal)', marginBottom: 8 }}>{SEEN_SO_FAR_LABEL}</span>
+            <span style={{ display: 'block', color: 'var(--ink)', marginBottom: 6 }}>{SEEN_HEADLINE}</span>
+            {SEEN_LINE}
+          </span>
+        </>
+      }
       tail={
         <>
           <section className="how in-view" id="care-path">

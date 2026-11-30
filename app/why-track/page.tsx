@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import NumberedPage from '../_components/NumberedPage'
 import PrivacyPromise from '../_components/PrivacyPromise'
-import { THESIS } from '@/lib/plan-b-order'
+import { POSITIONING, SEEN_SO_FAR_LABEL, SEEN_HEADLINE, SEEN_LINE } from '@/lib/plan-b-order'
 
 // /why-track (Rachel, 2026-11-29): "We have to explain on our pages why
 // behaviors lead us out, why tracking is essential, and why everyone's info,
@@ -25,7 +25,16 @@ export default function WhyTrack() {
       tail={<PrivacyPromise />}
       kicker="Plan B for PANS · Why we track"
       title={<>Why tracking <em>gets us out.</em></>}
-      lede={THESIS}
+      lede={
+        <>
+          {POSITIONING}
+          <span style={{ display: 'block', marginTop: 22, paddingTop: 16, borderTop: '1px solid var(--rule)', fontFamily: 'var(--font-body)', fontSize: 'var(--t-body)', lineHeight: 1.65, color: 'var(--ink-soft)' }}>
+            <span style={{ display: 'block', fontFamily: 'var(--font-mono)', fontSize: 'var(--t-label)', letterSpacing: '.18em', textTransform: 'uppercase', color: 'var(--teal)', marginBottom: 8 }}>{SEEN_SO_FAR_LABEL}</span>
+            <span style={{ display: 'block', color: 'var(--ink)', marginBottom: 6 }}>{SEEN_HEADLINE}</span>
+            {SEEN_LINE}
+          </span>
+        </>
+      }
       steps={[
         {
           label: 'Behaviors are symptoms',

@@ -28,7 +28,7 @@ export default function Podcast() {
             <li>Each week Rachel walks through one free Case Review, start to finish. Names and details are changed.</li>
             <li>New research, made usable: what a study found and what a family can do with it.</li>
           </ul>
-          <a href="/case-review/free" className="cta-teal">Apply for a free Case Review &rarr;</a>
+          <a href="/case-review/free" className="cta-teal">Apply for the Free Case Review of the week (podcast) &rarr;</a>
         </div>
       </section>
 

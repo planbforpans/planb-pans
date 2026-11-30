@@ -4,16 +4,16 @@ import { useEffect, useState } from 'react'
 
 // "Keep it deliberate. It's a lot to take in, so we need to go step by step."
 // (Rachel, 2026-11-29.) Every feature is introduced in order, each step earning
-// the next: Plan B → Minta → the tracker → rewards → the Case Review. Used on
-// the homepage and /start. The rail shows a parent where they are; each step
+// the next: the Tracker → the Synthesis → labs → a Case Review if wanted → Minta. Used on
+// the homepage (the five steps of lib/plan-b-order.ts). The rail shows a parent where they are; each step
 // ends with a gentle link down to the next.
 
 export const INTRO_STEPS = [
-  { n: 1, id: 'step-1', label: 'Plan B', long: 'What Plan B is' },
-  { n: 2, id: 'step-2', label: 'Minta', long: 'Meet Minta' },
-  { n: 3, id: 'step-3', label: 'The tracker', long: 'Behaviors are symptoms' },
-  { n: 4, id: 'step-4', label: 'Rewards', long: 'What tracking unlocks' },
-  { n: 5, id: 'step-5', label: 'Case Review', long: 'The Case Review' },
+  { n: 1, id: 'step-1', label: 'Tracker', long: 'The Tracker' },
+  { n: 2, id: 'step-2', label: 'Synthesis', long: 'Your free Synthesis' },
+  { n: 3, id: 'step-3', label: 'Labs', long: 'Additional labs' },
+  { n: 4, id: 'step-4', label: 'Case Review', long: 'Case Review, if you want it' },
+  { n: 5, id: 'step-5', label: 'Minta', long: 'Keep troubleshooting with Minta' },
 ] as const
 
 const CSS = `

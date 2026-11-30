@@ -1,5 +1,5 @@
 import { SIGNUP } from './_site'
-import { THESIS, PLAN_B_ORDER, STUCK_LINE, STUCK_CTA, RACHEL_EMAIL, absolute } from '@/lib/plan-b-order'
+import { POSITIONING, POSITIONING_LINE, PLAN_B_ORDER, STUCK_LINE, STUCK_CTA, RACHEL_EMAIL, absolute } from '@/lib/plan-b-order'
 
 const GET_APP = 'https://planbforpans.com/get-app'
 
@@ -10,6 +10,7 @@ const css = `
 .ss.start{ padding:clamp(50px,7vw,90px) 0 20px }
 .ss .steps{ list-style:none; padding:0; margin:26px 0 0; display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr)); gap:16px; counter-reset:st }
 .ss .lede-thesis{ font-size:var(--t-h3); line-height:1.45; color:var(--ink-soft); margin:14px 0 0; max-width:760px }
+.ss .lede-thesis-line{ font-size:var(--t-body); line-height:1.65; color:var(--ink-soft); margin:10px 0 0; max-width:660px }
 .ss .step .go{ display:block; margin-top:12px; color:var(--teal); font-weight:600; font-size:var(--t-small) }
 .ss .step .go.also{ font-weight:400; color:var(--ink-soft); margin-top:6px }
 .ss .step{ background:#fff; border:1px solid var(--rule); border-radius:18px; padding:22px; opacity:0; animation:rise .9s cubic-bezier(.2,.7,.2,1) forwards }
@@ -31,7 +32,8 @@ export default function StartSteps({ h = 'h2' }: { h?: 'h1' | 'h2' }) {
         <div className="wrap">
           <p className="mono" style={{ color: 'var(--dusk2)', margin: 0 }}>How families use Plan B</p>
           <H className="serif">Start here: <em>one stop at a time.</em></H>
-          <p className="lede-thesis">{THESIS}</p>
+          <p className="lede-thesis">{POSITIONING}</p>
+          <p className="lede-thesis-line">{POSITIONING_LINE}</p>
           <ol className="steps">
             {PLAN_B_ORDER.map((st, i) => (
               <li key={st.title} className="step">
