@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react'
-import { LAB_REVIEW_BOOK } from '@/lib/plan-b-order'
+import { CASE_REVIEW_LIMITED, LAB_REVIEW_BOOK } from '@/lib/plan-b-order'
 
 // "How much help do you want?" (Rachel, 2026-11-30). One calm ladder, three rungs left to right by depth:
 // Minta (free), Lab Review ($250), Case Review ($400). The free rung leads and stands on its own; the paid rungs are
@@ -128,6 +128,7 @@ export default function HelpLadder({ here, accuracy = false, note, id = 'how-muc
               <p className="hl-who">{c.who}</p>
               <p className="hl-acc">{c.read}</p>
               <ul className="hl-proof">{c.proof.map((p) => <li key={p}>{p}</li>)}</ul>
+              {c.key === "case" && <p className="hl-limit">{CASE_REVIEW_LIMITED}</p>}
               <div className="hl-go">{c.link}</div>
             </li>
           ))}
@@ -185,6 +186,7 @@ const CSS = `
 .hl-proof{list-style:none;margin:0 0 20px;padding:0}
 .hl-proof li{position:relative;padding:7px 0 7px 22px;border-top:1px solid var(--sand);font-size:var(--t-small);line-height:1.5;color:var(--ink)}
 .hl-proof li:last-child{border-bottom:1px solid var(--sand)}
+.hl-limit{font-family:var(--font-display);font-style:italic;font-size:16px;line-height:1.45;color:var(--ink-soft);margin:-6px 0 20px}
 .hl-proof li::before{content:'+';position:absolute;left:3px;top:6px;font-family:var(--font-mono);color:var(--teal)}
 .hl-who{flex:none!important;margin-bottom:14px!important}
 .hl-note{font-family:var(--font-display);font-size:clamp(20px,2.2vw,24px);line-height:1.35;color:var(--ink);margin:-18px 0 clamp(28px,4vw,40px);padding-inline-start:14px;border-inline-start:3px solid var(--teal);max-width:60ch}

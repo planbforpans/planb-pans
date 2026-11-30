@@ -101,5 +101,9 @@ export const CASE_REVIEW_LEAD =
   'Want a human hand on your child’s case? Book with Rachel — for when you want to turbocharge healing, leave no stone unturned, or have someone go through every record, lab and note with you.'
 export const CASE_REVIEW_WHAT =
   'Rachel brings your Synthesis and every lab together into the full picture: what’s going on, why, and a clear path forward.'
+// Rachel, 2026-11-30: "Case reviews are limited and will eventually not be offered once AI catches up." Stated
+// plainly, never as urgency: no spot counts, no timers.
+export const CASE_REVIEW_LIMITED =
+  'Case Reviews are limited — Rachel reads each one herself. When AI catches up, we’ll stop offering them, and everything we learn goes into the free Synthesis.'
 export const CASE_REVIEW_HONEST =
   'AI is getting close. It isn’t there yet. When you want the most accurate read on your child’s case, a Case Review with Rachel is still the better choice.'

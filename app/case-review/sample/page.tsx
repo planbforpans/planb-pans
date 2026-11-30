@@ -20,7 +20,7 @@ const CSS = `
 .crs-k { font-family: var(--font-mono); font-size: var(--t-label); letter-spacing: .2em; text-transform: uppercase; color: var(--teal); margin: 0 0 14px; }
 .crs-h1 { font-family: var(--font-display); font-weight: 500; font-size: clamp(34px, 5.6vw, 60px); line-height: 1.06; margin: 0 0 18px; }
 .crs-lede { font-size: var(--t-body); line-height: 1.6; color: var(--ink-soft); max-width: 640px; margin: 0 0 18px; }
-.crs-flag { font-family: var(--font-mono); font-size: var(--t-label); letter-spacing: .14em; text-transform: uppercase; color: var(--signal); margin: 0 0 26px; }
+.crs-flag { font-family: var(--font-mono); font-size: var(--t-label); letter-spacing: .14em; text-transform: uppercase; color: var(--teal); margin: 0 0 26px; }
 .crs-toc { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--ink); columns: 2 280px; column-gap: 32px; }
 .crs-toc li { break-inside: avoid; }
 .crs-toc a { display: grid; grid-template-columns: 30px 1fr auto; gap: 8px; align-items: baseline; padding: 10px 0; min-height: 44px; box-sizing: border-box; border-bottom: 1px solid var(--sand); font-family: var(--font-display); font-size: 18px; line-height: 1.25; color: var(--ink); text-decoration: none; }

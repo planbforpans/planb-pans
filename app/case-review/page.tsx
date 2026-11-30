@@ -7,7 +7,7 @@ import Showcase from './Showcase'
 import { SHOWCASE_CSS } from './showcase-css'
 import { EXTRA_SHEETS, FoundStrip, RESEARCH_CSS } from './Research'
 import { EXTRA_DOCS, FAMILY_QUOTES, MONTHLY_CAPACITY, RACHEL_VIDEO_URL } from './packet-data'
-import { CASE_REVIEW_HONEST, CASE_REVIEW_WHAT } from '@/lib/plan-b-order'
+import { CASE_REVIEW_HONEST, CASE_REVIEW_LIMITED, CASE_REVIEW_WHAT } from '@/lib/plan-b-order'
 // The Case Review — what it IS. Built 28 Oct 2026.
 //
 // Rachel: "I can't find the case review." She was right, and it predated the
@@ -105,7 +105,7 @@ function Letters() {
 const kicker: React.CSSProperties = { fontFamily: 'var(--font-mono)', fontSize: 'var(--t-label)', letterSpacing: '.2em', textTransform: 'uppercase', color: teal, margin: '0 0 12px' }
 const h2: React.CSSProperties = { fontFamily: 'var(--font-display)', fontSize: 'var(--t-h2)', fontWeight: 500, margin: '0 0 12px', maxWidth: 860 }
 const lede: React.CSSProperties = { fontSize: 'var(--t-body)', lineHeight: 1.6, color: soft, margin: '0 0 30px', maxWidth: 700 }
-const sampleFlag: React.CSSProperties = { fontFamily: 'var(--font-mono)', fontSize: 'var(--t-label)', letterSpacing: '.14em', textTransform: 'uppercase', color: 'var(--signal)', margin: '4px 0 32px' }
+const sampleFlag: React.CSSProperties = { fontFamily: 'var(--font-mono)', fontSize: 'var(--t-label)', letterSpacing: '.14em', textTransform: 'uppercase', color: teal, margin: '4px 0 32px' }
 
 function Capacity() {
   if (MONTHLY_CAPACITY == null) return null
@@ -117,7 +117,7 @@ export default function Page() {
     <StepPage
       title={<>Want a human hand <em>on your child’s case?</em></>}
       what="Book with Rachel — for when you want to turbocharge healing, leave no stone unturned, or have someone go through every record, lab and note with you."
-      intro={<><p className="does">{CASE_REVIEW_WHAT}</p><p>{CASE_REVIEW_HONEST}</p></>}
+      intro={<><p className="does">{CASE_REVIEW_WHAT}</p><p>{CASE_REVIEW_HONEST}</p><p style={{ border: 0, padding: 0, margin: '14px 0 0', fontFamily: 'var(--font-display)', fontStyle: 'italic', fontSize: 18, lineHeight: 1.45, color: soft }}>{CASE_REVIEW_LIMITED}</p></>}
       how={HOW}
       fig={<BirthToNowFig />}
       figLabel="Birth to now"

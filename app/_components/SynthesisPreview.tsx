@@ -14,7 +14,7 @@ const CSS = `
 .sx{min-width:0;max-width:100%;box-sizing:border-box;margin:0;background:var(--paper);border:1px solid var(--ink);padding:clamp(14px,2.2vw,24px) clamp(14px,2.4vw,26px);color:var(--ink);box-shadow:10px 10px 0 var(--cream-soft),0 34px 60px -46px rgba(31,36,36,.5);position:relative}
 .sx p{margin:0}
 .sx-top{display:flex;justify-content:space-between;align-items:flex-end;gap:4px 14px;flex-wrap:wrap;padding-bottom:10px;border-bottom:2px solid var(--ink)}
-.sx-eb{display:inline-block;font-family:var(--font-mono);font-size:9.5px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:#fff;background:var(--signal);padding:3px 8px 2px}
+.sx-eb{display:inline-block;font-family:var(--font-mono);font-size:9.5px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--teal);padding:0}
 .sx-t{font-family:var(--font-display);font-weight:500;font-size:clamp(24px,2.6vw,30px);line-height:1.05;margin-top:6px!important}
 .sx-from{font-family:var(--font-mono);font-size:10px;letter-spacing:.08em;color:var(--sand-dark);text-align:right;line-height:1.5}
 .sx-s{padding:14px 0 12px;border-bottom:1px solid var(--sand)}
@@ -25,8 +25,8 @@ const CSS = `
 .sx .sc-os{box-shadow:none;padding:12px 12px 10px;border-color:var(--sand-dark)}
 .sx .sc-os-title .ttl{font-size:20px}
 .sx .sc-os-head{padding-right:92px}
-.sx .sc-os-stamp{font-size:9.5px;padding:2px 6px 1px;top:8px;right:8px}
-.sx .sc-os-stamp small{font-size:7.5px}
+.sx .sc-os-stamp{font-size:8.5px}
+
 @media (max-width:600px){.sx-from{display:none}.sx-h span{display:none}}
 `
 

@@ -724,7 +724,7 @@ export function OrderSlip({ compact = false, open = 'first', printable = false }
     <div ref={rv.ref} className={`sc-os-wrap ${rv.cls}`}>
       <style dangerouslySetInnerHTML={{ __html: OS_CSS }} />
       <div ref={slipRef} className={`sc-os${compact ? ' compact' : ''}`}>
-        <span className="sc-os-stamp" aria-hidden="true">Sample<small>fictional child</small></span>
+        <span className="sc-os-stamp">Sample &middot; fictional child</span>
         <header className="sc-os-head">
           <div className="sc-os-title">
             <p className="org">Plan B for PANS</p>
@@ -811,8 +811,10 @@ export function OrderSlip({ compact = false, open = 'first', printable = false }
 const OS_CSS = `${MOTION}
 .sc-os{position:relative;background:#FFFEFB;border:1px solid var(--ink);padding:clamp(16px,2.6vw,28px) clamp(14px,2.6vw,30px) clamp(14px,2vw,20px);box-shadow:8px 8px 0 var(--cream-soft),0 30px 50px -40px rgba(31,36,36,.45);background-image:linear-gradient(90deg,transparent 0,transparent calc(100% - 1px),rgba(31,36,36,.04) 100%);color:var(--ink)}
 .sc-os p{margin:0}
-.sc-os-stamp{position:absolute;top:clamp(10px,2vw,18px);right:clamp(10px,2vw,22px);transform:rotate(-7deg);font-family:var(--font-mono);font-size:12px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--signal);border:2px solid var(--signal);outline:1px solid var(--signal);outline-offset:2px;padding:4px 9px 3px;text-align:center;line-height:1.15;opacity:.85;mix-blend-mode:multiply;pointer-events:none}
-.sc-os-stamp small{display:block;font-size:8.5px;letter-spacing:.14em}
+.sc-os-stamp{position:absolute;top:clamp(12px,2vw,20px);right:clamp(12px,2.6vw,30px);font-family:var(--font-mono);font-size:10px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--teal);pointer-events:none}
+.sc-os.compact .sc-os-stamp{position:static;display:block;margin:0 0 8px}
+.sc-os.compact .sc-os-head{padding-right:0}
+
 .sc-os-head{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;padding-bottom:10px;border-bottom:2px solid var(--ink);padding-right:130px}
 .sc-os-title .org{font-family:var(--font-mono);font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--teal)}
 .sc-os-title .ttl{font-family:var(--font-display);font-size:clamp(24px,3vw,32px);line-height:1.05;margin-top:2px!important}
@@ -872,7 +874,8 @@ const OS_CSS = `${MOTION}
 .sc-os.compact .c-code i{display:block;white-space:nowrap;font-size:9.5px;color:var(--ink-soft)}
 .sc-os.compact .c-code{font-size:13px}
 .sc-os-head .no{display:none}
-.sc-os-stamp{font-size:10px;padding:3px 7px 2px}
+.sc-os-stamp{position:static;display:block;margin:0 0 8px;font-size:9px;letter-spacing:.12em}
+.sc-os-head{padding-right:0!important}
 .sc-os-tr,.sc-os.compact .sc-os-tr{grid-template-columns:22px minmax(0,1fr) minmax(0,1fr);gap:2px 10px}
 .sc-os-tr.th{display:none}
 .c-test{grid-column:2 / -1}
@@ -944,7 +947,7 @@ const SHOW_CSS = `
 .sc-show-in{max-width:1160px;margin:0 auto}
 .sc-show-top{border-top:1px solid var(--ink);padding-top:14px;margin-bottom:clamp(28px,4vw,48px)}
 .sc-show-k{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin:0 0 14px;font-family:var(--font-mono);font-size:var(--t-label);letter-spacing:.2em;text-transform:uppercase;color:var(--teal)}
-.sc-show-k span{background:var(--signal);color:#fff;padding:5px 10px 4px;letter-spacing:.16em}
+.sc-show-k span{color:var(--ink);letter-spacing:.16em}
 .sc-show h2{font-family:var(--font-display);font-weight:400;font-size:var(--t-h2);line-height:1.05;letter-spacing:-.02em;margin:0;max-width:20ch}
 .sc-show h2 em{color:var(--teal)}
 .sc-show-fig{background:var(--paper);border:1px solid var(--sand);padding:clamp(16px,2.6vw,30px);margin-bottom:clamp(18px,2.4vw,28px)}

@@ -359,7 +359,7 @@ export const PACKET_CSS = `
 .cr-sheet { position: relative; overflow: hidden; background: #FFFEFB; color: var(--ink); border: 1px solid var(--sand); padding: 28px 34px 22px; font-size: 14px; line-height: 1.5; box-sizing: border-box; }
 .cr-sheet i { font-style: normal; font-family: var(--font-mono); font-size: 9.5px; letter-spacing: .14em; text-transform: uppercase; color: var(--sand-dark); margin-right: 6px; }
 .cr-sh-top { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-family: var(--font-mono); font-size: 10px; letter-spacing: .18em; text-transform: uppercase; color: var(--teal); padding-bottom: 9px; border-bottom: 2px solid var(--ink); }
-.cr-sh-sample { color: var(--signal); }
+.cr-sh-sample { color: var(--ink); }
 .cr-sh-k { font-family: var(--font-mono); font-size: 10px; letter-spacing: .16em; text-transform: uppercase; color: var(--sand-dark); margin: 16px 0 4px; }
 .cr-sh-t { font-family: var(--font-display); font-weight: 400; font-size: 34px; line-height: 1.05; letter-spacing: -.01em; margin: 0 0 6px; }
 .cr-sh-sub { font-family: var(--font-display); font-style: italic; color: var(--ink-soft); margin: 0 0 18px; font-size: 16px; line-height: 1.4; max-width: 62ch; }

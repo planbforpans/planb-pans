@@ -150,7 +150,7 @@ body:has(.ht){ background:${C.paper} }
 .ht .mast b{ font-weight:500; font-size:22px }
 .ht .mast span{ font-size:16px; color:#5B6A60 }
 .ht .label{ font-family:'Courier Prime', 'Courier New', monospace; font-size:14px; letter-spacing:.01em; color:#4E5A52 }
-.ht .stamp{ display:inline-block; border:1.5px solid var(--stamp); color:var(--stamp); font-family:'Courier Prime', monospace; font-size:13.5px; padding:2px 8px; transform:rotate(-2deg) }
+.ht .stamp{ display:inline-block; border:1.5px solid var(--stamp); color:var(--stamp); font-family:'Courier Prime', monospace; font-size:13.5px; padding:2px 0; border:0; letter-spacing:.12em; text-transform:uppercase; color:var(--ink) }
 .ht h1{ font-weight:300; font-size:clamp(44px,7vw,92px); line-height:1.04; letter-spacing:-.012em; margin:44px 0 18px; max-width:15ch }
 .ht .lede{ font-size:clamp(19px,2vw,22px); max-width:60ch; margin:0 0 26px }
 .ht .btns{ display:flex; gap:14px; flex-wrap:wrap; margin-bottom:36px }
