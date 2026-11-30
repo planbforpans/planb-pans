@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { APP_STORE_URL } from './GetTheApp'
 import { StepLabel, StepNext, StepStyles } from './StepRail'
+import { RUNGS, BEACON_LINE, LADDER_KEEP } from '@/lib/pathfinder-ladder'
 
 // "On the website we have to specifically tell families: when they track for
 // seven days they get rewarded with our behind-the-scenes research." / "They
@@ -15,23 +16,19 @@ import { StepLabel, StepNext, StepStyles } from './StepRail'
 // clues and the unlock -> one minute a night -> 7 nights, first pattern -> keep
 // tracking to keep access. The homepage splits it into step 3 (part="tracker")
 // and step 4 (part="rewards"); every other page shows it whole.
+// 2026-11-30: the old 7/14/21-night "behind the scenes" tiers are replaced by
+// the one Pathfinder ladder (lib/pathfinder-ladder.ts). Total nights, never a streak.
 
 export const FLOW = [
   { h: 'Behaviors are symptoms.', p: 'The rage, the sudden fears, the tics, the not sleeping, the refusing food. In PANS, these aren’t “bad behavior.” They’re signs of what’s happening in your child’s body, often an infection or inflammation.' },
   { h: 'That makes them clues, and the unlock.', p: 'When you write them down, patterns appear: the meltdowns that follow a cold, the bad week after a sibling’s strep, the evenings that crash after a long school day, what changed when a medicine started or stopped. Labs give a snapshot. Behaviors, tracked night after night, show the movie.' },
   { h: 'It takes one minute a night.', p: 'A few taps: how today went, sleep, anything new, anyone sick at home. Or let Minta call you and just talk.' },
   { h: 'Track 7 nights and you’ll see your child’s first pattern.', p: 'And you join the families who see what we’re finding before anyone else: which behaviors go with which infections, what other parents tried, and what moved.' },
-  { h: 'Keep tracking to keep your access.', p: 'Every night you log helps your child, and helps the next family find their way faster.' },
+  { h: 'Every night moves you up the Pathfinder ladder.', p: `${LADDER_KEEP} Every night you log helps your child, and helps the next family find their way faster.` },
 ]
 
 const APP = process.env.NEXT_PUBLIC_APP_ORIGIN || 'https://app.planbforpans.com'
 
-const SECRETS = [
-  { tag: 'Week 1 · 7 nights', title: 'What families like yours are finding', line: 'How many families share your child’s signs, and what they have in common.', open: true },
-  { tag: 'Week 2 · 14 nights', title: 'Which behaviors show up with strep', line: 'Patterns across families, like rage alongside strep, or OCD alongside Mycoplasma.' },
-  { tag: 'Week 2–3 · 14–21 nights', title: 'How long flares last, and what went with shorter ones', line: 'What was logged before flares, and what families were doing when they ended sooner.' },
-  { tag: 'Week 3 · 21 nights', title: 'What families like yours tried for rage', line: 'And how those symptoms changed in the weeks after.' },
-]
 
 // One child's nights, 1-7 (illustration). Not trending anywhere on purpose.
 const X0 = 50, DX = 54, Y = (v: number) => 252 - v * 22
@@ -118,7 +115,7 @@ export default function TrackReward({
             <div className="tr-grid">
               <figure className="tr-plate">
                 <div className="tr-plate-h"><span className="tr-k">One child, night by night</span><span className="tr-ill">Illustration</span></div>
-                <svg viewBox="0 0 452 306" direction="ltr" style={{ direction: 'ltr' }} role="img" aria-label="Illustration: seven nights of one child's symptoms logged; on the seventh night the first pattern and the behind-the-scenes findings open.">
+                <svg viewBox="0 0 452 306" direction="ltr" style={{ direction: 'ltr' }} role="img" aria-label="Illustration: seven nights of one child's symptoms logged; on the seventh night the first pattern opens.">
                   <defs>
                     <pattern id={`tr-grid-${part}`} width="13" height="13" patternUnits="userSpaceOnUse"><path d="M13 0 H0 V13" fill="none" stroke="var(--sand-light)" strokeWidth="1" /></pattern>
                   </defs>
@@ -150,19 +147,20 @@ export default function TrackReward({
               </figure>
 
               <div className="tr-list-w">
-                <p className="tr-list-h">Behind the scenes</p>
+                <p className="tr-list-h">The Pathfinder ladder</p>
                 <ol className="tr-list">
-                  {SECRETS.map((s, i) => (
-                    <li key={s.tag} className={s.open ? 'is-open' : ''} style={{ transitionDelay: `${1.9 + i * 0.14}s` }}>
+                  {RUNGS.map((r, i) => (
+                    <li key={r.rank} className={r.nights === 7 ? 'is-open' : ''} style={{ transitionDelay: `${1.9 + i * 0.14}s` }}>
                       <span className="tr-n">{String(i + 1).padStart(2, '0')}</span>
                       <div>
-                        <p className="tr-tagline">{s.tag}</p>
-                        <h3>{s.title}</h3>
-                        <p className="tr-line-t">{s.line}</p>
+                        <p className="tr-tagline">{r.nights} {r.nights === 1 ? 'night' : 'nights'}</p>
+                        <h3>{r.rank}</h3>
+                        <p className="tr-line-t">{r.unlock}</p>
                       </div>
                     </li>
                   ))}
                 </ol>
+                <p className="tr-beacon"><b>Beacon</b> {BEACON_LINE.replace(/^Beacon /, '')}</p>
               </div>
             </div>
             <div className="tr-keep-w">
@@ -223,6 +221,8 @@ section.tr h2.tr-title em{color:var(--teal)}
 .tr-list li.is-open .tr-tagline{color:var(--teal)}
 section.tr .tr-list h3{font-family:var(--font-display);font-weight:500;font-size:var(--t-h3);line-height:1.16;margin:0 0 4px;color:var(--ink)}
 .tr-line-t{font-size:var(--t-body);line-height:1.55;color:var(--ink-soft);margin:0}
+.tr-beacon{font-size:var(--t-small);line-height:1.55;color:var(--ink-soft);margin:0;padding:12px 0 0;border-top:1px solid var(--sand)}
+.tr-beacon b{font-family:var(--font-display);font-weight:500;font-style:italic;color:var(--teal);margin-inline-end:4px}
 .tr-keep-w{margin-top:clamp(20px,3vw,28px);max-width:760px}
 .tr-keep{font-family:var(--font-display);font-style:italic;font-size:var(--t-h3);color:var(--teal);margin:0 0 6px}
 .tr-flow{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start;margin:0 0 clamp(26px,4vw,40px)}

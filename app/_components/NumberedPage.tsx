@@ -42,10 +42,16 @@ const CSS = `
 .np-body a:not(.cta-teal):not(.step-next){color:var(--teal);text-decoration:underline;text-underline-offset:4px}
 .np-box{border:1px solid var(--teal-light);background:var(--cream,#fff);padding:clamp(18px,2.6vw,28px);margin:22px 0 10px}
 .np-box p.np-box-h{font-family:var(--font-mono);font-size:var(--t-label);letter-spacing:.16em;text-transform:uppercase;color:var(--teal);margin:0 0 10px}
+.np-body ol.np-ladder{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;margin:6px 0 18px;border-top:1px solid var(--ink)}
+.np-body ol.np-ladder li{padding:10px 6px 0 0;border:0;display:flex;flex-direction:column;gap:2px;font-size:var(--t-small);line-height:1.3}
+.np-body ol.np-ladder li::before{content:none}
+.np-body ol.np-ladder li span{font-family:var(--font-mono);font-size:var(--t-label);letter-spacing:.12em;color:var(--sand-dark)}
+.np-body ol.np-ladder li b{font-family:var(--font-display);font-weight:500;font-size:clamp(14px,1.6vw,18px);color:var(--teal)}
 .np-quote{font-family:var(--font-display);font-style:italic;font-size:var(--t-h3);line-height:1.4;color:var(--ink);border-left:2px solid var(--teal);padding-left:20px;margin:6px 0 26px}
 .np-quote span{display:block;font-style:normal;font-family:var(--font-mono);font-size:var(--t-label);letter-spacing:.16em;text-transform:uppercase;color:var(--teal);margin-top:12px}
 .np-close{padding:clamp(72px,9vw,120px) 24px;text-align:center;background:var(--cream,#fff)}
 .np-close-in{max-width:720px;margin:0 auto}
+@media (max-width:600px){.np-body ol.np-ladder{grid-template-columns:1fr}.np-body ol.np-ladder li{flex-direction:row;align-items:baseline;gap:12px;padding:8px 0;border-bottom:1px solid var(--sand)}.np-body ol.np-ladder li span{min-width:34px}}
 @media (max-width:820px){.np-s-in{grid-template-columns:1fr;gap:18px}.np-num{font-size:72px;margin:0 0 12px}.np-s,.np-hero,.np-close{padding-left:16px;padding-right:16px}}
 `
 
