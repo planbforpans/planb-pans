@@ -1,8 +1,10 @@
 // What parents said about their Case Review, verbatim (Rachel, 2026-11-14:
 // "we need quotes all over the website of case studies"). Only quotes with the
 // family's OK go here. Weston's mom said yes in writing on 2026-09-15 ("Of
-// course you can quote me like that"). Rían's mom (Ireland): Rachel, 2026-11-14,
-// "She said it was fine." 
+// course you can quote me like that"). S., Ireland: Rachel, 2026-11-14,
+// "She said it was fine." Rachel, 2026-11-29: "Everyone will be OK with the
+// reviews. Just write C or an initial." Initials (+ place where known), never
+// a child's name.
 
 const ink = '#1F2424'
 const teal = '#2E6E70'
@@ -35,12 +37,24 @@ export const CASE_REVIEW_VOICES: CaseReviewVoice[] = [
     who: 'M., Florida · after her Case Review',
   },
   {
-    quote: "I've asked about PANS/PANDAS so many times here and they don't recognize it. To have someone take the end-to-end look — it feels just so amazing.",
-    who: 'Mom of a 19-year-old, Ireland · after her Case Review',
+    quote: 'Let’s make Plan B for PANS the worst kept secret on the web.',
+    who: 'E. · after her Case Review',
+  },
+  {
+    quote: 'I found Plan B for PANS almost by chance, and I am so glad I did. I live in a country where PANS is not widely recognised, so finding help for my son has been very difficult. I recently had a case review with Rachel, who was kind as well as thorough as she went through my son’s lengthy and complex reports.',
+    who: 'S., Ireland · after her Case Review',
+  },
+  {
+    quote: 'Always a pleasure and very illuminating to speak with you!',
+    who: 'C. · after her Case Review',
   },
   {
     quote: 'I appreciate your time and effort into helping mothers like myself in getting their children on the path to recovery and a better quality of life!',
     who: 'Lupita, PANS parent · after her Case Review',
+  },
+  {
+    quote: 'Our call was so helpful and you gave me so much information to think about…',
+    who: 'C. · after her Case Review',
   },
 ]
 

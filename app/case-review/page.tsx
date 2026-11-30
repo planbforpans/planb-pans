@@ -281,7 +281,7 @@ export default function Page() {
       <section style={{ maxWidth: 980, margin: '0 auto', padding: '8px 24px 0' }}>
         <p style={{ fontFamily: 'var(--font-mono)', fontSize: 'var(--t-label)', letterSpacing: '.2em', textTransform: 'uppercase', color: soft, margin: '0 0 14px', textAlign: 'center' }}>And on Plan B&rsquo;s free tools</p>
         <div className="crp-quotes">
-          {TESTIMONIALS.map((t) => (
+          {TESTIMONIALS.filter((t) => !t.detail.includes('Case Review')).map((t) => (
             <figure key={t.name}>
               <blockquote>&ldquo;{t.quote}&rdquo;</blockquote>
               <figcaption>{t.name} &middot; {t.detail}</figcaption>
