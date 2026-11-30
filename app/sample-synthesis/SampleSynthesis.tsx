@@ -10,6 +10,7 @@ import {
   CHART_EVENTS, DRAWS, FLARES, GAPS, GAP_STATES, KID, NIGHTS, STEPS, STORY, TESTS, THEORIES, TRACK, TREE,
 } from './wren'
 import { LabTrends, OrderSlip, StoryTimeline } from '../_components/SynthesisShowcase'
+import SynthesisVideo from '../_components/SynthesisVideo'
 
 const APP = 'https://app.planbforpans.com'
 const SIGNUP = `${APP}/signup?from=sample-synthesis`
@@ -118,6 +119,10 @@ function Hero() {
           <p className="ss-card-k">Getting better</p>
           <p className="ss-card-v">Flares went from {FLARES[0].days} nights to {FLARES[1].days}.</p>
         </aside>
+      </div>
+      <div className="ss-in ss-video ss-rise" style={{ ['--d' as string]: '360ms' }}>
+        <p className="ss-k">Watch it first &middot; 1 min</p>
+        <SynthesisVideo />
       </div>
       <nav className="ss-in ss-key ss-rise" style={{ ['--d' as string]: '400ms' }} aria-label="What is in this sample">
         <p className="ss-key-t">What you are looking at</p>
@@ -489,6 +494,9 @@ const CSS = `
 
 /* hero */
 .ss-hero { padding: clamp(48px, 7vw, 96px) 16px 28px; border-bottom: 1px solid var(--rule); }
+.ss-video { margin-top: clamp(36px, 5vw, 64px); }
+.ss-video .ss-k { margin-bottom: 14px; }
+.ss-video .sv { max-width: 920px; }
 .ss-hero-grid { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, .9fr); gap: clamp(28px, 5vw, 72px); align-items: center; }
 .ss-card { background: var(--paper); border: 1px solid var(--ink); padding: 22px 24px 20px; box-shadow: 10px 10px 0 var(--cream-soft); }
 .ss-card-top { display: flex; justify-content: space-between; font-family: var(--font-mono); font-size: 10.5px; letter-spacing: .18em; text-transform: uppercase; color: var(--sand-dark); margin: 0 0 14px; padding-bottom: 10px; border-bottom: 1px solid var(--rule); }

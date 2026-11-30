@@ -10,6 +10,7 @@
 // Used on the homepage (compact, via SynthesisPreview), /synthesis and /sample-synthesis.
 
 import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from 'react'
+import SynthesisVideo from './SynthesisVideo'
 import { DRAWS, FLARES, GAPS, INTENSITY, KID, SPANS, STORY, TESTS, TRENDS, type Kind, type Trend } from '../sample-synthesis/wren'
 
 const useIso = typeof window === 'undefined' ? useEffect : useLayoutEffect
@@ -908,6 +909,12 @@ export default function SynthesisShowcase() {
           <h2 id="sc-show-h">Her whole story, <em>read together.</em></h2>
         </div>
 
+        <div className="sc-show-video">
+          <p className="sc-show-k">Watch it first &middot; 1 min</p>
+          <p className="sc-show-line">Minta walks through Wren&rsquo;s Synthesis, start to finish. Captions on; sound only when you press play.</p>
+          <SynthesisVideo />
+        </div>
+
         <div className="sc-show-fig">
           <p className="sc-show-fh"><b>A</b>Birth to now</p>
           <p className="sc-show-line">Every illness, flare, treatment and lab day on one line.</p>
@@ -955,6 +962,7 @@ const SHOW_CSS = `
 .sc-show-fh b{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--teal);color:#fff;font-weight:500;letter-spacing:0;font-size:11px}
 .sc-show-line{font-family:var(--font-display);font-size:clamp(18px,2vw,22px);line-height:1.35;color:var(--ink-soft);margin:6px 0 18px;max-width:60ch}
 .sc-show-line strong{color:var(--ink);font-weight:500}
+.sc-show-video{max-width:920px;margin:0 0 clamp(36px,5vw,64px)}
 .sc-show-two{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.4fr);gap:clamp(24px,3.6vw,48px);align-items:start}
 .sc-show-cta{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 28px;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);padding:20px 0;margin:8px 0 18px}
 .sc-show-cta p{margin:0;font-family:var(--font-display);font-size:clamp(19px,2.2vw,24px);line-height:1.35;color:var(--ink-soft);max-width:56ch}
