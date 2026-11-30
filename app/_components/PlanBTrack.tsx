@@ -11,7 +11,7 @@ export const TRACK_STATIONS: { title: string; tag: string; line: string; cta: st
   { title: 'Upload labs, get your free Synthesis', tag: 'Free', line: 'Minta reads every lab and note together and writes what she sees.', cta: 'Upload labs', href: `${APP}/signup` },
   { title: 'Order the missing labs', tag: 'Codes + reasons + where', line: 'Each missing test comes with its code, why it matters, and where to get it.', cta: 'See a sample', href: '/sample-synthesis' },
   { title: 'Case Review', tag: 'When you want a deeper dive', line: 'Rachel goes through the whole record herself, birth to now.', cta: 'What a Case Review is', href: '/case-review' },
-  { title: 'Keep going until there’s nothing left to track', tag: 'Together', line: 'Track daily, upload new labs as they come in, and talk to Minta whenever you’re stumped.', cta: 'Ask Minta', href: `${APP}/try` },
+  { title: 'Keep going until there’s nothing left to track', tag: 'Together', line: 'Track daily, upload new labs as they come in, and troubleshoot with Minta every day.', cta: 'Ask Minta', href: `${APP}/try` },
 ]
 
 const CSS = `
@@ -29,8 +29,8 @@ const CSS = `
 .pt-tag{font-family:var(--font-mono);font-size:var(--t-label);letter-spacing:.14em;text-transform:uppercase;color:var(--sand-dark);margin:0 0 6px}
 .pt h3{font-family:var(--font-display);font-weight:500;font-size:var(--t-h3);line-height:1.12;margin:0 0 8px;color:var(--ink)}
 .pt-st p.pt-l{font-size:var(--t-small);line-height:1.6;color:var(--ink-soft);margin:0 0 16px}
-.pt-btn{display:inline-block;font-family:var(--font-mono);font-size:var(--t-label);letter-spacing:.12em;text-transform:uppercase;color:var(--teal);border:1px solid var(--teal);padding:9px 14px;border-radius:2px;text-decoration:none;transition:background .2s,color .2s}
-.pt-btn:hover,.pt-btn:focus-visible{background:var(--teal);color:#fff}
+.pt-btn{display:inline-block;font-size:var(--t-small);font-weight:600;color:var(--teal);text-decoration:underline;text-decoration-color:var(--teal-light);text-underline-offset:4px}
+.pt-btn:hover,.pt-btn:focus-visible{text-decoration-color:var(--teal)}
 @media (max-width:900px){
 .pt{padding-left:16px;padding-right:16px}
 .pt-line{grid-template-columns:1fr}

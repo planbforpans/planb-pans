@@ -16,7 +16,7 @@ import { StepLabel, StepNext, StepStyles } from './StepRail'
 // tracking to keep access. The homepage splits it into step 3 (part="tracker")
 // and step 4 (part="rewards"); every other page shows it whole.
 
-const FLOW = [
+export const FLOW = [
   { h: 'Behaviors are symptoms.', p: 'The rage, the sudden fears, the tics, the not sleeping, the refusing food. In PANS, these aren’t “bad behavior.” They’re signs of what’s happening in your child’s body, often an infection or inflammation.' },
   { h: 'That makes them clues, and the unlock.', p: 'When you write them down, patterns appear: the meltdowns that follow a cold, the bad week after a sibling’s strep, the evenings that crash after a long school day, what changed when a medicine started or stopped. Labs give a snapshot. Behaviors, tracked night after night, show the movie.' },
   { h: 'It takes one minute a night.', p: 'A few taps: how today went, sleep, anything new, anyone sick at home. Or let Minta call you and just talk.' },

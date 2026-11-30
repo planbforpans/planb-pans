@@ -4,7 +4,7 @@ import StepRail from './StepRail'
 // A page told one step at a time (Rachel, 2026-11-29: "Keep it deliberate…
 // step by step", "explain the method to our madness, methodically"). One idea
 // per section, a simple step graphic, a gentle Next at the end of each.
-// Used by /why-track and /method.
+// Used by /why-track, /method and the homepage's five steps (NumberedSteps).
 
 export type NumberedStep = { label: string; title: ReactNode; body: ReactNode }
 
@@ -60,37 +60,12 @@ function Pips({ n, total }: { n: number; total: number }) {
   )
 }
 
-export default function NumberedPage({
-  kicker,
-  title,
-  lede,
-  steps,
-  after,
-  close,
-}: {
-  kicker: string
-  title: ReactNode
-  lede: ReactNode
-  steps: NumberedStep[]
-  after?: ReactNode
-  close?: ReactNode
-}) {
+export function NumberedSteps({ steps }: { steps: NumberedStep[] }) {
   const rail = steps.map((s, i) => ({ n: i + 1, id: `step-${i + 1}`, label: s.label, long: s.label }))
   return (
-    <main style={{ background: 'var(--cream)', color: 'var(--ink)' }}>
+    <>
       <style dangerouslySetInnerHTML={{ __html: CSS }} />
       <StepRail steps={rail} />
-      <section className="np-hero">
-        <div className="np-hero-in">
-          <p className="np-kick">{kicker}</p>
-          <h1>{title}</h1>
-          <p className="np-lede">{lede}</p>
-          <ol className="np-toc">
-            {rail.map((r) => <li key={r.id}><a href={`#${r.id}`}><b>{r.n}</b>{r.label}</a></li>)}
-          </ol>
-        </div>
-      </section>
-      {after}
       {steps.map((s, i) => {
         const nxt = rail[i + 1]
         return (
@@ -114,6 +89,42 @@ export default function NumberedPage({
           </section>
         )
       })}
+    </>
+  )
+}
+
+export default function NumberedPage({
+  kicker,
+  title,
+  lede,
+  steps,
+  after,
+  tail,
+  close,
+}: {
+  kicker: string
+  title: ReactNode
+  lede: ReactNode
+  steps: NumberedStep[]
+  after?: ReactNode
+  tail?: ReactNode
+  close?: ReactNode
+}) {
+  return (
+    <main style={{ background: 'var(--cream)', color: 'var(--ink)' }}>
+      <section className="np-hero">
+        <div className="np-hero-in">
+          <p className="np-kick">{kicker}</p>
+          <h1>{title}</h1>
+          <p className="np-lede">{lede}</p>
+          <ol className="np-toc">
+            {steps.map((s, i) => <li key={i}><a href={`#step-${i + 1}`}><b>{i + 1}</b>{s.label}</a></li>)}
+          </ol>
+        </div>
+      </section>
+      {after}
+      <NumberedSteps steps={steps} />
+      {tail}
       {close && <section className="np-close"><div className="np-close-in">{close}</div></section>}
     </main>
   )

@@ -122,7 +122,7 @@ export function SiteFooter() {
               textDecoration: 'none',
             }}
           >
-            Donate → Keep Minta free
+            Donate → Keep Plan B going
           </Link>
           {/* Rachel, 2026-11-15: Instagram, the public Page and the private group on every page. */}
           <p style={{ marginTop: 22, fontSize: 14, color: 'var(--ink)' }}>
@@ -237,6 +237,15 @@ export function SiteFooter() {
             </Link>
             <Link href="/method" style={{ color: 'var(--sand-dark)' }}>
               The Plan B Method
+            </Link>
+            <Link href="/directory" style={{ color: 'var(--sand-dark)' }}>
+              Practitioner directory
+            </Link>
+            <Link href="/about" style={{ color: 'var(--sand-dark)' }}>
+              About
+            </Link>
+            <Link href="/stay-in-touch" style={{ color: 'var(--sand-dark)' }}>
+              Newsletter
             </Link>
             <a
               href="https://app.planbforpans.com/community"

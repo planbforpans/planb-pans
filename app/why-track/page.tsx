@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import NumberedPage from '../_components/NumberedPage'
+import PrivacyPromise from '../_components/PrivacyPromise'
 
 // /why-track (Rachel, 2026-11-29): "We have to explain on our pages why
 // behaviors lead us out, why tracking is essential, and why everyone's info,
@@ -20,6 +21,7 @@ const APP = 'https://app.planbforpans.com'
 export default function WhyTrack() {
   return (
     <NumberedPage
+      tail={<PrivacyPromise />}
       kicker="Plan B for PANS · Why we track"
       title={<>Why tracking <em>gets us out.</em></>}
       lede="Five steps, one at a time: what your child’s behaviors are telling you, why writing them down matters, and why every family’s nights, with names removed, help all of us understand PANS, PANDAS and autism."

@@ -1,6 +1,9 @@
 import type { Metadata } from 'next'
 import NumberedPage from '../_components/NumberedPage'
 import PlanBTrack from '../_components/PlanBTrack'
+import CarePath from '../_components/CarePath'
+import BucketSection from '../_components/BucketSection'
+import DirectoryCard from '../_components/DirectoryCard'
 
 // /method — The Plan B Method (Rachel, 2026-11-29: "We need to explain the
 // method to our madness, methodically."). Eight steps, one per section. The
@@ -25,6 +28,17 @@ export default function Method() {
       title={<>The Plan B <em>Method.</em></>}
       lede="Eight steps, in order, one at a time. This is how we think through a child’s PANS. It isn’t medical advice: everything here is made to take to your child’s doctor."
       after={<PlanBTrack fig="The Plan B track · where you get on" />}
+      tail={
+        <>
+          {/* Moved here from the homepage (2026-11-29). */}
+          <section className="how in-view" id="care-path">
+            <div className="how-in">
+              <CarePath fig="The care path" />
+            </div>
+          </section>
+          <BucketSection />
+        </>
+      }
       steps={[
         {
           label: 'Track the behaviors',
@@ -123,6 +137,7 @@ export default function Method() {
               <p>
                 Always with your child&rsquo;s doctor. Never stop or change a medication on your own.
               </p>
+              <DirectoryCard />
             </>
           ),
         },
