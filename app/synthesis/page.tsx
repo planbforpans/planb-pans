@@ -1,12 +1,13 @@
 import type { Metadata } from 'next'
 import StepPage from '../_components/StepPage'
-import SynthesisPreview from '../_components/SynthesisPreview'
+import SynthesisShowcase from '../_components/SynthesisShowcase'
 import { DotsFig } from '../_components/StepFigures'
 import HelpLadder from '../_components/HelpLadder'
 
 // Step 2 of 4: the free Synthesis (Rachel, 2026-11-30). Key lines are hers: "Every test your child needs, and how
 // to order it, is in your Synthesis," and "No labs yet? Start anyway." The full worked example stays at
-// /sample-synthesis; this page only explains the step and links to it.
+// /sample-synthesis; this page explains the step, then shows the four showpieces from it (timeline, lab trends,
+// what's missing, the order slip with codes) right after "What you get".
 
 const SIGNUP = 'https://app.planbforpans.com/signup'
 
@@ -40,9 +41,9 @@ export default function Page() {
         <><b>The list of tests</b>, ready when your Synthesis is: CPT and ICD-10 codes, why each one matters, and what to say if the doctor pushes back.</>,
       ]}
       getNote={<>Education, not medical advice. <a href="/sample-synthesis">See a full sample Synthesis &rarr;</a></>}
-      getAside={<SynthesisPreview />}
-      cost={<p><b style={{ color: 'var(--ink)' }}>Free.</b> Every family who completes the intake gets one.</p>}
-      cta={{ label: 'Start your free Synthesis', href: `${SIGNUP}?from=synthesis-page`, ext: true }}
+      afterGet={<SynthesisShowcase />}
+      cost={<><p><b style={{ color: 'var(--ink)' }}>Free.</b> Every family who completes the intake gets one.</p><p><b style={{ color: 'var(--ink)' }}>Start tracking tonight &mdash; even before your Synthesis.</b> Every night you log makes it sharper, and keeps working after. <a href={`${SIGNUP}?from=synthesis-page`} style={{ color: 'var(--sand-dark)', textDecoration: 'underline', textUnderlineOffset: 3 }}>Or start your free Synthesis intake.</a></p></>}
+      cta={{ label: 'Start tracking tonight \u2192', href: `${SIGNUP}?from=synthesis-page&next=${encodeURIComponent('/tracker')}`, ext: true }}
       next={<>Your Synthesis names the tests that are still missing. Step 3 is getting them done.</>}
     >
       <HelpLadder note={<>Want the most accurate read? Right now that&rsquo;s Rachel, not AI.</>} />

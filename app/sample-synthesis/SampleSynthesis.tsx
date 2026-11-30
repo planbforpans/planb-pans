@@ -7,18 +7,19 @@
 
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import {
-  CHART_EVENTS, DRAWS, FLARES, GAPS, GAP_STATES, KID, KINDS, NIGHTS, STEPS, STORY, TESTS, THEORIES, TRACK, TREE, TRENDS,
-  type Trend,
+  CHART_EVENTS, DRAWS, FLARES, GAPS, GAP_STATES, KID, NIGHTS, STEPS, STORY, TESTS, THEORIES, TRACK, TREE,
 } from './wren'
+import { LabTrends, OrderSlip, StoryTimeline } from '../_components/SynthesisShowcase'
 
 const APP = 'https://app.planbforpans.com'
 const SIGNUP = `${APP}/signup?from=sample-synthesis`
+// Rachel, 2026-11-30: "PUSH THE TRACKER" — before the Synthesis and after it. Tracking is the primary ask.
+const TRACK_URL = `${APP}/signup?from=sample-synthesis&next=${encodeURIComponent('/tracker')}`
+const TRACK_LINE = 'Start tracking tonight \u2014 even before your Synthesis. Every night you log makes it sharper, and keeps working after.'
 const useIso = typeof window === 'undefined' ? useEffect : useLayoutEffect
 
 const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
 const T = (d: string) => Date.parse(d + 'T00:00:00Z')
-const fmt = (d: string) => `${MON[+d.slice(5, 7) - 1]} ${d.slice(0, 4)}`
-const fmtShort = (d: string) => `${MON[+d.slice(5, 7) - 1]} ’${d.slice(2, 4)}`
 const fmtDay = (d: string) => `${MON[+d.slice(5, 7) - 1]} ${+d.slice(8, 10)}`
 
 // "armed" hides the animated parts only once JS is running; "on" plays them when
@@ -95,9 +96,10 @@ function Hero() {
             <p>It is designed to support your conversations with your child&rsquo;s physician. It is not medical advice.</p>
           </div>
           <div className="ss-ctas ss-rise" style={{ ['--d' as string]: '270ms' }}>
-            <a href={SIGNUP} className="cta-teal">Start your free intake</a>
+            <a href={TRACK_URL} className="cta-teal">Start tracking tonight &rarr;</a>
             <a href="#story" className="link-sweep ss-jump">Read Wren&rsquo;s &darr;</a>
           </div>
+          <p className="ss-track-line ss-rise" style={{ ['--d' as string]: '300ms' }}>{TRACK_LINE} <a href={SIGNUP}>Or start with your free Synthesis intake.</a></p>
           <p className="ss-fine ss-rise" style={{ ['--d' as string]: '340ms' }}>
             Wren is invented. Every name, date and number on this page is made up to show the format. No real child&rsquo;s information is used.
           </p>
@@ -166,63 +168,16 @@ function Short() {
 /* ─────────────────────── Story timeline ─────────────────────── */
 
 function Story() {
-  const [sel, setSel] = useState<number | null>(null)
-  const r = useReveal<HTMLElement>()
-  const n = STORY.length
-  const cur = sel != null ? STORY[sel] : null
   return (
-    <section id="story" ref={r.ref} className={`ss-fig tint ${r.cls}`}>
-      <div className="ss-in">
-        <div className="ss-fighead">
-          <p className="ss-fign">Fig. 01</p>
-          <p className="ss-figl">Wren&rsquo;s story, birth to now</p>
-        </div>
-        <div className="stl-head">
-          <h2 className="ss-h2">Everything that happened, <em>on one line.</em></h2>
-          <div className="stl-legend">
-            {Object.entries(KINDS).map(([k, v]) => <span key={k}><i style={{ background: v.color }} />{v.label}</span>)}
-          </div>
-        </div>
-        <div className="stl-track" style={{ ['--n' as string]: n, ['--dur' as string]: `${(n * 0.28).toFixed(2)}s` }}>
-          <div className="stl-axis" />
-          {STORY.map((e, i) => {
-            const c = KINDS[e.kind].color
-            return (
-              <button
-                type="button"
-                key={i}
-                className={`stl-ev ${i % 2 ? 'dn' : 'up'}${sel === i ? ' on' : ''}`}
-                style={{ ['--i' as string]: i, ['--k' as string]: c, ['--d' as string]: `${(0.3 + (i + 0.5) * 0.28).toFixed(2)}s` }}
-                onClick={() => setSel(sel === i ? null : i)}
-                onMouseEnter={() => setSel(i)}
-                aria-label={`${KINDS[e.kind].label}, ${e.when}: ${e.what}`}
-                aria-pressed={sel === i}
-              >
-                <span className="stl-dot" />
-                <span className="stl-card">
-                  <span className="stl-when">{e.when}</span>
-                  <span className="stl-what">{e.what}</span>
-                </span>
-              </button>
-            )
-          })}
-        </div>
-        <div className="stl-detail" aria-live="polite">
-          {cur ? (
-            <>
-              <span className="stl-dwhen" style={{ color: KINDS[cur.kind].color }}>{cur.when} · age {cur.age}{cur.approx ? ' · approx.' : ''}</span>
-              <span className="stl-dwhat">{cur.what}</span>
-              {cur.after && <span className="stl-dresp">After: {cur.after}</span>}
-            </>
-          ) : (
-            <span className="stl-hint">Tap any point to read it in full.</span>
-          )}
-        </div>
-        <p className="ss-note">
-          Built from what a parent tells Minta and every record they upload, birth to now. Timing only: two things close together on this line are not proof one caused the other.
-        </p>
+    <Fig id="story" n="01" label="Wren’s story, birth to now" title={<>Everything that happened, <em>on one line.</em></>} tint
+      intro={<>Every illness, flare, exposure, treatment and lab day, placed on her life. The shaded line is how hard things were: remembered until tracking started, then tracked every night. Tap any marker to read it in full.</>}>
+      <div className="ss-plate">
+        <StoryTimeline />
       </div>
-    </section>
+      <p className="ss-note">
+        Built from what a parent tells Minta and every record they upload, birth to now. Timing only: two things close together on this line are not proof one caused the other.
+      </p>
+    </Fig>
   )
 }
 
@@ -302,98 +257,11 @@ function Nights() {
 
 /* ─────────────────────── The labs ─────────────────────── */
 
-const STATUS: Record<Trend['status'], { label: string; color: string }> = {
-  back_in_range: { label: 'Back in range', color: '#2E7D5B' },
-  now_out: { label: 'Now out of range', color: 'var(--signal)' },
-  still_out: { label: 'Still out of range', color: '#A8741A' },
-}
-
-function TrendCard({ tr, i }: { tr: Trend; i: number }) {
-  const W = 300, H = 104, L = 8, R = 8, Tp = 18, B = 22
-  const pos = (v: number) => (v - tr.lo) / (tr.hi - tr.lo)
-  const pts = tr.points.map((p) => ({ ...p, pos: pos(p.v), out: p.v < tr.lo || p.v > tr.hi }))
-  const lo = Math.min(-0.15, ...pts.map((p) => p.pos)), hi = Math.max(1.15, ...pts.map((p) => p.pos))
-  const y = (p: number) => Tp + (1 - (p - lo) / (hi - lo)) * (H - Tp - B)
-  const a = T(pts[0].date), b = T(pts[pts.length - 1].date)
-  const x = (d: string) => L + 16 + ((T(d) - a) / Math.max(1, b - a)) * (W - L - R - 32)
-  const path = pts.map((p, k) => `${k ? 'L' : 'M'}${x(p.date).toFixed(1)},${y(p.pos).toFixed(1)}`).join(' ')
-  const st = STATUS[tr.status]
-  const dl = 400 + i * 160
-  return (
-    <div className="ss-trend">
-      <div className="ss-trend-h">
-        <b>{tr.name}</b>
-        <span className="ss-fade" style={{ ['--d' as string]: `${dl + 900}ms`, color: st.color }}>{st.label}</span>
-      </div>
-      <svg viewBox={`0 0 ${W} ${H}`} width="100%" role="img" aria-label={`${tr.name}: ${tr.points.map((p) => `${p.v} in ${fmt(p.date)}`).join(', ')}. Normal range ${tr.lo}–${tr.hi} ${tr.unit}. ${st.label}.`} style={{ display: 'block', overflow: 'visible' }}>
-        <rect x={L} y={y(1)} width={W - L - R} height={y(0) - y(1)} fill="#DCEBE7" rx={3} />
-        <path d={path} pathLength={1} fill="none" stroke="var(--teal-deep)" strokeWidth={2} className="ss-draw" style={{ ['--d' as string]: `${dl}ms`, ['--dur' as string]: '1s' }} />
-        {pts.map((p, k) => (
-          <g key={p.date} className="ss-pop" style={{ ['--d' as string]: `${dl + 200 + k * 180}ms` }}>
-            <circle cx={x(p.date)} cy={y(p.pos)} r={5} fill={p.out ? 'var(--signal)' : 'var(--teal-deep)'} stroke="#fff" strokeWidth={1.5} />
-            <text x={x(p.date)} y={y(p.pos) - 9} textAnchor="middle" fontSize={11} fontWeight={700} fill={p.out ? 'var(--signal)' : 'var(--ink)'} fontFamily="var(--font-body)">{p.v}</text>
-            {(k === 0 || k === pts.length - 1) && <text x={x(p.date)} y={H - 5} textAnchor={k === 0 ? 'start' : 'end'} className="ss-ax">{fmtShort(p.date)}</text>}
-          </g>
-        ))}
-      </svg>
-      <p className="ss-trend-n"><i />Normal range {tr.lo}–{tr.hi} {tr.unit}. {tr.note}</p>
-    </div>
-  )
-}
-
 function Labs() {
-  const box = useWidth<HTMLDivElement>(900)
-  const W = box.w, Y = 46, L = 14, R = 14
-  const t0 = T(KID.born), t1 = T(KID.today)
-  const x = (d: string) => L + ((T(d) - t0) / (t1 - t0)) * (W - L - R)
-  const years = (t1 - t0) / (365.25 * 864e5)
-  let step = 1
-  while ((W - L - R) * (step / years) < 52) step++
-  const ages: Array<{ x: number; a: number }> = []
-  for (let a = step; a < years; a += step) {
-    const d = new Date(t0); d.setUTCFullYear(d.getUTCFullYear() + a)
-    ages.push({ x: x(d.toISOString().slice(0, 10)), a })
-  }
-  const [pick, setPick] = useState<number | null>(null)
-  const cur = pick != null ? DRAWS[pick] : null
   return (
-    <Fig id="labs" n="03" label="What the labs show" title={<>Her labs, <em>birth to today.</em></>}
-      intro={<>Every lab day on file, placed on her life. Then each result tested more than once, drawn against the lab&rsquo;s own normal range, so you can see what&rsquo;s getting better as well as what isn&rsquo;t.</>}>
-      <div ref={box.ref} className="ss-plate">
-        <svg viewBox={`0 0 ${W} 100`} width="100%" height={100} role="img" aria-label={`${DRAWS.length} lab days between birth and today`} style={{ display: 'block', overflow: 'visible' }}>
-          <line x1={L} x2={W - R} y1={Y} y2={Y} stroke="var(--sand-dark)" strokeWidth={2} pathLength={1} className="ss-draw" style={{ ['--dur' as string]: '1.1s' }} />
-          {ages.map((g) => (
-            <g key={g.a} className="ss-fadein" style={{ ['--d' as string]: '500ms' }}>
-              <line x1={g.x} x2={g.x} y1={Y - 4} y2={Y + 4} stroke="var(--sand-dark)" />
-              <text x={g.x} y={Y + 22} textAnchor="middle" className="ss-ax">age {g.a}</text>
-            </g>
-          ))}
-          <text x={L} y={Y + 44} className="ss-ax">Born {fmt(KID.born)}</text>
-          <text x={W - R} y={Y + 44} textAnchor="end" className="ss-ax">Today</text>
-          {DRAWS.map((d, i) => {
-            const r = Math.min(10, 4 + Math.sqrt(d.count) * 0.9)
-            return (
-              <g key={d.date} className="ss-pop" style={{ ['--d' as string]: `${500 + i * 150}ms`, cursor: 'pointer' }} onMouseEnter={() => setPick(i)} onClick={() => setPick(i)}>
-                <title>{`${fmt(d.date)} · ${d.count} results${d.flagged ? `, ${d.flagged} out of range` : ''} · ${d.labs}`}</title>
-                <circle cx={x(d.date)} cy={Y} r={r} fill="var(--teal)" fillOpacity={pick === i ? 1 : 0.75} />
-                {d.flagged > 0 && <circle cx={x(d.date)} cy={Y} r={r + 3} fill="none" stroke="var(--signal)" strokeWidth={1.4} />}
-              </g>
-            )
-          })}
-        </svg>
-      </div>
-      <div className="ss-labkey">
-        <span><i className="dot" />a day labs were drawn (bigger = more tested)</span>
-        <span><i className="ring" />something came back out of range</span>
-      </div>
-      <p className="ss-labcap" aria-live="polite">
-        {cur
-          ? <><b>{fmt(cur.date)}</b> · {cur.labs} · {cur.count} result{cur.count === 1 ? '' : 's'}{cur.flagged ? `, ${cur.flagged} out of range` : ''}</>
-          : <>{DRAWS.length} lab days. Nothing between age 2 and age 5, and the strep at five was only a rapid test. Tap a dot.</>}
-      </p>
-      <div className="ss-trends">
-        {TRENDS.map((t, i) => <TrendCard key={t.name} tr={t} i={i} />)}
-      </div>
+    <Fig id="labs" n="03" label="What the labs show" title={<>Every result, <em>against its own range.</em></>}
+      intro={<>Each result tested more than once, drawn against the lab&rsquo;s own normal range, on the same dates, so you can see what moved with what. What&rsquo;s getting better is named as clearly as what isn&rsquo;t.</>}>
+      <LabTrends />
       <p className="ss-note">A line here is a picture of the numbers, not a diagnosis. Every number in a real synthesis is checked against the uploaded report.</p>
     </Fig>
   )
@@ -446,7 +314,7 @@ function Missing() {
         {GAPS.map((g, i) => {
           const s = GAP_STATES[g.state]
           return (
-            <li key={g.what} className="ss-fade" style={{ ['--d' as string]: `${300 + i * 110}ms`, ['--k' as string]: s.color }}>
+            <li key={g.what} className={`ss-fade${g.state === 'never' ? ' never' : ''}`} style={{ ['--d' as string]: `${300 + i * 110}ms`, ['--k' as string]: s.color }}>
               <div className="ss-gap-what"><b>{g.what}</b><span>{g.detail}</span></div>
               <div className="ss-gap-state"><em>{s.label}</em><strong>{s.verb}</strong></div>
             </li>
@@ -461,29 +329,10 @@ function Missing() {
 
 function Tests() {
   const ess = TESTS.filter((t) => t.tier === 'Essential').length
-  const rec = TESTS.length - ess
   return (
-    <Fig id="tests" n="06" label="What to ask for" title={<>Each test with its codes, <em>and a reason to fight for it.</em></>} tint
-      intro={<>Not a generic list. Each test names the finding in Wren&rsquo;s own record that calls for it, what the result would change, and a sentence to say if the answer is no. Her doctor picks the final codes.</>}>
-      <div className="ss-mix" aria-label={`${ess} essential, ${rec} recommended`}>
-        <div className="ss-grow" style={{ flex: ess, background: 'var(--teal-deep)', ['--d' as string]: '100ms' }}>{ess} essential</div>
-        <div className="ss-grow" style={{ flex: rec, background: 'var(--teal-light)', color: 'var(--ink)', ['--d' as string]: '260ms' }}>{rec} recommended</div>
-      </div>
-      <p className="ss-note" style={{ marginTop: 8 }}>Start with the essential ones. The blood work goes on one draw, one stick.</p>
-      <div className="ss-tests">
-        {TESTS.map((t, i) => (
-          <article key={t.name} className={`ss-test ss-fade${t.tier === 'Essential' ? ' ess' : ''}`} style={{ ['--d' as string]: `${350 + i * 110}ms` }}>
-            <p className="ss-test-tier">{String(i + 1).padStart(2, '0')} · {t.tier}</p>
-            <h3>{t.name}</h3>
-            <p className="ss-codes"><span>{t.codes}</span><span>ICD-10 {t.icd}</span></p>
-            <dl>
-              <div><dt>In her record</dt><dd>{t.finding}</dd></div>
-              <div><dt>What it changes</dt><dd>{t.changes}</dd></div>
-              <div><dt>If they say no</dt><dd className="say">{t.say}</dd></div>
-            </dl>
-          </article>
-        ))}
-      </div>
+    <Fig id="tests" n="06" label="What to ask for" title={<>Every test she needs, <em>and how to order it.</em></>} tint
+      intro={<>Not a generic list. Each test carries its CPT and ICD-10 codes, the finding in Wren&rsquo;s own record that calls for it, and a sentence to say if the doctor pushes back. Start with the {ess} essential ones; the blood work goes on one draw, one stick.</>}>
+      <OrderSlip open="all" printable />
     </Fig>
   )
 }
@@ -553,9 +402,10 @@ function Cta() {
           Your child&rsquo;s synthesis follows this same format: the timeline, the charts, the gaps in testing and the recommended tests. There is no cost.
         </p>
         <div className="ss-ctas">
-          <a href={SIGNUP} className="cta-teal">Start your free intake</a>
+          <a href={TRACK_URL} className="cta-teal">Start tracking tonight &rarr;</a>
           <a href="/minta" className="link-sweep ss-jump">Or talk to Minta first &rarr;</a>
         </div>
+        <p className="ss-track-line">{TRACK_LINE} <a href={SIGNUP}>Or start with your free Synthesis intake.</a></p>
         <p className="ss-disc">
           <b>Not medical advice.</b> A synthesis is a map you build with your child&rsquo;s doctor. Plan B, Rachel Johnson and Minta are not doctors, and nothing here is a diagnosis or a promise about any outcome.
           Wren is invented; every detail on this page is made up.
@@ -569,8 +419,11 @@ function MidCta() {
   return (
     <aside className="ss-mid" aria-label="Free sample">
       <div className="ss-in ss-mid-in">
-        <p className="ss-mid-t"><span className="ss-mid-k">Free Sample Synthesis</span>Every family who completes an intake receives one like this, free.</p>
-        <a href={SIGNUP} className="cta-teal">Start your free intake</a>
+        <p className="ss-mid-t"><span className="ss-mid-k">Start tonight</span>{TRACK_LINE}</p>
+        <div className="ss-mid-act">
+          <a href={TRACK_URL} className="cta-teal">Start tracking tonight &rarr;</a>
+          <a href={SIGNUP} className="ss-mid-sec">Or start your free Synthesis</a>
+        </div>
       </div>
     </aside>
   )
@@ -592,7 +445,7 @@ function Sticky() {
   if (closed) return null
   return (
     <div className={`ss-sticky${show ? ' on' : ''}`} aria-hidden={!show}>
-      <a href={SIGNUP} tabIndex={show ? 0 : -1}>Sample synthesis &middot; <b>Start your free intake &rarr;</b></a>
+      <a href={TRACK_URL} tabIndex={show ? 0 : -1}>Sample synthesis &middot; <b>Start tracking tonight &rarr;</b></a>
       <button type="button" onClick={() => setClosed(true)} aria-label="Dismiss" tabIndex={show ? 0 : -1}>&times;</button>
     </div>
   )
@@ -662,6 +515,9 @@ const CSS = `
 .ss-key-n { font-family: var(--font-mono); font-size: 11px; color: var(--teal); grid-row: span 2; }
 .ss-key-l { font-family: var(--font-display); font-size: 22px; line-height: 1.15; }
 .ss-key-d { font-size: 13px; color: var(--sand-dark); line-height: 1.4; }
+.ss-track-line { font-size: 15px; line-height: 1.6; color: var(--ink-soft); margin: 14px 0 0; max-width: 600px; }
+.ss-track-line a, .ss-mid-sec { color: var(--sand-dark); text-decoration: underline; text-underline-offset: 3px; font-size: 14px; }
+.ss-mid-act { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
 .ss-mid { padding: 0 16px; background: var(--cream-light); }
 .ss-mid-in { display: flex; flex-wrap: wrap; gap: 14px 28px; align-items: center; justify-content: space-between; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--ink); padding: 22px 0; }
 .ss-mid-t { margin: 0; font-family: var(--font-display); font-size: clamp(20px, 2.4vw, 26px); line-height: 1.3; max-width: 680px; }
@@ -719,36 +575,6 @@ const CSS = `
 .ss-list { margin: 12px 0 0; padding-inline-start: 20px; display: grid; gap: 10px; font-size: var(--t-body); line-height: 1.55; color: var(--ink-soft); }
 .ss-list b { color: var(--ink); }
 
-/* story line (ported from the app's StoryTimeline) */
-.stl-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 18px; flex-wrap: wrap; }
-.stl-legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 12px; color: var(--ink-soft); margin-bottom: 14px; }
-.stl-legend i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-inline-end: 6px; vertical-align: -1px; }
-.stl-track { position: relative; height: 340px; margin: 22px 0 6px; }
-.stl-axis { position: absolute; left: 0; right: 0; top: 164px; height: 3px; border-radius: 2px; background: linear-gradient(90deg, #2E6E70, #B7791F, #A3242F, #2E6E70); transform-origin: left center; }
-.stl-ev { all: unset; cursor: pointer; position: absolute; top: 0; height: 340px; width: calc(100% / var(--n)); left: calc((100% / var(--n)) * var(--i)); }
-.stl-dot { position: absolute; left: 50%; top: 156px; width: 18px; height: 18px; margin-left: -9px; border-radius: 50%; background: var(--k); box-shadow: 0 0 0 5px var(--cream-light), 0 0 0 7px var(--k); transition: box-shadow .2s; }
-.stl-ev.on .stl-dot, .stl-ev:focus-visible .stl-dot { box-shadow: 0 0 0 5px var(--cream-light), 0 0 0 7px var(--k), 0 0 0 14px color-mix(in srgb, var(--k) 22%, transparent); }
-.stl-card { position: absolute; left: -18px; right: -18px; text-align: center; display: flex; flex-direction: column; gap: 4px; }
-.stl-ev.up .stl-card { bottom: 190px; } .stl-ev.dn .stl-card { top: 190px; }
-.stl-when { font-family: var(--font-mono); font-size: 10.5px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--k); }
-.stl-what { font-size: 13px; line-height: 1.32; color: var(--ink); }
-.stl-ev.on .stl-what { text-decoration: underline; text-decoration-color: var(--k); text-underline-offset: 3px; }
-.stl-detail { min-height: 64px; border-top: 1px solid var(--sand); padding: 14px 2px 0; display: flex; flex-direction: column; gap: 4px; }
-.stl-dwhen { font-family: var(--font-mono); font-size: 11px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; }
-.stl-dwhat { font-family: var(--font-display); font-size: 22px; line-height: 1.3; }
-.stl-dresp { font-size: 15px; color: var(--ink-soft); }
-.stl-hint { font-size: 13px; color: var(--sand-dark); }
-.armed .stl-axis { transform: scaleX(0); }
-.armed .stl-dot { transform: scale(0); }
-.armed .stl-card { opacity: 0; translate: 0 8px; }
-.on .stl-axis { animation: stlAxis var(--dur) .3s linear both; }
-.on .stl-dot { animation: stlPop .45s var(--d) cubic-bezier(.3,1.6,.6,1) both; }
-.on .stl-card { animation: stlRise .5s calc(var(--d) + .12s) ease-out both; }
-@keyframes stlAxis { from { transform: scaleX(0); } to { transform: scaleX(1); } }
-@keyframes stlAxisV { from { transform: scaleY(0); } to { transform: scaleY(1); } }
-@keyframes stlPop { from { transform: scale(0); } to { transform: scale(1); } }
-@keyframes stlRise { from { opacity: 0; translate: 0 8px; } to { opacity: 1; translate: 0 0; } }
-
 /* nights */
 .ss-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; background: var(--sand); border: 1px solid var(--sand); margin: 0 0 18px; }
 .ss-stats div { background: var(--paper); padding: 16px 18px; }
@@ -799,6 +625,9 @@ const CSS = `
 .ss-gap-what b { display: block; font-size: 16px; margin-bottom: 3px; }
 .ss-gap-what span { font-size: 14px; line-height: 1.55; color: var(--ink-soft); }
 .ss-gap-state em { display: block; font-style: normal; font-family: var(--font-mono); font-size: 10.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--k); margin-bottom: 3px; }
+.ss-gaps li.never { background: repeating-linear-gradient(-45deg, rgba(163,36,47,.06) 0 6px, transparent 6px 12px), var(--paper); border-inline-start-width: 6px; }
+.ss-gaps li.never .ss-gap-state em { display: inline-block; color: #fff; background: var(--signal); padding: 3px 8px 2px; }
+.ss-gaps li.never .ss-gap-what b { font-family: var(--font-display); font-weight: 500; font-size: 20px; }
 .ss-gap-state strong { font-family: var(--font-display); font-weight: 400; font-size: 21px; line-height: 1.2; }
 
 /* tests */
@@ -861,15 +690,6 @@ const CSS = `
   .ss-rail { display: none; }
   .ss-stub { display: none; }
   .ss-branch { grid-template-columns: minmax(0, 1fr); gap: 10px; border-inline-start: 3px solid var(--ink); }
-  .stl-track { height: auto; margin: 16px 0 4px; padding-left: 4px; }
-  .stl-axis { left: 12px; right: auto; top: 0; bottom: 0; width: 3px; height: auto; background: linear-gradient(180deg, #2E6E70, #B7791F, #A3242F, #2E6E70); transform-origin: center top; }
-  .armed .stl-axis { transform: scaleY(0); }
-  .on .stl-axis { animation-name: stlAxisV; }
-  .stl-ev { position: relative; display: block; width: auto; height: auto; left: auto; padding: 0 0 18px 40px; }
-  .stl-dot { left: 10px; top: 3px; margin-left: -6px; width: 14px; height: 14px; box-shadow: 0 0 0 4px var(--cream-light), 0 0 0 6px var(--k); }
-  .stl-card, .stl-ev.up .stl-card, .stl-ev.dn .stl-card { position: static; text-align: left; }
-  .stl-what { font-size: 15px; }
-  .stl-detail { display: none; }
   .ss-gaps li { grid-template-columns: minmax(0, 1fr); gap: 8px; }
 }
 @media (max-width: 560px) {
@@ -879,12 +699,12 @@ const CSS = `
 }
 @media (prefers-reduced-motion: reduce) {
   .ss-rise { opacity: 1; transform: none; animation: none; }
-  .ss .ss-fade, .ss .ss-pop, .ss .ss-fadein, .ss .stl-card { opacity: 1; animation: none; translate: none; }
+  .ss .ss-fade, .ss .ss-pop, .ss .ss-fadein { opacity: 1; animation: none; translate: none; }
+  .ss .ss-barfill, .ss .ss-grow, .ss .ss-rail, .ss .ss-path::before, .ss .ss-stub { transform: none; opacity: 1; animation: none; }
   .ss .ss-draw { stroke-dashoffset: 0; animation: none; }
-  .ss .ss-barfill, .ss .ss-grow, .ss .ss-rail, .ss .ss-path::before, .ss .ss-stub, .ss .stl-axis, .ss .stl-dot { transform: none; opacity: 1; animation: none; }
 }
 @media print {
-  .ss-rise, .ss .ss-fade, .ss .ss-pop, .ss .ss-fadein, .ss .stl-card { opacity: 1 !important; animation: none !important; transform: none !important; translate: none !important; }
+  .ss-rise, .ss .ss-fade, .ss .ss-pop, .ss .ss-fadein { opacity: 1 !important; animation: none !important; transform: none !important; translate: none !important; }
   .ss .ss-draw { stroke-dashoffset: 0 !important; animation: none !important; }
   .ss-toc, .ss-ctas, .ss-sticky, .ss-mid { display: none; }
 }

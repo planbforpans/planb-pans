@@ -59,19 +59,22 @@ const CSS = `
 .syn-intake{grid-area:intake;margin:-12px 0 28px;font-size:var(--t-body);line-height:1.6;color:var(--ink-soft);max-width:52ch}
 .syn-intake b{color:var(--ink);font-weight:600}
 .syn-intake a{color:var(--teal);text-decoration:underline;text-underline-offset:4px}
-.syn-card{grid-area:card}
+.syn-card{grid-area:card;min-width:0}
 .syn-facts{grid-area:facts;list-style:none;margin:0 0 28px;padding:0;max-width:52ch}
 .syn-facts li{position:relative;padding:12px 0 12px 26px;border-top:1px solid var(--sand);font-size:var(--t-body);line-height:1.5;color:var(--ink-soft)}
 .syn-facts li:last-child{border-bottom:1px solid var(--sand)}
 .syn-facts li::before{content:'+';position:absolute;left:2px;top:11px;font-family:var(--font-mono);color:var(--teal)}
 .syn-facts li b{color:var(--ink)}
-.syn-cta{grid-area:cta;margin-top:0}
+.syn-cta{grid-area:cta;margin-top:0;flex-wrap:wrap}
+.syn-track{flex-basis:100%;margin:0 0 14px;font-size:var(--t-body);line-height:1.6;color:var(--ink-soft);max-width:52ch}
+.syn-track b{color:var(--ink);font-weight:600}
+.syn-sec{flex-basis:100%;font-size:var(--t-small);color:var(--sand-dark);text-decoration:underline;text-underline-offset:3px}
 @media (max-width:900px){
 .hs.syn{padding-top:40px;padding-bottom:36px}
 .syn .hs-line{font-size:18px;line-height:1.4;margin-top:10px}
 .syn .hs-head{margin-bottom:16px;padding-top:16px}
 .syn .hs-num{display:none}
-.syn-grid{grid-template-columns:1fr;grid-template-areas:"note" "intake" "card" "facts" "cta";grid-template-rows:auto}
+.syn-grid{grid-template-columns:minmax(0,1fr);grid-template-areas:"note" "intake" "card" "facts" "cta";grid-template-rows:auto}
 .syn-nolabs{margin-bottom:16px;padding:9px 12px;font-size:var(--t-small);line-height:1.5}
 .syn-nolabs b{font-size:18px}
 .syn-intake{margin:-6px 0 16px;font-size:var(--t-small);line-height:1.5}
@@ -209,7 +212,7 @@ export default function Home() {
           day or two": planb-app GenerateMySynthesisButton and the synthesis "Almost ready" page). */}
       <section className="hs how reveal syn" id="step-2">
         <div className="hs-in">
-          <StepHead n={2} title={<>Every test your child needs, <em>and how to order it.</em></>} line="Your Synthesis lists every test your child still needs — with the codes and why each one matters. You get the list when your Synthesis is ready." />
+          <StepHead n={2} title={<>Every test your child needs, <em>with the insurance codes, and how to order it.</em></>} line="Your Synthesis lists every test your child still needs — with the codes and why each one matters. You get the list when your Synthesis is ready." />
           <div className="syn-grid">
             <p className="syn-nolabs"><b>No labs yet? Start anyway.</b> Even if all you have is behaviors, Minta reads your child&rsquo;s story and tracking and tells you which tests to ask for first.</p>
             <p className="syn-intake"><b>First, tell us your child&rsquo;s story</b> &mdash; a short intake. <a href={`${APP}/intake`} rel="noopener">Talk it through</a> out loud with Minta, or chat by typing. Whatever&rsquo;s easiest.</p>
@@ -220,8 +223,10 @@ export default function Home() {
               <li>Usually a day or two once your records are in</li>
             </ul>
             <div className="hs-cta syn-cta">
-              <a href={`${SIGNUP}?from=home-synthesis`} rel="noopener" className="cta-teal">Start free</a>
+              <p className="syn-track"><b>Start tracking tonight &mdash; even before your Synthesis.</b> Every night you log makes it sharper, and keeps working after.</p>
+              <a href={`${SIGNUP}?from=home-synthesis&next=${encodeURIComponent('/tracker')}`} rel="noopener" className="cta-teal">Start tracking tonight &rarr;</a>
               <a href="/sample-synthesis" className="link-sweep">See a full sample &rarr;</a>
+              <a href={`${SIGNUP}?from=home-synthesis`} rel="noopener" className="syn-sec">Or start your free Synthesis</a>
             </div>
           </div>
         </div>
