@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import StepPage from '../_components/StepPage'
 import SynthesisPreview from '../_components/SynthesisPreview'
 import { DotsFig } from '../_components/StepFigures'
+import HelpLadder from '../_components/HelpLadder'
 
 // Step 2 of 5: the free Synthesis (Rachel, 2026-11-30). Key lines are hers: "Every test your child needs, and how
 // to order it, is in your Synthesis," and "No labs yet? Start anyway." The full worked example stays at
@@ -43,6 +44,8 @@ export default function Page() {
       cost={<p><b style={{ color: 'var(--ink)' }}>Free.</b> Every family who completes the intake gets one.</p>}
       cta={{ label: 'Start your free Synthesis', href: `${SIGNUP}?from=synthesis-page`, ext: true }}
       next={<>Your Synthesis names the tests that are still missing. Step 3 is getting them done.</>}
-    />
+    >
+      <HelpLadder note={<>Want the most accurate read? Right now that&rsquo;s Rachel, not AI.</>} />
+    </StepPage>
   )
 }

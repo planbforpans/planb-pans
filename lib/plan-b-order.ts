@@ -26,9 +26,13 @@ export const SEEN_LINE =
 
 export const MISSION = 'Together we get out.'
 
-// Rachel, 2026-11-30: the Case Review is the one paid service; Minta is pay-only-for-your-own-usage. Say it plainly
-// wherever tools or prices are listed (homepage showcase, /start, /packages).
-export const FREE_EXCEPT_ONE = 'Everything here is free, except a Case Review with Rachel — and Minta, where you pay only for your own usage.'
+// Rachel, 2026-11-30: "Lab reviews are important." The tools are free; Rachel's Lab Review ($250) and Case Review
+// ($400) are the human reads; Minta is pay-only-for-your-own-usage. Say it plainly wherever tools or prices are listed
+// (homepage showcase, /start, /packages).
+export const FREE_EXCEPT_ONE = 'The tools are free. Rachel’s Lab Review and Case Review are there when you want a human read — and Minta, where you pay only for your own usage.'
+
+// The Lab Review booking link (restored from /packages before PR #38 removed it).
+export const LAB_REVIEW_BOOK = 'https://calendly.com/rachel-planbforpans/new-meeting'
 
 export const FIRST_PATTERN = 'Track 7 nights → your child’s first pattern.'
 
@@ -57,7 +61,7 @@ export type OrderStep = {
 export const PLAN_B_ORDER: OrderStep[] = [
   { title: 'The Tracker', short: 'Tracker', tag: 'Free', line: `One minute a night. Behaviors are symptoms. ${FIRST_PATTERN}`, cta: 'Start tracking', href: '/get-app' },
   { title: 'Your free Synthesis', short: 'Synthesis', tag: 'Free', line: 'Upload your child’s labs and records. Minta reads them all together and writes what she sees.', cta: 'Upload labs', href: `${APP}/signup` },
-  { title: 'Additional labs', short: 'Labs', tag: 'Codes + reasons', line: 'Get every test from your Synthesis done and uploaded, so we see the full picture of what’s going on.', cta: 'See a sample', href: '/sample-synthesis' },
+  { title: 'Additional labs', short: 'Labs', tag: 'Codes + reasons', line: 'Get every test from your Synthesis done and uploaded, so we see the full picture of what’s going on. A Lab Review with Rachel, if you want a human read.', cta: 'See a sample', href: '/sample-synthesis' },
   { title: 'Case Review, if you want it', short: 'Case Review', tag: 'A human hand', line: 'Want a human hand on your child’s case? Book with Rachel — for when you want to turbocharge healing, leave no stone unturned, or have someone go through every record, lab and note with you.', cta: 'What a Case Review is', href: '/case-review' },
   { title: 'Keep troubleshooting with Minta and tracking until you’re out', short: 'Minta', tag: 'Together', line: 'Track every night, add new labs as they come in, and ask Minta when you’re stumped.', cta: 'Ask Minta', href: `${APP}/try` },
 ]
