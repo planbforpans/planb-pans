@@ -1,5 +1,5 @@
 import { TRACKER_START } from '@/lib/plan-b-order'
-import { UNLOCKS, NAMES, NAMES_LINE, ANNIVERSARIES } from '@/lib/pathfinder-ladder'
+import { UNLOCKS, NAMES, NAMES_LINE, ANNIVERSARIES, COMMUNITY_PAUSE } from '@/lib/pathfinder-ladder'
 import RevealOnView from './RevealOnView'
 
 // "You track. You see the trends." (Rachel, 2026-11-30: "This needs to be on the website too. YOU track, you see
@@ -29,6 +29,7 @@ const CSS = `
 .tu-night{display:block;font-family:var(--font-mono);font-size:var(--t-label);letter-spacing:.16em;text-transform:uppercase;color:var(--sand-dark);margin:3px 0 4px}
 .tu-night i{font-style:normal;text-transform:none;letter-spacing:.04em}
 .tu-un{margin:0;font-family:var(--font-display);font-size:clamp(18px,1.6vw,20px);line-height:1.35;color:var(--ink)}
+.tu-anniv+.tu-anniv{margin-top:8px}
 .tu-anniv{margin:6px 0 0 calc(44px + clamp(14px,2vw,22px));font-size:var(--t-small);line-height:1.55;color:var(--sand-dark);font-style:italic;max-width:52ch}
 .tu-names-w{margin-top:clamp(44px,6vw,72px);padding-top:clamp(28px,3.5vw,40px);border-top:1px solid var(--ink)}
 .tu-names{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,2.4vw,32px) var(--tu-gap);position:relative}
@@ -204,6 +205,7 @@ export default function TrackUnlocks({ variant = 'full', from }: { variant?: 'fu
               </li>
             ))}
           </ol>
+          <p className="tu-anniv">{COMMUNITY_PAUSE}</p>
           <p className="tu-anniv">{ANNIVERSARIES}</p>
         </div>
         <div className="tu-side">

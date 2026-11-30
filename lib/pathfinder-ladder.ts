@@ -33,11 +33,16 @@ export const UNLOCKS: Unlock[] = [
   { nights: 1, unlock: 'You’re on the map.' },
   { nights: 3, unlock: 'A first look at your child’s trends.' },
   { nights: 7, unlock: 'Your child’s full analytics: what comes before flares, and what helps.' },
-  { nights: 14, unlock: 'Community analytics: what’s moving families like yours.' },
+  { nights: 14, unlock: 'Community analytics: what’s moving families like yours — open while you keep tracking.' },
   { nights: 30, unlock: 'Families like yours, and a monthly summary for the doctor.' },
   { nights: 90, unlock: 'Your Healing Bracelet.' },
   { nights: 90, every: PERK_UPDATE.every, unlock: 'A free updated Synthesis.', note: '40+ nights in that time' },
 ]
+
+// Rachel: community analytics stay open only while a family keeps tracking (no log for 2 weeks pauses them;
+// 7 nights reopens them). The child's own analytics never close.
+export const COMMUNITY_PAUSE =
+  'Pause for two weeks and community analytics pause too; track a week to reopen them. Your child’s own analytics are always yours.'
 
 export const ANNIVERSARIES =
   'At 1, 2 and 5 years of nights, a quiet thank-you. At 5 years, a letter from Rachel and your initials in our research credits, if you want.'
