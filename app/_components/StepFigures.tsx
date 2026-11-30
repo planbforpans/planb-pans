@@ -20,7 +20,7 @@ export function PhoneFig() {
         ))}
         <p className="ph-note">+ Sister home with a sore throat</p>
         <div className="ph-spark">{[5, 7, 4, 8, 6, 7, 5].map((h, i) => <span key={i} style={{ height: `${h * 10}%`, animationDelay: `${1.4 + i * 0.08}s` }} />)}</div>
-        <p className="ph-saved">Saved ✓ &nbsp;7 nights &middot; Scout</p>
+        <p className="ph-saved">Saved ✓ &nbsp;7 nights &middot; full analytics</p>
       </div>
     </div>
   )

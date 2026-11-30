@@ -138,7 +138,7 @@ export default function WhyTrack() {
                 <p>{LADDER_HOW}</p>
                 <ol className="np-ladder" aria-label="The ranks and the nights for each">
                   {RUNGS.map((r) => (
-                    <li key={r.rank}><span>{'years' in r ? `${r.years} yrs` : r.nights}</span><b>{r.rank}</b></li>
+                    <li key={r.rank}><span>{'years' in r ? `${r.years} yr${r.years === 1 ? '' : 's'}` : r.nights}</span><b>{r.rank}</b></li>
                   ))}
                 </ol>
                 <p style={{ margin: 0 }}>{BEACON_LINE}</p>

@@ -10,7 +10,7 @@ import { TRACKER_START } from '@/lib/plan-b-order'
 export const metadata: Metadata = {
   title: 'Step 1: The Tracker | Plan B for PANS',
   description:
-    'Step 1 of Plan B for PANS: track your child’s nights. Behaviors are symptoms. One minute a night, or let Minta call you. 3 nights: a first look at your child’s trends. 7 nights: Scout, with your child’s full analytics. Free.',
+    'Step 1 of Plan B for PANS: track your child’s nights. Behaviors are symptoms. One minute a night, or let Minta call you. 3 nights: a first look at your child’s trends. 7 nights: your child’s full analytics. Free.',
   alternates: { canonical: '/daily-tracker' },
 }
 
@@ -23,8 +23,8 @@ export default function Page() {
       how={[
         { h: 'One minute before bed.', p: 'A few taps: how today went, sleep, food, anything new, anyone sick at home. Or talk it through out loud, or let Minta call you at the time you choose.' },
         { h: 'Note what changed.', p: 'A new supplement, a dose, a cold in the house. The rage, the fears, the tics and the not eating are clues, and so is what came before them.' },
-        { h: 'Three nights: a first look. Seven: your child’s full analytics.', p: 'At 7 nights you’re a Scout: what comes before the flares, and what helps, like the meltdowns that follow a cold, or the bad week after a sibling’s strep.' },
-        { h: 'Keep going, along the Pathfinder path.', p: 'Every night moves you toward the next rank (the full path is below). Ranks count every night you’ve ever logged, so a missed night never takes anything away.' },
+        { h: 'Three nights: a first look. Seven: your child’s full analytics.', p: 'At 7 nights: what comes before the flares, and what helps, like the meltdowns that follow a cold, or the bad week after a sibling’s strep.' },
+        { h: 'Keep going, along the Pathfinder path.', p: 'Every night unlocks more (the full path is below). Ranks count every night you’ve ever logged, so a missed night never takes anything away.' },
       ]}
       fig={<PhoneFig />}
       figLabel="One night, logged"

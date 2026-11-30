@@ -26,7 +26,7 @@ const CSS = `
 .tu-path li.tu-first .tu-node,.tu-marks li:first-child .tu-node{background:var(--teal);color:#fff}
 .tu-path li.tu-step .tu-node{width:13px;height:13px;margin:5px 15px 0 15px;border-color:var(--teal)}
 .tu-night{display:block;font-family:var(--font-mono);font-size:var(--t-label);letter-spacing:.16em;text-transform:uppercase;color:var(--sand-dark);margin:3px 0 4px}
-.tu-night i{font-style:normal}
+.tu-night i{font-style:normal;text-transform:none;letter-spacing:.04em}
 .tu .tu-rank{font-family:var(--font-display);font-weight:400;font-size:clamp(28px,2.8vw,36px);line-height:1.05;letter-spacing:-.01em;color:var(--ink);margin:0 0 6px}
 .tu-un{margin:0;font-size:var(--t-body);line-height:1.55;color:var(--ink-soft);max-width:44ch}
 .tu-path li.tu-step .tu-un{font-family:var(--font-display);font-size:clamp(18px,1.6vw,20px);line-height:1.35;color:var(--ink)}
@@ -58,10 +58,10 @@ const CSS = `
 .tu-fig-note{font-size:var(--t-small);color:var(--sand-dark);margin:10px 0 0;font-style:italic}
 .tu.compact{margin-top:clamp(48px,6vw,80px);padding-top:clamp(28px,3.5vw,40px);border-top:1px solid var(--ink)}
 .tu.compact h2.tu-h{font-size:clamp(28px,3.4vw,42px);max-width:none;margin-bottom:clamp(24px,3vw,36px)}
-.tu-marks{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:0 var(--tu-gap);position:relative}
-.tu-marks::before{content:'';position:absolute;left:22px;right:calc(100% / 8 - 22px);top:22px;height:1px;background:var(--teal-light);transform-origin:left}
+.tu-marks{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0 var(--tu-gap);position:relative}
+.tu-marks::before{content:'';position:absolute;left:22px;right:calc(100% / 5 - 22px);top:22px;height:1px;background:var(--teal-light);transform-origin:left}
 .tu-marks li{position:relative}
-.tu-marks .tu-rank{font-size:clamp(19px,1.75vw,24px);margin:14px 0 4px}
+.tu-marks .tu-rank{font-size:clamp(21px,2vw,27px);margin:14px 0 4px}
 .tu-marks .tu-night{margin:0}
 .tu.compact .tu-bottom{margin-top:clamp(24px,3vw,32px);padding-top:18px;border-top:1px solid var(--sand);display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center;justify-content:space-between}
 .tu-links{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center}
@@ -77,7 +77,7 @@ const CSS = `
 @media (max-width:900px){
 .tu-body{grid-template-columns:1fr}
 .tu-side{position:static}
-.tu-marks{grid-template-columns:repeat(4,minmax(0,1fr));gap:24px var(--tu-gap)}
+.tu-marks{grid-template-columns:repeat(3,minmax(0,1fr));gap:24px var(--tu-gap)}
 .tu-marks::before{display:none}
 .tu.compact .tu-bottom{display:block}
 .tu-links{margin-top:18px}
@@ -145,7 +145,7 @@ export default function TrackUnlocks({ variant = 'full', from }: { variant?: 'fu
             <li key={r.rank} style={{ ['--i' as string]: i }}>
               <span className="tu-node" aria-hidden="true">{'years' in r ? `${r.years}y` : r.nights}</span>
               <p className="tu-rank">{r.rank}</p>
-              <span className="tu-night">{'years' in r ? `${r.years} years` : `${r.nights} ${r.nights === 1 ? 'night' : 'nights'}`}</span>
+              <span className="tu-night">{'years' in r ? `${r.years} ${r.years === 1 ? 'year' : 'years'}` : `${r.nights} ${r.nights === 1 ? 'night' : 'nights'}`}</span>
             </li>
           ))}
           <li className="beacon" style={{ ['--i' as string]: RUNGS.length }}>
@@ -176,10 +176,10 @@ export default function TrackUnlocks({ variant = 'full', from }: { variant?: 'fu
         <div>
         <ol className="tu-path">
           {PATH.map((p, i) => (
-            <li key={p.nights} className={`${p.rank ? 'tu-rk' : 'tu-step'}${i === 0 ? ' tu-first' : ''}`} style={{ ['--i' as string]: i }}>
+            <li key={p.rank ?? p.unlock} className={`${p.rank ? 'tu-rk' : 'tu-step'}${i === 0 ? ' tu-first' : ''}`} style={{ ['--i' as string]: i }}>
               <span className="tu-node" aria-hidden="true">{p.rank ? (p.years ? `${p.years}y` : p.nights) : null}</span>
               <div>
-                <span className="tu-night">{p.years ? `${p.years} years of nights` : `Night ${p.nights}`}{p.note && <i> &middot; {p.note}</i>}</span>
+                <span className="tu-night">{p.every ?? (p.years ? `${p.years === 1 ? '1 year' : `${p.years} years`} of nights` : `Night ${p.nights}`)}{p.note && <i> &middot; {p.note}</i>}</span>
                 {p.rank && <h3 className="tu-rank">{p.rank}</h3>}
                 <p className="tu-un">{p.unlock}</p>
               </div>

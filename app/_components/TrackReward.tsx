@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { APP_STORE_URL } from './GetTheApp'
 import { StepLabel, StepNext, StepStyles } from './StepRail'
-import { LADDER_WITH_PERKS, BEACON_LINE, LADDER_KEEP } from '@/lib/pathfinder-ladder'
+import { PATH, BEACON_LINE, LADDER_KEEP } from '@/lib/pathfinder-ladder'
 
 // "On the website we have to specifically tell families: when they track for
 // seven days they get rewarded with our behind-the-scenes research." / "They
@@ -147,15 +147,15 @@ export default function TrackReward({
               </figure>
 
               <div className="tr-list-w">
-                <p className="tr-list-h">The Pathfinder ladder</p>
+                <p className="tr-list-h">The Pathfinder path</p>
                 <ol className="tr-list">
-                  {LADDER_WITH_PERKS.map((r, i) => (
-                    <li key={r.rank} className={r.nights === 7 ? 'is-open' : ''} style={{ transitionDelay: `${1.9 + i * 0.14}s` }}>
+                  {PATH.map((r, i) => (
+                    <li key={r.rank ?? r.unlock} className={r.nights === 7 ? 'is-open' : ''} style={{ transitionDelay: `${1.9 + i * 0.14}s` }}>
                       <span className="tr-n">{String(i + 1).padStart(2, '0')}</span>
                       <div>
-                        <p className="tr-tagline">{'years' in r ? `${r.years} years` : `${r.nights} ${r.nights === 1 ? 'night' : 'nights'}`}</p>
-                        <h3>{r.rank}</h3>
-                        <p className="tr-line-t">{r.unlock}</p>
+                        <p className="tr-tagline">{r.every ?? (r.years ? `${r.years} ${r.years === 1 ? 'year' : 'years'}` : `${r.nights} ${r.nights === 1 ? 'night' : 'nights'}`)}</p>
+                        <h3>{r.rank ?? r.unlock}</h3>
+                        {r.rank && <p className="tr-line-t">{r.unlock}</p>}
                       </div>
                     </li>
                   ))}
