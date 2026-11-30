@@ -354,6 +354,7 @@ export default function Page() {
         <p style={{ fontSize: 14, lineHeight: 1.6, color: soft, margin: '18px 0 0' }}>
           Everything you upload to the free tools is ready for Rachel when you book.
         </p>
+        <p className="tagline" style={{ fontSize: 'var(--t-h2)', lineHeight: 1.1, margin: '40px 0 0' }}>Together we get out.</p>
       </section>
     </main>
   )

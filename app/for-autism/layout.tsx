@@ -48,7 +48,10 @@ export default async function AutismSiteLayout({ children }: { children: React.R
       <style dangerouslySetInnerHTML={{ __html: css }} />
       <header className="pab-hd">
         <div className="in">
-          <a className="pab-mark" href={hrefFor(base)}>Plan B&nbsp;<em>for Autism</em></a>
+          <div>
+            <a className="pab-mark" href={hrefFor(base)}>Plan B&nbsp;<em>for Autism</em></a>
+            <span style={{ display: 'block', fontFamily: "var(--f-bodoni), 'Bodoni Moda', Georgia, serif", fontStyle: 'italic', fontSize: 13, lineHeight: 1, color: 'var(--teal)', marginTop: 2 }}>Together we get out.</span>
+          </div>
           <div className="pab-act">
             <a className="si" href={`${APP}/sign-in`}>Sign in</a>
             <a className="jo" href={SIGNUP}>Join free</a>

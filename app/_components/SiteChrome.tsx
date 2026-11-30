@@ -10,11 +10,12 @@ export function SiteHeader() {
   return (
     <header className="site-header">
       <div className="site-header-in">
-        <Link href="/" style={{ textDecoration: 'none' }}>
+        <Link href="/" style={{ textDecoration: 'none', display: 'block' }}>
           <p className="site-logo">
             Plan B{' '}
             <span style={{ fontStyle: 'italic', color: 'var(--teal)' }}>for PANS</span>
           </p>
+          <span className="tagline site-logo-tag">Together we get out.</span>
         </Link>
         {/* Trimmed to the essentials 1 Oct 2026; "Get the Tracker" back 7 Oct
             (Rachel: installing the tracker needs to be a link). Oct 13
@@ -57,6 +58,7 @@ export function SiteFooter() {
         }}
       >
         <div style={{ maxWidth: 820, margin: '0 auto', fontSize: 13, lineHeight: 1.8 }}>
+          <p className="tagline" style={{ fontSize: 'clamp(22px, 3vw, 28px)', lineHeight: 1.2, margin: '0 0 22px' }}>Together we get out.</p>
           <p
             className="eyebrow"
             style={{ marginBottom: 18, color: 'var(--sand-dark)' }}

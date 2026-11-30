@@ -155,6 +155,7 @@ export default function Method() {
             We&rsquo;re not doctors, and this isn&rsquo;t medical advice. It&rsquo;s how we think it through, made to
             take to your child&rsquo;s doctor.
           </p>
+          <p className="tagline" style={{ fontSize: 'var(--t-h2)', lineHeight: 1.1, margin: '28px 0 0' }}>Together we get out.</p>
         </>
       }
     />

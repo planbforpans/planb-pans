@@ -45,7 +45,7 @@ export default function Home() {
             <h1>
               We think PANS, PANDAS, autism, ADHD, tics and ARFID are often <em>an immune system flare.</em>
             </h1>
-            <p className="hh-sub">Find what&rsquo;s driving it, calm it, and track what moves. Together we get out.</p>
+            <p className="hh-sub">Find what&rsquo;s driving it, calm it, and track what moves. <span className="tagline">Together we get out.</span></p>
             <div className="hh-cta">
               <a href={SIGNUP} rel="noopener" className="cta-teal">Start free</a>
               <a href="#step-1" className="link-sweep hh-link">How it works &darr;</a>

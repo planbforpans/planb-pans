@@ -112,8 +112,8 @@ export default function WhyTrack() {
           ),
         },
         {
-          label: 'Together we pull each other out',
-          title: <>Together, we <em>pull each other out.</em></>,
+          label: 'Together we get out',
+          title: <span className="tagline" style={{ color: 'inherit' }}>Together we get out.</span>,
           body: (
             <>
               <p className="np-quote">
