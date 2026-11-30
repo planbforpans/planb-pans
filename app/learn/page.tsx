@@ -85,7 +85,7 @@ const SECTIONS: Section[] = [
         items: [
           { title: 'Why Treatment Isn’t Working', blurb: 'The missed drivers behind relapse — mold, Lyme, methylation — and what to investigate next.', href: '/pans-treatment-not-working.html' },
           { title: 'Interventions for Non-Speakers', blurb: 'Plan B is the research hub for non-speaking children: AAC and play-based therapy now, the medical checks in order, the immune branch, leucovorin, and what failed in trials, graded by evidence and updated as new studies come out.', href: '/for-autism/non-speakers' },
-          { title: 'Is it autism or PANS?', blurb: 'They overlap, get confused, and can coexist. How the two differ, why the timeline matters most, and why an autism label should never block a PANS workup.', href: '/is-it-autism-or-pans.html' },
+          { title: 'Is it autism or PANS?', blurb: 'We think autism and PANS are one immune story, at different ages. Why they look alike, why autistic kids can also get PANS, and why a label should never block the workup.', href: '/is-it-autism-or-pans.html' },
         ],
       },
       {
