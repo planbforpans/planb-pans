@@ -25,12 +25,18 @@ const ROWS: { k: string; v: Record<Col, string>; only?: 'accuracy' }[] = [
   { k: 'Cost', v: { minta: 'Free. You pay only for your own Minta usage.', lab: '$250.', case: '$400, with a 14-day refund.' } },
 ]
 
+// 2026-11-30 (Rachel, "stay on brand"): the stock chat-bubble / test-tube / magnifier icons are replaced by three
+// drawings of the page each rung actually hands you, in the same hairline ink as the packet: a conversation written
+// down, one lab sheet with a value circled, and a packet whose top page is the Decision Tree. All three rungs now
+// share one structure (line, who, an honest note on the read, three points, one button).
 function MintaArt() {
   return (
     <svg viewBox="0 0 120 64" aria-hidden="true">
-      <path d="M14 12h62a8 8 0 0 1 8 8v18a8 8 0 0 1-8 8H40l-12 10V46H14a8 8 0 0 1-8-8V20a8 8 0 0 1 8-8z" />
-      <path className="hl-soft" d="M18 24h48M18 33h34" />
-      <path d="M92 26h16a6 6 0 0 1 6 6v10a6 6 0 0 1-6 6h-2v7l-8-7h-6a6 6 0 0 1-6-6V32a6 6 0 0 1 6-6z" />
+      <rect x="6" y="4" width="44" height="56" className="hl-paper" />
+      <path d="M12 12h24M12 18h30" />
+      <path className="hl-soft" d="M16 27v12M20 28h22M20 33h18M20 38h20" />
+      <path d="M12 47h26M12 53h16" />
+      <path className="hl-soft" d="M58 22h26M58 30h40M58 38h32" strokeDasharray="1 4" />
     </svg>
   )
 }
@@ -38,14 +44,12 @@ function MintaArt() {
 function LabArt() {
   return (
     <svg viewBox="0 0 120 64" aria-hidden="true">
-      <rect x="14" y="8" width="14" height="50" rx="7" />
-      <rect x="11" y="4" width="20" height="7" rx="1.5" className="hl-fill" />
-      <path className="hl-soft" d="M17 30h8" />
-      <rect x="36" y="8" width="14" height="50" rx="7" />
-      <rect x="33" y="4" width="20" height="7" rx="1.5" />
-      <circle cx="84" cy="30" r="17" />
-      <path d="M96 42l14 14" />
-      <path className="hl-soft" d="M74 32l6 6 12-14" />
+      <rect x="6" y="4" width="44" height="56" className="hl-paper" />
+      <path d="M12 12h30" />
+      {[21, 29, 37, 45, 53].map((y) => <path key={y} d={`M12 ${y}h16M34 ${y}h8`} />)}
+      <path className="hl-soft" d="M30.5 37.5c1-4.5 9.5-5.4 12.8-2.2 3 3-.4 6.6-6 6.9-5.3.3-8.3-2-6.4-5.7 1-1.7 3.4-2.7 6-2.9" />
+      <path className="hl-soft" d="M58 42 C70 40 76 30 86 28 S104 22 114 18" />
+      {[[58, 42], [86, 28], [114, 18]].map(([x, y]) => <circle key={x} cx={x} cy={y} r="2.2" className="hl-dot" />)}
     </svg>
   )
 }
@@ -53,27 +57,30 @@ function LabArt() {
 function CaseArt() {
   return (
     <svg viewBox="0 0 120 64" aria-hidden="true">
-      <rect x="8" y="14" width="30" height="40" />
-      <rect x="14" y="9" width="30" height="40" className="hl-paper" />
-      <rect x="20" y="4" width="30" height="40" className="hl-paper" />
-      <path className="hl-soft" d="M26 14h18M26 21h18M26 28h12" />
-      <path d="M60 50h54" />
-      {[64, 76, 88, 100, 112].map((x) => <path key={x} className="hl-soft" d="M0 0v6" transform={`translate(${x} 47)`} />)}
-      <circle cx="88" cy="30" r="12" />
-      <path d="M88 42v8" />
+      <rect x="18" y="8" width="44" height="54" className="hl-paper" />
+      <rect x="12" y="6" width="44" height="54" className="hl-paper" />
+      <rect x="6" y="4" width="44" height="54" className="hl-paper" />
+      <rect x="19" y="10" width="18" height="6" className="hl-ink" />
+      <path className="hl-soft" d="M28 16v5H14v5M28 21h14v5M28 21v5" />
+      <path d="M10 30h8M24 30h8M38 30h8" />
+      <path d="M10 38h36M10 43h30M10 48h34" />
+      <path className="hl-soft" d="M72 18h40M72 26h40M72 34h40M72 42h28" />
+      <path d="M72 18v24" />
     </svg>
   )
 }
 
 export default function HelpLadder({ here, accuracy = false, note, id = 'how-much-help' }: { here?: 'case-review'; accuracy?: boolean; note?: ReactNode; id?: string }) {
   const caseHref = here === 'case-review' ? '#book' : '/case-review#book'
-  const cols: { key: Col; name: string; price: string; line: string; who: string; art: ReactNode; link: ReactNode; extra?: ReactNode }[] = [
+  const cols: { key: Col; name: string; price: string; line: string; who: string; read: string; proof: string[]; art: ReactNode; link: ReactNode }[] = [
     {
       key: 'minta',
       name: 'Minta',
       price: 'Free',
       line: 'Read your results and troubleshoot anytime.',
       who: 'Start here. Come back anytime.',
+      read: 'AI is getting close. It isn’t there yet.',
+      proof: ['Your Synthesis, loaded', 'Questions answered as they come', 'Any hour, as often as you like'],
       art: <MintaArt />,
       link: <a className="cta-teal hl-btn" href={`${APP}/try`} rel="noopener">Start with Minta &rarr;</a>,
     },
@@ -83,8 +90,10 @@ export default function HelpLadder({ here, accuracy = false, note, id = 'how-muc
       price: '$250',
       line: 'Rachel reads your new results with you: what’s off, what changed, what’s next.',
       who: 'For families who got their labs and want a human read.',
+      read: 'A human read on your new results.',
+      proof: ['One focused session on the new results', 'What changed since the last draw', 'Written notes and a fresh, dated Synthesis'],
       art: <LabArt />,
-      link: <a className="hl-link" href={LAB_REVIEW_BOOK} rel="noopener">Book a Lab Review &rarr;</a>,
+      link: <a className="cta-teal hl-btn" href={LAB_REVIEW_BOOK} rel="noopener">Book a Lab Review &rarr;</a>,
     },
     {
       key: 'case',
@@ -92,17 +101,9 @@ export default function HelpLadder({ here, accuracy = false, note, id = 'how-muc
       price: '$400',
       line: 'Rachel works your whole case, birth to now: what’s going on, why, and a clear path forward.',
       who: 'For families who want a human hand on the whole case.',
+      read: 'Rachel’s read is still more accurate than AI, for now.',
+      proof: ['Every record, lab and note, birth to now', 'Research before and after (school, environment, medications)', 'Findings in writing with test codes'],
       art: <CaseArt />,
-      extra: (
-        <>
-          <p className="hl-acc">Rachel&rsquo;s read is still more accurate than AI &mdash; for now.</p>
-          <ul className="hl-proof">
-            <li>Every record, lab and note &mdash; birth to now</li>
-            <li>Research before and after (school, environment, medications)</li>
-            <li>Findings in writing with test codes</li>
-          </ul>
-        </>
-      ),
       link: <a className="cta-teal hl-btn" href={caseHref}>Book a Case Review &rarr;</a>,
     },
   ]
@@ -121,13 +122,13 @@ export default function HelpLadder({ here, accuracy = false, note, id = 'how-muc
           {cols.map((c, i) => (
             <li key={c.key} className={`hl-rung hl-${c.key}`} style={{ ['--d' as string]: `${i * 120}ms` }}>
               <div className="hl-art">{c.art}</div>
-              <p className="hl-depth" aria-hidden="true">{[0, 1, 2].map((n) => <i key={n} className={n <= i ? 'on' : ''} />)}</p>
+              <p className="hl-depth">{String(i + 1).padStart(2, '0')} <span>/ 03</span></p>
               <h3><span>{c.name}</span><b>{c.price}</b></h3>
               <p className="hl-line">{c.line}</p>
               <p className="hl-who">{c.who}</p>
-              {c.extra}
+              <p className="hl-acc">{c.read}</p>
+              <ul className="hl-proof">{c.proof.map((p) => <li key={p}>{p}</li>)}</ul>
               <div className="hl-go">{c.link}</div>
-
             </li>
           ))}
         </ol>
@@ -180,20 +181,20 @@ const CSS = `
 .hl-dek{font-size:var(--t-body);line-height:1.6;color:var(--ink-soft);margin:0 0 clamp(28px,4vw,44px);max-width:60ch}
 .hl-rungs{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--sand);border:1px solid var(--sand);position:relative;align-items:stretch}
 .hl-rung{background:#fff;padding:clamp(20px,2.4vw,30px);display:flex;flex-direction:column;position:relative}
-.hl-acc{font-family:var(--font-display);font-size:20px;line-height:1.3;color:var(--teal);margin:0 0 12px}
+.hl-acc{font-family:var(--font-display);font-style:italic;font-size:18px;line-height:1.35;color:var(--teal-deep);margin:0 0 12px;min-height:2.7em}
 .hl-proof{list-style:none;margin:0 0 20px;padding:0}
 .hl-proof li{position:relative;padding:7px 0 7px 22px;border-top:1px solid var(--sand);font-size:var(--t-small);line-height:1.5;color:var(--ink)}
 .hl-proof li:last-child{border-bottom:1px solid var(--sand)}
 .hl-proof li::before{content:'+';position:absolute;left:3px;top:6px;font-family:var(--font-mono);color:var(--teal)}
-.hl-case .hl-who{flex:none;margin-bottom:14px}
+.hl-who{flex:none!important;margin-bottom:14px!important}
 .hl-note{font-family:var(--font-display);font-size:clamp(20px,2.2vw,24px);line-height:1.35;color:var(--ink);margin:-18px 0 clamp(28px,4vw,40px);padding-inline-start:14px;border-inline-start:3px solid var(--teal);max-width:60ch}
-.hl-art svg{width:120px;height:64px;display:block;fill:none;stroke:var(--ink);stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round;margin:0 0 14px}
+.hl-art svg{width:120px;height:64px;display:block;fill:none;stroke:var(--ink);stroke-width:1.1;stroke-linecap:round;stroke-linejoin:round;margin:0 0 16px}
 .hl-art .hl-soft{stroke:var(--teal)}
-.hl-art .hl-fill{fill:var(--teal-light);stroke:var(--teal)}
-.hl-art .hl-paper{fill:#fff}
-.hl-depth{display:flex;gap:4px;margin:0 0 12px}
-.hl-depth i{width:22px;height:4px;background:var(--sand);border-radius:2px}
-.hl-depth i.on{background:var(--teal)}
+.hl-art .hl-dot{fill:var(--teal);stroke:none}
+.hl-art .hl-ink{fill:var(--ink);stroke:none}
+.hl-art .hl-paper{fill:#FFFEFB}
+.hl-depth{font-family:var(--font-mono);font-size:var(--t-label);letter-spacing:.14em;color:var(--teal);margin:0 0 8px;padding-top:10px;border-top:1px solid var(--sand)}
+.hl-depth span{color:var(--sand-dark)}
 .hl-rung h3{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin:0 0 10px;font-family:var(--font-display);font-weight:500;font-size:var(--t-h3);line-height:1.15}
 .hl-rung h3 b{font-family:var(--font-mono);font-weight:500;font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--teal);white-space:nowrap}
 .hl-line{font-size:var(--t-body);line-height:1.6;color:var(--ink);margin:0 0 8px}

@@ -2,7 +2,6 @@ import type { Metadata } from 'next'
 import { PACKET_CSS, SHEETS } from '../Packet'
 import { EXTRA_SHEETS, RESEARCH_CSS } from '../Research'
 import { DOCS, EXTRA_DOCS } from '../packet-data'
-import { hand } from '../hand'
 
 // The sample Case Review packet, page by page. Wren is invented (same child as
 // /sample-synthesis). Prices and booking stay on /case-review.
@@ -21,12 +20,15 @@ const CSS = `
 .crs-k { font-family: var(--font-mono); font-size: var(--t-label); letter-spacing: .2em; text-transform: uppercase; color: var(--teal); margin: 0 0 14px; }
 .crs-h1 { font-family: var(--font-display); font-weight: 500; font-size: clamp(34px, 5.6vw, 60px); line-height: 1.06; margin: 0 0 18px; }
 .crs-lede { font-size: var(--t-body); line-height: 1.6; color: var(--ink-soft); max-width: 640px; margin: 0 0 18px; }
-.crs-flag { display: inline-block; font-family: var(--font-mono); font-size: var(--t-label); letter-spacing: .14em; text-transform: uppercase; color: #fff; background: var(--signal); padding: 7px 12px 6px; margin: 0 0 22px; }
-.crs-toc { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
-.crs-toc a { font-family: var(--font-mono); font-size: var(--t-label); letter-spacing: .06em; text-transform: uppercase; color: var(--ink); border: 1px solid var(--sand); background: #fff; padding: 9px 12px; text-decoration: none; min-height: 36px; display: inline-flex; align-items: center; }
-.crs-toc a:hover { border-color: var(--teal); color: var(--teal); }
+.crs-flag { font-family: var(--font-mono); font-size: var(--t-label); letter-spacing: .14em; text-transform: uppercase; color: var(--signal); margin: 0 0 26px; }
+.crs-toc { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--ink); columns: 2 280px; column-gap: 32px; }
+.crs-toc li { break-inside: avoid; }
+.crs-toc a { display: grid; grid-template-columns: 30px 1fr auto; gap: 8px; align-items: baseline; padding: 10px 0; min-height: 44px; box-sizing: border-box; border-bottom: 1px solid var(--sand); font-family: var(--font-display); font-size: 18px; line-height: 1.25; color: var(--ink); text-decoration: none; }
+.crs-toc a span { font-family: var(--font-mono); font-size: 11px; color: var(--sand-dark); }
+.crs-toc a em { font-style: normal; font-family: var(--font-mono); font-size: 10px; letter-spacing: .1em; text-transform: uppercase; color: var(--sand-dark); }
+.crs-toc a:hover { color: var(--teal); }
 .crs-doc { padding: 26px 0; scroll-margin-top: 80px; }
-.crs-doc .cr-sheet { box-shadow: 8px 8px 0 -1px #fff, 8px 8px 0 0 var(--sand), 0 24px 40px -28px rgba(31,36,36,.4); }
+.crs-doc .cr-sheet { box-shadow: 8px 8px 0 var(--cream-soft); }
 .crs-cap { font-size: 14px; line-height: 1.55; color: var(--ink-soft); margin: 14px 0 0; max-width: 640px; }
 .crs-end { padding: 40px 0 96px; }
 .crs-end-box { background: #fff; border: 1px solid var(--sand); padding: 26px 24px; }
@@ -36,7 +38,7 @@ const CSS = `
 
 export default function Page() {
   return (
-    <main className={`crs ${hand.variable}`}>
+    <main className="crs">
       <style>{PACKET_CSS + RESEARCH_CSS + CSS}</style>
       <div className="crs-in">
         <header className="crs-hero">
@@ -46,9 +48,9 @@ export default function Page() {
             Every Case Review ends with a packet like this one, written for one child. It holds the findings, and it equips you to act on
             them yourself: what to order, why, the codes, what to say, and who to see.
           </p>
-          <p className="crs-flag">Sample — fictional child. Wren, 9, is invented. No real family’s record is used.</p>
+          <p className="crs-flag">Sample · fictional child. Wren, 9, is invented. No real family’s record is used.</p>
           <ul className="crs-toc">
-            {[...DOCS, ...EXTRA_DOCS].map((d) => <li key={d.id}><a href={`#${d.id}`}>{d.title}</a></li>)}
+            {[...DOCS, ...EXTRA_DOCS].map((d, i) => <li key={d.id}><a href={`#${d.id}`}><span>{String(i + 1).padStart(2, '0')}</span>{d.title}<em>{d.pages}</em></a></li>)}
           </ul>
         </header>
         {DOCS.map((d) => {
