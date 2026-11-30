@@ -1,14 +1,15 @@
 import Link from 'next/link'
-import HeaderLang from './HeaderLang'
+import SiteNav from './SiteNav'
+import { COMMUNITY, MORE } from './site-links'
 import { CONDITION_LINKS, conditionHref } from './conditions'
-import { TRACKER_START } from '@/lib/plan-b-order'
+import { STEP_NAV, TRACKER_START } from '@/lib/plan-b-order'
 
 // The site header, medical disclaimer and footer. Moved out of app/layout.tsx
 // (2026-11-26) so the translated pages (app/[locale]) can render the same
 // chrome in their own language; the layout shows this on every English page.
 //
 // 2026-11-30 clean pass (Rachel: "Nothing that isn't deliberate and on task"):
-// five links + one button in the header; "Start free" starts at step 1, the
+// the header is now the five steps + Community + More (2026-11-30, SiteNav.tsx) and one button; "Start free" starts at step 1, the
 // tracker. "Together we get out." stays tied to the logo (Rachel: it lands
 // hard there); the footer no longer repeats it. Everything else moved into
 // the slim three-column footer.
@@ -24,23 +25,7 @@ export function SiteHeader() {
           </p>
           <span className="tagline site-logo-tag">Together we get out.</span>
         </Link>
-        <nav className="site-nav" aria-label="Main">
-          <Link href="/method">Method</Link>
-          <Link href="/learn">Field Guide</Link>
-          <a href="https://app.planbforpans.com/community" rel="noopener">Community</a>
-          <Link href="/podcast">Podcast</Link>
-          <Link href="/about">About</Link>
-          {/* "More" (2026-11-30): what we're learning, the weekly updates, field notes. */}
-          <details className="nav-more">
-            <summary>More</summary>
-            <div className="nav-more-panel">
-              <a href="/together">What we&rsquo;re learning</a>
-              <a href="/together/updates">Weekly updates</a>
-              <a href="/learning">Field notes</a>
-            </div>
-          </details>
-          <HeaderLang />
-        </nav>
+        <SiteNav />
         <a href={`${TRACKER_START}&from=header`} rel="noopener" className="nav-cta">Start free</a>
       </div>
     </header>
@@ -48,31 +33,20 @@ export function SiteHeader() {
 }
 
 const COLS: { h: string; links: { t: string; href: string; ext?: boolean }[] }[] = [
+  { h: 'The five steps', links: STEP_NAV.map((s) => ({ t: `${s.n} ${s.label}`, href: s.href })) },
   {
-    h: 'Plan B',
+    h: 'Also',
     links: [
-      { t: 'About', href: '/about' },
-      { t: 'The Plan B Method', href: '/method' },
-      { t: 'Field Guide', href: '/learn' },
-      { t: 'Research', href: '/research' },
+      { t: 'Community', href: COMMUNITY, ext: true },
+      ...MORE,
       { t: 'Donate', href: '/donate' },
-    ],
-  },
-  {
-    h: 'Get help',
-    links: [
-      { t: 'Start free', href: `${TRACKER_START}&from=footer`, ext: true },
-      { t: 'Minta', href: '/minta' },
-      { t: 'Practitioner directory', href: '/directory' },
-      { t: 'Community', href: 'https://app.planbforpans.com/community', ext: true },
-      { t: 'Podcast', href: '/podcast' },
-      { t: 'Case Review', href: '/case-review' },
-      { t: 'Sign in', href: 'https://app.planbforpans.com/sign-in', ext: true },
     ],
   },
   {
     h: 'Follow',
     links: [
+      { t: 'Start free', href: `${TRACKER_START}&from=footer`, ext: true },
+      { t: 'Sign in', href: 'https://app.planbforpans.com/sign-in', ext: true },
       { t: 'Facebook Page', href: 'https://www.facebook.com/planbforpans', ext: true },
       { t: 'Instagram', href: 'https://www.instagram.com/planbforpans/', ext: true },
       { t: 'Newsletter', href: '/stay-in-touch' },

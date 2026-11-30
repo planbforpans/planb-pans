@@ -13,3 +13,19 @@
 // generic call. The $100 follow-up hour is only offered from /packages, below
 // the Case Review, and only to families who have already had one.
 export const CALENDLY_URL: string = 'https://app.planbforpans.com/book/case-review?source=website-details'
+
+// The extras (Rachel, 2026-11-30: "Everything else is extra"): reachable from More and the footer, never competing
+// with the five steps in the top nav. Field Guide moved here ("not totally necessary. Put it on the bottom.").
+export const COMMUNITY = 'https://app.planbforpans.com/community'
+
+export const MORE: { t: string; href: string }[] = [
+  { t: 'The Plan B Method', href: '/method' },
+  { t: 'Podcast', href: '/podcast' },
+  { t: 'About', href: '/about' },
+  { t: 'Field Guide', href: '/learn' },
+  { t: 'Practitioner directory', href: '/directory' },
+  { t: 'Research', href: '/research' },
+  { t: 'What we’re learning', href: '/together' },
+  { t: 'Weekly updates', href: '/together/updates' },
+  { t: 'Field notes', href: '/learning' },
+]

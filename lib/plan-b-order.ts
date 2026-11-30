@@ -57,8 +57,8 @@ export type OrderStep = {
 export const PLAN_B_ORDER: OrderStep[] = [
   { title: 'The Tracker', short: 'Tracker', tag: 'Free', line: `One minute a night. Behaviors are symptoms. ${FIRST_PATTERN}`, cta: 'Start tracking', href: '/get-app' },
   { title: 'Your free Synthesis', short: 'Synthesis', tag: 'Free', line: 'Upload your child’s labs and records. Minta reads them all together and writes what she sees.', cta: 'Upload labs', href: `${APP}/signup` },
-  { title: 'Additional labs', short: 'Labs', tag: 'Codes + reasons', line: 'Order the missing tests. Each comes with its code, why it matters, and where to get it.', cta: 'See a sample', href: '/sample-synthesis' },
-  { title: 'Case Review, if you want it', short: 'Case Review', tag: 'Rachel, birth to now', line: 'Rachel goes through your child’s whole record herself.', cta: 'What a Case Review is', href: '/case-review' },
+  { title: 'Additional labs', short: 'Labs', tag: 'Codes + reasons', line: 'Get every test from your Synthesis done and uploaded, so we see the full picture of what’s going on.', cta: 'See a sample', href: '/sample-synthesis' },
+  { title: 'Case Review, if you want it', short: 'Case Review', tag: 'A human hand', line: 'Want a human hand on your child’s case? Book with Rachel — for when you want to turbocharge healing, leave no stone unturned, or have someone go through every record, lab and note with you.', cta: 'What a Case Review is', href: '/case-review' },
   { title: 'Keep troubleshooting with Minta and tracking until you’re out', short: 'Minta', tag: 'Together', line: 'Track every night, add new labs as they come in, and ask Minta when you’re stumped.', cta: 'Ask Minta', href: `${APP}/try` },
 ]
 
@@ -74,3 +74,20 @@ checkOrder()
 export function absolute(href: string, origin = 'https://planbforpans.com'): string {
   return href.startsWith('/') ? `${origin}${href}` : href
 }
+
+// Each step's own page (Rachel, 2026-11-30: "We want parents to fully understand how the five steps work.
+// Everything else is extra."). The top nav is these five, numbered, in this order; every step page links to the
+// one before and after it. /tracker stays the straight-through link into the app, so step 1 lives at /daily-tracker.
+export const STEP_PAGES: readonly string[] = ['/daily-tracker', '/synthesis', '/labs', '/case-review', '/minta']
+
+export const STEP_NAV = PLAN_B_ORDER.map((s, i) => ({ n: i + 1, label: s.short, href: STEP_PAGES[i] }))
+
+// How the Case Review is pitched, everywhere (Rachel, 2026-11-30: "If you need a human hand, if you want to
+// turbocharge healing, if you want to leave no stone unturned, book with me. Once AI catches up to the Case Review
+// they will no longer be offered, but right now, it's still better."). Never undersell it, never a hard sell.
+export const CASE_REVIEW_LEAD =
+  'Want a human hand on your child’s case? Book with Rachel — for when you want to turbocharge healing, leave no stone unturned, or have someone go through every record, lab and note with you.'
+export const CASE_REVIEW_WHAT =
+  'Rachel brings your Synthesis and every lab together into the full picture: what’s going on, why, and a clear path forward.'
+export const CASE_REVIEW_HONEST =
+  'AI is getting close. It isn’t there yet. When you want the most accurate read on your child’s case, a Case Review with Rachel is still the better choice.'
