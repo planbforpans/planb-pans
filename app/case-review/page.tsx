@@ -313,7 +313,7 @@ export default function Page() {
           </p>
           <Contrast />
           <p style={{ fontSize: 'var(--t-body)', lineHeight: 1.6, margin: '12px 0 0' }}>
-            Research before and after, the 90-minute-to-3-hour session, and the whole packet. After your Case Review, going over new labs is a <a href="https://calendly.com/rachel-planbforpans/new-meeting" style={{ color: teal }}><strong>Lab Review, $250</strong></a>.{' '}
+            Research before and after, the 90-minute-to-3-hour session, and the whole packet.{' '}
             <a href="/packages" style={{ color: teal }}>What everything costs</a>.
           </p>
           <Capacity />
