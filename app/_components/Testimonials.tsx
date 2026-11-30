@@ -15,7 +15,7 @@ type Testimonial = { quote: string; name: string; detail: string }
 export const TESTIMONIALS: Testimonial[] = [
   {
     quote: 'Let’s make Plan B for PANS the worst kept secret on the web.',
-    name: 'E.',
+    name: 'E., Florida',
     detail: 'after her Case Review',
   },
   {

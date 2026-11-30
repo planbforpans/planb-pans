@@ -277,7 +277,7 @@ export default function Page() {
       )}
 
       <div id="her-letter" style={{ scrollMarginTop: 80 }}><CaseReviewLong /></div>
-      <CaseReviewVoices withoutLong exclude={TOP_WHO} title="More from families, after a Case Review" />
+      <CaseReviewVoices withoutLong exclude={TOP_VOICES.map((v) => v.quote)} title="More from families, after a Case Review" />
       <section style={{ maxWidth: 980, margin: '0 auto', padding: '8px 24px 0' }}>
         <p style={{ fontFamily: 'var(--font-mono)', fontSize: 'var(--t-label)', letterSpacing: '.2em', textTransform: 'uppercase', color: soft, margin: '0 0 14px', textAlign: 'center' }}>And on Plan B&rsquo;s free tools</p>
         <div className="crp-quotes">
