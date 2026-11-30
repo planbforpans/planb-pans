@@ -1,5 +1,6 @@
 // Parent voices — verbatim from emails and beta feedback (pulled 2026-10-13).
-// Child names replaced in brackets; first names only. Confirm consent before ship.
+// Child names replaced in brackets; first names only. Written consent found
+// 2026-10-13 for Montse (M. C.), Devon, Samantha, Victoria and Dolores.
 export type Voice = { quote: string; who: string; strength: number }
 export const VOICES: Voice[] = [
  {

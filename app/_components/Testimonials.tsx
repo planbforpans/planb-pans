@@ -10,17 +10,29 @@ const card = '#FFFFFF'
 
 type Testimonial = { quote: string; name: string; detail: string }
 
+// Rachel, 2026-11-29: "Everyone will be OK with the reviews. Just write C or an
+// initial." Initials only, never a child's name.
 export const TESTIMONIALS: Testimonial[] = [
+  {
+    quote: 'Let’s make Plan B for PANS the worst kept secret on the web.',
+    name: 'E., Florida',
+    detail: 'after her Case Review',
+  },
   {
     quote:
       "I’ve been using ChatGPT for the last year or two but it forgets important details, can’t remember lab results, and gradually slows to the point of becoming unusable. Then I stumbled across Plan B for PANS. OMG! I love it! Thank you 🙏 Why isn’t everyone using this?!",
-    name: 'Victoria',
+    name: 'V.',
     detail: 'PANS mom',
   },
   {
     quote:
       "This is the most amazing, comprehensive document I ever received, concerning my child’s health and test results. You and Minta are excellent! It makes so much sense 🙏",
-    name: 'Yolanda',
+    name: 'Y.',
+    detail: 'PANS mom',
+  },
+  {
+    quote: 'So glad you are doing this kind of work to help families.',
+    name: 'M. C.',
     detail: 'PANS mom',
   },
 ]

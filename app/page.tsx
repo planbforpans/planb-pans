@@ -11,6 +11,7 @@ import WhyTracking from './_components/WhyTracking'
 import TrackReward from './_components/TrackReward'
 import ShareLadder from './_components/ShareLadder'
 import NonspeakerBanner from './_components/NonspeakerBanner'
+import Testimonials from './_components/Testimonials'
 
 export default function Home() {
   const revealRef = useRef<HTMLElement | null>(null)
@@ -384,6 +385,9 @@ export default function Home() {
         ))}
       </section>
 
+
+      {/* Rachel, 2026-11-29: "Add them all" — the reviews block, initials only. */}
+      <Testimonials />
 
       {/* SHARE PLAN B (Rachel, 2026-11-29): "incentivize people to share and help us grow." */}
       <ShareLadder fig="Fig. 06" />
