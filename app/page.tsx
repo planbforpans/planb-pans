@@ -3,6 +3,11 @@ import WelcomeVideo from './_components/WelcomeVideo'
 import { NumberedSteps } from './_components/NumberedPage'
 import PlanBTrack from './_components/PlanBTrack'
 import { INTRO_STEP_CONTENT } from './_components/introSteps'
+import TrackingMap from './_components/TrackingMap'
+import FoundingTotals from './_components/FoundingTotals'
+
+// Same flag as TrackingMap's MAP_PUBLIC, read here because a constant imported from a client module is not its value in a server component.
+const MAP_PUBLIC = process.env.NEXT_PUBLIC_MAP_PUBLIC === 'on'
 
 // HOMEPAGE, STREAMLINED (Rachel, 2026-11-29: "The homepage is still super
 // confusing", "STREAMLINED is the name of the game"). Only: the hero (what Plan
@@ -72,6 +77,10 @@ export default function Home() {
           ))}
         </div>
       </section>
+
+      {/* Rachel, 2026-11-29: the true totals and "Be one of the first 1,000 families" (PR #36). The map stays
+          private until MAP_PUBLIC is on. */}
+      {MAP_PUBLIC ? <TrackingMap fig="Fig. 06" /> : <FoundingTotals />}
     </main>
   )
 }
