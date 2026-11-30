@@ -26,6 +26,11 @@ const ROUTES: { path: string; priority: number }[] = [
   { path: '/about', priority: 0.7 },
   { path: '/stories', priority: 0.7 },
   { path: '/case-studies', priority: 0.7 },
+  { path: '/case-review', priority: 0.9 },
+  { path: '/method', priority: 0.8 },
+  { path: '/why-track', priority: 0.8 },
+  { path: '/case-review/free', priority: 0.8 },
+  { path: '/stay-in-touch', priority: 0.5 },
   { path: '/practitioners', priority: 0.7 },
   { path: '/directory', priority: 0.9 },
   // Plan B for Autism's pages canonicalize to planbforautism.com and are listed in its own

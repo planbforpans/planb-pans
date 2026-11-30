@@ -1,18 +1,8 @@
-// "We want to put people on a track: synthesis → order labs → Case Review if
-// they want a deeper dive → then …" (Rachel, 2026-11-29.) Drawn as a transit
-// line: one station per stop, one line and one button each. Shown on the
-// homepage and /method. The stations live in this ONE array so the last stop
-// is easy to change.
+import { PLAN_B_ORDER, RACHEL_EMAIL, STUCK_LINE, STUCK_CTA } from '@/lib/plan-b-order'
 
-const APP = 'https://app.planbforpans.com'
-
-export const TRACK_STATIONS: { title: string; tag: string; line: string; cta: string; href: string }[] = [
-  { title: 'Start tracking', tag: 'Free', line: 'One minute a night. Behaviors are symptoms, and the first clue.', cta: 'Start tracking', href: '/get-app' },
-  { title: 'Upload labs, get your free Synthesis', tag: 'Free', line: 'Minta reads every lab and note together and writes what she sees.', cta: 'Upload labs', href: `${APP}/signup` },
-  { title: 'Order the missing labs', tag: 'Codes + reasons + where', line: 'Each missing test comes with its code, why it matters, and where to get it.', cta: 'See a sample', href: '/sample-synthesis' },
-  { title: 'Case Review', tag: 'When you want a deeper dive', line: 'Rachel goes through the whole record herself, birth to now.', cta: 'What a Case Review is', href: '/case-review' },
-  { title: 'Keep going until there’s nothing left to track', tag: 'Together', line: 'Track daily, upload new labs as they come in, and troubleshoot with Minta every day.', cta: 'Ask Minta', href: `${APP}/try` },
-]
+// How families use Plan B, in Rachel's FINAL order (2026-11-29). Drawn as a transit line: one
+// station per stop, one line and one button each. The stops live in lib/plan-b-order.ts, the
+// one list every page reads.
 
 const CSS = `
 .pt{padding:clamp(72px,9vw,120px) 24px;background:var(--paper,#fff);border-top:1px solid var(--ink);border-bottom:1px solid var(--rule)}
@@ -31,6 +21,9 @@ const CSS = `
 .pt-st p.pt-l{font-size:var(--t-small);line-height:1.6;color:var(--ink-soft);margin:0 0 16px}
 .pt-btn{display:inline-block;font-size:var(--t-small);font-weight:600;color:var(--teal);text-decoration:underline;text-decoration-color:var(--teal-light);text-underline-offset:4px}
 .pt-btn:hover,.pt-btn:focus-visible{text-decoration-color:var(--teal)}
+.pt-also{display:block;margin-top:8px;font-size:var(--t-small);color:var(--ink-soft);text-decoration:underline;text-decoration-color:var(--rule);text-underline-offset:4px}
+.pt-stuck{margin:clamp(28px,4vw,44px) 0 0;padding-top:20px;border-top:1px solid var(--rule);font-family:var(--font-display);font-size:var(--t-h3);color:var(--ink)}
+.pt-stuck a{color:var(--teal);text-decoration:underline;text-decoration-color:var(--teal-light);text-underline-offset:5px}
 @media (max-width:900px){
 .pt{padding-left:16px;padding-right:16px}
 .pt-line{grid-template-columns:1fr}
@@ -40,26 +33,29 @@ const CSS = `
 }
 `
 
-export default function PlanBTrack({ fig = 'The Plan B track' }: { fig?: string }) {
+export default function PlanBTrack({ fig = 'How families use Plan B', id = 'plan-b-track', base = '' }: { fig?: string; id?: string; base?: string }) {
+  const at = (h: string) => (h.startsWith('/') ? base + h : h)
   return (
-    <section className="pt" id="plan-b-track" aria-labelledby="pt-title">
+    <section className="pt" id={id} aria-labelledby={`${id}-title`}>
       <style dangerouslySetInnerHTML={{ __html: CSS }} />
       <div className="pt-in">
         <p className="pt-fig"><span>{fig}</span><span>One stop at a time</span></p>
-        <h2 id="pt-title">The Plan B track. <em>Get on at the first stop.</em></h2>
+        <h2 id={`${id}-title`}>Five stops, in order. <em>Get on at the first one.</em></h2>
         <ol className="pt-line">
-          {TRACK_STATIONS.map((s, i) => (
+          {PLAN_B_ORDER.map((s, i) => (
             <li key={s.title} className="pt-st">
               <span className="pt-dot" aria-hidden="true">{i + 1}</span>
               <div>
                 <p className="pt-tag">{s.tag}</p>
                 <h3>{s.title}</h3>
                 <p className="pt-l">{s.line}</p>
-                <a className="pt-btn" href={s.href} rel={s.href.startsWith('http') ? 'noopener' : undefined}>{s.cta} &rarr;</a>
+                <a className="pt-btn" href={at(s.href)} rel={s.href.startsWith('http') ? 'noopener' : undefined}>{s.cta} &rarr;</a>
+                {s.also && <a className="pt-also" href={at(s.also.href)}>{s.also.cta} &rarr;</a>}
               </div>
             </li>
           ))}
         </ol>
+        <p className="pt-stuck">{STUCK_LINE} <a href={RACHEL_EMAIL}>{STUCK_CTA} &rarr;</a></p>
       </div>
     </section>
   )

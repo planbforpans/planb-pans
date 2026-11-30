@@ -1,7 +1,8 @@
 import type { NumberedStep } from './NumberedPage'
 
-// The five steps, in order (Rachel, 2026-11-29): Plan B, Minta, behaviors are
-// symptoms, what tracking unlocks, the Case Review. Each is a headline, one
+// The five introductions, in order (Rachel, 2026-11-29): Plan B, Minta, behaviors are
+// symptoms, what tracking unlocks, the Case Review. How families then USE Plan B is
+// the one order in lib/plan-b-order.ts (PlanBTrack). Each is a headline, one
 // sentence and one link. Shared by the homepage and /start.
 export const INTRO_STEP_CONTENT: NumberedStep[] = [
   {
@@ -52,6 +53,7 @@ export const INTRO_STEP_CONTENT: NumberedStep[] = [
       <>
         <p>Rachel goes through your child&rsquo;s whole record herself, birth to now.</p>
         <p><a className="go" href="/case-review">What a Case Review is &rarr;</a></p>
+        <p className="fine">Or <a href="/case-review/free">apply for the free Case Review of the week</a>, walked through on the Plan B podcast.</p>
       </>
     ),
   },

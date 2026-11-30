@@ -1,6 +1,5 @@
 import { VOICES } from './_components/voices'
 import WelcomeVideo from './_components/WelcomeVideo'
-import NonspeakerBanner from './_components/NonspeakerBanner'
 import { NumberedSteps } from './_components/NumberedPage'
 import PlanBTrack from './_components/PlanBTrack'
 import { INTRO_STEP_CONTENT } from './_components/introSteps'
@@ -21,8 +20,9 @@ const CSS = `
 .hh{padding:clamp(40px,8vw,112px) 24px clamp(56px,9vw,128px);background:var(--cream,#fff);border-bottom:1px solid var(--rule)}
 .hh-in{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:clamp(24px,5vw,72px);align-items:center}
 .hh-kick{font-family:var(--font-mono);font-size:var(--t-label);letter-spacing:.2em;text-transform:uppercase;color:var(--teal);margin:0 0 20px}
-.hh h1{font-family:var(--font-display);font-weight:300;font-size:clamp(38px,6.2vw,80px);line-height:1;letter-spacing:-.03em;margin:0 0 32px;color:var(--ink)}
+.hh h1{font-family:var(--font-display);font-weight:300;font-size:clamp(34px,5.4vw,68px);line-height:1;letter-spacing:-.03em;margin:0 0 32px;color:var(--ink)}
 .hh h1 em{color:var(--teal)}
+.hh-sub{font-family:var(--font-display);font-size:var(--t-h3);line-height:1.4;color:var(--ink-soft);margin:-12px 0 30px;max-width:640px}
 .hh-cta{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center}
 .hh-note{margin:26px 0 0;font-size:var(--t-small);color:var(--sand-dark)}
 .hh-art img{width:100%;height:auto;display:block}
@@ -41,10 +41,11 @@ export default function Home() {
       <section className="hh">
         <div className="hh-in">
           <div>
-            <p className="hh-kick">A non-profit for PANS &amp; PANDAS families</p>
+            <p className="hh-kick">A non-profit &middot; Together we get out</p>
             <h1>
-              Plan B for PANS helps you find <em>what&rsquo;s driving your child&rsquo;s PANS</em>, one step at a time.
+              We think PANS, PANDAS, autism, ADHD, tics and ARFID are often <em>an immune system flare.</em>
             </h1>
+            <p className="hh-sub">Find what&rsquo;s driving it, calm it, and track what moves. Together we get out.</p>
             <div className="hh-cta">
               <a href={SIGNUP} rel="noopener" className="cta-teal">Start free</a>
               <a href="#step-1" className="link-sweep hh-link">How it works &darr;</a>
@@ -56,8 +57,6 @@ export default function Home() {
           </div>
         </div>
       </section>
-
-      <NonspeakerBanner />
 
       <NumberedSteps
         steps={INTRO_STEP_CONTENT}

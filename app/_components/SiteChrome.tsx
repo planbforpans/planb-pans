@@ -22,10 +22,11 @@ export function SiteHeader() {
         <nav className="site-nav">
           <HeaderLang />
           <a href="/start" className="strong">Start Here</a>
-          <a href="/sample-synthesis" className="strong">Free sample synthesis</a>
-          <a href="/minta">Meet Minta</a>
           <a href="/daily-tracker#install">The Tracker</a>
-          <a href="/case-review">Book a Case Review</a>
+          <a href="/minta">Minta</a>
+          <a href="/case-review">Case Review</a>
+          <a href="/case-review/free">Free Case Review</a>
+          <a href="/podcast">Podcast</a>
           <Link href="/about">About</Link>
           <Link href="/donate">Donate</Link>
           <a href="https://app.planbforpans.com/sign-in" rel="noopener" className="quiet">Sign in</a>
@@ -221,11 +222,15 @@ export function SiteFooter() {
             <Link href="/learning" style={{ color: 'var(--sand-dark)' }}>
               What we&rsquo;re learning
             </Link>
-            {/* Podcast link removed 2026-10-07: Google for Nonprofits rejected
-                the Workspace application citing "primarily placeholder content
-                … specifically in the tab podcast (Coming Soon pages)". The page
-                still exists at /podcast — it is simply not linked until there
-                are real episodes. Re-add this link when episode 1 ships. */}
+            {/* Podcast re-linked 2026-11-29 (Rachel). It was unlinked 2026-10-07 after Google for
+                Nonprofits called the old "Coming soon" page placeholder content; the page now explains
+                the show and takes free Case Review applications. */}
+            <Link href="/podcast" style={{ color: 'var(--sand-dark)' }}>
+              Podcast
+            </Link>
+            <Link href="/case-review/free" style={{ color: 'var(--sand-dark)' }}>
+              Free Case Review
+            </Link>
             <Link href="/minta" style={{ color: 'var(--sand-dark)' }}>
               Meet Minta
             </Link>

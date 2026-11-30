@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import NumberedPage from '../_components/NumberedPage'
 import PrivacyPromise from '../_components/PrivacyPromise'
+import { THESIS } from '@/lib/plan-b-order'
 
 // /why-track (Rachel, 2026-11-29): "We have to explain on our pages why
 // behaviors lead us out, why tracking is essential, and why everyone's info,
@@ -24,7 +25,7 @@ export default function WhyTrack() {
       tail={<PrivacyPromise />}
       kicker="Plan B for PANS · Why we track"
       title={<>Why tracking <em>gets us out.</em></>}
-      lede="Five steps, one at a time: what your child’s behaviors are telling you, why writing them down matters, and why every family’s nights, with names removed, help all of us understand PANS, PANDAS and autism."
+      lede={THESIS}
       steps={[
         {
           label: 'Behaviors are symptoms',
@@ -121,7 +122,7 @@ export default function WhyTrack() {
                 <span>Rachel</span>
               </p>
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: '14px 26px', alignItems: 'center' }}>
-                <a href="/get-app" className="cta-teal">Start tracking &mdash; free</a>
+                <a href="/get-app" className="cta-teal">Start the Tracker &mdash; free</a>
                 <a href="/method" className="link-sweep">See how the Plan B Method works &rarr;</a>
               </div>
             </>
