@@ -12,8 +12,13 @@
   var STORE = /^https:\/\/(apps\.apple\.com|play\.google\.com)\//
   document.addEventListener('click', function (e) {
     var a = e.target && e.target.closest ? e.target.closest('a[href]') : null
-    if (!a || typeof window.gtag !== 'function') return
-    var sendTo = START.test(a.href) ? SEND_TO : STORE.test(a.href) ? STORE_SEND_TO : null
+    if (!a) return
+    var start = START.test(a.href)
+    // Meta Pixel standard "Lead" on a start-free click (app/_components/MetaPixel.tsx).
+    // fbq only exists when NEXT_PUBLIC_META_PIXEL_ID is set. No parameters.
+    if (start && typeof window.fbq === 'function') window.fbq('track', 'Lead')
+    if (typeof window.gtag !== 'function') return
+    var sendTo = start ? SEND_TO : STORE.test(a.href) ? STORE_SEND_TO : null
     if (!sendTo) return
     window.gtag('event', 'conversion', { send_to: sendTo, transport_type: 'beacon' })
   }, true)
