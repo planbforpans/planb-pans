@@ -37,7 +37,7 @@ const TILES: Tile[] = [
     icon: <svg viewBox="0 0 64 40" {...S}><path d="M26 3 V15 L14 34 a2.5 2.5 0 0 0 2 4 H48 a2.5 2.5 0 0 0 2 -4 L38 15 V3" /><path d="M22 3 H42 M19 27 H45" /><circle cx="29" cy="32" r="1.3" fill="currentColor" /><circle cx="36" cy="30" r="1.8" fill="currentColor" /></svg>,
   },
   {
-    n: '07', title: 'Parent community', line: 'A discussion board and groups for families like yours.', cta: 'Coming soon', soon: true,
+    n: '07', title: 'Uncensored parent community', line: 'Included with your free Synthesis: you’re automatically in, with a group of families like yours to chat with in the app. Talk about anything.', cta: 'Coming soon', soon: true,
     also: { href: 'https://www.facebook.com/groups/1329989715405433/', cta: 'Our parents’ group, for now' },
     icon: <svg viewBox="0 0 64 40" {...S}><circle cx="20" cy="13" r="5.5" /><circle cx="44" cy="13" r="5.5" /><circle cx="32" cy="17" r="6.5" /><path d="M10 36 a10 10 0 0 1 16 -8 M54 36 a10 10 0 0 0 -16 -8 M20 38 a12 12 0 0 1 24 0" /></svg>,
   },
