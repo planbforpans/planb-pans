@@ -20,8 +20,9 @@ async function get<T>(path: string, revalidate: number): Promise<T | null> {
 }
 
 export async function fetchFindings(): Promise<{ weeks: FindingsWeek[]; counter: Counter }> {
-  const d = await get<{ weeks?: FindingsWeek[]; counter?: Counter }>('/api/public/findings?limit=3', 600)
-  return { weeks: d?.weeks ?? [], counter: d?.counter ?? null }
+  const d = await get<{ weeks?: FindingsWeek[]; counter?: Counter; public_counts_visible?: boolean }>('/api/public/findings?limit=3', 600)
+  // No counts until the app says so (500+ Pathfinders).
+  return { weeks: d?.weeks ?? [], counter: d?.public_counts_visible === true ? d.counter ?? null : null }
 }
 
 export async function fetchStudies(): Promise<Study[] | null> {

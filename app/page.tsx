@@ -6,7 +6,6 @@ import WelcomeVideo from './_components/WelcomeVideo'
 import CarePath from './_components/CarePath'
 import SynthesisPreview from './_components/SynthesisPreview'
 import StepRail, { INTRO_STEPS, StepStyles } from './_components/StepRail'
-import TrackingMap, { MAP_PUBLIC } from './_components/TrackingMap'
 import FoundingTotals from './_components/FoundingTotals'
 import { AlsoFree } from './_components/EverythingInPlanB'
 import TogetherWeGetOut from './_components/TogetherWeGetOut'
@@ -294,8 +293,8 @@ export default function Home() {
         </p>
       </section>
 
-      {/* The true totals and the last button; becomes the tracking map once the app says map_public. */}
-      {MAP_PUBLIC ? <TrackingMap fig="Fig. 05" /> : <FoundingTotals />}
+      {/* The totals (or, until 500 Pathfinders, a growth or neutral line) and the last button; becomes the tracking map once the app says so. */}
+      <FoundingTotals />
     </main>
   )
 }

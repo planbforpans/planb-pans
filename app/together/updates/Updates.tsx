@@ -6,11 +6,30 @@ import SNAPSHOT from '@/lib/learning-weekly-snapshot.json'
 // Cards come from the app (planb-app src/lib/learning-weekly.ts). This page never
 // computes anything; it shows the app's cards, or the dated snapshot when the
 // app is unreachable.
+//
+// Until 500 Pathfinders (Rachel, 2026-11-30) the app sends public_counts_visible:
+// false and takes every Pathfinder, family, night and state count out of the cards.
+// hideCounts does the same here for anything without that flag (the snapshot, an
+// older app), so no count shows until the app says so. Findings keep their n.
 
 const APP = process.env.NEXT_PUBLIC_APP_ORIGIN || 'https://app.planbforpans.com'
 
 type Week = { week_start: string; label: string; current: boolean; headline: string; lines: string[]; watching: string; note: string | null }
-type Data = { weeks: Week[]; note: string; updated_at: string }
+type Data = { weeks: Week[]; note: string; updated_at: string; public_counts_visible?: boolean }
+
+// Same rules as the app (planb-app src/lib/public-counts.ts hideCardCounts).
+const COUNT_LINE = /Pathfinders? logged a first night|nights logged by|Nights were logged by|reached 5 Pathfinders/
+const COUNT_HEADLINE = /^\d[\d,]* Pathfinders|reached 5 Pathfinders/
+function hideCounts(w: Week): Week {
+  const lines = w.lines.filter((l) => !COUNT_LINE.test(l))
+  if (!lines.length) lines.push(w.current ? 'Nothing new has reached 5 families yet this week.' : 'No new pattern reached 5 families this week.')
+  return {
+    ...w,
+    headline: COUNT_HEADLINE.test(w.headline) ? (w.current ? 'This week so far' : 'What changed this week') : w.headline,
+    lines,
+    watching: w.watching.replace(/; [^;.]*\bhave so far\./, '.'),
+  }
+}
 
 export default function Updates() {
   const [d, setD] = useState<Data>(SNAPSHOT as unknown as Data)
@@ -25,6 +44,7 @@ export default function Updates() {
     return () => { on = false }
   }, [])
 
+  const weeks = d.public_counts_visible === true ? d.weeks : d.weeks.map(hideCounts)
   const asOf = new Date(d.updated_at).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })
 
   return (
@@ -40,7 +60,7 @@ export default function Updates() {
       <section className="tg-section" aria-label="Weekly updates">
         <div className="tg-wrap">
           <ol className="wu-list">
-            {d.weeks.map((w, i) => (
+            {weeks.map((w, i) => (
               <li key={w.week_start} className={`wu-card${w.current ? ' is-current' : ''}`} style={{ animationDelay: `${0.08 + i * 0.1}s` }}>
                 <div className="wu-rail" aria-hidden="true"><span className="wu-dot" /></div>
                 <article>
