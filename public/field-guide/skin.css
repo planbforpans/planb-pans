@@ -310,3 +310,6 @@ html.fgx abbr.fgx-gl:focus { outline: 2px solid var(--fgx-teal-light); outline-o
   html.fgx .fgx-know li { font-size: 16px; grid-template-columns: 30px minmax(0, 1fr); }
 }
 @media print { html.fgx .fgx-full > *:not(summary) { display: block !important; } html.fgx .fgx-full-sum { display: none; } }
+
+/* Glossary tips on light paper too (no dark surfaces in the template). */
+html.fgx abbr.fgx-gl::after { background: var(--fgx-white); color: var(--fgx-ink); border: 1px solid var(--fgx-rule); border-top: 2px solid var(--fgx-teal); box-shadow: 0 14px 28px -18px rgba(31,36,36,.45); }
