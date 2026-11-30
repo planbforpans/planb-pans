@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import HeaderLang from './HeaderLang'
+import { HeaderAccount } from './SignedIn'
 import { CONDITION_LINKS, conditionHref } from './conditions'
 
 // The site header, medical disclaimer and footer. Moved out of app/layout.tsx
@@ -29,8 +30,7 @@ export function SiteHeader() {
           <a href="https://app.planbforpans.com/community" rel="noopener">Community</a>
           <Link href="/about">About</Link>
           <Link href="/donate">Donate</Link>
-          <a href="https://app.planbforpans.com/sign-in" rel="noopener" className="quiet">Sign in</a>
-          <a href="https://app.planbforpans.com/signup" rel="noopener" className="nav-cta">Get your free Synthesis &rarr;</a>
+          <HeaderAccount />
         </nav>
       </div>
     </header>
