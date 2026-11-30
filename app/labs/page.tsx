@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import StepPage from '../_components/StepPage'
 import { TubesFig } from '../_components/StepFigures'
+import CarePath from '../_components/CarePath'
 
 // Step 3 of 5: additional labs (Rachel, 2026-11-30). Opens with her line: "Your Synthesis already lists every test
 // and its codes. Here's how to get them done." The test-by-test reference (what each finds, prices, where to order)
@@ -27,7 +28,7 @@ export default function Page() {
     <StepPage
       n={3}
       title={<>Additional labs. <em>Fill the gaps.</em></>}
-      what="Your Synthesis already lists every test and its codes. Here’s how to get them done."
+      what="Get every test from your Synthesis done and uploaded, so we see the full picture of what’s going on."
       how={[
         { h: 'Bring the list to your doctor.', p: 'Each test comes with its CPT and ICD-10 codes and the reason it matters. Ask as a team: “Here’s what we’re wondering. What do you think?”' },
         { h: 'If they push back, use the why.', p: 'Your Synthesis says what each test could find and what it would change. Gentle and curious works better than pushing.' },
@@ -35,11 +36,12 @@ export default function Page() {
           h: 'Or order them yourself.',
           p: <>Much of the bloodwork can be ordered online and drawn at a Labcorp or Quest site: {DIRECT.map(([t, h], i) => <span key={h}>{i ? ', ' : ''}<a href={h} rel="noopener" target="_blank">{t}</a></span>)}. Check each lab’s rules for children. Specialty tests, like full tick-borne panels, may need a clinician; a PANS-literate telehealth visit can order them.</>,
         },
-        { h: 'Upload the results.', p: 'You’ll get a fresh, dated Synthesis that reads them with everything else.' },
+        { h: 'Upload the results.', p: 'You’ll get a fresh, dated Synthesis.' },
       ]}
       fig={<TubesFig />}
       figLabel="What’s still missing"
-      getTitle={<>Biology first. <em>Then the rest.</em></>}
+      getTitle={<>Every missing piece, <em>filled in.</em></>}
+      afterGet={<section className="stp-detail"><div className="stp-in"><CarePath fig="Where the labs fit" /></div></section>}
       get={[
         <><b>The missing pieces, filled in</b>: infection, immune, inflammation and nutrient markers first.</>,
         <><b>Codes a doctor’s office can use</b>, so the order is quick to place.</>,

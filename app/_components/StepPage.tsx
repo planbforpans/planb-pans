@@ -171,6 +171,7 @@ const STEP_CSS = `
 .stp-intro li{font-family:var(--font-display);font-size:clamp(19px,2vw,23px);line-height:1.35;color:var(--ink);padding:10px 0 10px 26px;border-top:1px solid var(--sand);position:relative}
 .stp-intro li:last-child{border-bottom:1px solid var(--sand)}
 .stp-intro li::before{content:"→";position:absolute;left:2px;top:10px;color:var(--teal);font-family:var(--font-mono);font-size:15px}
+.stp-intro p.does{border:0;padding:0;margin:0 0 16px;font-family:var(--font-display);font-size:clamp(20px,2.2vw,25px);line-height:1.4;color:var(--ink)}
 .stp-intro p{margin:0;font-size:var(--t-body);line-height:1.6;color:var(--ink-soft);border-inline-start:3px solid var(--teal);padding-inline-start:16px}
 @keyframes stpRise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 .stp-sec{padding:clamp(64px,8vw,112px) 24px;border-bottom:1px solid var(--sand)}

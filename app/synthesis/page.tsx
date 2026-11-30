@@ -31,12 +31,12 @@ export default function Page() {
       howNote={<><b>No labs yet? Start anyway.</b> Even if all you have is behaviors, we’ll get you started: your Synthesis tells you which tests to ask for first.</>}
       fig={<DotsFig />}
       figLabel="Connecting the dots"
-      getTitle={<>Every test your child needs, and how to order it, <em>is in your Synthesis.</em></>}
+      getTitle={<>Your Synthesis lists every test your child still needs, <em>with the codes and why each one matters.</em></>}
       get={[
         <><b>Your child’s story on one line</b>, birth to now.</>,
         <><b>What the flares follow</b>, from your tracked nights.</>,
         <><b>Every lab, in order</b>: what’s out of range, and what’s getting better.</>,
-        <><b>The tests to ask for</b>, each with its CPT and ICD-10 codes, why it matters, and what to say if the doctor pushes back.</>,
+        <><b>The list of tests</b>, ready when your Synthesis is: CPT and ICD-10 codes, why each one matters, and what to say if the doctor pushes back.</>,
       ]}
       getNote={<>Education, not medical advice. <a href="/sample-synthesis">See a full sample Synthesis &rarr;</a></>}
       getAside={<SynthesisPreview />}

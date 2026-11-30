@@ -1,9 +1,10 @@
 import type { Metadata } from 'next'
 import NumberedPage from '../_components/NumberedPage'
 import CarePath from '../_components/CarePath'
+import { PHASE_1, PHASE_2 } from '../_components/care-path-copy'
 import BucketSection from '../_components/BucketSection'
 import DirectoryCard from '../_components/DirectoryCard'
-import { POSITIONING, POSITIONING_LINE, SEEN_SO_FAR_LABEL, SEEN_HEADLINE, SEEN_LINE, FIRST_PATTERN, FREE_CASE_REVIEW, RACHEL_EMAIL, STUCK_LINE, STUCK_CTA } from '@/lib/plan-b-order'
+import { POSITIONING, POSITIONING_LINE, SEEN_SO_FAR_LABEL, SEEN_HEADLINE, SEEN_LINE, FIRST_PATTERN, FREE_CASE_REVIEW, RACHEL_EMAIL, STUCK_LINE, STUCK_CTA, CASE_REVIEW_LEAD, CASE_REVIEW_WHAT, CASE_REVIEW_HONEST } from '@/lib/plan-b-order'
 
 // /method — The Plan B Method (Rachel, 2026-11-29: "We need to explain the
 // method to our madness, methodically."). The same five stops as everywhere
@@ -109,8 +110,9 @@ export default function Method() {
           body: (
             <>
               <p>
-                Want a human hand on your child&rsquo;s case? Book with Rachel: for when you want to turbocharge healing,
-                leave no stone unturned, or need someone to go through every record, every lab, every note, with you.
+                {CASE_REVIEW_LEAD} {CASE_REVIEW_WHAT}
+              </p>
+              <p>{CASE_REVIEW_HONEST}
               </p>
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: '14px 26px', alignItems: 'center', marginTop: 10 }}>
                 <a href="/case-review" className="cta-teal">What a Case Review is</a>
@@ -126,13 +128,10 @@ export default function Method() {
             <>
               <ul>
                 <li>
-                  <b>Phase 1: the biology.</b> Address what the labs find, with your child&rsquo;s doctor, and retest
-                  until the blood markers move back toward normal.
+                  <b>{PHASE_1.k}.</b> {PHASE_1.p}
                 </li>
                 <li>
-                  <b>Phase 2: whatever your child needs.</b> If symptoms persist once the markers are normal, other tools
-                  chosen for your child: homeopathy, behavioral therapy, biomagnetism, phage therapy, craniosacral work,
-                  and more.
+                  <b>{PHASE_2.k}.</b> {PHASE_2.p}
                 </li>
                 <li>
                   <b>One change at a time, tracked.</b> Each change shows up against the nights around it, so your

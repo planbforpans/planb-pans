@@ -214,7 +214,7 @@ export default function Home() {
           day or two": planb-app GenerateMySynthesisButton and the synthesis "Almost ready" page). */}
       <section className="hs how reveal syn" id="step-2">
         <div className="hs-in">
-          <StepHead n={2} title={<>Every test your child needs, <em>and how to order it.</em></>} line="Upload your child’s labs. We read every one together — and tell you what’s off, what’s changing, and what’s missing." />
+          <StepHead n={2} title={<>Every test your child needs, <em>and how to order it.</em></>} line="Your Synthesis lists every test your child still needs — with the codes and why each one matters. You get the list when your Synthesis is ready." />
           <div className="syn-grid">
             <p className="syn-nolabs"><b>No labs yet? Start anyway.</b> Even if all you have is behaviors, Minta reads your child&rsquo;s story and tracking and tells you which tests to ask for first.</p>
             <p className="syn-intake"><b>First, tell us your child&rsquo;s story</b> &mdash; a short intake. <a href={`${APP}/intake`} rel="noopener">Talk it through</a> out loud with Minta, or chat by typing. Whatever&rsquo;s easiest.</p>
@@ -238,7 +238,7 @@ export default function Home() {
           <StepHead n={3} title={<>Fill the gaps. <em>Biology first.</em></>} line={PLAN_B_ORDER[2].line} />
           <div className="hs-grid">
             <div className="hs-copy">
-              <p>If your doctor pushes back, your Synthesis tells you what to say.</p>
+              <p>If your doctor pushes back, your Synthesis tells you what to say. Upload the results — you’ll get a fresh, dated Synthesis.</p>
             </div>
             <div className="hs-fig">
               <p className="hs-fig-h"><span>Fig. 03 &middot; What&rsquo;s still missing</span><span>Illustration</span></p>
@@ -259,7 +259,7 @@ export default function Home() {
             </div>
           </div>
           <div className="hs-cp">
-            <CarePath fig="Fig. 04" />
+            <CarePath fig="Fig. 04 · The care path" />
           </div>
         </div>
       </section>

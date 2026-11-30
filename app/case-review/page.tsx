@@ -7,7 +7,7 @@ import { SHOWCASE_CSS } from './showcase-css'
 import { EXTRA_SHEETS, FoundStrip, RESEARCH_CSS } from './Research'
 import { EXTRA_DOCS, FAMILY_QUOTES, MONTHLY_CAPACITY, RACHEL_VIDEO_URL } from './packet-data'
 import { hand } from './hand'
-import { CASE_REVIEW_FOR, CASE_REVIEW_HONEST } from '@/lib/plan-b-order'
+import { CASE_REVIEW_HONEST, CASE_REVIEW_WHAT } from '@/lib/plan-b-order'
 // The Case Review — what it IS. Built 28 Oct 2026.
 //
 // Rachel: "I can't find the case review." She was right, and it predated the
@@ -39,7 +39,7 @@ import { CASE_REVIEW_FOR, CASE_REVIEW_HONEST } from '@/lib/plan-b-order'
 export const metadata = {
   title: 'The Case Review | Plan B for PANS',
   description:
-    'Want a human hand on your child’s case? Book with Rachel: for when you want to turbocharge healing and leave no stone unturned. Rachel works your child’s whole case the way a detective works a case — every lab, every note, birth to now — and hands you the findings in writing: a decision tree, the tests to order with codes and the words to use, doctor letters, who to see and why.',
+    'Want a human hand on your child’s case? Book with Rachel — for when you want to turbocharge healing, leave no stone unturned, or have someone go through every record, lab and note with you. Rachel brings your Synthesis and every lab together into the full picture, then hands you the findings in writing: a decision tree, the tests to order with codes and the words to use, doctor letters, who to see and why.',
 }
 
 const ink = '#1F2424'
@@ -127,8 +127,8 @@ export default function Page() {
       n={4}
       className={hand.variable}
       title={<>Want a human hand <em>on your child’s case?</em></>}
-      what="Book a Case Review with Rachel."
-      intro={<><ul>{CASE_REVIEW_FOR.map((l) => <li key={l}>{l}</li>)}</ul><p>{CASE_REVIEW_HONEST}</p></>}
+      what="Book with Rachel — for when you want to turbocharge healing, leave no stone unturned, or have someone go through every record, lab and note with you."
+      intro={<><p className="does">{CASE_REVIEW_WHAT}</p><p>{CASE_REVIEW_HONEST}</p></>}
       how={HOW}
       fig={<BirthToNowFig />}
       figLabel="Birth to now"
