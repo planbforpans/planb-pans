@@ -33,6 +33,7 @@ const CSS = `
 .sx-from{font-family:var(--font-mono);font-size:10.5px;letter-spacing:.08em;color:var(--sand-dark)}
 .sx-s{position:relative;padding:11px 0;border-bottom:1px solid var(--sx-rule)}
 .sx-s:last-child{border-bottom:0;padding-bottom:2px}
+@media (max-width:600px){.sx-s:nth-last-child(2){border-bottom:0;padding-bottom:2px}}
 .sx-n{position:absolute;left:calc(-1 * var(--sx-pad) + 6px);top:11px;width:19px;height:19px;border-radius:50%;background:var(--teal);color:#fff;font-family:var(--font-mono);font-size:10.5px;font-weight:600;display:grid;place-items:center;line-height:1}
 .sx-h{font-family:var(--font-inter);font-size:10.5px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--sx-ox);padding-top:3px}
 .sx-note{font-family:var(--font-display);font-style:italic;font-size:14px;line-height:1.3;color:var(--teal);margin:2px 0 8px!important}
@@ -53,7 +54,7 @@ const CSS = `
 .sx-code{font-family:var(--font-mono);font-size:11px;font-weight:600;color:var(--teal);letter-spacing:.02em;margin-top:4px!important;display:flex;flex-wrap:wrap;gap:4px 6px}
 .sx-code span{background:#EEF4F3;padding:1px 6px}
 .sx-ch{font-size:13px;line-height:1.4;color:#4A423A;margin-top:5px!important}
-@media (max-width:600px){.sx-vals,.sx-more,.sx-from{display:none}.sx-ask li:nth-child(2){border-bottom:0}}
+@media (max-width:600px){.sx-vals,.sx-more,.sx-from,.sx-ask4{display:none}.sx-ask li:nth-child(2){border-bottom:0}}
 .sx-q{font-family:var(--font-display);font-style:italic;font-size:16px;line-height:1.4;color:#2E4A44;background:#EEF4F3;border-left:3px solid var(--teal);padding:7px 11px;margin-top:6px!important}
 `
 
@@ -128,7 +129,7 @@ export default function SynthesisPreview() {
         </div>
       </div>
 
-      <div className="sx-s">
+      <div className="sx-s sx-ask4">
         <span className="sx-n" aria-hidden="true">4</span>
         <p className="sx-h">Questions for her doctor</p>
         <p className="sx-q">{QUESTION}</p>

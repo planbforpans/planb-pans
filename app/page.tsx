@@ -53,9 +53,12 @@ const CSS = `
 .hs a.tl{color:var(--teal);text-decoration:underline;text-underline-offset:4px;display:inline-block;padding:10px 0}
 .hv p.pv a{display:inline-block;padding:12px 0}
 @media (max-width:900px){.hs-cp .cp-tools a{min-height:44px;display:inline-flex;align-items:center}.hs-cp a{min-height:44px;display:inline-flex;align-items:center}}
-.syn-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);grid-template-areas:"note card" "facts card" "cta card";grid-template-rows:auto auto 1fr;gap:0 clamp(32px,6vw,88px);align-items:start}
+.syn-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);grid-template-areas:"note card" "intake card" "facts card" "cta card";grid-template-rows:auto auto auto 1fr;gap:0 clamp(32px,6vw,88px);align-items:start}
 .syn-nolabs{grid-area:note;margin:0 0 28px;padding:14px 18px;border-left:3px solid var(--teal);background:var(--cream-light);font-size:var(--t-body);line-height:1.6;color:var(--ink-soft);max-width:52ch}
 .syn-nolabs b{color:var(--ink);display:block;font-family:var(--font-display);font-weight:500;font-size:20px;margin-bottom:2px}
+.syn-intake{grid-area:intake;margin:-12px 0 28px;font-size:var(--t-body);line-height:1.6;color:var(--ink-soft);max-width:52ch}
+.syn-intake b{color:var(--ink);font-weight:600}
+.syn-intake a{color:var(--teal);text-decoration:underline;text-underline-offset:4px}
 .syn-card{grid-area:card}
 .syn-facts{grid-area:facts;list-style:none;margin:0 0 28px;padding:0;max-width:52ch}
 .syn-facts li{position:relative;padding:12px 0 12px 26px;border-top:1px solid var(--sand);font-size:var(--t-body);line-height:1.5;color:var(--ink-soft)}
@@ -68,9 +71,11 @@ const CSS = `
 .syn .hs-line{font-size:18px;line-height:1.4;margin-top:10px}
 .syn .hs-head{margin-bottom:16px;padding-top:16px}
 .syn .hs-num{display:none}
-.syn-grid{grid-template-columns:1fr;grid-template-areas:"note" "card" "facts" "cta";grid-template-rows:auto}
+.syn-grid{grid-template-columns:1fr;grid-template-areas:"note" "intake" "card" "facts" "cta";grid-template-rows:auto}
 .syn-nolabs{margin-bottom:16px;padding:9px 12px;font-size:var(--t-small);line-height:1.5}
 .syn-nolabs b{font-size:18px}
+.syn-intake{margin:-6px 0 16px;font-size:var(--t-small);line-height:1.5}
+.syn-intake a{display:inline-block;padding:4px 0;margin:-4px 0}
 .syn-facts{display:flex;flex-wrap:wrap;gap:4px 14px;margin:16px 0 8px}
 .syn-facts li,.syn-facts li:last-child{border:0;padding:0 0 0 16px;font-size:var(--t-small)}
 .syn-facts li::before{top:0}
@@ -212,6 +217,7 @@ export default function Home() {
           <StepHead n={2} title={<>Every test your child needs, <em>and how to order it.</em></>} line="Upload your child’s labs. We read every one together — and tell you what’s off, what’s changing, and what’s missing." />
           <div className="syn-grid">
             <p className="syn-nolabs"><b>No labs yet? Start anyway.</b> Even if all you have is behaviors, Minta reads your child&rsquo;s story and tracking and tells you which tests to ask for first.</p>
+            <p className="syn-intake"><b>First, tell us your child&rsquo;s story</b> &mdash; a short intake. <a href={`${APP}/intake`} rel="noopener">Talk it through</a> out loud with Minta, or chat by typing. Whatever&rsquo;s easiest.</p>
             <div className="syn-card"><SynthesisPreview /></div>
             <ul className="syn-facts">
               <li><b>Free</b></li>
