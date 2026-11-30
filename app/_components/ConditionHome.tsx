@@ -9,6 +9,7 @@ import { VOICES } from './voices'
 import { CaseReviewLong } from './CaseReviewVoices'
 import PlanBTrack from './PlanBTrack'
 import { POSITIONING } from '@/lib/plan-b-order'
+import { LADDER_LINE } from '@/lib/pathfinder-ladder'
 import TrackReward from './TrackReward'
 import { CONDITIONS, type ConditionKey } from './conditions'
 import { FiguresStyle, StrepConnection, EarlySigns, BugPersonalities } from './ConditionFigures'
@@ -153,6 +154,9 @@ export default function ConditionHome({ k }: { k: ConditionKey }) {
           </p>
           <p style={{ fontSize: 'var(--t-body)', lineHeight: 1.7, color: 'var(--ink-soft)', margin: '0 0 24px' }}>
             Every family that tracks helps us find what makes symptoms rise and fall, and the way out.
+          </p>
+          <p style={{ fontSize: 'var(--t-small)', lineHeight: 1.6, color: 'var(--ink-soft)', margin: '0 0 24px' }}>
+            {LADDER_LINE}
           </p>
           <p className="serif" style={{ fontSize: 'var(--t-h3)', fontStyle: 'italic', color: 'var(--teal)', margin: 0 }}>
             Together we get out.

@@ -214,7 +214,7 @@ export function Faq({ fig, c }: { fig: string; c: Condition }) {
     ['Can this happen without a sore throat?', 'Yes. Strep can live around the bottom or be carried by someone at home without symptoms, and other infections, like Mycoplasma, flu, COVID or hand-foot-and-mouth, can do it too.'],
     ['How long does testing take?', 'Swabs often come back in a day to a few days, blood titers in about a week. Repeating titers takes four to six weeks. Specialty stool and urine tests can take two to three weeks.'],
     ['What does it cost?', 'Plan B’s Synthesis, Minta and the tracker are free. Basic tests like strep swabs and titers are often covered by insurance; specialty stool and urine tests usually cost more. Your Synthesis lists the codes your doctor needs.'],
-    ['What if the labs are normal?', 'That’s useful too. Some markers are worth repeating, because one normal result can miss a rise. And it points to Phase 2 of the care path: the nervous system, therapy, and whatever else your child needs.'],
+    ['What if the labs are normal?', 'That’s useful too. Some markers are worth repeating, because one normal result can miss a rise. And if the markers are already normal, that points to Phase 2 of the care path: the therapies and supports that help your child rebuild.'],
     ['Do we need a PANS specialist to start?', 'No. A pediatrician can order the swabs and titers. Plan B helps you bring a clear timeline and the right questions.'],
   ]
   return (

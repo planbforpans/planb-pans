@@ -3,6 +3,7 @@
 import { useSyncExternalStore } from 'react'
 import WhyTracking from './WhyTracking'
 import TrackReward from './TrackReward'
+import { LADDER_HOW, BEACON_LINE, PERK_UPDATE, PERK_BRACELET } from '@/lib/pathfinder-ladder'
 
 // "Get the Plan B app" (Rachel, 2026-11-28): the store listings replace the old
 // "add to home screen" steps everywhere on the site. Store badges first (iPhone:
@@ -10,9 +11,12 @@ import TrackReward from './TrackReward'
 // smart link), then Track 7 nights (what tracking unlocks), then why it matters,
 // Minta, and the family's own rewards.
 //
-// The unlock cards, Minta lines and nights mirror the app (planb-app
-// src/lib/insight-tiers.ts UNLOCK_CARDS, MINTA_CHECKIN, MINTA_INSIGHTS, GOLD_EXTRA),
-// word for word. Change them there and here together.
+// The Minta lines mirror the app (planb-app src/lib/insight-tiers.ts
+// MINTA_CHECKIN, MINTA_INSIGHTS), word for word. Change them there and here together.
+// 2026-11-30: the old unlock tiers (7/14/21/25 nights) are replaced by the
+// Pathfinder ladder (lib/pathfinder-ladder.ts), shown in TrackReward above and
+// Fig. 06 below. The 40-nights synthesis and the 90-night Healing Bracelet stay,
+// as perks on the ladder.
 //
 // App Store verified 28 Nov 2026 (apps.apple.com/app/id6816483159 -> this
 // canonical listing). Google Play still 404s (internal track), so its badge
@@ -52,15 +56,6 @@ function subscribe(cb: () => void) {
 const useDevice = () => useSyncExternalStore(subscribe, readDevice, () => null)
 
 // ── Copy (mirrors planb-app insight-tiers.ts) ────────────────────────────────
-const UNLOCK = [
-  { key: 'families', icon: 'users', label: 'Week 1', nights: '7 nights', seg: [1], title: 'Behind-the-scenes secrets: what families like yours are finding', line: "How many families share your child's signs, and what they have in common." },
-  { key: 'infections', icon: 'flask', label: 'Week 2', nights: '14 nights', seg: [2], title: 'Which behaviors go with which infections', line: 'Patterns across families, like rage that shows up alongside strep, or OCD alongside Mycoplasma.' },
-  { key: 'flares', icon: 'flame', label: 'Week 2–3', nights: '14–21 nights', seg: [2, 3], title: 'How long flares last, and what went with shorter ones', line: 'What was logged before flares, how long they tend to run, and what families were doing when they ended sooner.' },
-  { key: 'tried', icon: 'spark', label: 'Week 3', nights: '21 nights', seg: [3], title: 'What other parents tried for rage, OCD, sleep and food, and what moved', line: 'What families like yours tried, and how those symptoms changed in the weeks after.' },
-  { key: 'early', icon: 'layers', label: 'Unlocked', nights: '25 nights', seg: [4], title: "This week's discoveries, before anyone else", line: "New findings 3 days before they're public, plus deeper patterns: mold, low IgA, face infections." },
-] as const
-const KEEP = 'Keep logging to keep access.'
-const NOTE = 'Only groups of 5 or more families. Patterns that show up together, not proof that one thing causes another.'
 const CHECKIN = [
   { icon: 'clock', text: 'Pick a time. Minta calls you, or you talk to her in the app.' },
   { icon: 'file', text: 'She writes down what you tell her and reads it back, so nothing gets lost.' },
@@ -136,49 +131,6 @@ export function StoreBadges({ qr = true }: { qr?: boolean }) {
   )
 }
 
-/** "What you unlock when you track": the group analytics as locked preview cards. */
-export function WhatYouUnlock({ fig = 'Group insights', cta = false, bare = false }: { fig?: string; cta?: boolean; bare?: boolean }) {
-  const body = (
-    <div className="ga-in">
-      <style dangerouslySetInnerHTML={{ __html: CSS }} />
-      <div className="ga-head"><p className="ga-fig">{fig}</p><p className="ga-by">We are the research</p></div>
-      <h2 className="ga-title">What you unlock when you track</h2>
-      <p className="ga-lede">Every night you log opens more of what families like yours are finding together.</p>
-      <ol className="ga-cards">
-        {UNLOCK.map((c, i) => (
-          <li key={c.key} className="ga-card" style={{ animationDelay: `${80 + i * 90}ms` }} data-unlock={c.key}>
-            <div className="ga-card-top">
-              <span className="ga-lock"><Icon name="lock" />{c.label}</span>
-              <span className="ga-meter" aria-hidden>{[1, 2, 3, 4].map((s) => <i key={s} className={(c.seg as readonly number[]).includes(s) ? 'on' : s < c.seg[0] ? 'past' : ''} />)}</span>
-              <span className="ga-nights">{c.nights}</span>
-            </div>
-            <div className="ga-card-body">
-              <span className="ga-ic"><Icon name={c.icon} /></span>
-              <div>
-                <h3>{c.title}</h3>
-                <p>{c.line}</p>
-              </div>
-            </div>
-            <div className="ga-blur" aria-hidden>
-              {[0, 1].map((r) => <div key={r}><i style={{ width: `${[78, 60][r] - i * 4}%` }} /><b><i style={{ width: `${[56, 34][r] + i * 5}%` }} /></b></div>)}
-            </div>
-          </li>
-        ))}
-      </ol>
-      <p className="ga-keep">{KEEP}</p>
-      <p className="ga-note">{NOTE}</p>
-      {cta && (
-        <div className="ga-cta">
-          <a href="/get-app" className="cta-teal">Get the Plan B app</a>
-          <span>Free on iPhone. Google Play coming soon.</span>
-        </div>
-      )}
-    </div>
-  )
-  if (bare) return body
-  return <section className="ga-sec" id="what-you-unlock" aria-label="What you unlock when you track">{body}</section>
-}
-
 /** The /get-app page body. */
 export default function GetTheApp() {
   return (
@@ -221,8 +173,10 @@ export default function GetTheApp() {
           <p className="ga-fig">Fig. 06 &middot; Just for your family</p>
           <h2 className="ga-h2">Keep logging, and these are yours</h2>
           <div className="ga-gifts">
-            <div><span className="ga-ic"><Icon name="file" /></span><h3>A free updated synthesis</h3><p>Every 3 months, with 40 nights in 90 days.</p></div>
-            <div><span className="ga-ic"><Icon name="gift" /></span><h3>A thank-you bracelet</h3><p>At 90 nights, with a note from Rachel.</p></div>
+            <div><span className="ga-ic"><Icon name="file" /></span><h3>{PERK_UPDATE.rank}</h3><p>Every 3 months, with 40 nights in 90 days. Between Navigator and Guide on the Pathfinder ladder.</p></div>
+            <div><span className="ga-ic"><Icon name="gift" /></span><h3>{PERK_BRACELET.title}</h3><p>{PERK_BRACELET.line}</p></div>
+            <div><span className="ga-ic"><Icon name="layers" /></span><h3>Every night counts</h3><p>{LADDER_HOW}</p></div>
+            <div><span className="ga-ic"><Icon name="spark" /></span><h3>Beacon</h3><p>{BEACON_LINE}</p></div>
           </div>
           <p className="ga-fallback">No app store? Use Plan B in your browser at <a href={`https://${WEB_APP}`}>{WEB_APP}</a>.</p>
         </div>
