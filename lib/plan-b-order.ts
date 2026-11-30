@@ -3,8 +3,24 @@
 // reads from here: PlanBTrack (home, /start, /method, condition pages), the autism site's
 // "Start here", /why-track. Change the order here and it changes everywhere.
 
-export const THESIS =
-  'We think PANS, PANDAS, autism, ADHD, tics and ARFID are often an immune system flare. Find what’s driving it, calm it, and track what moves. Together we get out.'
+// Plan B's positioning (Rachel, 2026-11-30): "What we are saying isn't anything new. It's just that when kids
+// get stuck, there's no research as to why and how to get them out." POSITIONING leads everywhere; where only one
+// line fits, use POSITIONING alone. POSITIONING_LINE is the smaller line beneath it when space allows.
+export const POSITIONING =
+  'When kids get stuck, there’s no research on why, or how to get them out. Plan B is where we figure it out, together.'
+
+export const POSITIONING_LINE = 'Track your child. Read every lab. Find what’s driving it. Together we get out.'
+
+export const THESIS = `${POSITIONING} ${POSITIONING_LINE}`
+
+// "What we've seen so far": supporting, never the headline. Only on /method and /why-track.
+export const SEEN_SO_FAR_LABEL = 'What we’ve seen so far'
+
+export const SEEN_HEADLINE =
+  'Behind PANS, PANDAS, OCD, autism, ADHD, tics and ARFID, we keep finding the same thing in many kids: an infection the body hasn’t cleared, and an immune system stuck fighting it.'
+
+export const SEEN_LINE =
+  'We think it often starts with an infection, like strep, mycoplasma, Lyme or mold, that sets off the immune system. Find it, calm it, and track what moves. Together we get out.'
 
 export const MISSION = 'Together we get out.'
 

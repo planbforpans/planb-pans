@@ -12,7 +12,7 @@ import SynthesisPreview from './_components/SynthesisPreview'
 import StepRail, { INTRO_STEPS, StepStyles } from './_components/StepRail'
 import TrackingMap, { MAP_PUBLIC } from './_components/TrackingMap'
 import FoundingTotals from './_components/FoundingTotals'
-import { PLAN_B_ORDER } from '@/lib/plan-b-order'
+import { PLAN_B_ORDER, POSITIONING, POSITIONING_LINE } from '@/lib/plan-b-order'
 
 // HOMEPAGE (Rachel, 2026-11-29): "Streamlined but detailed. Organized." The
 // homepage as it was before the streamline (the cover, the figures, the tracker
@@ -132,15 +132,13 @@ export default function Home() {
           <div className="cover-lines cover-left rise delay-3">
             <p className="cl-kicker">Fig. 01</p>
             <p className="cl-big"><em className="tagline">Together we get out.</em></p>
-            <p className="cl-small">Find what&rsquo;s driving it, calm it, and track what moves.</p>
           </div>
         </div>
 
         <div className="cover-promise">
           <p className="eyebrow rise delay-3" style={{ marginBottom: 18 }}>A non-profit for PANS, PANDAS &amp; autism families</p>
-          <h1 className="rise delay-3">
-            We think PANS, PANDAS, autism, ADHD, tics and ARFID are often <em>an immune system flare.</em>
-          </h1>
+          <h1 className="rise delay-3 cover-thesis">{POSITIONING}</h1>
+          <p className="cover-dek cover-thesis-line rise delay-4">{POSITIONING_LINE}</p>
           <div className="rise delay-5" style={{ display: 'flex', gap: 26, flexWrap: 'wrap', alignItems: 'center', justifyContent: 'center' }}>
             <a href={SIGNUP} rel="noopener" className="cta-teal">Start free</a>
             <a href="#how" className="link-sweep" style={{ color: 'var(--ink)', fontSize: 'var(--t-small)' }}>How it works &darr;</a>
