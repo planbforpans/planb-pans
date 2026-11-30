@@ -26,10 +26,10 @@ type MapData = {
 
 export const LOW_NUDGE = 'Tracking is light tonight. Share Plan B with one parent who needs it.'
 
-// Off until the map has something to show (Rachel, 2026-11-29): switch on with
-// NEXT_PUBLIC_MAP_PUBLIC=on once 4+ states have 5+ tracking families
-// (app.planbforpans.com/api/public/tracking-map → regions). Until then the
-// homepage shows FoundingTotals instead, with no nightly or weekly counts.
+// Off until the map has something to show (Rachel, 2026-11-29). It turns on by
+// itself: the app's /api/public/totals says map_public once 50+ families log a
+// night and 4+ states have 5+ tracking families, and FoundingTotals swaps itself
+// for this map. NEXT_PUBLIC_MAP_PUBLIC=on forces it on (previews, overrides).
 export const MAP_PUBLIC = process.env.NEXT_PUBLIC_MAP_PUBLIC === 'on'
 
 export function mapLine(m: Pick<MapData, 'families_tracking' | 'logged_tonight' | 'countries'>): string {

@@ -1,26 +1,32 @@
 'use client'
 
 import { useEffect, useState } from 'react'
+import TrackingMap from './TrackingMap'
 
 // "Big, true totals" (Rachel, 2026-11-29), shown while the tracking map stays
 // private: all-time real families, children and lab reports read, rounded down
 // ("230+"), from the app's public /api/public/totals (cached 1 hour). No nightly
-// or weekly counts on the website yet.
+// or weekly counts on the website yet. The same response carries map_public
+// (computed by the app: 50+ families tonight and 4+ states with 5+ tracking
+// families); when it is true this section becomes the tracking map, on its own.
 
 const APP = process.env.NEXT_PUBLIC_APP_ORIGIN || 'https://app.planbforpans.com'
 
 export default function FoundingTotals() {
   const [line, setLine] = useState<string | null>(null)
   const [failed, setFailed] = useState(false)
+  const [mapOn, setMapOn] = useState(false)
 
   useEffect(() => {
     let live = true
     fetch(`${APP}/api/public/totals`)
       .then((r) => (r.ok ? r.json() : null))
-      .then((j) => { if (!live) return; if (j && typeof j.line === 'string') setLine(j.line); else setFailed(true) })
+      .then((j) => { if (!live) return; if (j && typeof j.line === 'string') { setLine(j.line); setMapOn(j.map_public === true) } else setFailed(true) })
       .catch(() => { if (live) setFailed(true) })
     return () => { live = false }
   }, [])
+
+  if (mapOn) return <TrackingMap fig="Live" />
 
   return (
     <section className="ft" aria-labelledby="ft-title">
