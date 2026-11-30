@@ -9,6 +9,7 @@ import StepRail, { INTRO_STEPS, StepStyles } from './_components/StepRail'
 import FoundingTotals from './_components/FoundingTotals'
 import { AlsoFree } from './_components/EverythingInPlanB'
 import TogetherWeGetOut from './_components/TogetherWeGetOut'
+import TrackUnlocks from './_components/TrackUnlocks'
 import { PLAN_B_ORDER, POSITIONING, POSITIONING_LINE, TRACKER_START } from '@/lib/plan-b-order'
 
 // HOMEPAGE. Rachel, 2026-11-30: "Nothing that isn't deliberate and on task", and "it kind of says the
@@ -192,13 +193,13 @@ export default function Home() {
                 <li><b>One minute before bed.</b> A few taps, or let Minta call you and just talk.</li>
                 <li><b>Patterns one bad week hides:</b> the meltdowns after a cold, the bad week after a sibling&rsquo;s strep.</li>
                 <li><b>What&rsquo;s working</b>, night by night: which treatments help, and which don&rsquo;t.</li>
-                <li><b>7 nights: your child&rsquo;s first pattern</b>, and a look behind the scenes at what families like yours are finding.</li>
               </ul>
               <div className="hs-cta">
-                <a href="/get-app" className="cta-teal">Get the Plan B app</a>
+                <a href="/get-app" className="link-sweep">Get the Plan B app</a>
               </div>
             </div>
           </div>
+          <TrackUnlocks variant="compact" from="home-step1" />
         </div>
       </section>
 
