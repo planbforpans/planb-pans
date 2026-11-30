@@ -43,6 +43,7 @@ const ROUTES: { path: string; priority: number }[] = [
   { path: '/for-constipation', priority: 0.8 },
   { path: '/for-adhd', priority: 0.8 },
   { path: '/directory/review-policy', priority: 0.3 },
+  { path: '/directory/rate', priority: 0.5 },
   { path: '/podcast', priority: 0.6 },
   // /minta-classes is password-gated — deliberately excluded from the sitemap.
   { path: '/share', priority: 0.6 },

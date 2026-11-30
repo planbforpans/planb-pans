@@ -1,7 +1,9 @@
 import providersJson from '@/data/directory/providers.json'
 import type { Provider } from './types'
+import { APP_ORIGIN, type BrowseEntry, type Review, type Summary } from './shared'
 
-export const APP_ORIGIN = process.env.NEXT_PUBLIC_APP_ORIGIN || 'https://app.planbforpans.com'
+export { APP_ORIGIN }
+export type { Facts, Review, Summary } from './shared'
 
 export const STATES: Record<string, string> = {
   AL: 'Alabama', AK: 'Alaska', AZ: 'Arizona', AR: 'Arkansas', CA: 'California', CO: 'Colorado',
@@ -47,26 +49,6 @@ export function statesWithProviders(): { code: string; name: string; slug: strin
 }
 
 export const outsideUS = () => allProviders.filter((p) => !p.address.state || !STATES[p.address.state])
-
-export type Facts = {
-  acceptingNew: boolean | null
-  telehealth: boolean | null
-  takesInsurance: boolean | null
-  waitWeeks: number | null
-}
-
-export type Review = {
-  id: string
-  providerSlug: string
-  displayName: string
-  rating: number
-  body: string
-  facts: Facts
-  createdAt: string
-  updatedAt: string
-}
-
-export type Summary = { count: number; avg: number | null }
 
 // Reviews live in the app's database (app.planbforpans.com). Fetched on the
 // server with ISR so Google indexes them; the client component refreshes them
@@ -156,4 +138,20 @@ export function displayCredentials(p: Provider) {
 
 export function cityLine(p: Provider) {
   return [p.address.city, p.address.state].filter(Boolean).join(', ')
+}
+
+// What the directory browser needs per provider: small, no contact details.
+export function browseEntries(providers: Provider[], summaries: Record<string, Summary>): BrowseEntry[] {
+  return providers.map((p) => {
+    const summary = summaries[p.slug] ?? null
+    return {
+      slug: p.slug,
+      name: displayCredentials(p),
+      where: [p.practice, cityLine(p)].filter(Boolean).join(' · '),
+      state: p.address.state && STATES[p.address.state] ? p.address.state : null,
+      telehealth: p.telehealth === true || (summary?.telehealth ?? 0) > 0,
+      specialties: p.specialties.slice(0, 3).join(', '),
+      summary: summary && summary.count > 0 ? summary : null,
+    }
+  })
 }

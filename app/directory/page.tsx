@@ -1,6 +1,8 @@
 import type { Metadata } from 'next'
-import { allProviders, cityLine, displayCredentials, outsideUS, statesWithProviders } from '@/lib/directory/data'
+import { allProviders, browseEntries, cityLine, displayCredentials, fetchSummaries, outsideUS, statesWithProviders } from '@/lib/directory/data'
 import DirectorySearch from './_components/DirectorySearch'
+import DirectoryBrowser from './_components/DirectoryBrowser'
+import RateBand from './_components/RateBand'
 import s from './directory.module.css'
 
 export const metadata: Metadata = {
@@ -10,7 +12,11 @@ export const metadata: Metadata = {
   alternates: { canonical: '/directory' },
 }
 
-export default function DirectoryHub() {
+// Ratings come from one bulk request to the app (see lib/directory/data.ts), cached for an hour.
+export const revalidate = 3600
+
+export default async function DirectoryHub() {
+  const summaries = await fetchSummaries()
   const states = statesWithProviders()
   const intl = outsideUS()
   const entries = allProviders.map((p) => ({
@@ -34,15 +40,20 @@ export default function DirectoryHub() {
           </h1>
           <p className={s.lede}>
             Every provider we can find who treats PANS and PANDAS, gathered from public provider lists, clinical trials and the
-            published research, then checked against the national provider registry. Parents who&rsquo;ve been seen leave reviews,
-            so the next family knows what to expect.
+            published research, then checked against the national provider registry. Plan B families who&rsquo;ve been seen rate
+            them with stars and a few words, so the next family knows what to expect.
           </p>
         </div>
       </section>
 
       <div className={s.wrap}>
+        <RateBand />
+
         <p className={s.sectionLabel}>Search</p>
         <DirectorySearch entries={entries} />
+
+        <p className={s.sectionLabel} style={{ marginTop: 48 }}>Filter by what parents say</p>
+        <DirectoryBrowser entries={browseEntries(allProviders, summaries)} states={states.map(({ code, name }) => ({ code, name }))} />
 
         <p className={s.sectionLabel} style={{ marginTop: 48 }}>Browse by state</p>
         {states.length === 0 ? (
