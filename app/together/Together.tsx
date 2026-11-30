@@ -145,6 +145,7 @@ export default function Together() {
               </article>
             ))}
           </div>
+          <a href="/together/updates" className="tg-weekly" data-track="together.weekly">Weekly updates: what changed each week &rarr;</a>
         </div>
       </section>
 
