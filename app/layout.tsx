@@ -2,6 +2,7 @@ import { Bodoni_Moda, Instrument_Sans, IBM_Plex_Mono } from 'next/font/google'
 import type { Metadata } from 'next'
 import { Analytics } from '@vercel/analytics/next'
 import AutoTranslate from './_components/AutoTranslate'
+import MetaPixel from './_components/MetaPixel'
 import { ChromeGate, HtmlShell } from './_components/LocaleShell'
 import { SiteFooter, SiteHeader } from './_components/SiteChrome'
 import './globals.css'
@@ -95,6 +96,7 @@ gtag('config', 'AW-18556430921');`,
         </ChromeGate>
         <Analytics />
         <AutoTranslate />
+        <MetaPixel />
       </body>
     </HtmlShell>
   )
