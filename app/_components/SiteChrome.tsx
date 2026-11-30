@@ -232,6 +232,12 @@ export function SiteFooter() {
             <Link href="/daily-tracker" style={{ color: 'var(--sand-dark)' }}>
               Tracker
             </Link>
+            <Link href="/why-track" style={{ color: 'var(--sand-dark)' }}>
+              Why tracking gets us out
+            </Link>
+            <Link href="/method" style={{ color: 'var(--sand-dark)' }}>
+              The Plan B Method
+            </Link>
             <a
               href="https://app.planbforpans.com/community"
               rel="noopener"

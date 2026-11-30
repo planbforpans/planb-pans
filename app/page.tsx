@@ -7,11 +7,12 @@ import { CaseReviewLong } from './_components/CaseReviewVoices'
 import WelcomeVideo from './_components/WelcomeVideo'
 import CarePath from './_components/CarePath'
 import Manifesto from './_components/Manifesto'
-import WhyTracking from './_components/WhyTracking'
 import TrackReward from './_components/TrackReward'
 import ShareLadder from './_components/ShareLadder'
 import NonspeakerBanner from './_components/NonspeakerBanner'
 import Testimonials from './_components/Testimonials'
+import StepRail, { StepLabel, StepNext } from './_components/StepRail'
+import PlanBTrack from './_components/PlanBTrack'
 
 export default function Home() {
   const revealRef = useRef<HTMLElement | null>(null)
@@ -73,7 +74,7 @@ export default function Home() {
           </h1>
           <div className="rise delay-5" style={{ display: 'flex', gap: 26, flexWrap: 'wrap', alignItems: 'center', justifyContent: 'center' }}>
             <a href="https://app.planbforpans.com/signup" rel="noopener" className="cta-teal">Start your free Synthesis</a>
-            <a href="#how" className="link-sweep" style={{ color: 'var(--ink)', fontSize: 'var(--t-small)' }}>How it works &darr;</a>
+            <a href="#step-1" className="link-sweep" style={{ color: 'var(--ink)', fontSize: 'var(--t-small)' }}>How it works, step by step &darr;</a>
           </div>
           <p className="rise delay-5 cover-creds">We&apos;re not doctors. Everything we give you is made to take to yours.</p>
         </div>
@@ -95,100 +96,97 @@ export default function Home() {
         </div>
       </div>
 
-      <TrackReward from="home-track7" />
+      {/* THE FIVE STEPS (Rachel, 2026-11-29): "every feature introduced IN ORDER",
+          "keep it deliberate… step by step". Plan B → Minta → the tracker
+          (behaviors are symptoms) → rewards → the Case Review. One idea per
+          step, each ends with a gentle Next. Only step 1 carries the main
+          signup button; later steps repeat it softly. */}
+      <StepRail />
 
-      {/* Case Review voices are told once on this page: the full letter and "In
-          parents' words" below. The dark quote band here repeated both (2026-11-28). */}
-
-      {/* HOW IT WORKS — Oct 13 2026 restructure. Rachel: "people are confused
-          when they come to the site… we want to really push the tracker,
-          because the more we track the better it is, and the research." One
-          story, four steps, the tracker first. Figures are illustrative. */}
-      <section className="how reveal" id="how">
-        <div className="how-in">
-          <p className="eyebrow" style={{ marginBottom: 14 }}>How Plan B for PANS works</p>
-          <h2 className="how-title">Four steps. <em>Start</em> with the whole picture.</h2>
-          {/* Order set by Rachel, Oct 13: synthesis → additional labs → tracker →
-              if still confused, the Case Review. */}
-          <div className="how-steps">
-            <div className="step">
-              <p className="step-n">01</p>
-              <p className="step-tag">The Synthesis &middot; free</p>
-              <h3>See the whole picture</h3>
-              <p>Share your child&apos;s story and labs. Get a written read of what may be driving it, and what&apos;s been missed.</p>
-              <svg className="fig-svg" viewBox="0 0 300 150" aria-hidden="true">
-                {[[40, 36], [80, 104], [120, 56], [170, 116], [210, 46], [250, 92], [60, 76], [150, 28], [230, 128], [100, 132], [190, 84], [270, 36]].map(([x, y], i) => <circle key={i} className="dot" cx={x} cy={y} r="3.2" style={{ animationDelay: `${i * 0.07}s` }} />)}
-                <path className="draw link" d="M120 56 L150 28 L210 46 L190 84 L120 56" />
-                {[[120, 56], [150, 28], [210, 46], [190, 84]].map(([x, y], i) => <circle key={i} className="hit" cx={x} cy={y} r="5.5" style={{ animationDelay: `${1.5 + i * 0.15}s` }} />)}
-              </svg>
-            </div>
-            <div className="step">
-              <p className="step-n">02</p>
-              <p className="step-tag">Additional labs &middot; coded</p>
-              <h3>Fill the gaps</h3>
-              <p>Your Synthesis lists the tests still missing, with the codes and reasons your doctor needs to order them.</p>
-              <svg className="fig-svg tubes" viewBox="0 0 300 150" aria-hidden="true">
-                {[0, 1, 2, 3, 4, 5].map((i) => {
-                  const x = 34 + i * 44
-                  const missing = i === 2 || i === 4
-                  return (
-                    <g key={i}>
-                      <rect x={x} y="20" width="22" height="104" rx="11" className="tube" />
-                      <rect x={x - 3} y="14" width="28" height="10" rx="2" className={missing ? 'cap cap-miss' : 'cap'} />
-                      {!missing && <rect x={x + 2} y="44" width="18" height="78" rx="9" className="liquid" style={{ animationDelay: `${0.2 + i * 0.15}s` }} />}
-                      {missing && <text x={x + 11} y="140" textAnchor="middle" className="miss">to run</text>}
-                    </g>
-                  )
-                })}
-              </svg>
-            </div>
-            <div className="step">
-              <p className="step-n">03</p>
-              <p className="step-tag">The Tracker &middot; free</p>
-              <h3>Track it</h3>
-              <p>Thirty seconds a night on your phone. Over weeks, you see what flares your child and what helps.</p>
-              <svg className="fig-svg" viewBox="0 0 300 150" aria-hidden="true">
-                <g className="axes"><line x1="24" y1="128" x2="292" y2="128" /><line x1="24" y1="10" x2="24" y2="128" /></g>
-                {[0, 1, 2, 3, 4].map((i) => <line key={i} className="gridline" x1="24" x2="292" y1={128 - i * 26} y2={128 - i * 26} />)}
-                <path className="draw" d="M24 30 L64 42 L104 34 L144 64 L184 80 L224 100 L264 110 L292 112" />
-                {[[64, 42], [104, 34], [144, 64], [184, 80], [224, 100], [264, 110]].map(([x, y], i) => <circle key={i} className="pt" cx={x} cy={y} r="3" style={{ animationDelay: `${0.5 + i * 0.22}s` }} />)}
-                <text x="292" y="144" textAnchor="end">weeks</text>
-              </svg>
-            </div>
-            <div className="step">
-              <p className="step-n">04</p>
-              <p className="step-tag">The Case Review</p>
-              <h3>Can&apos;t do it alone?</h3>
-              <p>Rachel combs through your child&apos;s whole record, birth to now. She built the system behind every Synthesis, so she catches what it missed and sets it right. No stone unturned.</p>
-              <a href="/case-review" className="step-link">What a Case Review is &rarr;</a>
-              <svg className="fig-svg" viewBox="0 0 300 150" aria-hidden="true">
-                <line className="draw" x1="20" y1="80" x2="284" y2="80" />
-                {[20, 64, 102, 150, 188, 236, 284].map((x, i) => <line key={i} className="tick" x1={x} x2={x} y1={i % 2 ? 70 : 64} y2="90" style={{ animationDelay: `${0.4 + i * 0.15}s` }} />)}
-                {[[102, 'onset'], [188, 'flare'], [284, 'now']].map(([x, t], i) => <circle key={i} className="pt" cx={Number(x)} cy="80" r="4.5" style={{ animationDelay: `${1 + i * 0.3}s` }} />)}
-                <text x="20" y="112">birth</text><text x="102" y="112" textAnchor="middle">onset</text><text x="188" y="112" textAnchor="middle">flare</text><text x="284" y="112" textAnchor="end">now</text>
-              </svg>
-            </div>
-          </div>
-          <CarePath fig="Fig. 03" />
-          <div className="how-cta">
-            <a href="https://app.planbforpans.com/signup" rel="noopener" className="cta-teal">Start your free Synthesis</a>
-            <a href="/sample-synthesis" className="link-sweep" style={{ color: 'var(--ink)', fontSize: 'var(--t-small)' }}>View a free sample synthesis &rarr;</a>
-          </div>
+      {/* STEP 1 — What Plan B is. The thesis (2 Oct 2026): the protocol is a
+          miracle when it works; Plan B is for the families it fails. */}
+      <section id="step-1" style={{ padding: 'clamp(80px,10vw,140px) 24px', background: 'var(--cream-light)', color: 'var(--ink)', borderTop: '1px solid var(--rule)', borderBottom: '1px solid var(--rule)' }}>
+        <div className="pb-container reveal" style={{ maxWidth: 780, margin: '0 auto', textAlign: 'center' }}>
+          <StepLabel n={1} center />
+          <h2 className="serif" style={{ fontSize: 'var(--t-h2)', fontWeight: 300, letterSpacing: '-0.022em', lineHeight: 1.05, margin: '0 0 28px', color: 'var(--ink)' }}>
+            A non-profit research lab, <em style={{ color: 'var(--teal)' }}>free for families.</em>
+          </h2>
+          <p style={{ fontSize: 'var(--t-body)', lineHeight: 1.7, color: 'var(--ink-soft)', margin: '0 0 8px' }}>
+            PANS has a protocol. When it works, it&apos;s a miracle.
+          </p>
+          <p style={{ fontSize: 'var(--t-body)', lineHeight: 1.7, color: 'var(--ink-soft)', margin: '0 0 24px' }}>
+            It cured my daughter. It did nothing for my son.
+          </p>
+          <p className="serif" style={{ fontSize: 'var(--t-h3)', fontStyle: 'italic', color: 'var(--teal)', margin: '0 0 24px' }}>
+            Plan B for PANS is for the second group.
+          </p>
+          <p style={{ fontSize: 'var(--t-body)', lineHeight: 1.7, color: 'var(--ink-soft)', maxWidth: 600, margin: '0 auto 34px' }}>
+            We help you see your child&apos;s whole story in one place, follow it night by night, and learn from
+            what other families are finding. We&apos;re not doctors. Everything we give you is made to take to yours.
+          </p>
+          <a href="https://app.planbforpans.com/signup" rel="noopener" className="cta-teal">Start free</a>
+          <p style={{ marginTop: 22 }}>
+            <a href="/method" className="link-sweep" style={{ color: 'var(--ink)', fontSize: 'var(--t-small)' }}>See how the Plan B Method works &rarr;</a>
+          </p>
+          <div><StepNext from={1} /></div>
         </div>
       </section>
 
-      {/* WE ARE THE RESEARCH — closing statement right after the care path (Rachel, 2026-11-26). */}
-      <Manifesto fig="Fig. 04" />
+      {/* STEP 2 — Minta. The free Synthesis lives here: it is Minta reading the labs. */}
+      <section
+        id="step-2"
+        aria-label="Meet Minta"
+        style={{
+          padding: 'clamp(80px, 10vw, 140px) 24px',
+          background: 'var(--cream)',
+          borderBottom: '1px solid var(--rule)',
+          position: 'relative',
+          overflow: 'hidden',
+        }}
+      >
+        <div
+          className="bloom-float"
+          style={{
+            position: 'absolute',
+            top: -180,
+            right: -160,
+            width: 520,
+            height: 520,
+            borderRadius: '50%',
+            background: 'radial-gradient(circle, rgba(31,107,107,0.10) 0%, transparent 70%)',
+            pointerEvents: 'none',
+          }}
+        />
+        <div className="pb-container reveal" style={{ maxWidth: 780, textAlign: 'center', position: 'relative', zIndex: 1 }}>
+          <StepLabel n={2} center />
+          <h2 className="serif" style={{ fontSize: 'var(--t-h2)', fontWeight: 300, letterSpacing: '-0.022em', lineHeight: 1.05, margin: '0 0 24px', color: 'var(--ink)' }}>
+            Meet Minta. <em style={{ color: 'var(--teal)', fontStyle: 'italic', fontWeight: 400 }}>Ask her anything.</em>
+          </h2>
+          <p style={{ fontSize: 'var(--t-body)', lineHeight: 1.7, color: 'var(--ink-soft)', fontWeight: 300, maxWidth: 640, margin: '0 auto 18px' }}>
+            Minta is Plan B&apos;s AI helper. Ask her about a symptom, a test, or a treatment you keep hearing
+            about, in your own words, and get a straight, plain-English answer.
+          </p>
+          <p style={{ fontSize: 'var(--t-body)', lineHeight: 1.7, color: 'var(--ink-soft)', fontWeight: 300, maxWidth: 640, margin: '0 auto 34px' }}>
+            Share your child&apos;s labs and story, and Minta reads it all together and writes your free
+            Synthesis: what may be driving the symptoms, and the tests still missing, coded for your doctor.
+          </p>
+          <div style={{ display: 'flex', gap: '12px 28px', flexWrap: 'wrap', justifyContent: 'center', alignItems: 'center' }}>
+            <a href="https://app.planbforpans.com/try" rel="noopener" className="link-sweep" style={{ color: 'var(--teal)', fontWeight: 600 }}>Ask Minta now, no sign-up &rarr;</a>
+            <a href="/sample-synthesis" className="link-sweep" style={{ color: 'var(--ink)', fontSize: 'var(--t-small)' }}>See a sample Synthesis &rarr;</a>
+            <a href="/minta" className="link-sweep" style={{ color: 'var(--ink)', fontSize: 'var(--t-small)' }}>Who is Minta? &rarr;</a>
+          </div>
+          <div><StepNext from={2} /></div>
+        </div>
+      </section>
 
-      {/* WHY TRACKING BEHAVIOR MATTERS (Rachel, 2026-11-28): behavior is the clue, tracking is the unlock. */}
-      <WhyTracking fig="Fig. 05" />
-
-      {/* "What you unlock when you track" (the group analytics) is told once, by
-          TrackReward right under the hero: the same weeks, the same nights. */}
-
-      {/* THE TRACKER — shown, not described. */}
-      <section className="tracker-show reveal">
-        <div className="tracker-in">
+      {/* STEP 3 — the tracker, introduced by the idea that behaviors ARE symptoms
+          (approved copy, 2026-11-29). The phone shows it, not describes it. */}
+      <TrackReward
+        part="tracker"
+        step={3}
+        next
+        from="home-track7"
+        aside={
           <div className="phone" aria-hidden="true">
             <div className="phone-screen">
               <p className="ph-date">Tonight &middot; Tue</p>
@@ -209,152 +207,41 @@ export default function Home() {
               <p className="ph-saved">Saved ✓ &nbsp;14 nights in a row</p>
             </div>
           </div>
-          <div className="tracker-copy">
-            <p className="eyebrow" style={{ marginBottom: 14 }}>The daily tracker</p>
-            <h2>The tracker <em>is</em> Plan B for PANS.</h2>
-            <ul>
-              <li><b>Thirty seconds</b> before bed.</li>
-              <li><b>Patterns</b> one bad week hides.</li>
-              <li><b>Research</b> that helps the next family.</li>
-            </ul>
-            <a href="/get-app" className="cta-teal">Get the Plan B app</a>
-            <p style={{ marginTop: 18 }}>
-              <a href="/learning" className="link-sweep" style={{ color: 'var(--ink)', fontSize: 'var(--t-small)' }}>What we&rsquo;re learning from tracking &rarr;</a>
-            </p>
+        }
+      />
+
+      {/* STEP 4 — the rewards: 7 nights → first pattern + behind the scenes;
+          keep tracking to keep access; then the referral ladder. */}
+      <TrackReward part="rewards" step={4} from="home-track7-rewards" />
+      <ShareLadder fig="Step 4" />
+      <div style={{ padding: '0 24px clamp(64px,8vw,100px)', background: 'var(--cream)' }}>
+        <div style={{ maxWidth: 1200, margin: '0 auto' }}><StepNext from={4} /></div>
+      </div>
+
+      {/* STEP 5 — the Case Review. Confident, not hedged (Rachel, 2026-11-29). */}
+      <section id="step-5" style={{ padding: 'clamp(80px,10vw,140px) 24px', background: 'var(--cream-light)', color: 'var(--ink)', borderTop: '1px solid var(--rule)', borderBottom: '1px solid var(--rule)' }}>
+        <div className="pb-container reveal" style={{ maxWidth: 780, margin: '0 auto', textAlign: 'center' }}>
+          <StepLabel n={5} center />
+          <h2 className="serif" style={{ fontSize: 'var(--t-h2)', fontWeight: 300, letterSpacing: '-0.022em', lineHeight: 1.05, margin: '0 0 28px', color: 'var(--ink)' }}>
+            The free tools get you started. <em style={{ color: 'var(--teal)' }}>The Case Review gets you to the bottom of it.</em>
+          </h2>
+          <p style={{ fontSize: 'var(--t-body)', lineHeight: 1.7, color: 'var(--ink-soft)', maxWidth: 620, margin: '0 auto 18px' }}>
+            Rachel goes through your child&apos;s whole record herself, birth to now. She built the system behind
+            every Synthesis, so she catches what it missed and sets it right.
+          </p>
+          <p style={{ fontSize: 'var(--t-body)', lineHeight: 1.7, color: 'var(--ink-soft)', maxWidth: 620, margin: '0 auto 34px' }}>
+            You leave with the order of operations: what to do first, what can wait, and the testing to run,
+            coded for insurance.
+          </p>
+          <div style={{ display: 'flex', gap: '12px 28px', flexWrap: 'wrap', justifyContent: 'center', alignItems: 'center' }}>
+            <a href="/case-review" className="link-sweep" style={{ color: 'var(--teal)', fontWeight: 600 }}>What a Case Review is &rarr;</a>
+            <a href="https://app.planbforpans.com/signup" rel="noopener" className="link-sweep" style={{ color: 'var(--ink)', fontSize: 'var(--t-small)' }}>Or start free &rarr;</a>
           </div>
         </div>
       </section>
 
-      {/* THE THESIS — added 2 Oct 2026. Rachel: "It's like writing an essay
-          without a clear thesis." The site had six competing claims and a parent
-          had to assemble the point themselves. Everything below now serves this
-          one: the protocol is a miracle when it works, and the families it fails
-          fall off the end of the map. That is who this is for. */}
-      <section style={{ padding: 'clamp(56px,8vw,96px) 24px', background: 'var(--cream-light)', color: 'var(--ink)', borderTop: '1px solid var(--rule)', borderBottom: '1px solid var(--rule)' }}>
-        <div className="pb-container" style={{ maxWidth: 780, margin: '0 auto', textAlign: 'center' }}>
-          <p className="eyebrow" style={{ margin: '0 0 24px' }}>
-            Why Plan B for PANS exists
-          </p>
-          <p style={{ fontSize: 'var(--t-body)', lineHeight: 1.7, color: 'var(--ink-soft)', margin: '0 0 8px' }}>
-            PANS has a protocol. When it works, it&apos;s a miracle.
-          </p>
-          <p style={{ fontSize: 'var(--t-body)', lineHeight: 1.7, color: 'var(--ink-soft)', margin: '0 0 24px' }}>
-            It cured my daughter. It did nothing for my son.
-          </p>
-          <p className="serif" style={{ fontSize: 'var(--t-h3)', fontStyle: 'italic', color: 'var(--teal)', margin: 0 }}>
-            Plan B for PANS is for the second group.
-          </p>
-        </div>
-      </section>
-
-
-
-      {/* BUCKET — the problem */}
-      <BucketSection />
-
-      {/* TRY MINTA — tangible interaction moment before the problem */}
-      <section
-        aria-label="Try Minta"
-        style={{
-          padding: 'clamp(72px, 10vw, 120px) 24px',
-          background: 'var(--cream-light)',
-          borderBottom: '1px solid var(--rule)',
-          position: 'relative',
-          overflow: 'hidden',
-        }}
-      >
-        <div
-          className="bloom-float"
-          style={{
-            position: 'absolute',
-            top: -180,
-            right: -160,
-            width: 520,
-            height: 520,
-            borderRadius: '50%',
-            background: 'radial-gradient(circle, rgba(31,107,107,0.10) 0%, transparent 70%)',
-            pointerEvents: 'none',
-          }}
-        />
-        <div
-          className="pb-container reveal"
-          style={{
-            maxWidth: 900,
-            textAlign: 'center',
-            position: 'relative',
-            zIndex: 1,
-          }}
-        >
-          <p
-            className="eyebrow"
-            style={{ color: 'var(--teal)', fontWeight: 600, marginBottom: 22 }}
-          >
-            Try Minta &middot; Free sample &middot; No sign-up
-          </p>
-          <h2
-            className="serif"
-            style={{
-              fontSize: 'var(--t-h2)',
-              fontWeight: 300,
-              letterSpacing: '-0.022em',
-              lineHeight: 1.05,
-              margin: '0 0 24px',
-              color: 'var(--ink)',
-            }}
-          >
-            Ask Minta{' '}
-            <em style={{ color: 'var(--teal)', fontStyle: 'italic', fontWeight: 400 }}>
-              anything.
-            </em>
-          </h2>
-          <p
-            style={{
-              fontSize: 'var(--t-body)',
-              lineHeight: 1.7,
-              color: 'var(--ink-soft)',
-              fontWeight: 300,
-              maxWidth: 680,
-              margin: '0 auto 44px',
-            }}
-          >
-            A question about your kid. A modality you keep hearing about. A symptom
-            that isn&rsquo;t in any textbook. Type it in your own words &mdash; Minta
-            will give you a straight, plain-English read. A taste of the conversation
-            that comes with every Synthesis.
-          </p>
-
-
-          <a
-            href="https://app.planbforpans.com/try"
-            rel="noopener"
-            className="cta-teal"
-            style={{
-              textDecoration: 'none',
-              display: 'inline-block',
-            }}
-          >
-            Ask Minta now &rarr;
-          </a>
-
-          <p
-            style={{
-              marginTop: 26,
-              fontSize: 'var(--t-small)',
-              color: 'var(--sand-dark)',
-              fontStyle: 'italic',
-              lineHeight: 1.6,
-            }}
-          >
-            Ask as many questions as you need. No data saved. No sign-up. Just a real read.
-          </p>
-          <p style={{ marginTop: 10, fontSize: 'var(--t-small)' }}>
-            <a href="/minta" style={{ color: 'var(--teal)', textDecoration: 'underline', textUnderlineOffset: 4 }}>Who is Minta? &rarr;</a>
-          </p>
-        </div>
-      </section>
-
-
-
+      {/* THE PLAN B TRACK (Rachel, 2026-11-29): the whole journey, one station at a time. */}
+      <PlanBTrack />
 
       {/* Rachel, 2026-11-17: "put more case reviews on the main webpage" — the full letter from one mother. */}
       <CaseReviewLong />
@@ -389,8 +276,18 @@ export default function Home() {
       {/* Rachel, 2026-11-29: "Add them all" — the reviews block, initials only. */}
       <Testimonials />
 
-      {/* SHARE PLAN B (Rachel, 2026-11-29): "incentivize people to share and help us grow." */}
-      <ShareLadder fig="Fig. 06" />
+      {/* THE CARE PATH — moved below the five steps (2026-11-29): biology first, then whatever helps. */}
+      <section className="how reveal" id="how">
+        <div className="how-in">
+          <CarePath fig="Fig. 03" />
+        </div>
+      </section>
+
+      {/* WE ARE THE RESEARCH (Rachel, 2026-11-26). */}
+      <Manifesto fig="Fig. 04" />
+
+      {/* BUCKET — the total load */}
+      <BucketSection />
 
       {/* PRIVACY PROMISE — three lines */}
       <section
