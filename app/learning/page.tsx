@@ -87,8 +87,8 @@ export default function LearningHub() {
         <div className="lrn-wrap">
           <div className="lrn-live">
             <span className="pulse"><span className="pulse-dot" aria-hidden="true" />Live</span>
-            <p>The numbers behind these clues update as families track: which behaviors are most common, what came before a flare, and what made it better. Patterns, never names.</p>
-            <a href="https://app.planbforpans.com/learning" rel="noopener" className="lrn-btn ghost">See what families are tracking right now</a>
+            <p>The numbers behind these clues update as Pathfinders track: where they are, what the data is starting to show, and what got better. Patterns, never names.</p>
+            <a href="/together" className="lrn-btn ghost">What we&rsquo;re learning, together</a>
           </div>
         </div>
       </section>

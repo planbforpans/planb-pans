@@ -1,0 +1,168 @@
+{
+ "title": "What we’re learning, together",
+ "note": "Early patterns, not proof. Combined numbers only, names and identifying details removed. Any group under 5 families is left out. Not medical advice: talk with your child’s doctor.",
+ "totals": {
+  "pathfinders": 41,
+  "nights": 173,
+  "families": "220+",
+  "children": "300+",
+  "lab_reports": "2,100+",
+  "countries_outside_us": 0,
+  "states_shown": 0
+ },
+ "map": {
+  "regions": [],
+  "areas": [
+   {
+    "code": "R-NE",
+    "name": "Northeast",
+    "families": 6,
+    "states": [
+     "CT",
+     "ME",
+     "MA",
+     "NH",
+     "RI",
+     "VT",
+     "NJ",
+     "NY",
+     "PA"
+    ]
+   },
+   {
+    "code": "R-MW",
+    "name": "Midwest",
+    "families": 8,
+    "states": [
+     "IL",
+     "IN",
+     "MI",
+     "OH",
+     "WI",
+     "IA",
+     "KS",
+     "MN",
+     "MO",
+     "NE",
+     "ND",
+     "SD"
+    ]
+   },
+   {
+    "code": "R-S",
+    "name": "South",
+    "families": 8,
+    "states": [
+     "DE",
+     "FL",
+     "GA",
+     "MD",
+     "NC",
+     "SC",
+     "VA",
+     "DC",
+     "WV",
+     "AL",
+     "KY",
+     "MS",
+     "TN",
+     "AR",
+     "LA",
+     "OK",
+     "TX"
+    ]
+   },
+   {
+    "code": "R-W",
+    "name": "West",
+    "families": 10,
+    "states": [
+     "AZ",
+     "CO",
+     "ID",
+     "MT",
+     "NV",
+     "NM",
+     "UT",
+     "WY",
+     "AK",
+     "CA",
+     "HI",
+     "OR",
+     "WA"
+    ]
+   }
+  ],
+  "other_states": 0,
+  "unknown": 9,
+  "outside_us": null,
+  "countries_outside_us": 0,
+  "states_count": 19,
+  "states_shown": 0
+ },
+ "map_public": false,
+ "patterns": [
+  {
+   "id": "needle-strep-rage",
+   "title": "Rage and strep",
+   "headline": "Rage was reported in 91% (41 of 45) of tested children with raised strep markers, compared with 67% (14 of 21) of tested children without them.",
+   "body": "In 15 children, a parent or clinician saw rage follow a strep illness or exposure, the most often observed bug-to-behavior link in the registry. A lead, not proof. If rage flares, it is worth asking your child’s doctor for a strep check (throat and perianal swab, plus ASO and anti-DNase B) and about swabbing the household. Note the date the rage started or got worse, and any sore throats in the house in the 2–6 weeks before.",
+   "n": 66,
+   "unit": "children",
+   "tag": "Early pattern",
+   "kind": "pattern",
+   "source": "published"
+  },
+  {
+   "id": "onset-not-sudden",
+   "kind": "pattern",
+   "source": "computed",
+   "tag": "Early pattern",
+   "unit": "children",
+   "n": 48,
+   "title": "Not every child’s started overnight",
+   "headline": "Of 48 children whose parent described how it began, 16 (33%) changed suddenly. The other 32 (67%) crept in over weeks or months, or came in cycles of flares and calmer stretches (11).",
+   "body": "A slow start does not rule out an infection or immune trigger. If your child changed gradually, or flares with each illness, that pattern is still worth bringing to your child’s doctor."
+  },
+  {
+   "id": "missing-key-tests",
+   "kind": "hard",
+   "source": "computed",
+   "tag": "Early pattern",
+   "unit": "children",
+   "n": 75,
+   "title": "The tests that were never run",
+   "headline": "Of 75 children whose labs we have read, 24 (32%) had never had ferritin checked.",
+   "body": "31% had no strep antibodies (ASO or anti-DNase B) result and 31% had no Mycoplasma result. A missing result is not a negative one. If your child’s labs don’t include these, it is worth asking your child’s doctor whether they fit your child’s story."
+  }
+ ],
+ "wins": [
+  {
+   "id": "needle-mold-away",
+   "line": "Of 40 children whose family described time away from a building, a move or remediation, 30 (75%) did better away; 10 showed no change.",
+   "n": 40,
+   "unit": "children",
+   "method": ""
+  },
+  {
+   "id": "needle-ibuprofen",
+   "line": "Parents credited ibuprofen or another NSAID with improvement in 77% (23 of 30) of children, usually within about a day; fewer than 5 were worse.",
+   "n": 30,
+   "unit": "children",
+   "method": ""
+  },
+  {
+   "id": "needle-antibiotic-relapse",
+   "line": "Antibiotics were credited with improvement in 49% (33 of 67) of children, usually within 2 days. Of 30 whose families said what happened after stopping, 22 relapsed and 8 held.",
+   "n": 67,
+   "unit": "children",
+   "method": ""
+  }
+ ],
+ "members": {
+  "findings": 16,
+  "breakdowns": 4,
+  "line": "Pathfinders see much more"
+ },
+ "updated_at": "2026-11-30T14:30:14.066Z"
+}
