@@ -30,6 +30,15 @@ export function SiteHeader() {
           <a href="https://app.planbforpans.com/community" rel="noopener">Community</a>
           <Link href="/podcast">Podcast</Link>
           <Link href="/about">About</Link>
+          {/* "More" (2026-11-30): what we're learning, the weekly updates, field notes. */}
+          <details className="nav-more">
+            <summary>More</summary>
+            <div className="nav-more-panel">
+              <a href="/together">What we&rsquo;re learning</a>
+              <a href="/together/updates">Weekly updates</a>
+              <a href="/learning">Field notes</a>
+            </div>
+          </details>
           <HeaderLang />
         </nav>
         <a href={`${TRACKER_START}&from=header`} rel="noopener" className="nav-cta">Start free</a>
