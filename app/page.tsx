@@ -12,7 +12,8 @@ import TrackReward from './_components/TrackReward'
 import ShareLadder from './_components/ShareLadder'
 import NonspeakerBanner from './_components/NonspeakerBanner'
 import Testimonials from './_components/Testimonials'
-import TrackingMap from './_components/TrackingMap'
+import TrackingMap, { MAP_PUBLIC } from './_components/TrackingMap'
+import FoundingTotals from './_components/FoundingTotals'
 
 export default function Home() {
   const revealRef = useRef<HTMLElement | null>(null)
@@ -390,11 +391,12 @@ export default function Home() {
       {/* Rachel, 2026-11-29: "Add them all" — the reviews block, initials only. */}
       <Testimonials />
 
-      {/* TRACKING MAP (Rachel, 2026-11-29): "a map of all the people tracking daily"; the share nudge shows when tracking is low. */}
-      <TrackingMap fig="Fig. 06" />
+      {/* TRACKING MAP (Rachel, 2026-11-29): "a map of all the people tracking daily". Private
+          until 4+ states have 5+ tracking families (MAP_PUBLIC); until then, the big, true totals. */}
+      {MAP_PUBLIC ? <TrackingMap fig="Fig. 06" /> : <FoundingTotals />}
 
       {/* SHARE PLAN B (Rachel, 2026-11-29): "incentivize people to share and help us grow." */}
-      <ShareLadder fig="Fig. 07" />
+      <ShareLadder fig={MAP_PUBLIC ? 'Fig. 07' : 'Fig. 06'} />
 
       {/* PRIVACY PROMISE — three lines */}
       <section

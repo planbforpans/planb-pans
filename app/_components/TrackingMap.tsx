@@ -24,7 +24,13 @@ type MapData = {
   goal: number
 }
 
-export const LOW_NUDGE = 'Tracking is low tonight. We need more families tracking to see the patterns — share Plan B with one parent who needs it.'
+export const LOW_NUDGE = 'Tracking is light tonight. Share Plan B with one parent who needs it.'
+
+// Off until the map has something to show (Rachel, 2026-11-29): switch on with
+// NEXT_PUBLIC_MAP_PUBLIC=on once 4+ states have 5+ tracking families
+// (app.planbforpans.com/api/public/tracking-map → regions). Until then the
+// homepage shows FoundingTotals instead, with no nightly or weekly counts.
+export const MAP_PUBLIC = process.env.NEXT_PUBLIC_MAP_PUBLIC === 'on'
 
 export function mapLine(m: Pick<MapData, 'families_tracking' | 'logged_tonight' | 'countries'>): string {
   const fam = m.families_tracking == null ? 'Families' : `${m.families_tracking.toLocaleString('en-US')} ${m.families_tracking === 1 ? 'family' : 'families'}`
