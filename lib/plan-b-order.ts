@@ -31,7 +31,7 @@ export const PLAN_B_ORDER: OrderStep[] = [
   { title: 'The Tracker', tag: 'Free', line: `One minute a night. Behaviors are symptoms. ${FIRST_PATTERN}`, cta: 'Start tracking', href: '/get-app' },
   { title: 'Your free Synthesis', tag: 'Free', line: 'Upload your child’s labs and records. Minta reads them all together and writes what she sees.', cta: 'Upload labs', href: `${APP}/signup` },
   { title: 'Additional labs', tag: 'Codes + reasons', line: 'Order the missing tests. Each comes with its code, why it matters, and where to get it.', cta: 'See a sample', href: '/sample-synthesis' },
-  { title: 'Case Review, if you want it', tag: 'Rachel, birth to now', line: 'Rachel goes through your child’s whole record herself.', cta: 'What a Case Review is', href: '/case-review', also: { cta: 'Or apply for the free Case Review of the week', href: FREE_CASE_REVIEW } },
+  { title: 'Case Review, if you want it', tag: 'Rachel, birth to now', line: 'Rachel goes through your child’s whole record herself.', cta: 'What a Case Review is', href: '/case-review' },
   { title: 'Keep troubleshooting with Minta and tracking until you’re out', tag: 'Together', line: 'Track every night, add new labs as they come in, and ask Minta when you’re stumped.', cta: 'Ask Minta', href: `${APP}/try` },
 ]
 

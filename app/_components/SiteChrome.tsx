@@ -25,8 +25,6 @@ export function SiteHeader() {
           <a href="/start" className="strong">Start Here</a>
           <a href="/daily-tracker#install">The Tracker</a>
           <a href="/minta">Minta</a>
-          <a href="/case-review">Case Review</a>
-          <a href="/case-review/free">Free Case Review</a>
           <a href="/podcast">Podcast</a>
           <Link href="/about">About</Link>
           <Link href="/donate">Donate</Link>
@@ -229,6 +227,9 @@ export function SiteFooter() {
                 the show and takes free Case Review applications. */}
             <Link href="/podcast" style={{ color: 'var(--sand-dark)' }}>
               Podcast
+            </Link>
+            <Link href="/case-review" style={{ color: 'var(--sand-dark)' }}>
+              Case Review
             </Link>
             <Link href="/case-review/free" style={{ color: 'var(--sand-dark)' }}>
               Free Case Review
