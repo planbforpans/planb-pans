@@ -3,6 +3,7 @@ import type { Metadata } from 'next'
 import { Analytics } from '@vercel/analytics/next'
 import AutoTranslate from './_components/AutoTranslate'
 import { ChromeGate, HtmlShell } from './_components/LocaleShell'
+import SignedInLinks from './_components/SignedIn'
 import { SiteFooter, SiteHeader } from './_components/SiteChrome'
 import './globals.css'
 
@@ -95,6 +96,7 @@ gtag('config', 'AW-18556430921');`,
         </ChromeGate>
         <Analytics />
         <AutoTranslate />
+        <SignedInLinks />
       </body>
     </HtmlShell>
   )

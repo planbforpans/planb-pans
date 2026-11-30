@@ -18,3 +18,21 @@
     window.gtag('event', 'conversion', { send_to: sendTo, transport_type: 'beacon' })
   }, true)
 })()
+
+// Signed-in parents (2026-11-30): the app sets pb_signed_in=1 on .planbforpans.com
+// while a parent is signed in. On the static article pages, sign-in / sign-up links
+// then go straight into the app (Next pages do this in app/_components/SignedIn.tsx).
+;(function () {
+  if (!/(?:^|;\s*)pb_signed_in=1(?:;|$)/.test(document.cookie)) return
+  if (document.querySelector('script[src*="/_next/"]')) return
+  var ENTRY = /^https:\/\/app\.planbforpans\.com\/(sign-in|signup)\/?(?:[?#]|$)/
+  var links = document.querySelectorAll('a[href^="https://app.planbforpans.com/"]')
+  for (var i = 0; i < links.length; i++) {
+    var a = links[i]
+    var href = a.getAttribute('href')
+    if (!ENTRY.test(href)) continue
+    var next = new URL(href).searchParams.get('next')
+    a.setAttribute('href', 'https://app.planbforpans.com' + (next && /^\/(?![\/\\])/.test(next) ? next : '/minta'))
+    if (a.textContent.trim() === 'Sign in') a.textContent = 'Open my Plan B \u2192'
+  }
+})()

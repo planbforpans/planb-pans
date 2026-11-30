@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import SiteNav from './SiteNav'
+import { HeaderAccount } from './SignedIn'
 import { COMMUNITY, MORE } from './site-links'
 import { CONDITION_LINKS, conditionHref } from './conditions'
 import { STEP_NAV, TRACKER_START } from '@/lib/plan-b-order'
@@ -26,7 +27,7 @@ export function SiteHeader() {
           <span className="tagline site-logo-tag">Together we get out.</span>
         </Link>
         <SiteNav />
-        <a href={`${TRACKER_START}&from=header`} rel="noopener" className="nav-cta">Start free</a>
+        <HeaderAccount start={`${TRACKER_START}&from=header`} />
       </div>
     </header>
   )
