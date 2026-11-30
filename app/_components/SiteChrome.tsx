@@ -1,329 +1,178 @@
 import Link from 'next/link'
 import HeaderLang from './HeaderLang'
 import { CONDITION_LINKS, conditionHref } from './conditions'
+import { TRACKER_START } from '@/lib/plan-b-order'
 
 // The site header, medical disclaimer and footer. Moved out of app/layout.tsx
 // (2026-11-26) so the translated pages (app/[locale]) can render the same
 // chrome in their own language; the layout shows this on every English page.
+//
+// 2026-11-30 clean pass (Rachel: "Nothing that isn't deliberate and on task"):
+// five links + one button in the header; "Start free" starts at step 1, the
+// tracker. "Together we get out." stays tied to the logo (Rachel: it lands
+// hard there); the footer no longer repeats it. Everything else moved into
+// the slim three-column footer.
 
 export function SiteHeader() {
   return (
     <header className="site-header">
       <div className="site-header-in">
-        <Link href="/" style={{ textDecoration: 'none', display: 'block' }}>
+        <Link href="/" className="site-logo-link" style={{ textDecoration: 'none', display: 'block' }}>
           <p className="site-logo">
             Plan B{' '}
             <span style={{ fontStyle: 'italic', color: 'var(--teal)' }}>for PANS</span>
           </p>
           <span className="tagline site-logo-tag">Together we get out.</span>
         </Link>
-        {/* Trimmed to the essentials 1 Oct 2026; "Get the Tracker" back 7 Oct
-            (Rachel: installing the tracker needs to be a link). Oct 13
-            overhaul: the two identical sign-up buttons became one. */}
-        <nav className="site-nav">
-          <HeaderLang />
-          <a href="/start" className="strong">Start Here</a>
-          <a href="/daily-tracker#install">The Tracker</a>
-          <a href="/minta">Minta</a>
-          <a href="/podcast">Podcast</a>
+        <nav className="site-nav" aria-label="Main">
+          <Link href="/method">Method</Link>
+          <Link href="/learn">Field Guide</Link>
           <a href="https://app.planbforpans.com/community" rel="noopener">Community</a>
+          <Link href="/podcast">Podcast</Link>
           <Link href="/about">About</Link>
-          <Link href="/donate">Donate</Link>
-          <a href="https://app.planbforpans.com/sign-in" rel="noopener" className="quiet">Sign in</a>
-          <a href="https://app.planbforpans.com/signup" rel="noopener" className="nav-cta">Get your free Synthesis &rarr;</a>
+          <HeaderLang />
         </nav>
+        <a href={`${TRACKER_START}&from=header`} rel="noopener" className="nav-cta">Start free</a>
       </div>
     </header>
   )
 }
 
+const COLS: { h: string; links: { t: string; href: string; ext?: boolean }[] }[] = [
+  {
+    h: 'Plan B',
+    links: [
+      { t: 'About', href: '/about' },
+      { t: 'The Plan B Method', href: '/method' },
+      { t: 'Field Guide', href: '/learn' },
+      { t: 'Research', href: '/research' },
+      { t: 'Donate', href: '/donate' },
+    ],
+  },
+  {
+    h: 'Get help',
+    links: [
+      { t: 'Start free', href: `${TRACKER_START}&from=footer`, ext: true },
+      { t: 'Minta', href: '/minta' },
+      { t: 'Practitioner directory', href: '/directory' },
+      { t: 'Community', href: 'https://app.planbforpans.com/community', ext: true },
+      { t: 'Podcast', href: '/podcast' },
+      { t: 'Case Review', href: '/case-review' },
+      { t: 'Sign in', href: 'https://app.planbforpans.com/sign-in', ext: true },
+    ],
+  },
+  {
+    h: 'Follow',
+    links: [
+      { t: 'Facebook Page', href: 'https://www.facebook.com/planbforpans', ext: true },
+      { t: 'Instagram', href: 'https://www.instagram.com/planbforpans/', ext: true },
+      { t: 'Newsletter', href: '/stay-in-touch' },
+      { t: 'Contact', href: '/contact' },
+    ],
+  },
+]
+
+// PANS & PANDAS basics + the condition pages: sitewide internal links to the pillar articles (SEO 2026-11-14;
+// Search Console showed them crawled-but-not-indexed with almost no internal links). Kept in the DOM, folded.
+const TOPICS: { t: string; href: string }[] = [
+  { t: 'What is PANDAS?', href: '/understanding-pans.html' },
+  { t: 'PANDAS & PANS symptoms', href: '/pans-symptoms-children.html' },
+  { t: 'PANS vs PANDAS', href: '/pans-vs-pandas.html' },
+  { t: 'PANDAS and strep', href: '/pans-and-strep.html' },
+  { t: 'Getting a diagnosis', href: '/how-to-get-pans-diagnosis.html' },
+  { t: 'Treatment options', href: '/pans-treatment-options.html' },
+  { t: 'Autism or PANS?', href: '/is-it-autism-or-pans.html' },
+  { t: 'Why Plan B for PANS', href: '/why-plan-b.html' },
+  { t: 'What we’re learning', href: '/learning' },
+  { t: 'Why tracking gets us out', href: '/why-track' },
+  { t: 'How to use it', href: '/how-to-use' },
+  { t: 'Practitioners', href: '/practitioners' },
+  { t: 'Share Plan B', href: '/share' },
+  { t: 'Volunteer', href: 'https://app.planbforpans.com/volunteer' },
+  { t: 'Plan B for Autism', href: '/for-autism' },
+  { t: 'Interventions for non-speakers', href: '/for-autism/non-speakers' },
+]
+
+const FOOT_CSS = `
+.sf{border-top:1px solid var(--ink);background:var(--cream-light);color:var(--ink-soft);padding:clamp(40px,5vw,56px) 24px 28px;font-size:13px;line-height:1.6}
+.sf-in{max-width:1100px;margin:0 auto}
+.sf-cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px clamp(24px,4vw,56px)}
+.sf h2{font-family:var(--font-mono);font-size:var(--t-label);letter-spacing:.2em;text-transform:uppercase;color:var(--teal);font-weight:600;margin:0 0 6px}
+.sf ul{list-style:none;margin:0;padding:0}
+.sf-cols a{display:inline-flex;align-items:center;min-height:32px;color:var(--ink);text-decoration:none;font-size:14px}
+.sf-cols a:hover{color:var(--teal)}
+.sf-legal{margin:28px 0 0;padding-top:18px;border-top:1px solid var(--sand);display:grid;gap:8px;font-size:12px;color:var(--sand-dark)}
+.sf-legal p{margin:0;max-width:110ch}
+.sf-legal a{color:var(--sand-dark);text-decoration:underline;text-underline-offset:3px}
+.sf-legal b{color:var(--ink)}
+.sf details{font-size:12px}
+.sf summary{cursor:pointer;color:var(--sand-dark);min-height:44px;display:flex;align-items:center;list-style:none}
+.sf summary::-webkit-details-marker{display:none}
+.sf summary::after{content:'+';margin-left:8px;font-family:var(--font-mono);color:var(--teal)}
+.sf details[open] summary::after{content:'−'}
+.sf-topics{display:flex;flex-wrap:wrap;gap:4px 18px;padding-bottom:10px}
+.sf-topics a{text-decoration:none;color:var(--teal)}
+.sf-disc{background:var(--cream-light);border-top:1px solid var(--ink);padding:16px 24px}
+.sf-disc p{max-width:900px;margin:0 auto;font-size:13px;line-height:1.55;color:var(--ink);text-align:center}
+.sf-disc a{color:var(--teal);text-decoration:underline}
+@media (max-width:640px){
+.sf{padding:32px 16px 24px}
+.sf-cols{grid-template-columns:1fr 1fr;gap:18px 16px}
+.sf-cols>div:last-child{grid-column:1/-1}
+.sf-cols>div:last-child ul{display:flex;flex-wrap:wrap;gap:0 18px}
+.sf-cols a{min-height:44px;font-size:14px}
+.sf-disc{padding:14px 16px}
+.sf-legal a,.sf-topics a{display:inline-flex;align-items:center;min-height:44px}
+.sf-disc p{text-align:left;font-size:12.5px}
+}
+`
+
 export function SiteFooter() {
   return (
     <>
+      <style dangerouslySetInnerHTML={{ __html: FOOT_CSS }} />
       {/* Site-wide medical disclaimer (Rachel, 2026-10-14: "cover my ass"). */}
-      <div style={{ borderTop: '1px solid var(--ink)', background: 'var(--cream-light)', padding: '22px 24px' }}>
-        <p style={{ maxWidth: 900, margin: '0 auto', fontSize: 13.5, lineHeight: 1.6, color: 'var(--ink)', textAlign: 'center' }}>
+      <div className="sf-disc">
+        <p>
           <strong>Important:</strong> Plan B for PANS, Rachel Johnson and Minta are <strong>not doctors</strong>. Everything here, including Minta, the Synthesis and Case Reviews, is <strong>education, not medical advice, diagnosis or treatment</strong>. Always talk with your child&rsquo;s licensed clinicians before changing anything. You use Plan B for PANS and Minta at your own risk. <strong>In an emergency, call 911, or 988 for a mental-health crisis.</strong>{' '}
-          <a href="/disclaimer" style={{ color: 'var(--teal)', textDecoration: 'underline' }}>Full disclaimer</a>
+          <a href="/disclaimer">Full disclaimer</a>
         </p>
       </div>
-      <footer
-        style={{
-          borderTop: '1px solid var(--sand)',
-          padding: '72px 24px 48px',
-          background: 'var(--cream-light)',
-          color: 'var(--sand-dark)',
-          textAlign: 'center',
-        }}
-      >
-        <div style={{ maxWidth: 820, margin: '0 auto', fontSize: 13, lineHeight: 1.8 }}>
-          <p className="tagline" style={{ fontSize: 'clamp(22px, 3vw, 28px)', lineHeight: 1.2, margin: '0 0 22px' }}>Together we get out.</p>
-          <p
-            className="eyebrow"
-            style={{ marginBottom: 18, color: 'var(--sand-dark)' }}
-          >
-            Mission
-          </p>
-          <p
-            style={{
-              fontFamily: 'var(--font-cormorant)',
-              fontSize: 'clamp(28px, 4.2vw, 42px)',
-              fontWeight: 300,
-              color: 'var(--ink)',
-              lineHeight: 1.1,
-              letterSpacing: '-0.015em',
-              marginBottom: 40,
-            }}
-          >
-            When the protocols fail,{' '}
-            <em style={{ color: 'var(--teal)' }}>this is your Plan B for PANS.</em>
-          </p>
-          <p
-            style={{
-              fontFamily: 'var(--font-cormorant)',
-              fontSize: 20,
-              fontWeight: 400,
-              color: 'var(--ink)',
-              marginBottom: 10,
-            }}
-          >
-            Plan B <span style={{ fontStyle: 'italic', color: 'var(--teal)' }}>for PANS</span>
-          </p>
-          <p style={{ maxWidth: 560, margin: '0 auto' }}>
-            A non-profit clinical synthesis engine for PANS, PANDAS, autism, and severe
-            dysregulation. When the standard system runs out of answers, Plan B for PANS helps you
-            keep going.
-          </p>
-          <p
-            className="mono"
-            style={{
-              marginTop: 16,
-              fontSize: 11,
-              letterSpacing: '0.28em',
-              textTransform: 'uppercase',
-              color: 'var(--sand-dark)',
-              fontWeight: 500,
-            }}
-          >
-            Free for families · Donation-funded
-          </p>
-          <Link
-            href="/donate"
-            style={{
-              display: 'inline-block',
-              marginTop: 24,
-              fontFamily: 'var(--font-inter)',
-              fontSize: 11,
-              letterSpacing: '0.22em',
-              textTransform: 'uppercase',
-              color: 'var(--cream)',
-              background: 'var(--teal)',
-              padding: '13px 28px',
-              fontWeight: 600,
-              borderRadius: 4,
-              textDecoration: 'none',
-            }}
-          >
-            Donate → Keep Plan B going
-          </Link>
-          {/* Rachel, 2026-11-15: Instagram and the public Page on every page (the parents' group link came out 2026-11-30). */}
-          <p style={{ marginTop: 22, fontSize: 14, color: 'var(--ink)' }}>
-            Follow Plan B for PANS:{' '}
-            <a href="https://www.instagram.com/planbforpans/" target="_blank" rel="noopener" style={{ color: 'var(--teal)', fontWeight: 600 }}>Instagram</a>
-            {' · '}
-            <a href="https://www.facebook.com/planbforpans" target="_blank" rel="noopener" style={{ color: 'var(--teal)', fontWeight: 600 }}>Facebook Page</a>
-          </p>
-          <p
-            className="mono"
-            style={{
-              marginTop: 22,
-              fontSize: 11,
-              letterSpacing: '0.28em',
-              textTransform: 'uppercase',
-              color: 'var(--teal)',
-              fontWeight: 600,
-            }}
-          >
-            Led by the community · For the community
-          </p>
-          {/* PANS & PANDAS basics: sitewide links to the pillar articles (SEO 2026-11-14).
-              Search Console showed these crawled-but-not-indexed with almost no internal links. */}
-          <nav
-            aria-label="PANS and PANDAS basics"
-            style={{
-              marginTop: 28,
-              display: 'flex',
-              gap: 18,
-              flexWrap: 'wrap',
-              justifyContent: 'center',
-              fontSize: 13,
-              fontWeight: 500,
-            }}
-          >
-            <a href="/understanding-pans.html" style={{ color: 'var(--teal)', textDecoration: 'none' }}>
-              What is PANDAS?
-            </a>
-            <a href="/pans-symptoms-children.html" style={{ color: 'var(--teal)', textDecoration: 'none' }}>
-              PANDAS &amp; PANS symptoms
-            </a>
-            <a href="/pans-vs-pandas.html" style={{ color: 'var(--teal)', textDecoration: 'none' }}>
-              PANS vs PANDAS
-            </a>
-            <a href="/pans-and-strep.html" style={{ color: 'var(--teal)', textDecoration: 'none' }}>
-              PANDAS and strep
-            </a>
-            <a href="/how-to-get-pans-diagnosis.html" style={{ color: 'var(--teal)', textDecoration: 'none' }}>
-              Getting a diagnosis
-            </a>
-            <a href="/pans-treatment-options.html" style={{ color: 'var(--teal)', textDecoration: 'none' }}>
-              Treatment options
-            </a>
-            <a href="/is-it-autism-or-pans.html" style={{ color: 'var(--teal)', textDecoration: 'none' }}>
-              Autism or PANS?
-            </a>
-          </nav>
-          {/* The Plan B condition pages (2026-11-26). */}
-          <nav
-            aria-label="Plan B condition pages"
-            style={{ marginTop: 14, display: 'flex', gap: 18, flexWrap: 'wrap', justifyContent: 'center', fontSize: 13, fontWeight: 500 }}
-          >
-            <a href="/for-autism" style={{ color: 'var(--teal)', textDecoration: 'none' }}>Plan B for Autism</a>
-            <a href="/for-autism/non-speakers" style={{ color: 'var(--teal)', textDecoration: 'none' }}>Interventions for non-speakers</a>
-            {CONDITION_LINKS.map((l) => (
-              <a key={l.k} href={conditionHref(l.k)} style={{ color: 'var(--teal)', textDecoration: 'none' }}>{l.name}</a>
+      <footer className="sf">
+        <div className="sf-in">
+          <div className="sf-cols">
+            {COLS.map((c) => (
+              <div key={c.h}>
+                <h2>{c.h}</h2>
+                <ul>
+                  {c.links.map((l) => (
+                    <li key={l.t}>
+                      <a href={l.href} {...(l.ext ? { rel: 'noopener', ...(l.href.includes('facebook') || l.href.includes('instagram') ? { target: '_blank' } : {}) } : {})}>{l.t}</a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
             ))}
-          </nav>
-          <nav
-            style={{
-              marginTop: 32,
-              display: 'flex',
-              gap: 22,
-              flexWrap: 'wrap',
-              justifyContent: 'center',
-              fontSize: 11,
-              letterSpacing: '0.18em',
-              textTransform: 'uppercase',
-              fontWeight: 500,
-            }}
-          >
-            <a href="/why-plan-b.html" style={{ color: 'var(--sand-dark)', textDecoration: 'none' }}>
-              Why Plan B for PANS
-            </a>
-            <Link href="/how-to-use" style={{ color: 'var(--sand-dark)' }}>
-              How to use it
-            </Link>
-            <Link href="/learn" style={{ color: 'var(--sand-dark)' }}>
-              Field Guide
-            </Link>
-            <Link href="/research" style={{ color: 'var(--sand-dark)' }}>
-              Research
-            </Link>
-            <Link href="/learning" style={{ color: 'var(--sand-dark)' }}>
-              What we&rsquo;re learning
-            </Link>
-            {/* Podcast re-linked 2026-11-29 (Rachel). It was unlinked 2026-10-07 after Google for
-                Nonprofits called the old "Coming soon" page placeholder content; the page now explains
-                the show and takes free Case Review applications. */}
-            <Link href="/podcast" style={{ color: 'var(--sand-dark)' }}>
-              Podcast
-            </Link>
-            <Link href="/case-review" style={{ color: 'var(--sand-dark)' }}>
-              Case Review
-            </Link>
-            <Link href="/case-review/free" style={{ color: 'var(--sand-dark)' }}>
-              Free Case Review of the week (podcast)
-            </Link>
-            <Link href="/minta" style={{ color: 'var(--sand-dark)' }}>
-              Meet Minta
-            </Link>
-            <Link href="/daily-tracker" style={{ color: 'var(--sand-dark)' }}>
-              Tracker
-            </Link>
-            <Link href="/why-track" style={{ color: 'var(--sand-dark)' }}>
-              Why tracking gets us out
-            </Link>
-            <Link href="/method" style={{ color: 'var(--sand-dark)' }}>
-              The Plan B Method
-            </Link>
-            <Link href="/directory" style={{ color: 'var(--sand-dark)' }}>
-              Practitioner directory
-            </Link>
-            <Link href="/about" style={{ color: 'var(--sand-dark)' }}>
-              About
-            </Link>
-            <Link href="/stay-in-touch" style={{ color: 'var(--sand-dark)' }}>
-              Newsletter
-            </Link>
-            <a
-              href="https://app.planbforpans.com/community"
-              rel="noopener"
-              style={{ color: 'var(--sand-dark)', textDecoration: 'none' }}
-            >
-              Community
-            </a>
-            <Link href="/practitioners" style={{ color: 'var(--sand-dark)' }}>
-              Practitioners
-            </Link>
-            <Link href="/share" style={{ color: 'var(--sand-dark)' }}>
-              Share Plan B
-            </Link>
-            <a
-              href="https://app.planbforpans.com/volunteer"
-              rel="noopener"
-              style={{ color: 'var(--sand-dark)', textDecoration: 'none' }}
-            >
-              Volunteer
-            </a>
-            <Link href="/contact" style={{ color: 'var(--sand-dark)' }}>
-              Contact
-            </Link>
-            <Link href="/disclaimer" style={{ color: 'var(--sand-dark)' }}>
-              Disclaimer
-            </Link>
-            <Link href="https://app.planbforpans.com/privacy" style={{ color: 'var(--sand-dark)' }}>
-              Privacy
-            </Link>
-            <Link href="/terms" style={{ color: 'var(--sand-dark)' }}>
-              Terms
-            </Link>
-            <a
-              href="https://www.facebook.com/planbforpans"
-              target="_blank"
-              rel="noopener"
-              style={{ color: 'var(--sand-dark)', textDecoration: 'none' }}
-            >
-              Facebook page
-            </a>
-            <a
-              href="https://www.instagram.com/planbforpans/"
-              target="_blank"
-              rel="noopener"
-              style={{ color: 'var(--sand-dark)', textDecoration: 'none' }}
-            >
-              Instagram
-            </a>
-          </nav>
-          <p style={{ marginTop: 22, fontSize: 12, color: 'var(--sand-dark)' }}>
-            © {new Date().getFullYear()} Plan B for PANS
-          </p>
-          {/* Legal identity. Added 2026-10-06: Google for Nonprofits rejected our
-              Workspace activation because nothing on this site connected the
-              registered entity to this domain — a reviewer landing here found a
-              personal essay and no evidence a charity existed. Donors, grant
-              reviewers and Ad Grants all look for exactly this block. */}
-          <p style={{ marginTop: 10, fontSize: 11.5, lineHeight: 1.7, color: 'var(--sand-dark)', maxWidth: 760 }}>
-            Plan B for PANS is a registered 501(c)(3) nonprofit public charity.
-            EIN <strong>42-2258077</strong>. Incorporated in Colorado, April 30, 2026
-            (entity ID 20261532334). Tax-exempt status effective April 30, 2026;
-            donations are tax-deductible to the extent allowed by law.
-            planbforpans.com is our official and only domain.
-          </p>
-          <p style={{ marginTop: 8, fontSize: 11.5, lineHeight: 1.7, color: 'var(--sand-dark)' }}>
-            Plan B for PANS · 4845 Pearl East Circle, Ste 118, Boulder, CO 80301 · <a href="mailto:rachel@planbforpans.com" style={{ color: 'var(--sand-dark)' }}>rachel@planbforpans.com</a>
-          </p>
-          <p style={{ marginTop: 10, fontSize: 11.5, lineHeight: 1.6, color: 'var(--sand-dark)', maxWidth: 760 }}>
-            Plan B for PANS integrates and interprets published frameworks &mdash; including those of Walsh, Yasko, Shoemaker, O&rsquo;Hara, Crista, Nathan and others &mdash; for educational purposes. It is not affiliated with, endorsed by, or reviewed by any named practitioner; names are used only to attribute the ideas described. Nothing here is medical advice &mdash; always confirm with your own practitioner.
-          </p>
+          </div>
+          <div className="sf-legal">
+            {/* Legal identity (2026-10-06): Google for Nonprofits, donors, grant reviewers and Ad Grants look for this. */}
+            <p>
+              <b>Plan B for PANS is a registered 501(c)(3) nonprofit public charity</b>, EIN 42-2258077, incorporated in Colorado April 30, 2026 (entity ID 20261532334). Donations are tax-deductible to the extent allowed by law. planbforpans.com is our official and only domain.
+            </p>
+            <p>
+              4845 Pearl East Circle, Ste 118, Boulder, CO 80301 &middot; <a href="mailto:rachel@planbforpans.com">rachel@planbforpans.com</a> &middot; <a href="https://app.planbforpans.com/privacy">Privacy</a> &middot; <a href="/terms">Terms</a> &middot; <a href="/disclaimer">Disclaimer</a> &middot; &copy; {new Date().getFullYear()}
+            </p>
+            <details>
+              <summary>PANS &amp; PANDAS basics, conditions and more</summary>
+              <nav className="sf-topics" aria-label="PANS and PANDAS basics">
+                {TOPICS.map((l) => <a key={l.href} href={l.href}>{l.t}</a>)}
+                {CONDITION_LINKS.map((l) => <a key={l.k} href={conditionHref(l.k)}>{l.name}</a>)}
+              </nav>
+              <p style={{ margin: '4px 0 10px' }}>
+                Plan B for PANS integrates and interprets published frameworks, including those of Walsh, Yasko, Shoemaker, O&rsquo;Hara, Crista, Nathan and others, for educational purposes. It is not affiliated with, endorsed by, or reviewed by any named practitioner; names are used only to attribute the ideas described.
+              </p>
+            </details>
+          </div>
         </div>
       </footer>
     </>

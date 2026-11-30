@@ -8,7 +8,7 @@ import FreeCaseReviewForm from './FreeCaseReviewForm'
 export const metadata: Metadata = {
   title: 'Free Case Review of the week | Plan B for PANS',
   description:
-    'Each week Rachel does one free Case Review and walks through it on the Plan B podcast, with names and details changed. Apply to be considered.',
+    'Each week Rachel does one free Case Review and walks through it as a Case File on Plan B for PANS, the podcast, with names and details changed. Apply to be considered.',
   alternates: { canonical: '/case-review/free' },
 }
 
@@ -19,13 +19,13 @@ export default function FreeCaseReview() {
     <main style={{ background: cream, color: ink }}>
       <section style={{ maxWidth: 720, margin: '0 auto', padding: 'clamp(40px,8vw,84px) 16px 90px' }}>
         <p style={{ fontFamily: 'var(--font-mono)', fontSize: 12, letterSpacing: '.22em', textTransform: 'uppercase', color: teal, margin: '0 0 16px' }}>
-          Free Case Review of the week &middot; <a href="/podcast" style={{ color: teal }}>The Plan B podcast</a>
+          Case Files &middot; <a href="/podcast" style={{ color: teal }}>Plan B for PANS, the podcast</a>
         </p>
         <h1 style={{ fontFamily: 'var(--font-display)', fontWeight: 300, fontSize: 'clamp(34px,7vw,52px)', lineHeight: 1.05, margin: '0 0 18px' }}>
           Apply for the free <em style={{ color: teal }}>Case Review of the week.</em>
         </h1>
         <p style={{ fontSize: 18, lineHeight: 1.6, margin: '0 0 14px' }}>
-          Each week Rachel does one free Case Review and walks through it on the Plan B podcast. Apply to be considered.
+          Each week Rachel does one free Case Review and walks through it as a Case File on Plan B for PANS, the podcast. Apply to be considered.
         </p>
         <p style={{ fontSize: 15.5, lineHeight: 1.6, color: soft, margin: '0 0 14px' }}>
           Names and identifying details are changed on the podcast. Rachel reads every application herself.
