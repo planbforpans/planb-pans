@@ -182,8 +182,9 @@ export function DepthFigure({ groups }: { groups: { label: string; n: number; ca
 // Fig. 07: thirty questions from real cases, one square each, by topic.
 export function TallyFigure({ groups }: { groups: { label: string; n: number }[] }) {
   const total = groups.reduce((s, g) => s + g.n, 0)
+  const w = Math.max(400, 176 + Math.max(...groups.map((g) => g.n)) * 22)
   return (
-    <svg viewBox={`0 0 400 ${groups.length * 30 + 34}`} role="img" aria-label={`${total} questions from real cases, by topic: ${groups.map((g) => `${g.label}, ${g.n}`).join('; ')}.`}>
+    <svg viewBox={`0 0 ${w} ${groups.length * 30 + 34}`} role="img" aria-label={`${total} questions from real cases, by topic: ${groups.map((g) => `${g.label}, ${g.n}`).join('; ')}.`}>
       {groups.map((g, i) => (
         <g key={g.label}>
           <text x="0" y={i * 30 + 20} className="fg-tag" style={{ fill: 'var(--ink)' }}>{g.label}</text>
@@ -192,9 +193,47 @@ export function TallyFigure({ groups }: { groups: { label: string; n: number }[]
           ))}
         </g>
       ))}
-      <line x1="0" y1={groups.length * 30 + 10} x2="400" y2={groups.length * 30 + 10} stroke="var(--ink)" strokeWidth="1" />
+      <line x1="0" y1={groups.length * 30 + 10} x2={w} y2={groups.length * 30 + 10} stroke="var(--ink)" strokeWidth="1" />
       <text x="0" y={groups.length * 30 + 28} className="fg-tag">questions answered</text>
-      <text x="400" y={groups.length * 30 + 28} className="fg-name" textAnchor="end" style={{ fontSize: 18 }}>{total}</text>
+      <text x={w} y={groups.length * 30 + 28} className="fg-name" textAnchor="end" style={{ fontSize: 18 }}>{total}</text>
+    </svg>
+  )
+}
+
+// Fig. 00, the cover: the Field Guide as an open book, the six parts as stops on
+// one drawn route, in the order a family meets them.
+export function CoverFigure({ parts }: { parts: string[] }) {
+  const stops: [number, number, 'start' | 'end'][] = [[104, 128, 'start'], [196, 196, 'start'], [112, 270, 'start'], [338, 118, 'start'], [424, 198, 'end'], [350, 280, 'start']]
+  const lines = [96, 112, 296, 312]
+  return (
+    <svg viewBox="0 0 520 380" role="img" aria-label={`The Field Guide drawn as an open book. A route runs across both pages through six numbered stops: ${parts.map((p, i) => `${i + 1}, ${p}`).join('; ')}.`}>
+      <defs>
+        <pattern id="fg-p0" width="16" height="16" patternUnits="userSpaceOnUse">
+          <path d="M16 0 H0 V16" fill="none" stroke="var(--sand-light)" strokeWidth="1" />
+        </pattern>
+      </defs>
+      <path d="M36 352 Q150 330 260 358 Q370 330 484 352" fill="none" stroke="var(--sand-dark)" strokeWidth="1" />
+      <path d="M38 344 Q150 322 260 350 Q370 322 482 344" fill="none" stroke="var(--sand-dark)" strokeWidth="1" />
+      <path d="M40 60 Q150 38 260 68 V340 Q150 312 40 334 Z" fill="url(#fg-p0)" stroke="var(--ink)" strokeWidth="1.6" />
+      <path d="M260 68 Q370 38 480 60 V334 Q370 312 260 340 Z" fill="url(#fg-p0)" stroke="var(--ink)" strokeWidth="1.6" />
+      <path d="M40 60 Q150 38 260 68 V340 Q150 312 40 334 Z M260 68 Q370 38 480 60 V334 Q370 312 260 340 Z" fill="var(--cream)" opacity=".55" />
+      {lines.map((y) => (
+        <g key={y} stroke="var(--sand)" strokeWidth="1.2">
+          <path d={`M${y < 200 ? 300 : 64} ${y - 8} H${y < 200 ? 452 : 232}`} />
+        </g>
+      ))}
+      <text x="64" y="84" className="fg-tag" style={{ fill: 'var(--teal)' }}>The Parent Field Guide</text>
+      <text x="456" y="324" className="fg-tag" textAnchor="end">Fig. 00</text>
+      <path className="fg-draw" d="M104 128 C140 150 176 166 196 196 C216 236 156 252 112 270 C176 304 246 158 338 118 C386 104 424 156 424 198 C424 240 384 270 350 280" stroke="var(--teal)" strokeDasharray="1 7" style={{ strokeWidth: 2.6 }} />
+      <path className="fg-draw fg-draw-2" d="M104 128 C140 150 176 166 196 196 C216 236 156 252 112 270 C176 304 246 158 338 118 C386 104 424 156 424 198 C424 240 384 270 350 280" stroke="var(--ink)" style={{ strokeWidth: 1, opacity: 0.35 }} />
+      {stops.map(([x, y, a], i) => (
+        <g key={i} className="fg-ring" style={{ animationDelay: `${1.2 + i * 0.18}s` }}>
+          <circle cx={x} cy={y} r="13" fill="var(--cream)" stroke={i === 0 ? 'var(--signal)' : 'var(--ink)'} strokeWidth="1.5" />
+          <text x={x} y={y + 4} textAnchor="middle" className="fg-tag" style={{ fill: 'var(--ink)', fontSize: 11, letterSpacing: 0 }}>{i + 1}</text>
+          <text x={a === 'start' ? x + 20 : x - 20} y={y + 5} textAnchor={a} className="fg-lab" style={{ fontSize: 15 }}>{parts[i]}</text>
+        </g>
+      ))}
+      <path d="M440 300 L470 258 L476 262 L446 304 L438 307 Z M466 263 L472 267" fill="var(--cream)" stroke="var(--ink)" strokeWidth="1.3" strokeLinejoin="round" />
     </svg>
   )
 }
