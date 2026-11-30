@@ -5,16 +5,16 @@ import { PLAN_B_ORDER } from '@/lib/plan-b-order'
 
 // "Keep it deliberate. It's a lot to take in, so we need to go step by step."
 // (Rachel, 2026-11-29.) Every feature is introduced in order, each step earning
-// the next: the Tracker → the Synthesis → labs → a Case Review if wanted → Minta. Used on
-// the homepage (the five steps of lib/plan-b-order.ts). The rail shows a parent where they are; each step
+// the next: the Tracker → the Synthesis → labs → Minta. Used on
+// the homepage (the four steps of lib/plan-b-order.ts; the Case Review is a nav tab, not a step). The rail shows a parent where they are; each step
 // ends with a gentle link down to the next.
 
-// Derived from the one shared order, so the rail can never drop a step (Case Review included).
+// Derived from the one shared order, so the rail can never drop a step.
 export const INTRO_STEPS: readonly RailStep[] = PLAN_B_ORDER.map((s, i) => ({
   n: i + 1,
   id: `step-${i + 1}`,
   label: s.short,
-  long: i === 4 ? 'Keep troubleshooting with Minta' : s.title,
+  long: i === PLAN_B_ORDER.length - 1 ? 'Keep troubleshooting with Minta' : s.title,
 }))
 
 const CSS = `

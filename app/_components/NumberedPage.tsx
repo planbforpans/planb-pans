@@ -4,7 +4,7 @@ import StepRail from './StepRail'
 // A page told one step at a time (Rachel, 2026-11-29: "Keep it deliberate…
 // step by step", "explain the method to our madness, methodically"). One idea
 // per section, a simple step graphic, a gentle Next at the end of each.
-// Used by /why-track, /method and the homepage's five steps (NumberedSteps).
+// Used by /why-track, /method and the homepage's four steps (NumberedSteps).
 
 export type NumberedStep = { label: string; title: ReactNode; body: ReactNode }
 

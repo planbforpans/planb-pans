@@ -3,7 +3,7 @@ import StepPage from '../_components/StepPage'
 import { PhoneFig } from '../_components/StepFigures'
 import { TRACKER_START } from '@/lib/plan-b-order'
 
-// Step 1 of 5: the Tracker (Rachel, 2026-11-30: one page per step, same template). /tracker stays the straight
+// Step 1 of 4: the Tracker (Rachel, 2026-11-30: one page per step, same template). /tracker stays the straight
 // link into the app tracker (next.config.js), so the page that explains it lives here.
 
 export const metadata: Metadata = {

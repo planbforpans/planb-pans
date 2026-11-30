@@ -11,8 +11,8 @@ const CSS = `
 .pt-fig span:last-child{color:var(--sand-dark)}
 .pt h2{font-family:var(--font-display);font-weight:400;font-size:var(--t-h2);line-height:1.02;letter-spacing:-.02em;margin:0 0 clamp(34px,5vw,56px);color:var(--ink);max-width:820px}
 .pt h2 em{color:var(--teal)}
-.pt-line{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));position:relative}
-.pt-line::before{content:'';position:absolute;left:10%;right:10%;top:17px;height:3px;background:var(--teal);border-radius:2px}
+.pt-line{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));position:relative}
+.pt-line::before{content:'';position:absolute;left:12.5%;right:12.5%;top:17px;height:3px;background:var(--teal);border-radius:2px}
 .pt-st{position:relative;text-align:center;padding:0 clamp(8px,1.4vw,18px)}
 .pt-dot{position:relative;z-index:1;width:37px;height:37px;margin:0 auto 18px;border-radius:50%;background:var(--paper,#fff);border:3px solid var(--teal);display:grid;place-items:center;font-family:var(--font-mono);font-size:13px;color:var(--teal);font-weight:600}
 .pt-st:first-child .pt-dot,.pt-st:last-child .pt-dot{background:var(--teal);color:#fff}
@@ -40,7 +40,7 @@ export default function PlanBTrack({ fig = 'How families use Plan B', id = 'plan
       <style dangerouslySetInnerHTML={{ __html: CSS }} />
       <div className="pt-in">
         <p className="pt-fig"><span>{fig}</span><span>One stop at a time</span></p>
-        <h2 id={`${id}-title`}>Five stops, in order. <em>Get on at the first one.</em></h2>
+        <h2 id={`${id}-title`}>Four stops, in order. <em>Get on at the first one.</em></h2>
         <ol className="pt-line">
           {PLAN_B_ORDER.map((s, i) => (
             <li key={s.title} className="pt-st">
