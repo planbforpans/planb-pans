@@ -1,26 +1,44 @@
-// The Case Review packet, drawn as paper. The same sheets render as small
+// The Case Review packet, drawn as quiet document pages. The same sheets render as small
 // thumbnails on /case-review and full size on /case-review/sample.
 // Every sheet is the invented child "Wren" (see packet-data.ts) and says so.
+//
+// 2026-11-30 (Rachel: "The Case Review looks a little cheesy. Mine don't look like that."): the rubber stamps,
+// handwritten margin notes, yellow highlighter, purple chips and tilted paper are gone. The sheets now follow her
+// real deliverables: a plain header, a serif title, letter-spaced teal section heads over a teal rule, ☐ checklists,
+// a red box only for the one non-negotiable, the Decision Tree's dark trunk and branch cards, and the doctor letter
+// as a typed block. Paper, ink, teal, and the signal red used sparingly.
 
 import {
-  ACTION_SECTIONS, CALL_DATE, DOCS, FOLLOW, GAPS, GAP_STATES, KID, KINDS, LETTER, MAP, ORDER_TESTS, RECORDS_EMAIL,
+  ACTION_SECTIONS, CALL_DATE, DOCS, FOLLOW, GAPS, GAP_STATES, KID, LETTER, MAP, ORDER_TESTS, RECORDS_EMAIL,
   STORY, TREE_BRANCHES, TREE_TABLE, TREE_TRUNK, UNFINISHED, VERDICTS, WHO, EXTRA_DOCS, type DocId, type ExtraId,
 } from './packet-data'
+import type { Kind } from '../sample-synthesis/wren'
 
-const SAMPLE = 'Sample — fictional child'
+const SAMPLE = 'Sample · fictional child'
 
 export type AnyId = DocId | ExtraId
 export type DocMeta = { id: AnyId; title: string; pages: string; what: string }
 const ALL_DOCS: DocMeta[] = [...DOCS, ...EXTRA_DOCS]
 
-// Rachel's margin note, in her hand. Floats so it never covers the text.
-export function Note({ children, left }: { children: React.ReactNode; left?: boolean }) {
-  return <aside className={`cr-note${left ? ' l' : ''}`}><span aria-hidden="true">{left ? '↙' : '↘'}</span> {children}</aside>
+// One teal, one warm red, ink and grey. Wren's shared data carries a wider palette for the Synthesis; the packet
+// pages stay in the document palette.
+const KIND_TONE: Record<Kind, string> = {
+  exposure: 'var(--sand-dark)', illness: 'var(--signal)', behavior: 'var(--ink-soft)', treatment: 'var(--teal)', test: 'var(--teal-deep)', turn: 'var(--ink)',
 }
-export function Stamp({ children, tone }: { children: React.ReactNode; tone?: 'teal' }) {
-  return <span className={`cr-stamp${tone ? ' ' + tone : ''}`}>{children}</span>
+const KIND_LABEL: Record<Kind, string> = { exposure: 'Exposure', illness: 'Illness', behavior: 'Behavior', treatment: 'Treatment', test: 'Test', turn: 'Turning point' }
+const GAP_TONE: Record<string, string> = { never: 'var(--signal)', ordered: 'var(--ink)', unread: 'var(--teal-deep)', parent: 'var(--sand-dark)', stale: 'var(--teal)' }
+
+// Rachel's note, the way her real packets carry one: a ruled aside, plain type.
+export function Note({ children }: { children: React.ReactNode }) {
+  return <aside className="cr-note"><span>Rachel&rsquo;s note</span>{children}</aside>
 }
-const chips = (s: string) => s.split(' · ').map((c) => <span key={c}>{c}</span>)
+// A flat label, never a rubber stamp.
+export function Tag({ children }: { children: React.ReactNode }) {
+  return <span className="cr-tag">{children}</span>
+}
+function H({ children }: { children: React.ReactNode }) {
+  return <p className="cr-h">{children}</p>
+}
 
 function TreeSvg() {
   const B = [
@@ -30,22 +48,22 @@ function TreeSvg() {
   ]
   let k = 0
   return (
-    <svg className="cr-treesvg" viewBox="0 0 600 196" role="img" aria-label="Decision tree: what you see, three branches, and the causes each one decides between">
+    <svg className="cr-treesvg" viewBox="0 0 600 190" role="img" aria-label="Decision tree: what you see, three branches, and the causes each one decides between">
       <rect x="215" y="4" width="170" height="30" className="cr-ts-trunk" />
       <text x="300" y="24" textAnchor="middle" className="cr-ts-tt">What you see</text>
       {B.map((b, bi) => (
         <g key={b.l}>
-          <path d={`M300 34 C300 52 ${b.x} 44 ${b.x} 66`} pathLength={1} className="cr-ts-line" style={{ ['--d' as string]: `${200 + bi * 180}ms` }} />
-          <rect x={b.x - 78} y="66" width="156" height="28" className="cr-ts-branch cr-ts-pop" style={{ ['--d' as string]: `${600 + bi * 180}ms` }} />
-          <text x={b.x} y="85" textAnchor="middle" className="cr-ts-bt cr-ts-pop" style={{ ['--d' as string]: `${600 + bi * 180}ms` }}>{b.l}</text>
+          <path d={`M300 34 V50 H${b.x} V66`} pathLength={1} className="cr-ts-line" style={{ ['--d' as string]: `${150 + bi * 150}ms` }} />
+          <rect x={b.x - 78} y="66" width="156" height="28" className="cr-ts-branch cr-ts-fade" style={{ ['--d' as string]: `${450 + bi * 150}ms` }} />
+          <text x={b.x} y="85" textAnchor="middle" className="cr-ts-bt cr-ts-fade" style={{ ['--d' as string]: `${450 + bi * 150}ms` }}>{b.l}</text>
           {b.c.map(([cx, cl]) => {
-            const d = 1100 + k++ * 120
+            const d = 900 + k++ * 90
             return (
               <g key={cl}>
-                <path d={`M${b.x} 94 C${b.x} 112 ${cx} 108 ${cx} 128`} pathLength={1} className="cr-ts-line thin" style={{ ['--d' as string]: `${d - 200}ms` }} />
-                <circle cx={cx} cy="136" r="8" className="cr-ts-dot cr-ts-pop" style={{ ['--d' as string]: `${d}ms` }} />
-                <text x={cx} y="162" textAnchor="middle" className="cr-ts-ct cr-ts-pop" style={{ ['--d' as string]: `${d}ms` }}>{cl}</text>
-                <text x={cx} y="178" textAnchor="middle" className="cr-ts-ct2 cr-ts-pop" style={{ ['--d' as string]: `${d + 80}ms` }}>yes / no</text>
+                <path d={`M${b.x} 94 V110 H${cx} V128`} pathLength={1} className="cr-ts-line thin" style={{ ['--d' as string]: `${d - 150}ms` }} />
+                <circle cx={cx} cy="134" r="5" className="cr-ts-dot cr-ts-fade" style={{ ['--d' as string]: `${d}ms` }} />
+                <text x={cx} y="158" textAnchor="middle" className="cr-ts-ct cr-ts-fade" style={{ ['--d' as string]: `${d}ms` }}>{cl}</text>
+                <text x={cx} y="174" textAnchor="middle" className="cr-ts-ct2 cr-ts-fade" style={{ ['--d' as string]: `${d}ms` }}>yes / no</text>
               </g>
             )
           })}
@@ -59,17 +77,17 @@ function TimelineSvg() {
   const n = STORY.length
   const x = (i: number) => 22 + i * (556 / (n - 1))
   return (
-    <svg className="cr-tlsvg" viewBox="0 0 600 120" role="img" aria-label="Wren's timeline from pregnancy to now, as a drawn line with events">
-      <path d="M8 60 C120 56 220 64 320 59 S500 57 592 60" pathLength={1} className="cr-tls-line" />
+    <svg className="cr-tlsvg" viewBox="0 0 600 110" role="img" aria-label="Wren's timeline from pregnancy to now, as a ruled line with events">
+      <path d="M8 55 H592" pathLength={1} className="cr-tls-line" />
       {STORY.map((e, i) => {
         const up = i % 2 === 0
         const key = e.what.startsWith('Croup')
         return (
-          <g key={e.when + e.what} className="cr-ts-pop" style={{ ['--d' as string]: `${400 + i * 90}ms` }}>
-            <line x1={x(i)} x2={x(i)} y1={up ? 44 : 60} y2={up ? 60 : 76} stroke={KINDS[e.kind].color} strokeWidth="1" />
-            <circle cx={x(i)} cy="60" r={key ? 7 : 5} fill={KINDS[e.kind].color} stroke="#fff" strokeWidth="2" />
-            {key && <circle cx={x(i)} cy="60" r="13" fill="none" stroke="var(--ember)" strokeWidth="1.5" strokeDasharray="3 2" />}
-            <text x={x(i)} y={up ? 36 : 92} textAnchor="middle" className="cr-tls-t">{e.when.replace('Pregnancy', 'Preg.')}</text>
+          <g key={e.when + e.what} className="cr-ts-fade" style={{ ['--d' as string]: `${300 + i * 60}ms` }}>
+            <line x1={x(i)} x2={x(i)} y1={up ? 41 : 55} y2={up ? 55 : 69} stroke="var(--sand-dark)" strokeWidth="1" />
+            <circle cx={x(i)} cy="55" r={key ? 5.5 : 4} fill={KIND_TONE[e.kind]} stroke="#fff" strokeWidth="1.5" />
+            {key && <circle cx={x(i)} cy="55" r="10" fill="none" stroke="var(--signal)" strokeWidth="1" />}
+            <text x={x(i)} y={up ? 33 : 84} textAnchor="middle" className="cr-tls-t">{e.when.replace('Pregnancy', 'Preg.')}</text>
           </g>
         )
       })}
@@ -79,30 +97,33 @@ function TimelineSvg() {
 
 export function Sheet({ id, title, sub, children }: { id: AnyId; title: string; sub?: string; children: React.ReactNode }) {
   const doc = ALL_DOCS.find((d) => d.id === id)!
+  const total = doc.pages.match(/^(\d+)/)?.[1]
   return (
     <article className="cr-sheet" data-doc={id}>
       <header className="cr-sh-top">
-        <span>Plan B · Case Review</span>
+        <span>Plan B for PANS &middot; Case Review</span>
         <span className="cr-sh-sample">{SAMPLE}</span>
       </header>
-      <p className="cr-sh-k">{KID.name}, {KID.age} · {doc.pages}</p>
+      <p className="cr-sh-k">{KID.name}, {KID.age} &middot; {doc.pages}</p>
       <h3 className="cr-sh-t">{title}</h3>
       {sub && <p className="cr-sh-sub">{sub}</p>}
       {children}
+      <footer className="cr-sh-foot">
+        <span>Education, not medical advice. Her own doctors decide what is tested and treated.</span>
+        {total && <span>Page 1 of {total}</span>}
+      </footer>
     </article>
   )
 }
 
 function Actions() {
   return (
-    <Sheet id="actions" title="Action Items" sub={`From the call with Rachel · ${CALL_DATE} · one thing at a time; items 1–4 are this week`}>
+    <Sheet id="actions" title={`${KID.name} — Action Items`} sub={`From the call with Rachel · ${CALL_DATE} · one thing at a time; items 1–4 are this week`}>
       <div className="cr-act">
         {ACTION_SECTIONS.map((s) => (
           <section key={s.n} className="cr-act-s">
-            {s.n === '01' && <Stamp>Start here</Stamp>}
-            {s.n === '04' && <Note>One stick, not four. Ask for child life.</Note>}
-            <p className="cr-act-h"><b>{s.n}</b> {s.h}</p>
-            <ul>{s.items.map((i) => <li key={i}><span aria-hidden="true">☐</span> {i}</li>)}</ul>
+            <H>{s.n} &middot; {s.h}</H>
+            <ul className="cr-chk">{s.items.map((i) => <li key={i}>{i}</li>)}</ul>
             {s.red && <p className="cr-red">{s.red}</p>}
           </section>
         ))}
@@ -112,41 +133,47 @@ function Actions() {
 }
 
 function Tree() {
+  const tones = ['var(--teal)', 'var(--ink)', 'var(--sand-dark)']
   return (
-    <Sheet id="tree" title="The Decision Tree" sub="Starts from what you see at home. Each branch: the one deciding test, and what you do if it’s yes and if it’s no.">
+    <Sheet id="tree" title="The Decision Tree" sub="Starts from what you see at home, not from a lab value. Each branch names the one test that tells the causes apart, and what you do if it’s yes and if it’s no.">
       <TreeSvg />
-      <Note>Say this sentence first. It opens every other door.</Note>
-      <div className="cr-trunk"><p className="cr-mini">The trunk — the sentence that opens the door</p><p>{TREE_TRUNK}</p></div>
+      <div className="cr-trunk">
+        <p className="cr-mini">The trunk &middot; the sentence that opens the door</p>
+        <p>{TREE_TRUNK}</p>
+      </div>
       {TREE_BRANCHES.map((b, bi) => (
-        <section key={b.see} className="cr-branch">
-          <p className="cr-branch-see"><span>Branch {bi + 1} · what you see</span>{b.see}</p>
-          {bi === 0 && <Note left>Film it. A doctor believes ten seconds of video.</Note>}
-          <p className="cr-branch-first">First: <mark className="cr-hl">{b.first}</mark></p>
+        <section key={b.see} className="cr-branch" style={{ ['--c' as string]: tones[bi] }}>
+          <H>Branch {bi + 1} &middot; what you see</H>
+          <p className="cr-branch-see">{b.see}</p>
+          <p className="cr-branch-first"><i>Notice first</i> {b.first}</p>
           <div className="cr-causes">
             {b.causes.map((c) => (
               <div key={c.name} className="cr-cause">
                 <p className="cr-cause-n">{c.name}</p>
                 <p><i>Looks like</i> {c.looks}</p>
                 <p className="cr-cause-t"><i>Deciding test</i> {c.test}</p>
-                <p className="cr-yes"><i>If yes</i> {c.yes}</p>
-                <p className="cr-no"><i>If no</i> {c.no}</p>
+                <p className="cr-then"><i>If yes</i> {c.yes}</p>
+                <p className="cr-then"><i>If no</i> {c.no}</p>
               </div>
             ))}
           </div>
         </section>
       ))}
       <section className="cr-branch">
-        <p className="cr-branch-see"><span>The unfinished experiments</span>Things that helped once and were dropped without a recorded outcome</p>
+        <H>The unfinished experiments</H>
+        <p className="cr-branch-first" style={{ marginTop: 6 }}>Things that helped once and were dropped without a recorded outcome.</p>
         <div className="cr-unf">
           {UNFINISHED.map((u) => (
             <div key={u.what}><b>{u.what}</b><span>{u.result}</span><em>{u.gap}</em></div>
           ))}
         </div>
       </section>
+      <H>Every test, and the branch it decides</H>
       <div className="cr-tbl cr-tbl3">
         <div className="cr-tbl-h"><span>Test</span><span>Decides</span><span>If abnormal</span></div>
         {TREE_TABLE.map((r) => <div key={r[0]}>{r.map((c) => <span key={c}>{c}</span>)}</div>)}
       </div>
+      <p className="cr-companion">Companion pages: Action Items &middot; Birth-to-Now Timeline</p>
     </Sheet>
   )
 }
@@ -157,15 +184,13 @@ function Tests() {
       <p className="cr-red">Specimen handling: zinc in a royal-blue trace-element tube, spun promptly. Morning draw, water only since bedtime.</p>
       {ORDER_TESTS.map((t, i) => (
         <section key={t.name} className="cr-test">
-          {i === 0 && <Stamp>Order this first</Stamp>}
-          {i === 3 && <Note>Chase it. Don’t re-order!</Note>}
-          <p className="cr-test-n"><b>{i + 1}</b> {t.name}</p>
-          <p className="cr-codes">{chips(t.cpt)}<span className="icd">ICD-10 {t.icd}</span></p>
+          <p className="cr-test-n"><b>{i + 1}</b> {t.name}{i === 0 && <Tag>Order first</Tag>}{i === 3 && <Tag>Ordered, never drawn</Tag>}</p>
+          <p className="cr-codes">{t.cpt.split(' · ').map((c) => <span key={c}>{c}</span>)}<span className="icd">ICD-10 {t.icd}</span></p>
           <p><i>Why her</i> {t.why}</p>
           <p><i>What it changes</i> {t.changes}</p>
           <div className="cr-push">
-            <p><i>If they say</i> {t.ifTheySay}</p>
-            <p><i>You say</i> <mark className="cr-hl">{t.youSay}</mark></p>
+            <p className="they"><i>If they say</i> {t.ifTheySay}</p>
+            <p className="you"><i>You say</i> {t.youSay}</p>
           </div>
         </section>
       ))}
@@ -176,8 +201,8 @@ function Tests() {
 function Letter() {
   return (
     <Sheet id="letter" title="Letter to the Doctor" sub="Copy and paste into the portal. Gentle and curious on purpose: doctors lean in when they’re asked for advice.">
-      <Note>Asking for advice opens doors. Prodding closes them.</Note>
       <pre className="cr-pre">{LETTER}</pre>
+      <Note>Asking for advice opens doors. Prodding closes them.</Note>
     </Sheet>
   )
 }
@@ -186,13 +211,12 @@ function Timeline() {
   return (
     <Sheet id="timeline" title="Birth to Now" sub="One story, in order. Dated where the record dates it; ≈ where it came from your memory.">
       <TimelineSvg />
-      <Note>The steroid, then her worst stretch. Tell every prescriber.</Note>
+      <Note>The steroid, then her worst stretch two weeks later. Tell every prescriber.</Note>
       <ol className="cr-tl">
         {STORY.map((e) => (
-          <li key={e.when + e.what} style={{ ['--c' as string]: KINDS[e.kind].color }}>
-            <span className="cr-tl-w">{e.approx ? '≈ ' : ''}{e.when}</span>
-            <span className="cr-tl-k">{KINDS[e.kind].label}</span>
-            <b>{e.what.startsWith('Croup') ? <mark className="cr-hl">{e.what}</mark> : e.what}</b>
+          <li key={e.when + e.what} style={{ ['--c' as string]: KIND_TONE[e.kind] }}>
+            <span className="cr-tl-w">{e.approx ? '≈ ' : ''}{e.when} <span className="cr-tl-k">{KIND_LABEL[e.kind]}</span></span>
+            <b>{e.what}</b>
             {e.after && <span className="cr-tl-a">{e.after}</span>}
           </li>
         ))}
@@ -204,16 +228,16 @@ function Timeline() {
 function Missing() {
   return (
     <Sheet id="missing" title="What’s Missing, and Why" sub="There are five reasons a result can be missing. Only one of them means “order it.”">
-      <Note>Only ONE of these means order it!</Note>
       <div className="cr-five">
         {Object.entries(GAP_STATES).map(([k, s]) => (
-          <p key={k} style={{ ['--c' as string]: s.color }}><b>{s.label}</b><span>{s.verb}</span></p>
+          <p key={k} style={{ ['--c' as string]: GAP_TONE[k] }}><b>{s.label}</b><span>{s.verb}</span></p>
         ))}
       </div>
+      <H>Her gaps</H>
       <div className="cr-gaps">
         {GAPS.map((g) => (
-          <div key={g.what} style={{ ['--c' as string]: GAP_STATES[g.state].color }}>
-            <b>{g.what}</b><span className="cr-gap-s">{GAP_STATES[g.state].label} → {GAP_STATES[g.state].verb}</span><span>{g.detail}</span>
+          <div key={g.what} style={{ ['--c' as string]: GAP_TONE[g.state] }}>
+            <b>{g.what}</b><span className="cr-gap-s">{GAP_STATES[g.state].label} &rarr; {GAP_STATES[g.state].verb}</span><span>{g.detail}</span>
           </div>
         ))}
       </div>
@@ -224,7 +248,6 @@ function Missing() {
 function WholeMap() {
   return (
     <Sheet id="map" title="The Whole Map" sub="Beyond the standard, for this child: what’s worth it, what waits, and the order. Sequence is the point.">
-      <Stamp tone="teal">Sequence matters</Stamp>
       <div className="cr-map">
         {MAP.map((m) => (
           <div key={m.name} className={`cr-v-${m.v}`}>
@@ -279,7 +302,7 @@ export function PacketThumbs({ docs = DOCS, sheets = SHEETS }: { docs?: DocMeta[
       {docs.map((d, i) => {
         const S = sheets[d.id]
         return (
-          <a key={d.id} href={`/case-review/sample#${d.id}`} className="cr-thumb" style={{ ['--d' as string]: `${i * 70}ms` }}>
+          <a key={d.id} href={`/case-review/sample#${d.id}`} className="cr-thumb" style={{ ['--d' as string]: `${i * 60}ms` }}>
             <div className="cr-thumb-paper" aria-hidden="true">
               <div className="cr-thumb-inner"><S /></div>
             </div>
@@ -333,108 +356,105 @@ export function Compare() {
 }
 
 export const PACKET_CSS = `
-.cr-sheet { position: relative; overflow: hidden; background: #fff; color: var(--ink); border: 1px solid var(--sand); padding: 30px 32px 34px; font-size: 14px; line-height: 1.5; box-sizing: border-box; }
-.cr-sheet i { font-style: normal; font-family: var(--font-mono); font-size: 10px; letter-spacing: .12em; text-transform: uppercase; color: var(--sand-dark); margin-right: 6px; }
-.cr-sh-top { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-family: var(--font-mono); font-size: 10px; letter-spacing: .18em; text-transform: uppercase; color: var(--sand-dark); padding-bottom: 10px; border-bottom: 1px solid var(--ink); }
-.cr-sh-sample { color: var(--signal); }
-.cr-sh-k { font-family: var(--font-mono); font-size: 10px; letter-spacing: .16em; text-transform: uppercase; color: var(--teal); margin: 16px 0 4px; }
-.cr-sh-t { font-family: var(--font-display); font-weight: 400; font-size: 34px; line-height: 1.05; margin: 0 0 8px; }
-.cr-sh-sub { color: var(--ink-soft); margin: 0 0 18px; font-size: 14px; }
-.cr-mini { font-family: var(--font-mono); font-size: 10px; letter-spacing: .14em; text-transform: uppercase; color: var(--teal); margin: 0 0 4px; }
-.cr-red { border: 1.5px solid var(--signal); color: var(--signal); padding: 8px 10px; margin: 8px 0 14px; font-size: 13px; font-weight: 600; }
-.cr-act { columns: 2 260px; column-gap: 26px; }
-.cr-act-s { break-inside: avoid; margin: 0 0 14px; }
-.cr-act-h { margin: 0 0 4px; font-weight: 700; color: var(--teal); font-size: 14px; }
-.cr-act-h b { font-family: var(--font-mono); font-size: 11px; color: var(--ink); margin-right: 4px; }
-.cr-act ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 3px; font-size: 13px; color: var(--ink-soft); }
-.cr-trunk { display: flow-root; background: var(--cream-light); border-inline-start: 3px solid var(--teal); padding: 12px 14px; margin: 0 0 16px; }
-.cr-trunk p:last-child { margin: 0; font-family: var(--font-display); font-size: 17px; line-height: 1.4; }
-.cr-branch { margin: 0 0 16px; }
-.cr-branch-see { margin: 0; font-weight: 700; font-size: 15px; }
-.cr-branch-see span { display: block; font-family: var(--font-mono); font-weight: 500; font-size: 10px; letter-spacing: .14em; text-transform: uppercase; color: #6B46C1; }
-.cr-branch-first { margin: 2px 0 8px; color: var(--ink-soft); font-size: 13px; }
+.cr-sheet { position: relative; overflow: hidden; background: #FFFEFB; color: var(--ink); border: 1px solid var(--sand); padding: 28px 34px 22px; font-size: 14px; line-height: 1.5; box-sizing: border-box; }
+.cr-sheet i { font-style: normal; font-family: var(--font-mono); font-size: 9.5px; letter-spacing: .14em; text-transform: uppercase; color: var(--sand-dark); margin-right: 6px; }
+.cr-sh-top { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-family: var(--font-mono); font-size: 10px; letter-spacing: .18em; text-transform: uppercase; color: var(--teal); padding-bottom: 9px; border-bottom: 2px solid var(--ink); }
+.cr-sh-sample { color: var(--ink); }
+.cr-sh-k { font-family: var(--font-mono); font-size: 10px; letter-spacing: .16em; text-transform: uppercase; color: var(--sand-dark); margin: 16px 0 4px; }
+.cr-sh-t { font-family: var(--font-display); font-weight: 400; font-size: 34px; line-height: 1.05; letter-spacing: -.01em; margin: 0 0 6px; }
+.cr-sh-sub { font-family: var(--font-display); font-style: italic; color: var(--ink-soft); margin: 0 0 18px; font-size: 16px; line-height: 1.4; max-width: 62ch; }
+.cr-sh-foot { display: flex; justify-content: space-between; gap: 6px 14px; flex-wrap: wrap; margin-top: 20px; padding-top: 8px; border-top: 1px solid var(--sand); font-family: var(--font-mono); font-size: 9.5px; letter-spacing: .06em; color: var(--sand-dark); }
+.cr-h { margin: 16px 0 7px; padding-bottom: 3px; border-bottom: 2px solid var(--teal); font-family: var(--font-mono); font-size: 10.5px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--teal); }
+.cr-mini { font-family: var(--font-mono); font-size: 9.5px; letter-spacing: .16em; text-transform: uppercase; color: var(--teal-light); margin: 0 0 6px; }
+.cr-red { border: 1.5px solid var(--signal); background: #FDF6F5; color: var(--ink); padding: 8px 11px; margin: 8px 0 14px; font-size: 13px; font-weight: 600; }
+.cr-note { display: block; margin: 12px 0 14px; padding: 2px 0 2px 12px; border-inline-start: 2px solid var(--teal); font-size: 13.5px; line-height: 1.5; color: var(--ink); }
+.cr-note span { display: block; font-family: var(--font-mono); font-size: 9.5px; letter-spacing: .16em; text-transform: uppercase; color: var(--teal); margin-bottom: 1px; }
+.cr-tag { display: inline-block; vertical-align: 2px; margin-left: 8px; font-family: var(--font-mono); font-size: 9.5px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--teal); border: 1px solid var(--teal); padding: 1px 6px; }
+.cr-chk { list-style: none; margin: 0; padding: 0; display: grid; gap: 3px; font-size: 13px; color: var(--ink); }
+.cr-chk li { position: relative; padding-left: 20px; }
+.cr-chk li::before { content: ''; position: absolute; left: 1px; top: 4px; width: 9px; height: 9px; border: 1px solid var(--teal); }
+.cr-act { columns: 2 260px; column-gap: 30px; }
+.cr-act-s { break-inside: avoid; margin: 0 0 4px; }
+.cr-act-s .cr-h { margin-top: 10px; }
+.cr-trunk { background: var(--ink); color: #FFFEFB; padding: 14px 18px; margin: 0 0 4px; }
+.cr-trunk p:last-child { margin: 0; font-family: var(--font-display); font-size: 17px; line-height: 1.45; }
+.cr-branch { margin: 0 0 10px; }
+.cr-branch-see { margin: 0; font-family: var(--font-display); font-size: 19px; line-height: 1.25; }
+.cr-branch-first { margin: 3px 0 8px; color: var(--ink-soft); font-size: 13px; }
 .cr-causes { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 8px; }
-.cr-cause { border: 1px solid var(--sand); padding: 9px 10px; font-size: 12.5px; line-height: 1.4; }
+.cr-cause { background: #fff; border: 1px solid var(--sand); border-top: 2px solid var(--c, var(--teal)); padding: 9px 11px; font-size: 12.5px; line-height: 1.45; display: flex; flex-direction: column; }
 .cr-cause p { margin: 0 0 3px; }
-.cr-cause-n { font-weight: 700; font-size: 13.5px; }
-.cr-cause-t { color: var(--teal); font-weight: 600; }
-.cr-yes i { color: var(--teal); } .cr-no i { color: var(--signal); }
-.cr-unf { display: grid; gap: 6px; margin-top: 8px; }
-.cr-unf div { display: grid; gap: 1px; border-inline-start: 2px dashed #B7791F; padding-inline-start: 10px; font-size: 13px; }
+.cr-cause-n { font-weight: 600; font-size: 13.5px; }
+.cr-cause-t { color: var(--teal-deep); font-weight: 600; }
+.cr-then { color: var(--ink-soft); }
+.cr-cause .cr-then:first-of-type { margin-top: auto; padding-top: 6px; border-top: 1px dotted var(--sand); }
+.cr-unf { display: grid; gap: 7px; }
+.cr-unf div { display: grid; gap: 1px; border-inline-start: 1px dashed var(--sand-dark); padding-inline-start: 11px; font-size: 13px; }
 .cr-unf em { color: var(--ink-soft); }
-.cr-tbl { border: 1px solid var(--sand); font-size: 12.5px; margin-top: 10px; }
+.cr-tbl { border: 1px solid var(--sand); font-size: 12.5px; background: #fff; }
 .cr-tbl > div { display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 8px; padding: 6px 10px; border-top: 1px solid var(--sand); }
 .cr-tbl > div:first-child { border-top: 0; }
-.cr-tbl-h { font-family: var(--font-mono); font-size: 10px; letter-spacing: .12em; text-transform: uppercase; color: var(--sand-dark); background: var(--cream-light); }
+.cr-tbl-h { font-family: var(--font-mono); font-size: 9.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--sand-dark); background: var(--cream-light); }
+.cr-companion { margin: 12px 0 0; font-family: var(--font-mono); font-size: 10px; letter-spacing: .08em; color: var(--sand-dark); }
 .cr-test { border-top: 1px solid var(--sand); padding: 12px 0 4px; font-size: 13.5px; }
 .cr-test p { margin: 0 0 5px; }
-.cr-test-n { font-weight: 700; font-size: 15px; }
-.cr-test-n b { font-family: var(--font-mono); color: var(--teal); margin-right: 6px; }
-.cr-codes { display: flex; flex-wrap: wrap; gap: 6px; }
-.cr-codes span { font-family: var(--font-mono); font-size: 11px; background: var(--cream-soft); padding: 2px 7px; }
-.cr-push { background: var(--cream-light); padding: 8px 10px; margin-top: 6px; }
-.cr-push p:last-child { color: var(--teal); font-weight: 500; margin: 0; }
-.cr-pre { font-family: var(--font-mono); font-size: 12px; line-height: 1.6; white-space: pre-wrap; word-break: break-word; background: var(--cream-light); border: 1px solid var(--sand); padding: 16px; margin: 0; }
-.cr-tl { list-style: none; margin: 0; padding: 0 0 0 18px; border-inline-start: 1px solid var(--sand); display: grid; gap: 11px; }
+.cr-test-n { font-family: var(--font-display); font-size: 18px; line-height: 1.25; }
+.cr-test-n b { font-family: var(--font-mono); font-weight: 500; font-size: 12px; color: var(--teal); margin-right: 8px; }
+.cr-codes { display: flex; flex-wrap: wrap; gap: 4px 14px; font-family: var(--font-mono); font-size: 11.5px; font-weight: 600; color: var(--teal-deep); }
+.cr-codes span.icd { color: var(--ink); }
+.cr-push { margin: 8px 0 4px; display: grid; gap: 4px; }
+.cr-push .they { color: var(--ink-soft); }
+.cr-push .you { font-family: var(--font-display); font-style: italic; font-size: 16px; line-height: 1.4; color: var(--teal-deep); border-inline-start: 2px solid var(--teal); padding-inline-start: 12px; }
+.cr-push .you i { font-style: normal; display: block; }
+.cr-pre { font-family: var(--font-mono); font-size: 12px; line-height: 1.6; white-space: pre-wrap; word-break: break-word; background: #fff; border: 1px solid var(--sand); padding: 16px 18px; margin: 0; }
+.cr-tl { list-style: none; margin: 0; padding: 0 0 0 18px; border-inline-start: 1px solid var(--sand); display: grid; gap: 10px; }
 .cr-tl li { position: relative; display: grid; font-size: 13.5px; }
-.cr-tl li::before { content: ''; position: absolute; left: -24px; top: 4px; width: 11px; height: 11px; border-radius: 50%; background: var(--c); box-shadow: 0 0 0 3px #fff; }
+.cr-tl li::before { content: ''; position: absolute; left: -22px; top: 5px; width: 7px; height: 7px; border-radius: 50%; background: var(--c); box-shadow: 0 0 0 3px #FFFEFB; }
 .cr-tl-w { font-family: var(--font-mono); font-size: 11px; color: var(--ink); }
-.cr-tl-k { font-family: var(--font-mono); font-size: 9.5px; letter-spacing: .14em; text-transform: uppercase; color: var(--c); }
+.cr-tl-k { font-size: 9.5px; letter-spacing: .14em; text-transform: uppercase; color: var(--sand-dark); margin-left: 6px; }
 .cr-tl-a { color: var(--ink-soft); font-size: 13px; }
-.cr-five { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 6px; margin: 0 0 14px; }
-.cr-five p { margin: 0; border-top: 3px solid var(--c); padding: 6px 2px 0; display: grid; font-size: 12px; }
-.cr-five span { color: var(--c); }
-.cr-gaps { display: grid; gap: 8px; }
-.cr-gaps div { display: grid; gap: 1px; border-inline-start: 3px solid var(--c); padding: 2px 0 2px 10px; font-size: 13px; }
-.cr-gap-s { font-family: var(--font-mono); font-size: 10.5px; letter-spacing: .06em; text-transform: uppercase; color: var(--c); }
+.cr-five { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 8px; margin: 0 0 6px; }
+.cr-five p { margin: 0; border-top: 2px solid var(--c); padding: 6px 2px 0; display: grid; font-size: 12px; }
+.cr-five span { color: var(--ink-soft); }
+.cr-gaps { display: grid; gap: 9px; }
+.cr-gaps div { display: grid; gap: 1px; border-inline-start: 2px solid var(--c); padding: 2px 0 2px 11px; font-size: 13px; }
+.cr-gap-s { font-family: var(--font-mono); font-size: 10px; letter-spacing: .08em; text-transform: uppercase; color: var(--sand-dark); }
 .cr-gaps div span:last-child { color: var(--ink-soft); }
 .cr-map { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 8px; }
-.cr-map > div { border: 1px solid var(--sand); padding: 10px 12px; display: grid; gap: 4px; align-content: start; font-size: 13px; }
+.cr-map > div { background: #fff; border: 1px solid var(--sand); padding: 10px 12px; display: grid; gap: 4px; align-content: start; font-size: 13px; }
 .cr-map > div > span { color: var(--ink-soft); }
 .cr-map-top { display: flex; justify-content: space-between; align-items: center; margin: 0; }
-.cr-chip { font-family: var(--font-mono); font-size: 10px; letter-spacing: .08em; text-transform: uppercase; padding: 2px 7px; color: #fff; background: var(--sand-dark); }
+.cr-chip { font-family: var(--font-mono); font-size: 9.5px; letter-spacing: .1em; text-transform: uppercase; padding: 1px 6px; color: var(--sand-dark); border: 1px solid var(--sand); }
 .cr-step { font-family: var(--font-mono); font-size: 10px; color: var(--sand-dark); }
-.cr-v-now .cr-chip { background: var(--teal); } .cr-v-now { box-shadow: inset 3px 0 0 var(--teal); }
-.cr-v-if .cr-chip { background: #B7791F; }
-.cr-v-hold .cr-chip { background: var(--sand-dark); }
+.cr-v-now .cr-chip { color: #fff; background: var(--teal); border-color: var(--teal); }
+.cr-v-if .cr-chip { color: var(--teal); border-color: var(--teal); }
+.cr-v-no .cr-chip { color: var(--signal); border-color: var(--signal); }
 .cr-who, .cr-follow { display: grid; gap: 0; }
 .cr-who div, .cr-follow div { display: grid; grid-template-columns: minmax(120px, .8fr) 1.6fr; gap: 2px 14px; padding: 9px 0; border-top: 1px solid var(--sand); font-size: 13.5px; }
+.cr-who b { font-family: var(--font-display); font-weight: 400; font-size: 17px; line-height: 1.2; }
 .cr-who span { color: var(--ink-soft); }
 .cr-who em { grid-column: 2; font-style: normal; font-family: var(--font-mono); font-size: 11px; color: var(--teal); }
-.cr-follow b { font-family: var(--font-mono); font-size: 11.5px; letter-spacing: .06em; text-transform: uppercase; color: var(--teal); font-weight: 500; }
-.cr-note { float: right; clear: right; width: 36%; max-width: 230px; margin: 2px -6px 10px 14px; font-family: var(--f-hand), 'Comic Sans MS', cursive; font-size: 17px; line-height: 1.2; color: var(--ember); transform: rotate(-2.5deg); position: relative; z-index: 1; }
-.cr-note.l { float: left; clear: left; margin: 2px 14px 10px -6px; transform: rotate(2deg); }
-.cr-note span { font-family: var(--font-body); font-size: 15px; }
-.cr-stamp { display: inline-block; font-family: var(--font-mono); font-weight: 600; font-size: 11px; letter-spacing: .18em; text-transform: uppercase; color: var(--signal); border: 2px solid var(--signal); padding: 4px 9px 3px; transform: rotate(-5deg); margin: 0 0 8px; opacity: .88; box-shadow: inset 0 0 0 1px rgba(163,36,47,.25); mix-blend-mode: multiply; }
-.cr-stamp.teal { color: var(--teal); border-color: var(--teal); box-shadow: none; }
-.cr-hl { color: inherit; background: linear-gradient(104deg, rgba(255,214,64,0) 0.5%, rgba(255,214,64,.62) 2%, rgba(255,214,64,.5) 97%, rgba(255,214,64,0) 99%); background-repeat: no-repeat; background-size: 100% 78%; background-position: 0 70%; padding: 0 2px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
-.cr-codes span { border-radius: 3px; border: 1px solid rgba(46,110,112,.25); color: var(--teal-deep); background: rgba(46,110,112,.07) !important; }
-.cr-codes span.icd { border-color: rgba(107,70,193,.28); color: #553C9A; background: rgba(107,70,193,.07) !important; }
+.cr-follow b { font-family: var(--font-mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--teal); font-weight: 500; }
 .cr-treesvg, .cr-tlsvg { display: block; width: 100%; height: auto; margin: 0 0 14px; overflow: visible; }
 .cr-ts-trunk { fill: var(--ink); }
-.cr-ts-tt { fill: #fff; font-family: var(--font-mono); font-size: 12px; letter-spacing: .12em; text-transform: uppercase; }
-.cr-ts-line { fill: none; stroke: var(--teal); stroke-width: 1.6; }
-.cr-ts-line.thin { stroke-width: 1; stroke: var(--sand-dark); }
-.cr-ts-branch { fill: #fff; stroke: #6B46C1; stroke-width: 1.2; }
-.cr-ts-bt { fill: #6B46C1; font-family: var(--font-body); font-size: 12.5px; font-weight: 600; }
+.cr-ts-tt { fill: #FFFEFB; font-family: var(--font-mono); font-size: 11px; letter-spacing: .16em; text-transform: uppercase; }
+.cr-ts-line { fill: none; stroke: var(--ink); stroke-width: 1; }
+.cr-ts-line.thin { stroke: var(--sand-dark); }
+.cr-ts-branch { fill: #fff; stroke: var(--ink); stroke-width: 1; }
+.cr-ts-bt { fill: var(--ink); font-family: var(--font-display); font-size: 14px; }
 .cr-ts-dot { fill: var(--teal); }
 .cr-ts-ct { fill: var(--ink); font-family: var(--font-body); font-size: 12px; font-weight: 600; }
-.cr-ts-ct2 { fill: var(--sand-dark); font-family: var(--font-mono); font-size: 9px; letter-spacing: .08em; text-transform: uppercase; }
-.cr-tls-line { fill: none; stroke: var(--ink); stroke-width: 1.4; stroke-linecap: round; }
+.cr-ts-ct2 { fill: var(--sand-dark); font-family: var(--font-mono); font-size: 8.5px; letter-spacing: .1em; text-transform: uppercase; }
+.cr-tls-line { fill: none; stroke: var(--ink); stroke-width: 1; }
 .cr-tls-t { font-family: var(--font-mono); font-size: 9px; fill: var(--ink-soft); }
 @media (prefers-reduced-motion: no-preference) {
-  .cr-ts-line, .cr-tls-line { stroke-dasharray: 1; stroke-dashoffset: 1; animation: crDraw 1.1s cubic-bezier(.4,0,.2,1) forwards; animation-delay: var(--d, 150ms); }
-  .cr-ts-pop { opacity: 0; animation: crPop .5s cubic-bezier(.3,1.4,.5,1) forwards; animation-delay: var(--d, 0ms); transform-box: fill-box; transform-origin: center; }
-  .cr-hl { background-size: 0% 78%; animation: crHl .9s cubic-bezier(.4,0,.2,1) forwards; animation-delay: .9s; }
-  .cr-stamp { animation: crStamp .45s cubic-bezier(.3,1.6,.5,1) both; animation-delay: .7s; }
+  .cr-ts-line, .cr-tls-line { stroke-dasharray: 1; stroke-dashoffset: 1; animation: crDraw .9s cubic-bezier(.4,0,.2,1) forwards; animation-delay: var(--d, 150ms); }
+  .cr-ts-fade { opacity: 0; animation: crFadeIn .5s ease forwards; animation-delay: var(--d, 0ms); }
 }
 @keyframes crDraw { to { stroke-dashoffset: 0; } }
-@keyframes crPop { from { opacity: 0; transform: scale(.4); } to { opacity: 1; transform: none; } }
-@keyframes crHl { to { background-size: 100% 78%; } }
-@keyframes crStamp { from { opacity: 0; transform: rotate(-5deg) scale(1.8); } to { opacity: .88; transform: rotate(-5deg) scale(1); } }
+@keyframes crFadeIn { to { opacity: 1; } }
 @media (max-width: 560px) {
-  .cr-note, .cr-note.l { float: none; width: auto; max-width: none; margin: 0 0 10px; font-size: 16px; transform: rotate(-1deg); }
-  .cr-sheet { padding: 20px 16px 24px; }
+  .cr-sheet { padding: 20px 16px 16px; }
   .cr-sh-t { font-size: 28px; }
   .cr-who div, .cr-follow div { grid-template-columns: 1fr; }
   .cr-who em { grid-column: 1; }
@@ -443,18 +463,19 @@ export const PACKET_CSS = `
   .cr-tbl-h span:first-child { display: none; }
 }
 
-/* thumbnails */
-.cr-thumbs { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 34px 22px; }
-.cr-thumb { text-decoration: none; color: var(--ink); display: block; opacity: 0; transform: translateY(16px); animation: crRise .8s cubic-bezier(.2,.7,.2,1) forwards; animation-delay: var(--d, 0ms); }
-.cr-thumb-paper { position: relative; aspect-ratio: 8.5 / 11; container-type: inline-size; overflow: hidden; background: #fff; border: 1px solid var(--sand); box-shadow: 5px 5px 0 -1px #fff, 5px 5px 0 0 var(--sand), 10px 10px 0 -1px #fff, 10px 10px 0 0 var(--sand), 0 18px 30px -18px rgba(31,36,36,.35); transition: transform .35s cubic-bezier(.2,.7,.2,1), box-shadow .35s; margin-right: 10px; }
-.cr-thumb-paper::after { content: ''; position: absolute; inset: auto 0 0 0; height: 28%; background: linear-gradient(to bottom, rgba(255,255,255,0), #fff 85%); }
+/* thumbnails: one flat page each, hairline and a single offset shadow (same as the Synthesis order slip) */
+.cr-thumbs { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 36px 22px; }
+.cr-thumb { text-decoration: none; color: var(--ink); display: block; }
+.cr-thumb-paper { position: relative; aspect-ratio: 8.5 / 11; container-type: inline-size; overflow: hidden; background: #FFFEFB; border: 1px solid var(--sand); box-shadow: 6px 6px 0 var(--cream-soft); transition: border-color .25s; }
+.cr-thumb-paper::after { content: ''; position: absolute; inset: auto 0 0 0; height: 26%; background: linear-gradient(to bottom, rgba(255,254,251,0), #FFFEFB 85%); }
 .cr-thumb-inner { width: calc(100cqw / .34); transform: scale(.34); transform-origin: top left; pointer-events: none; }
 .cr-thumb-inner .cr-sheet { border: 0; }
-.cr-thumb:hover .cr-thumb-paper { transform: translateY(-4px) rotate(-.6deg); }
+.cr-thumb:hover .cr-thumb-paper, .cr-thumb:focus-visible .cr-thumb-paper { border-color: var(--teal); }
 .cr-thumb-t { font-family: var(--font-display); font-size: 21px; line-height: 1.15; margin: 16px 0 4px; display: flex; justify-content: space-between; gap: 8px; align-items: baseline; }
 .cr-thumb-t span { font-family: var(--font-mono); font-size: 10px; letter-spacing: .12em; text-transform: uppercase; color: var(--sand-dark); white-space: nowrap; }
 .cr-thumb:hover .cr-thumb-t { color: var(--teal); }
 .cr-thumb-d { font-size: 14px; line-height: 1.5; color: var(--ink-soft); margin: 0; }
+@media (prefers-reduced-motion: no-preference) { .cr-thumb { animation: crFadeIn .7s ease both; animation-delay: var(--d, 0ms); } }
 @keyframes crRise { to { opacity: 1; transform: none; } }
 @media (max-width: 1080px) { .cr-thumbs { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (max-width: 640px) { .cr-thumbs { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 14px; } .cr-thumb-t { font-size: 18px; flex-direction: column; gap: 2px; } .cr-thumb-d { font-size: 13px; } }
@@ -473,7 +494,7 @@ export const PACKET_CSS = `
 .cr-cmp-col.on .cr-cmp-tag { color: var(--teal); }
 .cr-stack { position: relative; height: 70px; width: 120px; }
 .cr-stack i { position: absolute; bottom: 0; left: 0; width: 46px; height: 60px; background: #fff; border: 1px solid var(--teal); }
-.cr-stack i:nth-child(1) { transform: translate(0,0); } .cr-stack i:nth-child(2) { transform: translate(7px,-1px) rotate(2deg); } .cr-stack i:nth-child(3) { transform: translate(14px,-2px) rotate(4deg); } .cr-stack i:nth-child(4) { transform: translate(21px,-3px) rotate(6deg); } .cr-stack i:nth-child(5) { transform: translate(28px,-4px) rotate(8deg); } .cr-stack i:nth-child(6) { transform: translate(35px,-5px) rotate(10deg); } .cr-stack i:nth-child(7) { transform: translate(42px,-6px) rotate(12deg); } .cr-stack i:nth-child(8) { transform: translate(49px,-7px) rotate(14deg); } .cr-stack i:nth-child(9) { transform: translate(56px,-8px) rotate(16deg); } .cr-stack i:nth-child(10) { transform: translate(63px,-9px) rotate(18deg); background: var(--teal); }
+.cr-stack i:nth-child(2) { left: 6px; } .cr-stack i:nth-child(3) { left: 12px; } .cr-stack i:nth-child(4) { left: 18px; } .cr-stack i:nth-child(5) { left: 24px; } .cr-stack i:nth-child(6) { left: 30px; } .cr-stack i:nth-child(7) { left: 36px; } .cr-stack i:nth-child(8) { left: 42px; } .cr-stack i:nth-child(9) { left: 48px; } .cr-stack i:nth-child(10) { left: 54px; }
 .cr-stack-1 i { border-color: var(--sand-dark); }
 .cr-cmp-row { border-top: 1px solid var(--rule); padding: 14px 0; opacity: 0; animation: crRise .6s cubic-bezier(.2,.7,.2,1) forwards; animation-delay: var(--d, 0ms); transform: translateY(8px); }
 .cr-cmp-row p { margin: 0; font-size: var(--t-body); line-height: 1.5; }
@@ -486,7 +507,6 @@ export const PACKET_CSS = `
   .cr-cmp-head { grid-template-columns: 1fr 1fr; gap: 0 14px; }
   .cr-cmp-head::before { display: none; }
   .cr-cmp-col.on { margin: 0; padding-inline: 10px; }
-  .cr-stack { transform: scale(.8); transform-origin: left bottom; }
   .cr-cmp-row { grid-template-columns: 1fr 1fr; gap: 6px 14px; }
   .cr-cmp-k { grid-column: 1 / -1; }
   .cr-cmp-row p { font-size: 15px; }

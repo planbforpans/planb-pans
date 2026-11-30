@@ -7,8 +7,7 @@ import Showcase from './Showcase'
 import { SHOWCASE_CSS } from './showcase-css'
 import { EXTRA_SHEETS, FoundStrip, RESEARCH_CSS } from './Research'
 import { EXTRA_DOCS, FAMILY_QUOTES, MONTHLY_CAPACITY, RACHEL_VIDEO_URL } from './packet-data'
-import { hand } from './hand'
-import { CASE_REVIEW_HONEST, CASE_REVIEW_WHAT } from '@/lib/plan-b-order'
+import { CASE_REVIEW_HONEST, CASE_REVIEW_LIMITED, CASE_REVIEW_WHAT } from '@/lib/plan-b-order'
 // The Case Review — what it IS. Built 28 Oct 2026.
 //
 // Rachel: "I can't find the case review." She was right, and it predated the
@@ -86,23 +85,14 @@ const FAQ: Array<[string, React.ReactNode]> = [
 const TOP_WHO = ['E., Florida · after her Case Review', 'C., New York · after her Case Review', 'M., Florida · after her Case Review']
 const TOP_VOICES = TOP_WHO.map((w) => CASE_REVIEW_VOICES.find((v) => v.who === w)).filter((v): v is (typeof CASE_REVIEW_VOICES)[number] => Boolean(v))
 
-// E., Florida, the morning after her Case Review. Shared with her permission
-// (recorded in the grant materials, Nov 2026). Separate from her full letter.
-function MorningAfter() {
-  return (
-    <figure className="crp-pull">
-      <blockquote>&ldquo;That was an incredible experience and worth 10&times; the price. I can&rsquo;t wait to shout it from the rooftops to every mom I know&hellip;&rdquo;</blockquote>
-      <figcaption>E., Florida &mdash; the morning after her Case Review</figcaption>
-    </figure>
-  )
-}
-
+// 2026-11-30 (Rachel: "looks a little cheesy"): the taped, tilted notebook cards in a handwriting font are now
+// plain set quotes under a teal rule. The separate "worth 10x the price / rooftops" pull-quote was dropped: the
+// same mother's full letter is further down the page and says it in her own words.
 function Letters() {
   return (
     <div className="crp-letters">
       {TOP_VOICES.map((v, i) => (
-        <figure key={v.who} style={{ ['--r' as string]: `${[-1.2, 0.8, -0.5][i]}deg`, ['--d' as string]: `${i * 120}ms` }}>
-          <span className="tape" aria-hidden="true" />
+        <figure key={v.who} style={{ ['--d' as string]: `${i * 120}ms` }}>
           <blockquote>&ldquo;{v.quote}&rdquo;</blockquote>
           <figcaption>&mdash; {v.who}</figcaption>
           {v.who === 'E., Florida · after her Case Review' && <a href="#her-letter">Read her whole letter &darr;</a>}
@@ -115,7 +105,7 @@ function Letters() {
 const kicker: React.CSSProperties = { fontFamily: 'var(--font-mono)', fontSize: 'var(--t-label)', letterSpacing: '.2em', textTransform: 'uppercase', color: teal, margin: '0 0 12px' }
 const h2: React.CSSProperties = { fontFamily: 'var(--font-display)', fontSize: 'var(--t-h2)', fontWeight: 500, margin: '0 0 12px', maxWidth: 860 }
 const lede: React.CSSProperties = { fontSize: 'var(--t-body)', lineHeight: 1.6, color: soft, margin: '0 0 30px', maxWidth: 700 }
-const sampleFlag: React.CSSProperties = { fontFamily: 'var(--font-mono)', fontSize: 'var(--t-label)', letterSpacing: '.14em', textTransform: 'uppercase', color: 'var(--signal)', margin: '-14px 0 36px' }
+const sampleFlag: React.CSSProperties = { fontFamily: 'var(--font-mono)', fontSize: 'var(--t-label)', letterSpacing: '.14em', textTransform: 'uppercase', color: teal, margin: '4px 0 32px' }
 
 function Capacity() {
   if (MONTHLY_CAPACITY == null) return null
@@ -125,10 +115,9 @@ function Capacity() {
 export default function Page() {
   return (
     <StepPage
-      className={hand.variable}
       title={<>Want a human hand <em>on your child’s case?</em></>}
       what="Book with Rachel — for when you want to turbocharge healing, leave no stone unturned, or have someone go through every record, lab and note with you."
-      intro={<><p className="does">{CASE_REVIEW_WHAT}</p><p>{CASE_REVIEW_HONEST}</p></>}
+      intro={<><p className="does">{CASE_REVIEW_WHAT}</p><p>{CASE_REVIEW_HONEST}</p><p style={{ border: 0, padding: 0, margin: '14px 0 0', fontFamily: 'var(--font-display)', fontStyle: 'italic', fontSize: 18, lineHeight: 1.45, color: soft }}>{CASE_REVIEW_LIMITED}</p></>}
       how={HOW}
       fig={<BirthToNowFig />}
       figLabel="Birth to now"
@@ -193,7 +182,6 @@ export default function Page() {
           <p style={kicker}>After a Case Review, in their words</p>
           <h2 style={h2}>&ldquo;For the first time, every detail was considered together.&rdquo;</h2>
           <Letters />
-          <MorningAfter />
         </div>
       </section>
 
@@ -286,7 +274,7 @@ const PAGE_CSS = `
 .crp-who span { display: block; font-family: var(--font-mono); font-size: 11px; color: ${teal}; margin-bottom: 10px; letter-spacing: .1em; }
 .crp-faq { border-top: 1px solid ${ink}; }
 .crp-faq details { border-bottom: 1px solid ${rule}; }
-.crp-faq summary { list-style: none; cursor: pointer; padding: 18px 36px 18px 0; position: relative; font-size: var(--t-h3); font-weight: 700; min-height: 44px; }
+.crp-faq summary { list-style: none; cursor: pointer; padding: 18px 36px 18px 0; position: relative; font-family: var(--font-display); font-size: var(--t-h3); font-weight: 400; min-height: 44px; }
 .crp-faq summary::-webkit-details-marker { display: none; }
 .crp-faq summary::after { content: '+'; position: absolute; right: 4px; top: 14px; font-family: var(--font-display); font-size: 28px; color: ${teal}; transition: transform .25s; }
 .crp-faq details[open] summary::after { transform: rotate(45deg); }
@@ -295,16 +283,10 @@ const PAGE_CSS = `
 .crp-quotes figure { margin: 0; border-top: 2px solid ${teal}; padding-top: 14px; }
 .crp-quotes blockquote { margin: 0 0 10px; font-family: var(--font-display); font-size: 21px; line-height: 1.4; }
 .crp-quotes figcaption { font-family: var(--font-mono); font-size: var(--t-label); letter-spacing: .1em; text-transform: uppercase; color: ${soft}; }
-.crp-pull { margin: 30px 0 0; max-width: 640px; position: relative; padding: 4px 0 0 26px; }
-.crp-pull::before { content: '“'; position: absolute; left: -6px; top: -22px; font-family: var(--font-display); font-size: 96px; line-height: 1; color: rgba(46,110,112,.28); }
-.crp-pull blockquote { margin: 0 0 10px; font-family: var(--f-hand), cursive; font-size: clamp(24px, 3vw, 31px); line-height: 1.3; color: #1F2D3A; transform: rotate(-1deg); }
-.crp-pull figcaption { font-family: var(--font-mono); font-size: var(--t-label); letter-spacing: .1em; text-transform: uppercase; color: ${teal}; }
-.crp-letters { display: grid; align-items: start; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(20px, 3vw, 36px); margin-top: 18px; }
-.crp-letters figure { position: relative; margin: 0; padding: 34px 26px 24px; background-color: #FFFEF8; background-image: repeating-linear-gradient(transparent 0 31px, rgba(46,110,112,.13) 31px 32px); background-position: 0 22px; border: 1px solid #ECE8DA; box-shadow: 0 18px 30px -22px rgba(31,36,36,.45), 0 1px 0 #fff inset; transform: rotate(var(--r, 0deg)); transition: transform .35s cubic-bezier(.2,.7,.2,1); }
-.crp-letters figure:hover { transform: rotate(0deg) translateY(-4px); }
-.crp-letters .tape { position: absolute; top: -11px; left: 50%; width: 92px; height: 24px; transform: translateX(-50%) rotate(-3deg); background: rgba(156,199,195,.55); box-shadow: 0 1px 2px rgba(0,0,0,.06); }
-.crp-letters blockquote { margin: 0 0 14px; font-family: var(--f-hand), cursive; font-size: 19px; line-height: 32px; color: #1F2D3A; }
-.crp-letters figcaption { font-family: var(--font-mono); font-size: var(--t-label); letter-spacing: .1em; text-transform: uppercase; color: ${teal}; }
+.crp-letters { display: grid; align-items: start; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(24px, 3.4vw, 44px); margin-top: 22px; }
+.crp-letters figure { margin: 0; padding-top: 16px; border-top: 2px solid ${teal}; }
+.crp-letters blockquote { margin: 0 0 14px; font-family: var(--font-display); font-size: clamp(19px, 1.7vw, 21px); line-height: 1.45; color: ${ink}; }
+.crp-letters figcaption { font-family: var(--font-mono); font-size: var(--t-label); letter-spacing: .12em; text-transform: uppercase; color: var(--sand-dark); }
 .crp-letters a { display: inline-block; margin-top: 10px; color: ${teal}; font-size: 14px; }
 @media (prefers-reduced-motion: no-preference) { .crp-letters figure { animation: crpFade .8s ease both; animation-delay: var(--d, 0ms); } }
 @keyframes crpFade { from { opacity: 0; } to { opacity: 1; } }

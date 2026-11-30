@@ -22,18 +22,21 @@ export const DOCS: Array<{ id: DocId; title: string; pages: string; what: string
   { id: 'follow', title: 'After the Call', pages: 'ongoing', what: 'Rachel researches the open questions after the call and follows up in writing. Minta has the whole review loaded, so you can ask anything between visits.' },
 ]
 
+// Mirrors the real Action-Items packet's fixed section order (1 this week, no doctor -> 12 one ask), trimmed to a page.
 export const ACTION_SECTIONS: Array<{ n: string; h: string; items: string[]; red?: string }> = [
-  { n: '01', h: 'This week — no doctor needed', items: ['Book throat PCR swabs for Wren and everyone at home, same day', 'Protein at breakfast and a snack before sports; log meal times in the tracker', 'Look at her tonsils with a flashlight; note stones or deep pockets'] },
-  { n: '02', h: 'Get the requisition signed', items: ['Send the letter (page 2d) through the portal', 'The list for the doctor: one draw, five tubes', 'If no answer in 5 days: see 5b'] },
-  { n: '03', h: 'Book the draw — one place, everything, one sitting', items: ['Children’s hospital outpatient lab (asks for a child life specialist)', 'Or a mobile phlebotomist who takes outside kits and can spin + freeze', 'Ask both questions before you book'] },
-  { n: '04', h: 'Draw day', items: ['5 tubes · about 18 mL · well under the limit for her weight (≈ 49 mL)', 'Morning, after 8–10 hours of water only', 'If a tube runs short, priority: ferritin/iron → Mycoplasma → immune → zinc → CBC'], red: 'Zinc: royal-blue trace-element tube, spun promptly. Never a restick.' },
-  { n: '05', h: 'What goes where', items: ['Doctor → Labcorp: iron, CBC, Mycoplasma, immune panel', 'Swabs: the pediatrician’s office', 'A denied test: hold the tube, ask the self-pay price'] },
+  { n: '1', h: 'This week — no doctor needed', items: ['Book throat PCR swabs for Wren and everyone at home, same day', 'Protein at breakfast and a snack before sports; log meal times in the tracker', 'Look at her tonsils with a flashlight; note stones or deep pockets'] },
+  { n: '2', h: 'Get the requisition signed', items: ['2a · The list for the doctor: one draw, five tubes, codes on its own page', '2d · Send the letter through the portal', 'No answer in 5 days: see 5b'] },
+  { n: '3', h: 'Book the draw — one place, one sitting', items: ['Children’s hospital outpatient lab (ask for a child life specialist)', 'Or a mobile phlebotomist who takes outside kits and can spin + freeze', 'Ask both questions before you book'] },
+  { n: '4', h: 'Draw day', items: ['5 tubes · about 18 mL · well under the limit for her weight (≈ 49 mL)', 'Morning, after 8–10 hours of water only', 'If a tube runs short, priority: ferritin/iron → Mycoplasma → immune → zinc → CBC', '4b · What has to happen for each test to come back valid'], red: 'Zinc: royal-blue trace-element tube, spun promptly. Never a restick.' },
+  { n: '5', h: 'What goes where', items: ['Doctor → Labcorp: iron, CBC, Mycoplasma, immune panel', 'Swabs: the pediatrician’s office', 'A denied test: hold the tube, ask the self-pay price'] },
   { n: '5b', h: 'If the doctor won’t sign', items: ['Minors can’t use direct-to-consumer labs', 'Ask the specialist who saw her in 2024 to order', 'Or a telehealth clinician who orders PANS workups'] },
-  { n: '06', h: 'Safety', items: ['Rage that turns physical: tell her doctor, in writing', 'Keep sharp things put away during a flare'] },
-  { n: '07', h: 'The house', items: ['You moved out of the leak; sleep improved', 'Hold on mold testing unless the swabs and iron come back clean'] },
-  { n: '08', h: 'Tracker + Minta about food', items: ['Log rage, checking, the tic, hours since she ate', 'Ask Minta for this week’s food-chaining steps'] },
-  { n: '09', h: 'While you wait', items: ['No new supplements until after the draw', 'Calories over perfect nutrition'] },
-  { n: '10', h: 'When results land', items: ['Upload everything (the + in Minta)', 'Rachel reads them against this plan'] },
+  { n: '6', h: 'Safety — this week', items: ['Rage that turns physical: tell her doctor, in writing', 'Keep sharp things put away during a flare'] },
+  { n: '7', h: 'The house', items: ['You moved out of the leak; sleep improved', 'Hold on mold testing unless the swabs and iron come back clean'] },
+  { n: '8', h: 'Biomagnetism — optional', items: ['Alongside everything above, never instead of it', 'Track two weeks before and after'] },
+  { n: '9', h: 'The tracker, and Minta about food', items: ['Log rage, checking, the tic, hours since she ate', 'Ask Minta for this week’s food-chaining steps'] },
+  { n: '10', h: 'While you wait', items: ['No new supplements until after the draw', 'Calories over perfect nutrition'] },
+  { n: '11', h: 'When results land', items: ['Upload everything (the + in Minta)', 'Rachel reads them against this plan'] },
+  { n: '12', h: 'One ask from Rachel', items: ['Tell one parent who is where you were. None of this is a condition of anything.'] },
 ]
 
 export const TREE_TRUNK = '“Her strep antibody rose after a household strep, and each of her worst flares followed an infection. I’d like to find out whether someone at home is carrying it, and whether her immune system is clearing infections the way it should.”'
