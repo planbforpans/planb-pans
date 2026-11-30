@@ -12,6 +12,7 @@ import TrackReward from './_components/TrackReward'
 import ShareLadder from './_components/ShareLadder'
 import NonspeakerBanner from './_components/NonspeakerBanner'
 import Testimonials from './_components/Testimonials'
+import TrackingMap from './_components/TrackingMap'
 
 export default function Home() {
   const revealRef = useRef<HTMLElement | null>(null)
@@ -389,8 +390,11 @@ export default function Home() {
       {/* Rachel, 2026-11-29: "Add them all" — the reviews block, initials only. */}
       <Testimonials />
 
+      {/* TRACKING MAP (Rachel, 2026-11-29): "a map of all the people tracking daily"; the share nudge shows when tracking is low. */}
+      <TrackingMap fig="Fig. 06" />
+
       {/* SHARE PLAN B (Rachel, 2026-11-29): "incentivize people to share and help us grow." */}
-      <ShareLadder fig="Fig. 06" />
+      <ShareLadder fig="Fig. 07" />
 
       {/* PRIVACY PROMISE — three lines */}
       <section
