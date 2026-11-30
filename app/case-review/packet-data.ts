@@ -295,8 +295,23 @@ export const FOUND: Array<{ verb: string; line: string }> = [
   { verb: 'Revived', line: 'A treatment that helped once and was stopped with no outcome recorded' },
   { verb: 'Pulled in', line: 'Years of missing records with releases written for the family to send' },
 ]
+// 2,300+ and 75+ are counted from the Plan B database (Nov 2026). [N] is for
+// Rachel to fill in; don't ship with the placeholder showing.
 export const COUNTS: Array<{ n: string; k: string }> = [
+  { n: '2,300+', k: 'lab reports read' },
+  { n: '75+', k: 'children’s labs read' },
   { n: '[N]', k: 'Case Reviews completed' },
-  { n: '[N]', k: 'lab reports read' },
-  { n: '[N]', k: 'pages of records' },
 ]
+
+// ---- slots that stay hidden until Rachel fills them -----------------------
+// Family quotes: ONLY with the family's written permission to publish. First
+// name or initial + the child's age, nothing else that could identify them.
+// The block renders only when this array has entries.
+export const FAMILY_QUOTES: Array<{ quote: string; who: string; childAge: string }> = []
+
+// "Why I do this — 60 seconds with Rachel". Renders only when set
+// (an embeddable URL, e.g. a YouTube /embed/ link).
+export const RACHEL_VIDEO_URL: string = ''
+
+// Honest capacity line. Renders only when Rachel sets a number.
+export const MONTHLY_CAPACITY: number | null = null
