@@ -8,7 +8,7 @@ export const dynamic = 'force-static'
 
 export function GET() {
   const now = new Date().toISOString()
-  const urls = ['', ...AUTISM_SLUGS.filter((s) => !CANONICAL_ELSEWHERE.has(s))]
+  const urls = ['', ...AUTISM_SLUGS.filter((s) => !CANONICAL_ELSEWHERE.has(s) && !s.endsWith('.xml'))]
     .map((s) => `  <url><loc>${AUTISM_ORIGIN}/${s}</loc><lastmod>${now}</lastmod><changefreq>weekly</changefreq><priority>${s ? '0.8' : '1.0'}</priority></url>`)
     .join('\n')
   const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`

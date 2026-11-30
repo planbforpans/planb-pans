@@ -182,6 +182,8 @@ export const config = {
     '/case-review',
     '/robots.txt',
     '/sitemap.xml',
+    '/non-speakers/research',
+    '/non-speakers/research/feed.xml',
     '/for-ocd',
     '/for-arfid',
     '/for-adhd',

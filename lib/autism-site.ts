@@ -5,7 +5,7 @@ export const AUTISM_HOSTS = new Set(['planbforautism.com', 'www.planbforautism.c
 export const AUTISM_ORIGIN = 'https://planbforautism.com'
 
 // Short addresses that no planbforpans.com page uses: on any other host they redirect to /for-autism/<slug>.
-export const AUTISM_OWN_SLUGS = ['non-speakers', 'stimming', 'head-banging', 'nonverbal', 'pans-and-autism']
+export const AUTISM_OWN_SLUGS = ['non-speakers', 'non-speakers/research', 'non-speakers/research/feed.xml', 'stimming', 'head-banging', 'nonverbal', 'pans-and-autism']
 // Short addresses that ARE planbforpans.com pages (or would read oddly there): short only on the autism host.
 export const AUTISM_HOST_SLUGS = ['arfid', 'free-tracker', 'labs', 'research', 'about', 'case-review']
 export const AUTISM_SLUGS = [...AUTISM_OWN_SLUGS, ...AUTISM_HOST_SLUGS]
