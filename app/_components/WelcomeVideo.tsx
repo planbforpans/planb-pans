@@ -1,86 +1,39 @@
 'use client'
 
-import { useEffect, useRef, useState } from 'react'
+// Rachel's "One child is a story" video (2026-11-20). It used to open as a pop-up over the
+// hero on every first visit (2026-11-17); the 2026-11-30 clean pass moved it inline, lower on
+// the homepage: muted, nothing loads until the parent taps play. The founder story that sat
+// in its own "Why Plan B exists" band is now its one-line caption.
 
-// Rachel, 2026-11-17: "This video should open when we go to the website."
-// Opens once per visitor on the home page. Browsers only allow autoplay when
-// muted, so it starts silent with a clear "Tap for sound" button.
-// Rachel, 2026-11-20: swapped the Ria voiceover for her own "One child is a story" video.
-const SEEN_KEY = 'planb.welcomeVideoSeen.rachel'
+const CSS = `
+.wv{padding:clamp(72px,9vw,128px) 24px;background:var(--cream);border-bottom:1px solid var(--sand)}
+.wv-in{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
+.wv video{width:100%;aspect-ratio:9/16;max-height:600px;object-fit:contain;background:#fff;border:1px solid var(--sand);display:block}
+.wv-k{font-family:var(--font-mono);font-size:var(--t-label);letter-spacing:.2em;text-transform:uppercase;color:var(--teal);margin:0 0 14px}
+.wv-q{font-family:var(--font-display);font-size:var(--t-h3);line-height:1.4;color:var(--ink);margin:0;max-width:34ch}
+.wv-q em{color:var(--teal)}
+@media (max-width:760px){.wv{padding-left:16px;padding-right:16px}.wv-in{grid-template-columns:1fr}.wv video{max-width:220px;margin:0 auto}}
+`
 
 export default function WelcomeVideo() {
-  const [open, setOpen] = useState(false)
-  const [muted, setMuted] = useState(true)
-  const ref = useRef<HTMLVideoElement | null>(null)
-
-  useEffect(() => {
-    try {
-      if (localStorage.getItem(SEEN_KEY)) return
-    } catch {}
-    const t = setTimeout(() => setOpen(true), 600)
-    return () => clearTimeout(t)
-  }, [])
-
-  useEffect(() => {
-    if (!open) return
-    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') close() }
-    window.addEventListener('keydown', onKey)
-    return () => window.removeEventListener('keydown', onKey)
-  }, [open])
-
-  function close() {
-    setOpen(false)
-    try { localStorage.setItem(SEEN_KEY, '1') } catch {}
-  }
-
-  function unmute() {
-    const v = ref.current
-    if (!v) return
-    v.muted = false
-    v.currentTime = 0
-    v.play().catch(() => {})
-    setMuted(false)
-  }
-
-  if (!open) return null
   return (
-    <div
-      role="dialog"
-      aria-modal="true"
-      aria-label="What is Plan B for PANS? A 2-minute video from our founder"
-      onClick={close}
-      style={{ position: 'fixed', inset: 0, zIndex: 1000, background: 'rgba(20,28,28,0.72)', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 16 }}
-    >
-      <div onClick={(e) => e.stopPropagation()} style={{ position: 'relative', width: 'min(440px, 100%)', maxHeight: '100%', display: 'flex', flexDirection: 'column', gap: 10 }}>
-        <button
-          onClick={close}
-          aria-label="Close video"
-          style={{ alignSelf: 'flex-end', background: 'transparent', color: '#fff', border: '1px solid rgba(255,255,255,0.6)', borderRadius: 999, padding: '6px 14px', fontSize: 13, letterSpacing: '0.08em', cursor: 'pointer' }}
-        >
-          Close ✕
-        </button>
-        <div style={{ position: 'relative' }}>
-          <video
-            ref={ref}
-            src="/plan-b-one-child-is-a-story.mp4"
-            poster="/plan-b-one-child-is-a-story-poster.jpg"
-            autoPlay
-            muted={muted}
-            playsInline
-            controls={!muted}
-            onEnded={close}
-            style={{ width: '100%', maxHeight: 'calc(100vh - 120px)', objectFit: 'contain', borderRadius: 16, background: '#fff', display: 'block' }}
-          />
-          {muted && (
-            <button
-              onClick={unmute}
-              style={{ position: 'absolute', left: '50%', bottom: 18, transform: 'translateX(-50%)', background: '#2E6E70', color: '#fff', border: 'none', borderRadius: 999, padding: '12px 22px', fontSize: 14, fontWeight: 600, letterSpacing: '0.06em', cursor: 'pointer', boxShadow: '0 8px 24px rgba(0,0,0,0.25)' }}
-            >
-              🔊 Tap for sound
-            </button>
-          )}
+    <section className="wv" aria-labelledby="wv-title">
+      <style dangerouslySetInnerHTML={{ __html: CSS }} />
+      <div className="wv-in">
+        <video
+          src="/plan-b-one-child-is-a-story.mp4"
+          poster="/plan-b-one-child-is-a-story-poster.jpg"
+          controls
+          muted
+          playsInline
+          preload="none"
+          aria-label="One child is a story: a 2-minute video from Rachel, Plan B's founder"
+        />
+        <div>
+          <p className="wv-k" id="wv-title">Why Plan B exists &middot; Rachel, 2 min</p>
+          <p className="wv-q">What worked for one of my kids did nothing for the other. <em>Plan B is for the kids who get stuck.</em></p>
         </div>
       </div>
-    </div>
+    </section>
   )
 }

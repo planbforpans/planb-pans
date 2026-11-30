@@ -3,13 +3,15 @@
 // reads from here: PlanBTrack (home, /start, /method, condition pages), the autism site's
 // "Start here", /why-track. Change the order here and it changes everywhere.
 
-// Plan B's positioning (Rachel, 2026-11-30): "What we are saying isn't anything new. It's just that when kids
-// get stuck, there's no research as to why and how to get them out." POSITIONING leads everywhere; where only one
-// line fits, use POSITIONING alone. POSITIONING_LINE is the smaller line beneath it when space allows.
-export const POSITIONING =
-  'When kids get stuck, there’s no research on why, or how to get them out. Plan B is where we figure it out, together.'
+// Plan B's positioning (Rachel, 2026-11-30, her own words): the headline plays on the name. POSITIONING leads
+// everywhere; POSITIONING_LINE is the one supporting line beneath it. POSITIONING_WHY is the longer explanation,
+// used at most once per page where a second line fits ("almost no research", never "no research").
+export const POSITIONING = 'When the protocols fail, this is your Plan B. Together, we find a way out.'
 
-export const POSITIONING_LINE = 'Track your child. Read every lab. Find what’s driving it. Together we get out.'
+export const POSITIONING_LINE = 'Some kids get stuck. We’re finding out why.'
+
+export const POSITIONING_WHY =
+  'There’s almost no research on why kids get stuck, or how they get out. Every family who tracks helps us find out.'
 
 export const THESIS = `${POSITIONING} ${POSITIONING_LINE}`
 
@@ -38,8 +40,13 @@ export const FREE_CASE_REVIEW = '/case-review/free'
 
 const APP = 'https://app.planbforpans.com'
 
+// Every "Start free" on the website starts at step 1, the tracker (sign up, then straight to the tracker),
+// never at step 2. It is an app /signup link, so the Ads "Start free click" conversion still fires.
+export const TRACKER_START = `${APP}/signup?next=/tracker`
+
 export type OrderStep = {
   title: string
+  short: string
   tag: string
   line: string
   cta: string
@@ -48,12 +55,20 @@ export type OrderStep = {
 }
 
 export const PLAN_B_ORDER: OrderStep[] = [
-  { title: 'The Tracker', tag: 'Free', line: `One minute a night. Behaviors are symptoms. ${FIRST_PATTERN}`, cta: 'Start tracking', href: '/get-app' },
-  { title: 'Your free Synthesis', tag: 'Free', line: 'Upload your child’s labs and records. Minta reads them all together and writes what she sees.', cta: 'Upload labs', href: `${APP}/signup` },
-  { title: 'Additional labs', tag: 'Codes + reasons', line: 'Order the missing tests. Each comes with its code, why it matters, and where to get it.', cta: 'See a sample', href: '/sample-synthesis' },
-  { title: 'Case Review, if you want it', tag: 'Rachel, birth to now', line: 'Rachel goes through your child’s whole record herself.', cta: 'What a Case Review is', href: '/case-review' },
-  { title: 'Keep troubleshooting with Minta and tracking until you’re out', tag: 'Together', line: 'Track every night, add new labs as they come in, and ask Minta when you’re stumped.', cta: 'Ask Minta', href: `${APP}/try` },
+  { title: 'The Tracker', short: 'Tracker', tag: 'Free', line: `One minute a night. Behaviors are symptoms. ${FIRST_PATTERN}`, cta: 'Start tracking', href: '/get-app' },
+  { title: 'Your free Synthesis', short: 'Synthesis', tag: 'Free', line: 'Upload your child’s labs and records. Minta reads them all together and writes what she sees.', cta: 'Upload labs', href: `${APP}/signup` },
+  { title: 'Additional labs', short: 'Labs', tag: 'Codes + reasons', line: 'Order the missing tests. Each comes with its code, why it matters, and where to get it.', cta: 'See a sample', href: '/sample-synthesis' },
+  { title: 'Case Review, if you want it', short: 'Case Review', tag: 'Rachel, birth to now', line: 'Rachel goes through your child’s whole record herself.', cta: 'What a Case Review is', href: '/case-review' },
+  { title: 'Keep troubleshooting with Minta and tracking until you’re out', short: 'Minta', tag: 'Together', line: 'Track every night, add new labs as they come in, and ask Minta when you’re stumped.', cta: 'Ask Minta', href: `${APP}/try` },
 ]
+
+// Rachel, 2026-11-30: "It skips the Case Review sometimes." Every list of the order has all five steps, and step 4
+// is always the Case Review. This fails the build (and lib/__tests__/plan-b-order.test.mjs) if the order drifts.
+export function checkOrder(order: readonly { title: string }[] = PLAN_B_ORDER): void {
+  if (order.length !== 5) throw new Error(`PLAN_B_ORDER must have exactly 5 steps, has ${order.length}`)
+  if (!/^Case Review/.test(order[3].title)) throw new Error(`PLAN_B_ORDER step 4 must be the Case Review, is "${order[3].title}"`)
+}
+checkOrder()
 
 // For pages served on another host (planbforautism.com): make site-relative links absolute.
 export function absolute(href: string, origin = 'https://planbforpans.com'): string {

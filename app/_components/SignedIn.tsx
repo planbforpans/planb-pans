@@ -20,18 +20,15 @@ export function signedInHref(href: string): string | null {
   return APP + (next && /^\/(?![/\\])/.test(next) ? next : '/minta')
 }
 
-export function HeaderAccount() {
+// Signed out: the one header button, "Start free" (step 1, the tracker).
+// Signed in: the same spot goes straight into the app.
+export function HeaderAccount({ start }: { start: string }) {
   const [signedIn, setSignedIn] = useState(false)
   useEffect(() => setSignedIn(isSignedIn()), [])
   if (signedIn) {
     return <a key="in" href={`${APP}/minta`} rel="noopener" className="nav-cta">Open my Plan B &rarr;</a>
   }
-  return (
-    <>
-      <a key="sign-in" href={`${APP}/sign-in`} rel="noopener" className="quiet">Sign in</a>
-      <a key="signup" href={`${APP}/signup`} rel="noopener" className="nav-cta">Get your free Synthesis &rarr;</a>
-    </>
-  )
+  return <a key="start" href={start} rel="noopener" className="nav-cta">Start free</a>
 }
 
 export default function SignedInLinks() {
