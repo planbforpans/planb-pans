@@ -1,3 +1,4 @@
+import EverythingInPlanB from '../_components/EverythingInPlanB'
 import type { Metadata } from 'next'
 import PlanBTrack from '../_components/PlanBTrack'
 import { POSITIONING, POSITIONING_LINE } from '@/lib/plan-b-order'
@@ -31,6 +32,7 @@ export default function StartHere() {
           <a href="/get-app" className="cta-teal">Start the Tracker tonight</a>
         </div>
       </section>
+      <EverythingInPlanB compact />
       <PlanBTrack />
     </main>
   )

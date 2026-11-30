@@ -24,6 +24,9 @@ export const SEEN_LINE =
 
 export const MISSION = 'Together we get out.'
 
+// Rachel, 2026-11-30: "It's the only paid thing on the website." Say it plainly wherever tools or prices are listed.
+export const FREE_EXCEPT_ONE = 'Everything here is free, except one thing: a Case Review with Rachel, if you want one.'
+
 export const FIRST_PATTERN = 'Track 7 nights → your child’s first pattern.'
 
 export const RACHEL_EMAIL = 'mailto:rachel@planbforpans.com'

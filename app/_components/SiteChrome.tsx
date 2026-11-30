@@ -232,7 +232,7 @@ export function SiteFooter() {
               Case Review
             </Link>
             <Link href="/case-review/free" style={{ color: 'var(--sand-dark)' }}>
-              Free Case Review
+              Free Case Review of the week (podcast)
             </Link>
             <Link href="/minta" style={{ color: 'var(--sand-dark)' }}>
               Meet Minta

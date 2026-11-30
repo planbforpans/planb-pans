@@ -12,6 +12,7 @@ import SynthesisPreview from './_components/SynthesisPreview'
 import StepRail, { INTRO_STEPS, StepStyles } from './_components/StepRail'
 import TrackingMap, { MAP_PUBLIC } from './_components/TrackingMap'
 import FoundingTotals from './_components/FoundingTotals'
+import EverythingInPlanB from './_components/EverythingInPlanB'
 import { PLAN_B_ORDER, POSITIONING, POSITIONING_LINE } from '@/lib/plan-b-order'
 
 // HOMEPAGE (Rachel, 2026-11-29): "Streamlined but detailed. Organized." The
@@ -160,6 +161,9 @@ export default function Home() {
           </div>
         </div>
       </div>
+
+      {/* EVERYTHING IN PLAN B (Rachel, 2026-11-30): the sell, before the five steps. */}
+      <EverythingInPlanB />
 
       {/* WHY PLAN B EXISTS (2 Oct 2026): the one thesis. */}
       <section style={{ padding: 'clamp(56px,8vw,96px) 24px', background: 'var(--cream-light)', color: 'var(--ink)', borderBottom: '1px solid var(--rule)' }}>
