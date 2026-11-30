@@ -3,7 +3,7 @@ import { POSITIONING, POSITIONING_LINE, PLAN_B_ORDER, STUCK_LINE, STUCK_CTA, RAC
 
 const GET_APP = 'https://planbforpans.com/get-app'
 
-// Start here: the thesis and the same five stops as planbforpans.com (lib/plan-b-order.ts).
+// Start here: the thesis and the same four stops as planbforpans.com (lib/plan-b-order.ts).
 // Used on the autism home and on /free-tracker.
 const css = `
 .ss{ --dusk2:#2E6E70 }

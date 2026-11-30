@@ -3,16 +3,17 @@ import { STEP_NAV } from '@/lib/plan-b-order'
 import RevealOnView from './RevealOnView'
 
 // One page per step, all in the same template (Rachel, 2026-11-30: "We want parents to fully understand how the
-// five steps work. Everything else is extra."):
-//   Step N of 5 + the step rail -> what it is (one sentence) -> how it works (3-4 numbered sub-steps + a drawing)
+// steps work. Everything else is extra."):
+//   Step N of 4 + the step rail -> what it is (one sentence) -> how it works (3-4 numbered sub-steps + a drawing)
 //   -> what you get -> what it costs + the one button -> [optional detail] -> how it leads to the next step
 //   -> "<- Step N-1 | Step N+1 ->".
-// Used by /daily-tracker, /synthesis, /labs, /case-review and /minta (lib/plan-b-order.ts STEP_PAGES).
+// Used by /daily-tracker, /synthesis, /labs and /minta (lib/plan-b-order.ts STEP_PAGES). /case-review is a
+// standalone page (its own nav tab), so prev/next go Labs -> Minta.
 
 export type HowStep = { h: string; p: ReactNode }
 
 export default function StepPage({
-  n,
+  n = 0,
   title,
   what,
   intro,
@@ -32,7 +33,8 @@ export default function StepPage({
   className,
   children,
 }: {
-  n: number
+  // 0 = a standalone page in the same template (the Case Review): no step rail, no "Step N of 4", no number.
+  n?: number
   title: ReactNode
   what: ReactNode
   intro?: ReactNode
@@ -52,9 +54,11 @@ export default function StepPage({
   className?: string
   children?: ReactNode
 }) {
-  const prev = STEP_NAV[n - 2]
-  const after = STEP_NAV[n]
-  const nn = String(n).padStart(2, '0')
+  const solo = n === 0
+  const prev = solo ? undefined : STEP_NAV[n - 2]
+  const after = solo ? undefined : STEP_NAV[n]
+  const nn = solo ? '' : String(n).padStart(2, '0')
+  const id = solo ? 'cr' : String(n)
   return (
     <main className={`stp${className ? ` ${className}` : ''}`}>
       <style dangerouslySetInnerHTML={{ __html: STEP_CSS }} />
@@ -62,7 +66,7 @@ export default function StepPage({
 
       <header className="stp-hero">
         <div className="stp-in">
-          <nav className="stp-rail" aria-label="The five steps">
+          {!solo && <nav className="stp-rail" aria-label="The four steps">
             <ol>
               {STEP_NAV.map((s) => (
                 <li key={s.href} className={s.n === n ? 'is-now' : s.n < n ? 'is-done' : ''}>
@@ -72,10 +76,10 @@ export default function StepPage({
                 </li>
               ))}
             </ol>
-          </nav>
-          <div className="stp-head">
-            <p className="stp-num" aria-hidden="true">{nn}</p>
-            <p className="stp-of">Step {n} of 5</p>
+          </nav>}
+          <div className={`stp-head${solo ? ' solo' : ''}`}>
+            {!solo && <p className="stp-num" aria-hidden="true">{nn}</p>}
+            {!solo && <p className="stp-of">Step {n} of {STEP_NAV.length}</p>}
             <h1>{title}</h1>
             <p className="stp-what">{what}</p>
             {intro && <div className="stp-intro">{intro}</div>}
@@ -83,10 +87,10 @@ export default function StepPage({
         </div>
       </header>
 
-      <section className="stp-sec stp-reveal" aria-labelledby={`stp-how-${n}`}>
+      <section className="stp-sec stp-reveal" aria-labelledby={`stp-how-${id}`}>
         <div className="stp-in stp-grid">
           <div>
-            <p className="stp-k" id={`stp-how-${n}`}>How it works</p>
+            <p className="stp-k" id={`stp-how-${id}`}>How it works</p>
             <ol className="stp-how">
               {how.map((s, i) => (
                 <li key={s.h} style={{ ['--d' as string]: `${i * 110}ms` }}>
@@ -98,16 +102,16 @@ export default function StepPage({
             {howNote && <p className="stp-note">{howNote}</p>}
           </div>
           <figure className="stp-fig">
-            <figcaption className="stp-fig-h"><span>Fig. {nn}</span><span>{figLabel}</span></figcaption>
+            <figcaption className="stp-fig-h"><span>{solo ? 'Fig.' : `Fig. ${nn}`}</span><span>{figLabel}</span></figcaption>
             {fig}
           </figure>
         </div>
       </section>
 
-      <section className="stp-sec alt stp-reveal" aria-labelledby={`stp-get-${n}`}>
+      <section className="stp-sec alt stp-reveal" aria-labelledby={`stp-get-${id}`}>
         <div className={`stp-in${getAside ? ' stp-grid' : ''}`}>
           <div>
-            <p className="stp-k" id={`stp-get-${n}`}>What you get</p>
+            <p className="stp-k" id={`stp-get-${id}`}>What you get</p>
             {getTitle && <p className="stp-get-t">{getTitle}</p>}
             <ul className="stp-get">
               {get.map((g, i) => <li key={i}>{g}</li>)}
@@ -120,9 +124,9 @@ export default function StepPage({
 
       {afterGet}
 
-      <section id={costId} className="stp-sec stp-cost stp-reveal" style={costId ? { scrollMarginTop: 80 } : undefined} aria-labelledby={`stp-cost-${n}`}>
+      <section id={costId} className="stp-sec stp-cost stp-reveal" style={costId ? { scrollMarginTop: 80 } : undefined} aria-labelledby={`stp-cost-${id}`}>
         <div className="stp-in">
-          <p className="stp-k" id={`stp-cost-${n}`}>What it costs</p>
+          <p className="stp-k" id={`stp-cost-${id}`}>What it costs</p>
           <div className="stp-cost-b">{cost}</div>
           <a className="cta-teal" href={cta.href} {...(cta.ext ? { rel: 'noopener' } : {})}>{cta.label}</a>
         </div>
@@ -136,7 +140,7 @@ export default function StepPage({
           <p className="stp-next-line">{next}</p>
           <nav className="stp-pn" aria-label="Previous and next step">
             {prev ? <a href={prev.href} className="prev"><i aria-hidden="true">&larr;</i> Step {prev.n}: {prev.label}</a> : <span />}
-            {after ? <a href={after.href} className="next">Step {after.n}: {after.label} <i aria-hidden="true">&rarr;</i></a> : <a href={STEP_NAV[0].href} className="next">Back to step 1: {STEP_NAV[0].label} <i aria-hidden="true">&rarr;</i></a>}
+            {after ? <a href={after.href} className="next">Step {after.n}: {after.label} <i aria-hidden="true">&rarr;</i></a> : solo ? <a href={STEP_NAV[STEP_NAV.length - 1].href} className="next">Step {STEP_NAV.length}: {STEP_NAV[STEP_NAV.length - 1].label} <i aria-hidden="true">&rarr;</i></a> : <a href={STEP_NAV[0].href} className="next">Back to step 1: {STEP_NAV[0].label} <i aria-hidden="true">&rarr;</i></a>}
           </nav>
         </div>
       </section>
@@ -148,7 +152,7 @@ const STEP_CSS = `
 .stp{background:var(--cream);color:var(--ink);overflow-x:clip}
 .stp-in{max-width:1160px;margin:0 auto}
 .stp-hero{padding:clamp(28px,4vw,44px) 24px clamp(56px,7vw,96px);background:var(--cream-light);border-bottom:1px solid var(--sand);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:28px 28px}
-.stp-rail ol{list-style:none;margin:0 0 clamp(40px,6vw,72px);padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-top:1px solid var(--sand)}
+.stp-rail ol{list-style:none;margin:0 0 clamp(40px,6vw,72px);padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--sand)}
 .stp-rail li{position:relative}
 .stp-rail li::before{content:'';position:absolute;left:0;right:0;top:-1px;height:2px;background:transparent;transform-origin:left}
 .stp-rail li.is-done::before{background:var(--teal-light)}
@@ -163,6 +167,9 @@ const STEP_CSS = `
 .stp-head{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 clamp(20px,3vw,44px);align-items:start}
 .stp-num{grid-row:span 3;font-family:var(--font-display);font-weight:300;font-size:clamp(84px,12vw,168px);line-height:.78;letter-spacing:-.04em;color:var(--teal);margin:0;animation:stpRise .8s ease both}
 .stp-of{font-family:var(--font-mono);font-size:var(--t-label);letter-spacing:.22em;text-transform:uppercase;color:var(--teal);margin:0 0 14px;animation:stpRise .8s .08s ease both}
+.stp-head.solo{grid-template-columns:1fr}
+.stp-head.solo .stp-intro{grid-column:auto}
+.stp-head.solo h1{max-width:22ch}
 .stp-head h1{font-family:var(--font-display);font-weight:400;font-size:var(--t-display);line-height:1;letter-spacing:-.025em;margin:0;max-width:16ch;animation:stpRise .8s .16s ease both}
 .stp-head h1 em{color:var(--teal)}
 .stp-what{font-family:var(--font-display);font-size:clamp(20px,2.3vw,27px);line-height:1.4;color:var(--ink-soft);margin:22px 0 0;max-width:40ch;animation:stpRise .8s .26s ease both}
@@ -225,7 +232,7 @@ const STEP_CSS = `
 .stp-rail a span{display:none}
 .stp-rail li.is-now a span{display:inline}
 .stp-rail li.is-now{grid-column:span 1}
-.stp-rail ol{grid-template-columns:repeat(5,auto);justify-content:space-between}
+.stp-rail ol{grid-template-columns:repeat(4,auto);justify-content:space-between}
 }
 .stp-reveal.in-view .draw{animation:draw 2.2s cubic-bezier(.4,0,.2,1) forwards}
 .stp-reveal.in-view .draw.link{animation-delay:1s}

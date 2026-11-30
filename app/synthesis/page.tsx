@@ -4,7 +4,7 @@ import SynthesisPreview from '../_components/SynthesisPreview'
 import { DotsFig } from '../_components/StepFigures'
 import HelpLadder from '../_components/HelpLadder'
 
-// Step 2 of 5: the free Synthesis (Rachel, 2026-11-30). Key lines are hers: "Every test your child needs, and how
+// Step 2 of 4: the free Synthesis (Rachel, 2026-11-30). Key lines are hers: "Every test your child needs, and how
 // to order it, is in your Synthesis," and "No labs yet? Start anyway." The full worked example stays at
 // /sample-synthesis; this page only explains the step and links to it.
 

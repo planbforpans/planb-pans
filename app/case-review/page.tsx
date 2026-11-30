@@ -125,7 +125,6 @@ function Capacity() {
 export default function Page() {
   return (
     <StepPage
-      n={4}
       className={hand.variable}
       title={<>Want a human hand <em>on your child’s case?</em></>}
       what="Book with Rachel — for when you want to turbocharge healing, leave no stone unturned, or have someone go through every record, lab and note with you."

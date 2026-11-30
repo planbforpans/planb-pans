@@ -14,7 +14,7 @@ import { PLAN_B_ORDER, POSITIONING, POSITIONING_LINE, TRACKER_START } from '@/li
 // HOMEPAGE. Rachel, 2026-11-30: "Nothing that isn't deliberate and on task", and "it kind of says the
 // same thing three times." Each idea has exactly one home:
 //   hero (the cover she loves + her headline + one button)
-//   -> the five steps, in lib/plan-b-order.ts order, each with its drawing (Case Review is step 4, quiet)
+//   -> the four steps, in lib/plan-b-order.ts order, each with its drawing (the Case Review is a nav tab, not a step)
 //   -> "Also free" (only the tools the steps don't explain)
 //   -> "Together we get out" (the one place the research idea is explained)
 //   -> Rachel's video -> three parents' words -> the totals and the last button -> slim footer.
@@ -79,11 +79,6 @@ const CSS = `
 .syn-facts li,.syn-facts li:last-child{border:0;padding:0 0 0 16px;font-size:var(--t-small)}
 .syn-facts li::before{top:0}
 }
-.cr-fig .yr{fill:none;stroke:var(--ink);stroke-width:1.2}
-.cr-fig .tick{stroke:var(--sand-dark);stroke-width:1}
-.cr-fig .doc{fill:var(--paper,#fff);stroke:var(--sand-dark);stroke-width:1}
-.cr-fig .lens{fill:rgba(156,199,195,.18);stroke:var(--teal);stroke-width:1.6}
-.cr-fig text{font-family:var(--font-mono);font-size:9px;letter-spacing:.12em;text-transform:uppercase;fill:var(--sand-dark)}
 .hv{padding:clamp(72px,9vw,128px) 24px;background:var(--cream-light);border-bottom:1px solid var(--sand)}
 .hv .eyebrow{text-align:center;margin:0 0 clamp(28px,4vw,44px)}
 .hv .voices-feature{margin-bottom:0}
@@ -169,7 +164,7 @@ export default function Home() {
       {/* STEP 1: THE TRACKER. The phone, shown not described. */}
       <section className="hs alt tracker-show reveal" id="step-1">
         <div className="hs-in">
-          <p className="hs-intro" id="how">How Plan B works &middot; five steps, in order</p>
+          <p className="hs-intro" id="how">How Plan B works &middot; four steps, in order</p>
           <StepHead n={1} title={<>The tracker <em>is</em> Plan B.</>} line="Behaviors are symptoms. Become a Pathfinder: track your child’s nights." />
           <div className="tracker-in" style={{ maxWidth: 'none' }}>
             <div className="phone" aria-hidden="true">
@@ -263,34 +258,11 @@ export default function Home() {
         </div>
       </section>
 
-      {/* STEP 4: THE CASE REVIEW. Always present, always quiet: one line, one plain link, no price. */}
-      <section className="hs how reveal" id="step-4">
+      {/* STEP 4: KEEP TROUBLESHOOTING WITH MINTA AND TRACKING. The Case Review is not a step any more
+          (Rachel, 2026-11-30: "Skip step 4 and put the Case Review in a tab"); it lives in the top nav. */}
+      <section className="hs" id="step-4">
         <div className="hs-in">
-          <StepHead n={4} title={<>Case Review, <em>if you want it.</em></>} />
-          <div className="hs-grid">
-            <div className="hs-copy">
-              <p>Want the most accurate read on your child&rsquo;s case? <a href="/case-review" className="tl">Book a Case Review with Rachel &rarr;</a></p>
-            </div>
-            <div className="hs-fig">
-              <p className="hs-fig-h"><span>Fig. 05 &middot; Birth to now</span><span>Illustration</span></p>
-              <svg className="fig-svg cr-fig" viewBox="0 0 300 120" aria-hidden="true">
-                <line className="yr" x1="16" y1="84" x2="284" y2="84" />
-                {[0, 1, 2, 3, 4, 5, 6, 7, 8].map((i) => <line key={i} className="tick" x1={16 + i * 33.5} y1="80" x2={16 + i * 33.5} y2="88" />)}
-                {[[30, 50], [74, 40], [118, 56], [160, 36], [204, 48], [246, 42]].map(([x, y], i) => <rect key={i} className="doc" x={x} y={y} width="18" height="24" rx="1" />)}
-                <circle className="lens" cx="170" cy="50" r="26" />
-                <line className="lens" x1="189" y1="69" x2="206" y2="86" />
-                <text x="16" y="108">Birth</text>
-                <text x="284" y="108" textAnchor="end">Now</text>
-              </svg>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* STEP 5: KEEP TROUBLESHOOTING WITH MINTA AND TRACKING. */}
-      <section className="hs alt" id="step-5">
-        <div className="hs-in">
-          <StepHead n={5} title={<>Ask Minta <em>anything.</em> Keep tracking until you&rsquo;re out.</>} line={PLAN_B_ORDER[4].line} />
+          <StepHead n={4} title={<>Ask Minta <em>anything.</em> Keep tracking until you&rsquo;re out.</>} line={PLAN_B_ORDER[3].line} />
           <div className="hs-copy">
             <p>A symptom, a modality, a bad night: ask in your own words. Minta answers in plain English, with your child&rsquo;s labs and nights in front of her.</p>
             <div className="hs-cta">

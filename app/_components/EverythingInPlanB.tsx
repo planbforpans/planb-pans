@@ -152,7 +152,7 @@ export default function EverythingInPlanB({ compact = false }: { compact?: boole
   )
 }
 
-// "Also free" (2026-11-30 clean pass, "say each thing once"): the homepage's five steps already explain the
+// "Also free" (2026-11-30 clean pass, "say each thing once"): the homepage's four steps already explain the
 // tracker, the Synthesis and Minta, so the homepage shows only the tools the steps don't: one slim strip,
 // the same drawings, one line each.
 const ALSO = ['04', '05', '06', '07', '08']

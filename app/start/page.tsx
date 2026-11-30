@@ -11,7 +11,7 @@ import { POSITIONING, POSITIONING_LINE } from '@/lib/plan-b-order'
 export const metadata: Metadata = {
   title: 'Start Here — Plan B for PANS',
   description:
-    'How families use Plan B, in order: the Tracker, your free Synthesis, additional labs, a Case Review if you want it, then troubleshooting with Minta and tracking until you’re out.',
+    'How families use Plan B, in order: the Tracker, your free Synthesis, additional labs, then troubleshooting with Minta and tracking until you’re out.',
 }
 
 export default function StartHere() {

@@ -74,7 +74,6 @@ const TIERS: Tier[] = [
     href: CASE_REVIEW_CAL,
     accent: teal,
     featured: true,
-    badge: 'Step 4',
   },
 ]
 
@@ -102,7 +101,7 @@ export default function PricingPage() {
       {/* Bucket 1 — Work with Rachel */}
       <section style={{ padding: 'clamp(44px, 7vw, 80px) 24px clamp(20px, 3vw, 30px)' }}>
         <div className="pb-container" style={{ maxWidth: 1040, margin: '0 auto' }}>
-          <p style={{ color: gold, fontSize: 12, letterSpacing: '0.14em', textTransform: 'uppercase', fontWeight: 700, margin: '0 0 12px' }}>Steps 3 and 4 &middot; when you&rsquo;d rather not do it alone</p>
+          <p style={{ color: gold, fontSize: 12, letterSpacing: '0.14em', textTransform: 'uppercase', fontWeight: 700, margin: '0 0 12px' }}>When you&rsquo;d rather not do it alone</p>
 
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: 18 }}>
             {TIERS.map((t) => (

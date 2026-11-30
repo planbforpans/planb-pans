@@ -4,19 +4,19 @@ import CarePath from '../_components/CarePath'
 import { PHASE_1, PHASE_2 } from '../_components/care-path-copy'
 import BucketSection from '../_components/BucketSection'
 import DirectoryCard from '../_components/DirectoryCard'
-import { POSITIONING, POSITIONING_LINE, SEEN_SO_FAR_LABEL, SEEN_HEADLINE, SEEN_LINE, FIRST_PATTERN, FREE_CASE_REVIEW, RACHEL_EMAIL, STUCK_LINE, STUCK_CTA, CASE_REVIEW_LEAD, CASE_REVIEW_WHAT, CASE_REVIEW_HONEST } from '@/lib/plan-b-order'
+import { POSITIONING, POSITIONING_LINE, SEEN_SO_FAR_LABEL, SEEN_HEADLINE, SEEN_LINE, FIRST_PATTERN, FREE_CASE_REVIEW, RACHEL_EMAIL, STUCK_LINE, STUCK_CTA } from '@/lib/plan-b-order'
 
 // /method — The Plan B Method (Rachel, 2026-11-29: "We need to explain the
-// method to our madness, methodically."). The same five stops as everywhere
+// method to our madness, methodically."). The same four stops as everywhere
 // else (lib/plan-b-order.ts), each with the thinking behind it. The care rules
 // hold: household strep + Mycoplasma swabs first, one blood draw read together,
 // genetics only if that blood is off (stop 3); Phase 1 biology toward normal,
-// then Phase 2 tools (stop 5). Not medical advice; everything goes to the doctor.
+// then Phase 2 tools (stop 4). Not medical advice; everything goes to the doctor.
 
 export const metadata: Metadata = {
   title: 'The Plan B Method | Plan B for PANS',
   description:
-    'The Plan B Method, in order: the Tracker, your free Synthesis, additional labs, a Case Review if you want it, then troubleshooting with Minta and tracking until you’re out.',
+    'The Plan B Method, in order: the Tracker, your free Synthesis, additional labs, then troubleshooting with Minta and tracking until you’re out.',
   alternates: { canonical: '/method' },
 }
 
@@ -101,23 +101,10 @@ export default function Method() {
                 </li>
               </ul>
               <p>Each test comes with its code, why it matters, and where to get it. <a href="/tests">See every test</a></p>
-            </>
-          ),
-        },
-        {
-          label: 'Case Review, if you want it',
-          title: <>Case Review, <em>if you want it.</em></>,
-          body: (
-            <>
               <p>
-                {CASE_REVIEW_LEAD} {CASE_REVIEW_WHAT}
+                Want a human hand on the whole case? <a href="/case-review">A Case Review with Rachel</a> is there when you
+                want it &middot; <a href={FREE_CASE_REVIEW}>or apply for the free one of the week</a>.
               </p>
-              <p>{CASE_REVIEW_HONEST}
-              </p>
-              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '14px 26px', alignItems: 'center', marginTop: 10 }}>
-                <a href="/case-review" className="cta-teal">What a Case Review is</a>
-                <a href={FREE_CASE_REVIEW} className="link-sweep">Or apply for the free Case Review of the week &rarr;</a>
-              </div>
             </>
           ),
         },

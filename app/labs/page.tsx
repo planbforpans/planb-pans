@@ -5,7 +5,7 @@ import CarePath from '../_components/CarePath'
 import HelpLadder from '../_components/HelpLadder'
 import { LAB_REVIEW_BOOK } from '@/lib/plan-b-order'
 
-// Step 3 of 5: additional labs (Rachel, 2026-11-30). Opens with her line: "Your Synthesis already lists every test
+// Step 3 of 4: additional labs (Rachel, 2026-11-30). Opens with her line: "Your Synthesis already lists every test
 // and its codes. Here's how to get them done." The test-by-test reference (what each finds, prices, where to order)
 // stays at /tests.
 
@@ -53,7 +53,7 @@ export default function Page() {
       getNote={<>What each test finds, what it costs and where to order it: <a href="/tests">The Tests &rarr;</a></>}
       cost={<p><b style={{ color: 'var(--ink)' }}>Plan B’s help is free.</b> The lab bills for the test itself. Many are covered by insurance; direct prices are listed on <a href="/tests" style={{ color: 'var(--teal)' }}>The Tests</a>.</p>}
       cta={{ label: 'Upload your results', href: `${APP}/labs`, ext: true }}
-      next={<>Want a human hand on your child’s case? That’s a Case Review with Rachel, if you want it.</>}
+      next={<>Upload the results as they come in, then keep troubleshooting with Minta and keep tracking until you’re out.</>}
     >
       <HelpLadder />
     </StepPage>
