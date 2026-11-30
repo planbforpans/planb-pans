@@ -1,40 +1,48 @@
 import { TRACKER_START } from '@/lib/plan-b-order'
+import { PATH, RUNGS, BEACON_UNLOCK, RANKS_NOT_RECOVERY } from '@/lib/pathfinder-ladder'
 import RevealOnView from './RevealOnView'
 
 // "You track. You see the trends." (Rachel, 2026-11-30: "This needs to be on the website too. YOU track, you see
 // the trends, and learn what's moving us all. Together we get out.") The unlock ladder, in nights tracked.
-// `full` is the /daily-tracker section (with a blurred SAMPLE chart and the tagline); `compact` sits inside
+// `full` is the /daily-tracker section (#path, with a blurred SAMPLE chart and the tagline); `compact` sits inside
 // homepage step 1 (no tagline: the homepage already has its own "Together we get out" section).
+// Rachel, same day: "But where do we see the tiers? Pathfinder… Beacon?" The ranks live INSIDE this one ladder
+// (lib/pathfinder-ladder.ts PATH): rank names are the serif titles, what they unlock is the line under. The compact
+// version shows just the ranks as one row of marks and links to the full path.
 // No counts here, ever: public numbers stay hidden until 500 Pathfinders.
-
-const UNLOCKS = [
-  { n: 1, t: 'You’re a Pathfinder.' },
-  { n: 3, t: 'A first look at your child’s trends.' },
-  { n: 7, t: 'Your child’s full analytics: what comes before flares, and what helps.' },
-  { n: 14, t: 'Community analytics: what’s moving families like yours.' },
-  { n: 30, t: 'Families like yours.' },
-]
 
 const CSS = `
 .tu{--tu-gap:clamp(10px,1.6vw,22px)}
+#path{scroll-margin-top:96px}
 .tu-k{font-family:var(--font-mono);font-size:var(--t-label);letter-spacing:.2em;text-transform:uppercase;color:var(--teal);margin:0 0 18px}
 .tu h2.tu-h{font-family:var(--font-display);font-weight:400;font-size:var(--t-h2);line-height:1.05;letter-spacing:-.02em;margin:0 0 clamp(28px,4vw,48px);color:var(--ink);max-width:22ch}
 .tu h2.tu-h em{color:var(--teal)}
-.tu-ladder{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0 var(--tu-gap);position:relative}
-.tu-ladder::before{content:'';position:absolute;left:22px;right:calc(20% - 22px);top:22px;height:1px;background:var(--teal-light);transform-origin:left;transform:scaleX(1)}
-.tu-ladder li{position:relative;padding:0}
-.tu-node{width:44px;height:44px;border-radius:50%;border:1px solid var(--teal);background:var(--paper,#fff);display:grid;place-items:center;font-family:var(--font-display);font-size:21px;line-height:1;color:var(--teal);position:relative;z-index:1}
-.tu-ladder li:first-child .tu-node{background:var(--teal);color:#fff}
-.tu-ladder li:last-child .tu-node{border-style:dashed}
-.tu-night{display:block;font-family:var(--font-mono);font-size:var(--t-label);letter-spacing:.16em;text-transform:uppercase;color:var(--sand-dark);margin:16px 0 6px}
-.tu-ladder p{margin:0;font-family:var(--font-display);font-size:clamp(18px,1.7vw,21px);line-height:1.3;color:var(--ink);max-width:22ch}
-.tu-line{font-size:var(--t-body);line-height:1.6;color:var(--ink-soft);margin:clamp(28px,4vw,44px) 0 0;max-width:56ch;padding-top:18px;border-top:1px solid var(--sand)}
+.tu-body{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(32px,6vw,88px);align-items:start}
+.tu-side{position:sticky;top:110px}
+.tu-path{list-style:none;margin:0;padding:0;position:relative}
+.tu-path::before{content:'';position:absolute;left:21px;top:22px;bottom:40px;width:1px;background:var(--teal-light);transform-origin:top}
+.tu-path li{position:relative;display:grid;grid-template-columns:44px minmax(0,1fr);gap:0 clamp(14px,2vw,22px);padding:0 0 clamp(18px,2.2vw,26px);align-items:start}
+.tu-node{width:44px;height:44px;border-radius:50%;border:1px solid var(--teal);background:var(--paper,#fff);display:grid;place-items:center;font-family:var(--font-display);font-size:19px;line-height:1;color:var(--teal);position:relative;z-index:1}
+.tu-path li.tu-first .tu-node,.tu-marks li:first-child .tu-node{background:var(--teal);color:#fff}
+.tu-path li.tu-step .tu-node{width:13px;height:13px;margin:5px 15px 0 15px;border-color:var(--teal)}
+.tu-night{display:block;font-family:var(--font-mono);font-size:var(--t-label);letter-spacing:.16em;text-transform:uppercase;color:var(--sand-dark);margin:3px 0 4px}
+.tu-night i{font-style:normal}
+.tu .tu-rank{font-family:var(--font-display);font-weight:400;font-size:clamp(28px,2.8vw,36px);line-height:1.05;letter-spacing:-.01em;color:var(--ink);margin:0 0 6px}
+.tu-un{margin:0;font-size:var(--t-body);line-height:1.55;color:var(--ink-soft);max-width:44ch}
+.tu-path li.tu-step .tu-un{font-family:var(--font-display);font-size:clamp(18px,1.6vw,20px);line-height:1.35;color:var(--ink)}
+.tu .beacon .tu-rank{color:var(--teal)}
+.tu .beacon .tu-node{border-style:dashed}
+.tu-nr{font-family:var(--font-display);font-style:italic;font-size:clamp(17px,1.5vw,19px);line-height:1.45;color:var(--ink-soft);margin:clamp(18px,2.4vw,26px) 0 0;max-width:60ch}
+.tu-path+.tu-nr{margin-top:4px;padding-top:16px;border-top:1px solid var(--sand)}
+.tu-lamp{width:24px;height:24px;display:block}
+.tu-lamp *{fill:none;stroke:currentColor;stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round}
+.tu-line{font-size:var(--t-body);line-height:1.6;color:var(--ink-soft);margin:0;max-width:56ch}
+.tu-side .tu-line{padding-top:18px;border-top:1px solid var(--sand)}
 .tu-tag{font-family:var(--font-display);font-style:italic;font-size:clamp(24px,2.6vw,32px);line-height:1.2;color:var(--teal);margin:14px 0 0}
 .tu-cta{margin-top:26px}
 .tu-cta .cta-teal{display:inline-flex;align-items:center;gap:10px}
 .tu-cta .cta-teal i{font-style:normal;transition:transform .25s}
 .tu-cta .cta-teal:hover i{transform:translateX(4px)}
-.tu-foot{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);gap:clamp(32px,6vw,88px);align-items:center}
 .tu-fig{margin:clamp(28px,4vw,44px) 0 0;border:1px solid var(--sand);background:var(--paper,#fff);padding:clamp(14px,2vw,22px)}
 .tu-fig-h{font-family:var(--font-mono);font-size:var(--t-label);letter-spacing:.16em;text-transform:uppercase;color:var(--sand-dark);margin:0 0 10px;display:flex;justify-content:space-between;gap:10px}
 .tu-fig-h span:first-child{color:var(--teal)}
@@ -50,30 +58,50 @@ const CSS = `
 .tu-fig-note{font-size:var(--t-small);color:var(--sand-dark);margin:10px 0 0;font-style:italic}
 .tu.compact{margin-top:clamp(48px,6vw,80px);padding-top:clamp(28px,3.5vw,40px);border-top:1px solid var(--ink)}
 .tu.compact h2.tu-h{font-size:clamp(28px,3.4vw,42px);max-width:none;margin-bottom:clamp(24px,3vw,36px)}
-.tu.compact .tu-ladder p{font-size:clamp(17px,1.5vw,19px)}
-.tu.compact .tu-line{margin-top:28px}
-.tu.compact .tu-row{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center;justify-content:space-between}
-.tu.compact .tu-row .tu-line{border-top:0;padding-top:0;margin:0}
-.tu.compact .tu-row .tu-cta{margin:0}
-.tu.compact .tu-bottom{margin-top:28px;padding-top:18px;border-top:1px solid var(--sand)}
-.tu.in-view .tu-ladder::before{animation:tuLine 1.4s cubic-bezier(.4,0,.2,1) both}
-.tu.in-view .tu-ladder li{animation:tuRise .6s ease both;animation-delay:calc(var(--i) * 180ms + 150ms)}
+.tu-marks{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:0 var(--tu-gap);position:relative}
+.tu-marks::before{content:'';position:absolute;left:22px;right:calc(100% / 8 - 22px);top:22px;height:1px;background:var(--teal-light);transform-origin:left}
+.tu-marks li{position:relative}
+.tu-marks .tu-rank{font-size:clamp(19px,1.75vw,24px);margin:14px 0 4px}
+.tu-marks .tu-night{margin:0}
+.tu.compact .tu-bottom{margin-top:clamp(24px,3vw,32px);padding-top:18px;border-top:1px solid var(--sand);display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center;justify-content:space-between}
+.tu-links{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center}
+.tu-links .tu-cta{margin:0}
+.tu-more{font-family:var(--font-mono);font-size:var(--t-label);letter-spacing:.16em;text-transform:uppercase;color:var(--teal);text-decoration:none;border-bottom:1px solid var(--teal-light);padding-bottom:3px}
+.tu-more:hover{border-bottom-color:var(--teal)}
+.tu.in-view .tu-path::before{animation:tuLineV 1.6s cubic-bezier(.4,0,.2,1) both}
+.tu.in-view .tu-marks::before{animation:tuLine 1.4s cubic-bezier(.4,0,.2,1) both}
+.tu.in-view .tu-path li,.tu.in-view .tu-marks li{animation:tuRise .6s ease both;animation-delay:calc(var(--i) * 130ms + 150ms)}
 @keyframes tuLine{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes tuLineV{from{transform:scaleY(0)}to{transform:scaleY(1)}}
 @keyframes tuRise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 @media (max-width:900px){
-.tu-ladder{grid-template-columns:1fr;gap:0}
-.tu-ladder::before{left:21px;right:auto;top:22px;bottom:44px;width:1px;height:auto;transform-origin:top}
-.tu-ladder li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:0 16px;padding:0 0 18px;align-items:start}
-.tu-night{margin:2px 0 2px}
-.tu-ladder p{max-width:none}
-.tu.in-view .tu-ladder::before{animation-name:tuLineV}
-.tu-foot{grid-template-columns:1fr;align-items:start}
-.tu.compact .tu-row{display:block}
-.tu.compact .tu-row .tu-cta{margin-top:20px}
+.tu-body{grid-template-columns:1fr}
+.tu-side{position:static}
+.tu-marks{grid-template-columns:repeat(4,minmax(0,1fr));gap:24px var(--tu-gap)}
+.tu-marks::before{display:none}
+.tu.compact .tu-bottom{display:block}
+.tu-links{margin-top:18px}
 }
-@keyframes tuLineV{from{transform:scaleY(0)}to{transform:scaleY(1)}}
-@media (prefers-reduced-motion:reduce){.tu.in-view .tu-ladder::before,.tu.in-view .tu-ladder li{animation:none}}
+@media (max-width:560px){
+.tu-marks{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 14px}
+.tu-marks li{display:grid;grid-template-columns:40px minmax(0,1fr);gap:0 12px;align-items:center}
+.tu-marks .tu-node{width:40px;height:40px;font-size:17px;grid-row:span 2}
+.tu-marks .tu-rank{margin:0;font-size:20px}
+}
+@media (prefers-reduced-motion:reduce){.tu.in-view .tu-path::before,.tu.in-view .tu-marks::before,.tu.in-view .tu-path li,.tu.in-view .tu-marks li{animation:none}}
 `
+
+// Beacon's mark: a small line-art lantern, giving off light.
+function Lamp() {
+  return (
+    <svg className="tu-lamp" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M10 3.5h4M12 2v1.5M8.5 7h7l-1-3.5h-5z" />
+      <path d="M9 7v9.5h6V7M8 16.5h8l-1 2.5H9z" />
+      <path d="M12 9.8c1 1 1.4 2 .8 2.9-.4.6-1.7.6-2-.2-.3-.8.3-1.6 1.2-2.7z" />
+      <path d="M3.5 11.5h1.8M18.7 11.5h1.8M4.8 6.4l1.4 1M19.2 6.4l-1.4 1" />
+    </svg>
+  )
+}
 
 function SampleChart() {
   return (
@@ -102,35 +130,79 @@ export default function TrackUnlocks({ variant = 'full', from }: { variant?: 'fu
       <a href={`${TRACKER_START}&from=${from}`} rel="noopener" className="cta-teal">Start tracking tonight <i aria-hidden="true">&rarr;</i></a>
     </div>
   )
-  return (
-    <div className={`tu${compact ? ' compact' : ''}`}>
-      <style dangerouslySetInnerHTML={{ __html: CSS }} />
-      <RevealOnView selector=".tu" />
-      {!compact && <p className="tu-k">What every night unlocks</p>}
-      <h2 className="tu-h">You track. You see the trends. <em>You learn what&rsquo;s moving us all.</em></h2>
-      <ol className="tu-ladder">
-        {UNLOCKS.map((u, i) => (
-          <li key={u.n} style={{ ['--i' as string]: i }}>
-            <span className="tu-node" aria-hidden="true">{u.n}</span>
-            <div><span className="tu-night">Night {u.n}</span><p>{u.t}</p></div>
+  const line = <p className="tu-line">Every night unlocks more &mdash; for your child and for every family tracking with you. Nights count in total, so a missed night never takes anything away.</p>
+  const notRecovery = <p className="tu-nr">{RANKS_NOT_RECOVERY}</p>
+  const heading = <h2 className="tu-h">You track. You see the trends. <em>You learn what&rsquo;s moving us all.</em></h2>
+
+  if (compact) {
+    return (
+      <div className="tu compact">
+        <style dangerouslySetInnerHTML={{ __html: CSS }} />
+        <RevealOnView selector=".tu" />
+        {heading}
+        <ol className="tu-marks" aria-label="The Pathfinder path">
+          {RUNGS.map((r, i) => (
+            <li key={r.rank} style={{ ['--i' as string]: i }}>
+              <span className="tu-node" aria-hidden="true">{'years' in r ? `${r.years}y` : r.nights}</span>
+              <p className="tu-rank">{r.rank}</p>
+              <span className="tu-night">{'years' in r ? `${r.years} years` : `${r.nights} ${r.nights === 1 ? 'night' : 'nights'}`}</span>
+            </li>
+          ))}
+          <li className="beacon" style={{ ['--i' as string]: RUNGS.length }}>
+            <span className="tu-node"><Lamp /></span>
+            <p className="tu-rank">Beacon</p>
+            <span className="tu-night">Any time</span>
           </li>
-        ))}
-      </ol>
-      {compact ? (
-        <div className="tu-bottom tu-row">
-          <p className="tu-line">Every night unlocks more &mdash; for your child and for every family tracking with you.</p>
-          {cta}
-        </div>
-      ) : (
-        <div className="tu-foot">
-          <div>
-            <p className="tu-line">Every night unlocks more &mdash; for your child and for every family tracking with you.</p>
-            <p className="tu-tag">Together we get out.</p>
+        </ol>
+        {notRecovery}
+        <div className="tu-bottom">
+          {line}
+          <div className="tu-links">
+            <a href="/daily-tracker#path" className="tu-more">See the full path &rarr;</a>
             {cta}
           </div>
+        </div>
+      </div>
+    )
+  }
+
+  return (
+    <div className="tu" id="path">
+      <style dangerouslySetInnerHTML={{ __html: CSS }} />
+      <RevealOnView selector=".tu" />
+      <p className="tu-k">The Pathfinder path</p>
+      {heading}
+      <div className="tu-body">
+        <div>
+        <ol className="tu-path">
+          {PATH.map((p, i) => (
+            <li key={p.nights} className={`${p.rank ? 'tu-rk' : 'tu-step'}${i === 0 ? ' tu-first' : ''}`} style={{ ['--i' as string]: i }}>
+              <span className="tu-node" aria-hidden="true">{p.rank ? (p.years ? `${p.years}y` : p.nights) : null}</span>
+              <div>
+                <span className="tu-night">{p.years ? `${p.years} years of nights` : `Night ${p.nights}`}{p.note && <i> &middot; {p.note}</i>}</span>
+                {p.rank && <h3 className="tu-rank">{p.rank}</h3>}
+                <p className="tu-un">{p.unlock}</p>
+              </div>
+            </li>
+          ))}
+          <li className="tu-rk beacon" style={{ ['--i' as string]: PATH.length }}>
+            <span className="tu-node"><Lamp /></span>
+            <div>
+              <span className="tu-night">Any time</span>
+              <h3 className="tu-rank">Beacon</h3>
+              <p className="tu-un">{BEACON_UNLOCK} Only you say when; Plan B never declares recovery.</p>
+            </div>
+          </li>
+        </ol>
+        {notRecovery}
+        </div>
+        <div className="tu-side">
+          {line}
+          <p className="tu-tag">Together we get out.</p>
+          {cta}
           <SampleChart />
         </div>
-      )}
+      </div>
     </div>
   )
 }

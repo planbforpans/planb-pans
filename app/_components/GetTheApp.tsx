@@ -62,7 +62,7 @@ const CHECKIN = [
   { icon: 'phone', text: 'Free in the app. Phone calls use credits, about 30¢ a call.' },
 ]
 const INSIGHTS = [
-  'Night 3: the first pattern in your own child’s nights',
+  'Night 3: a first look at your child’s trends',
   'What moved this week',
   'Flares, and what was going on as they eased',
   'A Sunday recap of the week',
