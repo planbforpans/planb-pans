@@ -1,7 +1,8 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
-import { fetchSummaries, outsideUS, providersInState, stateFromSlug, statesWithProviders, STATES } from '@/lib/directory/data'
-import ProviderCard from '../_components/ProviderCard'
+import { browseEntries, fetchSummaries, outsideUS, providersInState, stateFromSlug, statesWithProviders, STATES } from '@/lib/directory/data'
+import DirectoryBrowser from '../_components/DirectoryBrowser'
+import RateBand from '../_components/RateBand'
 import s from '../directory.module.css'
 
 export const dynamicParams = false
@@ -58,10 +59,10 @@ export default async function StatePage({ params }: { params: Promise<{ state: s
       </section>
 
       <div className={s.wrap}>
-        <div className={s.cards}>
-          {r.providers.map((p, i) => (
-            <ProviderCard key={p.slug} p={p} summary={summaries[p.slug]} delay={Math.min(i * 40, 600)} />
-          ))}
+        <DirectoryBrowser entries={browseEntries(r.providers, summaries)} fixedState={state === 'international' ? undefined : stateFromSlug(state) ?? undefined} />
+
+        <div style={{ marginTop: 40 }}>
+          <RateBand compact />
         </div>
 
         <div className={s.notice} style={{ marginTop: 32 }}>
