@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Is It Autism or PANS? The Overlap and How to Tell — Plan B for PANS</title>
+<title>Autism or PANS? One Immune Story, Different Ages — Plan B for PANS</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -39,12 +39,63 @@
   .cta p{color:rgba(255,253,247,.92);font-size:17px;margin:0 0 20px}
   .cta a.btn{display:inline-block;background:#F6F1E7;color:#1F6B6B;font-weight:700;font-size:15.5px;padding:14px 28px;border-radius:999px;text-decoration:none}
   .cta small{display:block;color:rgba(255,253,247,.7);font-size:13px;margin-top:14px}
+
+  /* one-story visuals */
+  .age{margin:26px 0 8px;background:var(--card);border:1px solid var(--rule);border-radius:16px;padding:clamp(18px,4vw,28px)}
+  .age-bar{position:relative;height:14px;border-radius:999px;background:linear-gradient(90deg,#d9c9a3 0%,#9bbfb5 55%,#1F6B6B 100%);margin:6px 0 10px}
+  .age-ends{display:flex;justify-content:space-between;font-size:12px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;color:var(--soft)}
+  .age-ticks{display:flex;justify-content:space-between;font-size:13px;color:var(--soft);margin:0 0 20px}
+  .age-cols{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .pic{border-radius:12px;padding:16px 16px 6px;border:1px solid var(--rule)}
+  .pic.young{background:#f7efdc;border-top:4px solid var(--ochre)}
+  .pic.older{background:#e8f1ee;border-top:4px solid var(--teal)}
+  .pic h4{margin:0 0 4px;font-family:'Cormorant',Georgia,serif;font-weight:500;font-size:24px;line-height:1.1;color:var(--ink)}
+  .pic .when{font-size:12px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;margin:0 0 10px}
+  .pic.young .when{color:var(--ochre)}
+  .pic.older .when{color:var(--teal)}
+  .pic li{font-size:15px;margin-bottom:7px}
+  .join{display:grid;grid-template-columns:1fr 1fr;height:22px;margin:4px 0 0}
+  .join span{border-bottom:2px solid var(--rule);border-left:2px solid var(--rule)}
+  .join span+span{border-left:0;border-right:2px solid var(--rule)}
+  .same{margin:0 auto;max-width:520px;text-align:center;background:var(--ink);color:#F6F1E7;border-radius:12px;padding:14px 18px}
+  .same b{color:#F6F1E7}
+  .same p{color:rgba(246,241,231,.86);font-size:15px;margin:4px 0 0}
+  .life{margin:24px 0 8px;background:var(--card);border:1px solid var(--rule);border-radius:16px;padding:clamp(18px,4vw,28px)}
+  .life-track{position:relative;display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:12px;padding-top:30px}
+  .life-track:before{content:"";position:absolute;left:0;right:0;top:11px;height:4px;border-radius:4px;background:linear-gradient(90deg,var(--ochre),var(--teal))}
+  .ev{position:relative}
+  .ev:before{content:"";position:absolute;top:-27px;left:0;width:14px;height:14px;border-radius:50%;background:var(--card);border:4px solid var(--teal)}
+  .ev.first:before{border-color:var(--ochre);width:18px;height:18px;top:-29px}
+  .ev .t{font-size:12px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;color:var(--teal);margin:0 0 4px}
+  .ev.first .t{color:var(--ochre)}
+  .ev p{font-size:15px;margin:0;line-height:1.5}
+  .life-note{font-size:13px;color:var(--soft);font-style:italic;margin:16px 0 0}
+  .ev-list{list-style:none;padding:0;margin:0}
+  .ev-list li{background:var(--card);border:1px solid var(--rule);border-radius:12px;padding:16px 18px;margin:0 0 12px}
+  .ev-list .k{display:block;font-size:12px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;color:var(--teal);margin:0 0 6px}
+  .ev-list .cav{display:block;font-size:14px;color:var(--soft);font-style:italic;margin-top:6px}
+  .from-rachel{background:var(--cream-light)}
+  .from-rachel blockquote{margin:0;padding:0 0 0 18px;border-left:3px solid var(--teal)}
+  .from-rachel blockquote p{font-family:'Cormorant',Georgia,serif;font-size:clamp(22px,3.6vw,28px);line-height:1.35;color:var(--ink);font-weight:400}
+  .from-rachel .sig{font-family:'Cormorant',Georgia,serif;font-style:italic;font-size:22px;color:var(--teal);margin:6px 0 0}
+  .from-rachel .note{font-size:13.5px;color:var(--soft);margin:14px 0 0}
+  .cta p b{color:#fffdf7}
+  .cta .btn2{display:inline-block;color:#F6F1E7;font-weight:600;font-size:15px;margin-top:14px;text-decoration:underline;text-underline-offset:3px}
+  @media (max-width:620px){
+    .age-cols,.join{grid-template-columns:1fr}
+    .join{display:none}
+    .same{margin-top:14px}
+    .life-track{grid-template-columns:1fr;padding-top:0;padding-left:30px;gap:18px}
+    .life-track:before{top:4px;bottom:4px;left:7px;right:auto;width:4px;height:auto;background:linear-gradient(180deg,var(--ochre),var(--teal))}
+    .ev:before{top:3px;left:-30px}
+    .ev.first:before{top:1px;left:-32px}
+  }
 </style>
 <!-- seo:planb -->
-<meta name="description" content="Is it autism or PANS? They overlap, can be confused, and can coexist. Here is how the two differ, why onset and timeline matter most, and why an autism label should never block a PANS workup.">
+<meta name="description" content="Autism or PANS? Plan B's working thesis: they are one immune story at different ages. An immune hit when the immune system is very young tends to look like autism; the same kind of hit later tends to look like PANS. Both deserve the same search for drivers.">
 <link rel="canonical" href="https://planbforpans.com/is-it-autism-or-pans.html">
-<meta property="og:title" content="Is It Autism or PANS? The Overlap and How to Tell — Plan B for PANS">
-<meta property="og:description" content="Is it autism or PANS? They overlap, can be confused, and can coexist. Here is how the two differ, why onset and timeline matter most, and why an autism label should never block a PANS workup.">
+<meta property="og:title" content="Autism or PANS? We think they're one immune story, at different ages — Plan B for PANS">
+<meta property="og:description" content="Autism or PANS? Plan B's working thesis: they are one immune story at different ages. An immune hit when the immune system is very young tends to look like autism; the same kind of hit later tends to look like PANS. Both deserve the same search for drivers.">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Plan B for PANS">
 <meta property="og:url" content="https://planbforpans.com/is-it-autism-or-pans.html">
@@ -53,8 +104,8 @@
 {
   "@context": "https://schema.org",
   "@type": "MedicalWebPage",
-  "name": "Is It Autism or PANS? The Overlap and How to Tell — Plan B for PANS",
-  "description": "Is it autism or PANS? They overlap, can be confused, and can coexist. Here is how the two differ, why onset and timeline matter most, and why an autism label should never block a PANS workup.",
+  "name": "Autism or PANS? We think they're one immune story, at different ages — Plan B for PANS",
+  "description": "Autism or PANS? Plan B's working thesis: they are one immune story at different ages. An immune hit when the immune system is very young tends to look like autism; the same kind of hit later tends to look like PANS. Both deserve the same search for drivers.",
   "url": "https://planbforpans.com/is-it-autism-or-pans.html",
   "publisher": {
     "@type": "Organization",
@@ -72,7 +123,7 @@
       "name": "Is it autism or PANS?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "The most useful distinguishing feature is the timeline. Autism is a lifelong neurodevelopmental difference that is present from early development, even if recognized later. PANS is a change from the child's own baseline. Often it is abrupt — a child who was developing typically suddenly develops OCD, rage, anxiety, or regression over days — but not always: it can also creep in and flare with each illness. A shift from a previous baseline, sudden or flaring, points toward PANS rather than autism."
+        "text": "Plan B's working thesis is that they are one immune story at different ages. We think an immune hit (an infection, inflammation, toxins like mold, or the immune system's own overreaction) that lands while the immune system is still very young tends to show up as what gets called autism, often with a loss of skills. The same kind of hit, landing once the immune system is more developed, tends to show up as PANS or PANDAS: sudden or creeping OCD, rage, tics, or food refusal. This is a hypothesis Plan B is testing, not settled science, but it means both deserve the same search for drivers."
       }
     },
     {
@@ -80,7 +131,7 @@
       "name": "Can a child have both autism and PANS?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes. Autistic children appear to be at higher risk for PANS, not lower. An autistic child can develop a sudden inflammatory flare on top of their baseline — a fresh wave of OCD, aggression, loss of skills, or sleep collapse. Recognizing the PANS flare as separate from the autism is important, because the flare may be treatable in a way the underlying autism is not."
+        "text": "Yes, and we think the one-story view explains why. A child whose immune system was hit very early often keeps an immune system that stays vulnerable or keeps overreacting. When a new infection or trigger comes later, once that immune system is older, it can show up the PANS way, on top of the earlier picture. That is why autistic children appear to be at higher risk for PANS, not lower, and why every flare in an autistic child deserves a workup."
       }
     },
     {
@@ -88,15 +139,15 @@
       "name": "Why is PANS missed in autistic children?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "When an autistic child gets worse, new symptoms are often attributed to the autism itself — diagnostic overshadowing — so the sudden, inflammatory nature of the change is overlooked. Some clinicians also refuse to consider PANS once an autism label is in place. But a regression or a new symptom cluster that appears abruptly deserves an inflammatory and infectious workup regardless of an existing diagnosis."
+        "text": "When a child carries an autism label, new symptoms are often put down to the autism itself (diagnostic overshadowing), so the infection or inflammation driving the change never gets looked for. The same thing can happen earlier: a toddler's regression gets the autism label and the immune and infectious workup never happens. A regression or a new cluster of symptoms, sudden or building with each illness, deserves an infectious and immune workup whatever the diagnosis says."
       }
     },
     {
       "@type": "Question",
-      "name": "How do you tell a PANS flare from an autism behavior?",
+      "name": "Is autism lifelong?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Look for a clear change from the child's own baseline — a sudden onset or worsening, often tied to an illness, with new OCD, rage, anxiety, food restriction, urinary changes, or loss of recently held skills. A PANS flare tends to arrive as a distinct episode against a stable background, whereas core autistic traits are consistent over time."
+        "text": "Plan B does not think autism has to be treated as a fixed, lifelong condition. We think it is a name for an immune story we do not fully understand yet, and we suspect, as with PANS, that it can be worked on by finding and calming the drivers. That is our working view, not a promise for any one child."
       }
     }
   ]
@@ -110,13 +161,14 @@ gtag('js', new Date());
 gtag('config', 'AW-18556430921');</script>
 <script src="/start-free-click.js" defer></script>
 </head>
+
 <body>
 
 <section class="hero">
   <div class="wrap">
     <p class="eyebrow">Field Guide &middot; Is It X or Y?</p>
-    <h1>Is it autism or PANS?<br><em style="color:var(--teal)">The overlap, and how to tell.</em></h1>
-    <p class="lead">The two can look alike, get confused for each other, and exist together in the same child. The single most useful thing to know: <b>autism is a baseline; PANS is a change from it.</b> And an autism label should never be the reason a sudden, inflammatory flare goes unworked-up. Here is how to think about it.</p>
+    <h1>Autism or PANS?<br><em style="color:var(--teal)">We think they&rsquo;re one immune story, at different ages.</em></h1>
+    <p class="lead">Most guides will tell you autism is a fixed difference and PANS is a change on top of it. Plan B sees it differently. <b>We think an immune hit that lands while the immune system is still very young tends to show up as what gets called autism</b>, often with a loss of skills. <b>The same kind of hit, landing once the immune system is more developed, tends to show up as PANS or PANDAS.</b> The hit can be an infection, inflammation, toxins like mold, or the immune system&rsquo;s own overreaction. This is Plan B&rsquo;s working thesis, not settled science. Here is what it means for your child, and the evidence that led us to it.</p>
     <p style="font-family:'Cormorant',Georgia,serif; font-size:17px; font-style:italic; color:var(--teal); margin:16px 0 0; padding-left:14px; border-left:3px solid var(--teal)">I walked this part of the labyrinth myself &mdash; knocked on the doors, read the research, and came back with the map. You don&rsquo;t have to find the way out alone.</p>
   </div>
 </section>
@@ -125,29 +177,89 @@ gtag('config', 'AW-18556430921');</script>
   <div class="wrap">
     <div class="card key">
       <h3>The cleanest way to hold it</h3>
-      <p style="margin:0">The distinguishing feature is the <b>timeline.</b> <b>Autism</b> is a lifelong neurodevelopmental difference &mdash; present from early development, even when it&rsquo;s recognized later. <b>PANS</b> is a <b>change</b>: often abrupt, a child who was on their own trajectory suddenly develops OCD, rage, anxiety, or regression over days. Not always: it can also creep in and flare with each illness. A shift <em>from a previous baseline</em>, sudden or flaring, points toward PANS. And the two can <b>coexist</b> &mdash; an autistic child can have a PANS flare on top of their baseline.</p>
+      <p style="margin:0"><b>Same story, different age.</b> Autism, we think, is not a separate, permanent condition. It is the name given to what an immune hit looks like when it lands very early, while the brain and immune system are both still being built. <b>PANS</b> is what the same kind of hit tends to look like later. Both can <b>flare with illness</b>. And both deserve the <b>same search for drivers</b>: infections, immune markers, the gut, mold, and nutrients.</p>
     </div>
-    <h2>Why they get confused</h2>
-    <p>On the surface, the overlap is real: both can involve <b>OCD-like rituals, repetitive behaviors, sensory sensitivities, anxiety, food selectivity, meltdowns, and sleep trouble.</b> A snapshot in time can look similar. What pulls them apart isn&rsquo;t the snapshot &mdash; it&rsquo;s the <b>movie</b>: where did this come from, and how fast?</p>
-    <p>Autistic traits are <b>consistent over time</b>, woven into how the child has always experienced the world. A PANS flare arrives as a <b>distinct episode against a stable background</b> &mdash; often after an illness, often dramatic, often with a child who &ldquo;wasn&rsquo;t like this a month ago.&rdquo; That contrast is the most reliable tell.</p>
+    <h2>Why they look alike</h2>
+    <p>On the surface the overlap is real: both can involve <b>repetitive behaviors and rituals, sensory sensitivities, anxiety, food selectivity, meltdowns, sleep trouble, and lost skills.</b> The usual explanation is that two unrelated conditions happen to resemble each other. Our explanation is simpler: they look alike because, underneath, it is the same kind of immune event in a brain at a different stage.</p>
+    <p>What changes with age is <b>what the hit can take.</b> In a toddler, the skills that are still being built (words, eye contact, play, social reading) are what tend to go, and it often gets called autistic regression. In an older child, those skills are already in place, so the hit tends to show up instead as <b>OCD, rage, tics, anxiety, or food refusal</b>, sometimes overnight and sometimes creeping in and flaring with each illness.</p>
   </div>
 </section>
 
 <section>
   <div class="wrap">
-    <h2>Side by side</h2>
-    <table>
-      <thead><tr><th></th><th>Autism</th><th>PANS</th></tr></thead>
-      <tbody>
-        <tr><td><b>Onset</b></td><td>Present from early development</td><td>A change from baseline &mdash; often abrupt, over days, but it can also creep in and flare with illness</td></tr>
-        <tr><td><b>Course</b></td><td>Stable, consistent traits over time</td><td>Episodic flares, often tied to illness</td></tr>
-        <tr><td><b>OCD / rituals</b></td><td>Longstanding, woven in</td><td>New, sudden, distressing to the child</td></tr>
-        <tr><td><b>Trigger</b></td><td>Neurodevelopmental</td><td>Infection, immune, or other inflammatory driver</td></tr>
-        <tr><td><b>Skills</b></td><td>Develop along their own path</td><td>Sudden <b>loss</b> of recently held skills</td></tr>
-        <tr><td><b>Relationship</b></td><td colspan="2" style="text-align:center"><b>They can coexist &mdash; a PANS flare can ride on top of autism.</b></td></tr>
-      </tbody>
-    </table>
-    <p class="src" style="margin:0">In the PANS/autism literature, autistic children are described as being at <b>higher</b> risk for PANS, not lower &mdash; framed as an immune-tolerance problem layered on top of the neurodevelopmental baseline.</p>
+    <h2>Same story, different age</h2>
+    <p>How we picture it. The child&rsquo;s immune system grows up along the bar; where the hit lands shapes what you see.</p>
+    <div class="age" role="img" aria-label="Diagram: an immune hit when the immune system is very young tends to look like autism; the same hit when it is older tends to look like PANS; both lead to the same workup.">
+      <div class="age-ends"><span>Younger immune system</span><span>Older immune system</span></div>
+      <div class="age-bar"></div>
+      <div class="age-ticks"><span>Pregnancy</span><span>Infancy</span><span>Toddler</span><span>School age</span><span>Teen</span></div>
+      <div class="age-cols">
+        <div class="pic young">
+          <p class="when">Hit lands early</p>
+          <h4>The autism-type picture</h4>
+          <ul>
+            <li>Loss of words, eye contact, or play (regression), or skills that never quite arrive</li>
+            <li>Sensory overload, repetitive movements, rigid routines</li>
+            <li>Often gut trouble, sleep trouble, food selectivity</li>
+          </ul>
+        </div>
+        <div class="pic older">
+          <p class="when">Hit lands later</p>
+          <h4>The PANS-type picture</h4>
+          <ul>
+            <li>New OCD, intrusive thoughts, rage, anxiety</li>
+            <li>Tics, food refusal, bedwetting, handwriting falling apart</li>
+            <li>Sudden, or creeping in and flaring with each illness</li>
+          </ul>
+        </div>
+      </div>
+      <div class="join" aria-hidden="true"><span></span><span></span></div>
+      <div class="same">
+        <b>Both &rarr; the same workup</b>
+        <p>Infections &middot; immune markers &middot; gut &middot; mold &middot; nutrients</p>
+      </div>
+    </div>
+    <p class="src" style="margin:12px 0 0">The ages are a sketch of a gradient, not hard cutoffs. A hit in a five-year-old can look like either picture, or both.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Why autistic kids can also get PANS</h2>
+    <p>If it is one story, how can a child have both? We think it fits. A child whose immune system was hit very early often keeps an immune system that <b>stays vulnerable or keeps overreacting.</b> When a new infection or trigger comes later, once that immune system is older, it shows up <b>the PANS way, on top of the earlier picture.</b></p>
+    <p>So the same child can carry both: the autism-type picture from the early hit, and PANS flares from later hits. That is why autistic children appear to be at <b>higher</b> risk for PANS, not lower, and why <b>every flare in an autistic child deserves a workup.</b></p>
+    <div class="life" role="img" aria-label="Illustration of one child's timeline: an early immune hit with regression, then later infections that each bring a PANS-type flare on top of the earlier picture.">
+      <h3 style="margin-bottom:18px">One child&rsquo;s timeline, illustrated</h3>
+      <div class="life-track">
+        <div class="ev first">
+          <p class="t">Around 18 months &middot; early hit</p>
+          <p>A run of ear infections and a high fever. Words fade, eye contact drops, play narrows. <b>The autism label comes here.</b></p>
+        </div>
+        <div class="ev">
+          <p class="t">Age 6 &middot; later hit</p>
+          <p>Strep goes around school. Within days: <b>new rituals, rage, refusing foods</b> that were safe. Read as &ldquo;the autism getting worse.&rdquo;</p>
+        </div>
+        <div class="ev">
+          <p class="t">Age 8 &middot; another hit</p>
+          <p>A bad flu. <b>Tics and intrusive fears</b> arrive, then ease as the illness clears. The flare pattern repeats.</p>
+        </div>
+      </div>
+      <p class="life-note">A composite to show the pattern, not a real child. The early hit and the later flares are, we think, the same immune system reacting at different ages.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>The evidence that led us here</h2>
+    <p>None of this proves the thesis. It is the research that pointed Plan B this way, and we name the limits of each piece.</p>
+    <ul class="ev-list">
+      <li><span class="k">Infection and inflammation in pregnancy</span>A 2016 meta-analysis of 15 studies (more than 40,000 autistic children) found infection during pregnancy linked to a modestly higher chance of autism, higher still when the infection was serious enough to need a hospital stay. A large Danish registry study found the signal depended on timing: viral infection needing hospitalization in the first trimester, and bacterial infection in the second. <span class="src"><a href="https://pubmed.ncbi.nlm.nih.gov/27287966/" target="_blank" rel="noopener">Jiang et al., Brain Behav Immun 2016</a> &middot; <a href="https://doi.org/10.1007/s10803-010-1006-y" target="_blank" rel="noopener">Atlad&oacute;ttir et al., J Autism Dev Disord 2010</a></span><span class="cav">The links are associations and the effect sizes are modest; most children of mothers who were sick in pregnancy are not autistic.</span></li>
+      <li><span class="k">An inflamed immune profile in many autistic children</span>A meta-analysis of 17 studies found blood cytokines (immune signaling molecules) shifted toward inflammation in autistic children compared with controls, and a 2021 update across many more studies reached the same conclusion. <span class="src"><a href="https://doi.org/10.1038/mp.2014.59" target="_blank" rel="noopener">Masi et al., Mol Psychiatry 2015</a> &middot; <a href="https://www.frontiersin.org/journals/psychiatry/articles/10.3389/fpsyt.2021.670200/full" target="_blank" rel="noopener">Zhao et al., Front Psychiatry 2021</a></span><span class="cav">Group averages; not every autistic child shows it, and blood markers cannot tell us when the inflammation began.</span></li>
+      <li><span class="k">Immune activation in the brain itself</span>Johns Hopkins researchers found activated microglia and astroglia (the brain&rsquo;s immune cells) in the brains of autistic people examined after death, and inflammatory cytokines in the spinal fluid of autistic children. <span class="src"><a href="https://doi.org/10.1002/ana.20315" target="_blank" rel="noopener">Vargas et al., Ann Neurol 2005</a></span><span class="cav">A small study; it shows immune activity is present, not that it came first.</span></li>
+      <li><span class="k">Immune brain inflammation that looks exactly like autistic regression</span>Doctors have reported toddlers whose loss of words and social skills looked like autistic regression but turned out to be an antibody attack on the brain (anti-NMDA receptor encephalitis). With immune treatment, their language and behavior improved. The authors advise testing for these antibodies in young children who regress. <span class="src"><a href="https://pubmed.ncbi.nlm.nih.gov/27255282/" target="_blank" rel="noopener">Hacohen et al., Dev Med Child Neurol 2016</a></span><span class="cav">Case reports, and a rare cause. What it shows is that an immune hit in a toddler can produce a picture that gets called autism.</span></li>
+      <li><span class="k">Autism shows up often among children with PANS</span>In the first 47 children seen at Stanford&rsquo;s PANS clinic, 21% of those with acute-onset PANS already had an autism-spectrum diagnosis, compared with 4% of the others. <span class="src"><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4340335/" target="_blank" rel="noopener">Frankovich et al., J Child Adolesc Psychopharmacol 2015</a></span><span class="cav">A small, single-clinic sample. It fits the pattern of an early hit leaving the immune system primed for later ones.</span></li>
+    </ul>
   </div>
 </section>
 
@@ -155,18 +267,55 @@ gtag('config', 'AW-18556430921');</script>
   <div class="wrap">
     <h2>The trap: when the label blocks the workup</h2>
     <div class="card flag">
-      <p style="margin:0 0 12px"><b>Diagnostic overshadowing</b> is the biggest danger here. When an autistic child suddenly gets worse, the new symptoms get chalked up to &ldquo;the autism&rdquo; &mdash; so the abrupt, inflammatory nature of the change is missed entirely. Some clinicians go further and refuse to even consider PANS once an autism diagnosis is on the chart.</p>
-      <p style="margin:0">That&rsquo;s backwards. A <b>regression, or a fresh cluster of OCD, aggression, sleep collapse, or food refusal that appears abruptly or builds with each illness</b> deserves an inflammatory and infectious workup <em>regardless</em> of an existing diagnosis. The autism label describes the baseline; it says nothing about a new flare &mdash; which may be treatable in a way the baseline is not.</p>
+      <p style="margin:0 0 12px"><b>Diagnostic overshadowing</b> is the biggest danger, and it can strike twice. The first time is at the start: a toddler loses skills, the autism label arrives, and nobody checks for the infection, inflammation, or immune reaction that may have caused the loss. The second time is later: an autistic child suddenly gets worse, and the new symptoms are put down to &ldquo;the autism,&rdquo; so the flare is never worked up. Some clinicians go further and refuse to consider PANS at all once autism is on the chart.</p>
+      <p style="margin:0 0 12px">If you see it as one immune story, that refusal makes no sense. The autism label is a description of what happened, not an explanation of why. It does not rule out a driver; if anything, it is a reason to look harder.</p>
+      <p style="margin:0">So: a <b>regression at any age, or a fresh cluster of OCD, aggression, sleep collapse, or food refusal that appears abruptly or builds with each illness,</b> deserves an infectious and immune workup <em>whatever</em> the diagnosis says. Infections, immune markers, gut, mold, nutrients. The same list, at any age.</p>
     </div>
   </div>
 </section>
 
 <section>
   <div class="wrap">
+    <h2>What we don&rsquo;t know yet</h2>
+    <p>We are honest that this is a thesis. We don&rsquo;t yet know how much of what gets called autism comes from immune hits, which children it applies to, or how much ground can be recovered once the drivers are found. Plan B suspects that autism, like PANS, can be worked on, and we are dedicated to finding the way out for every child. No one can promise an outcome for any one child, and we won&rsquo;t.</p>
+    <p>We also know words matter. Many parents feel &ldquo;autism&rdquo; doesn&rsquo;t describe what happened to their child; others have made peace with the word. Either way, your child is your child. What we care about is finding what is driving the picture.</p>
+  </div>
+</section>
+
+<section class="pb-whytrack">
+  <div class="wrap">
+    <div class="card key">
+      <h3>Why tracking gets us out</h3>
+      <ul style="margin:0 0 14px">
+        <li><b>Behaviors are symptoms.</b> The meltdown, the new ritual, the lost word: each is the immune system telling you something.</li>
+        <li><b>Tracked nightly, they show what sets off a flare and what calms it.</b></li>
+        <li><b>Everyone&rsquo;s information, anonymized</b> (names removed, only group counts, small groups never shown), shows patterns no single doctor can see.</li>
+        <li><b>Together we pull each other out.</b></li>
+      </ul>
+      <a href="/why-track" style="font-weight:700">Why tracking gets us out &rarr;</a>
+    </div>
+  </div>
+</section>
+
+<section class="from-rachel">
+  <div class="wrap">
+    <h2>Why we need you</h2>
+    <blockquote>
+      <p>We believe that if PANS can be undone, autism can be too. To get there, we need you tracking &mdash; so together we can understand how to calm the immune system down when it lights up so much, so young.</p>
+      <p>I truly believe there&rsquo;s an unlock, and we have to find it together: through tracking, through Plan B, through our children&rsquo;s trial and error. Together we get everyone out.</p>
+    </blockquote>
+    <p class="sig">&mdash; Rachel</p>
+    <p class="note">Rachel founded Plan B. This is her belief and the reason Plan B exists, not a promise for any one child.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
     <div class="cta">
-      <h3>Free Synthesis</h3>
-      <p><b>Baseline, flare, or both?</b> Plan B reads your child&rsquo;s history, symptoms, and any labs together, separates the sudden change from the long-standing picture, and turns it into a clear plan &mdash; including what to work up. Your first Synthesis is free.</p>
-      <a class="btn" href="https://app.planbforpans.com/signup">Start your free Synthesis &rarr;</a>
+      <h3>Start here</h3>
+      <p><b>Track what you see, free.</b> A few taps a day: behavior, sleep, food, illness. Over weeks the pattern shows up: which illnesses bring flares, what calms them, what changed before a regression. And your first <b>Synthesis</b> is free: Plan B reads your child&rsquo;s history, symptoms, and any labs together and turns it into a clear plan, including which drivers to work up.</p>
+      <a class="btn" href="https://app.planbforpans.com/signup?from=autism">Start tracking &mdash; free &rarr;</a><br>
+      <a class="btn2" href="https://app.planbforpans.com/signup">Or start your free Synthesis</a>
       <small>Parent education, not medical advice. You stay in charge.</small>
     </div>
   </div>
@@ -187,7 +336,7 @@ gtag('config', 'AW-18556430921');</script>
 <section>
   <div class="wrap">
     <h2>Bottom line</h2>
-    <p><b>Autism is a baseline; PANS is a change from it</b> &mdash; and the timeline is the tell. The two can coexist, and autistic children may be at <em>higher</em> risk for PANS, so the worst mistake is letting an autism label block a workup for a sudden, inflammatory flare. If your child lost skills or developed a new symptom cluster, abruptly or a step at a time with each illness, that deserves an infectious and immune workup on its own merits. The flare may be treatable. This is parent education, not medical advice &mdash; bring it to your team as questions.</p>
+    <p><b>We think autism and PANS are one immune story, at different ages:</b> a hit while the immune system is very young tends to look like autism, the same kind of hit later tends to look like PANS, and a child hit early can carry both. Either way the question is the same: <em>what is driving this?</em> Infections, immune markers, gut, mold, nutrients. Never let a label be the reason that question goes unasked. This is Plan B&rsquo;s working thesis and parent education, not medical advice &mdash; bring it to your team as questions.</p>
     <div class="card key" style="margin-top:18px">
       <h3>How Plan B stays honest</h3>
       <p style="margin:0">Plan B <b>does not partner with drug companies or doctors</b>, and we <b>never endorse anyone whose healing isn&rsquo;t verified by families.</b> We show you the options and <b>how to vet them yourself</b> &mdash; and we&rsquo;re building <b>parent verification</b>: look up a practitioner and see real family reviews before you trust them. <b>Universal bad reviews? Skip.</b></p>

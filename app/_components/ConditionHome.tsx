@@ -7,12 +7,13 @@
 import { useEffect, Fragment } from 'react'
 import { VOICES } from './voices'
 import { CaseReviewLong } from './CaseReviewVoices'
-import CarePath from './CarePath'
-import WhyTracking from './WhyTracking'
+import PlanBTrack from './PlanBTrack'
+import { THESIS } from '@/lib/plan-b-order'
 import TrackReward from './TrackReward'
 import { CONDITIONS, type ConditionKey } from './conditions'
 import { FiguresStyle, StrepConnection, EarlySigns, BugPersonalities } from './ConditionFigures'
 import { DepthStyle, SelfCheck, Compare, Mechanism, DoctorReplies, Research, Faq } from './ConditionDepth'
+import { RootCause, RachelClose } from './RootCause'
 
 const APP = 'https://app.planbforpans.com'
 
@@ -91,6 +92,7 @@ export default function ConditionHome({ k }: { k: ConditionKey }) {
             <a href={`${APP}/signup${from}`} rel="noopener" className="cta-teal">Start your free Synthesis</a>
             <a href="#how" className="link-sweep" style={{ color: 'var(--ink)', fontSize: 'var(--t-small)' }}>How it works &darr;</a>
           </div>
+          <p className="rise delay-5 cover-creds" style={{ fontStyle: 'normal', color: 'var(--ink)' }}>{THESIS}</p>
           <p className="rise delay-5 cover-creds">We&apos;re not doctors. Everything we give you is made to take to yours.</p>
         </div>
       </section>
@@ -107,6 +109,8 @@ export default function ConditionHome({ k }: { k: ConditionKey }) {
           </div>
         </div>
       </div>
+
+      <RootCause c={c} />
 
       <TrackReward from={`${k}-track7`} />
 
@@ -134,111 +138,7 @@ export default function ConditionHome({ k }: { k: ConditionKey }) {
 
       <DoctorReplies fig="Fig. 09" c={c} />
 
-      <section className="how reveal" id="how" style={{ marginTop: 'clamp(56px, 7vw, 96px)' }}>
-        <div className="how-in">
-          <p className="eyebrow" style={{ marginBottom: 14 }}>How Plan B for {c.name} works</p>
-          <h2 className="how-title">Four steps. <em>Start</em> with the whole picture.</h2>
-          <div className="how-steps">
-            <div className="step">
-              <p className="step-n">01</p>
-              <p className="step-tag">The Synthesis &middot; free</p>
-              <h3>See the whole picture</h3>
-              <p>Share your child&apos;s story and labs. Get a written read of what may be driving it, and what&apos;s been missed.</p>
-              <svg className="fig-svg" viewBox="0 0 300 150" aria-hidden="true">
-                {[[40, 36], [80, 104], [120, 56], [170, 116], [210, 46], [250, 92], [60, 76], [150, 28], [230, 128], [100, 132], [190, 84], [270, 36]].map(([x, y], i) => <circle key={i} className="dot" cx={x} cy={y} r="3.2" style={{ animationDelay: `${i * 0.07}s` }} />)}
-                <path className="draw link" d="M120 56 L150 28 L210 46 L190 84 L120 56" />
-                {[[120, 56], [150, 28], [210, 46], [190, 84]].map(([x, y], i) => <circle key={i} className="hit" cx={x} cy={y} r="5.5" style={{ animationDelay: `${1.5 + i * 0.15}s` }} />)}
-              </svg>
-            </div>
-            <div className="step">
-              <p className="step-n">02</p>
-              <p className="step-tag">Additional labs &middot; coded</p>
-              <h3>Fill the gaps</h3>
-              <p>Your Synthesis lists the tests still missing, with the codes and reasons your doctor needs to order them.</p>
-              <svg className="fig-svg tubes" viewBox="0 0 300 150" aria-hidden="true">
-                {[0, 1, 2, 3, 4, 5].map((i) => {
-                  const x = 34 + i * 44
-                  const missing = i === 2 || i === 4
-                  return (
-                    <g key={i}>
-                      <rect x={x} y="20" width="22" height="104" rx="11" className="tube" />
-                      <rect x={x - 3} y="14" width="28" height="10" rx="2" className={missing ? 'cap cap-miss' : 'cap'} />
-                      {!missing && <rect x={x + 2} y="44" width="18" height="78" rx="9" className="liquid" style={{ animationDelay: `${0.2 + i * 0.15}s` }} />}
-                      {missing && <text x={x + 11} y="140" textAnchor="middle" className="miss">to run</text>}
-                    </g>
-                  )
-                })}
-              </svg>
-            </div>
-            <div className="step">
-              <p className="step-n">03</p>
-              <p className="step-tag">The Tracker &middot; free</p>
-              <h3>Track it</h3>
-              <p>Thirty seconds a night on your phone. Over weeks, you see what flares your child and what helps.</p>
-              <svg className="fig-svg" viewBox="0 0 300 150" aria-hidden="true">
-                <g className="axes"><line x1="24" y1="128" x2="292" y2="128" /><line x1="24" y1="10" x2="24" y2="128" /></g>
-                {[0, 1, 2, 3, 4].map((i) => <line key={i} className="gridline" x1="24" x2="292" y1={128 - i * 26} y2={128 - i * 26} />)}
-                <path className="draw" d="M24 30 L64 42 L104 34 L144 64 L184 80 L224 100 L264 110 L292 112" />
-                {[[64, 42], [104, 34], [144, 64], [184, 80], [224, 100], [264, 110]].map(([x, y], i) => <circle key={i} className="pt" cx={x} cy={y} r="3" style={{ animationDelay: `${0.5 + i * 0.22}s` }} />)}
-                <text x="292" y="144" textAnchor="end">weeks</text>
-              </svg>
-            </div>
-            <div className="step">
-              <p className="step-n">04</p>
-              <p className="step-tag">The Case Review</p>
-              <h3>Can&apos;t do it alone?</h3>
-              <p>Rachel combs through your child&apos;s whole record, birth to now. She built the system behind every Synthesis, so she catches what it missed and sets it right. No stone unturned.</p>
-              <a href="/case-review" className="step-link">What a Case Review is &rarr;</a>
-              <svg className="fig-svg" viewBox="0 0 300 150" aria-hidden="true">
-                <line className="draw" x1="20" y1="80" x2="284" y2="80" />
-                {[20, 64, 102, 150, 188, 236, 284].map((x, i) => <line key={i} className="tick" x1={x} x2={x} y1={i % 2 ? 70 : 64} y2="90" style={{ animationDelay: `${0.4 + i * 0.15}s` }} />)}
-                {[102, 188, 284].map((x, i) => <circle key={i} className="pt" cx={x} cy="80" r="4.5" style={{ animationDelay: `${1 + i * 0.3}s` }} />)}
-                <text x="20" y="112">birth</text><text x="102" y="112" textAnchor="middle">onset</text><text x="188" y="112" textAnchor="middle">flare</text><text x="284" y="112" textAnchor="end">now</text>
-              </svg>
-            </div>
-          </div>
-          <CarePath fig="Fig. 10" />
-          <div className="how-cta">
-            <a href={`${APP}/signup${from}`} rel="noopener" className="cta-teal">Start your free Synthesis</a>
-            <a href="/sample-synthesis" className="link-sweep" style={{ color: 'var(--ink)', fontSize: 'var(--t-small)' }}>View a free sample synthesis &rarr;</a>
-          </div>
-        </div>
-      </section>
-
-      <WhyTracking fig="Fig. 11" from={k} />
-
-      <section className="tracker-show reveal">
-        <div className="tracker-in">
-          <div className="phone" aria-hidden="true">
-            <div className="phone-screen">
-              <p className="ph-date">Tonight &middot; Tue</p>
-              <p className="ph-title">How was today?</p>
-              {c.tracker.map((r, i) => (
-                <div key={r.k} className="ph-row">
-                  <span>{r.k}</span><b>{r.v}</b>
-                  <div className="ph-track"><i style={{ ['--w' as string]: `${r.v * 10}%`, animationDelay: `${0.3 + i * 0.25}s` }} /></div>
-                </div>
-              ))}
-              <p className="ph-note">{c.trackerNote}</p>
-              <div className="ph-spark">{[8, 7, 8, 6, 7, 5, 6, 4, 5, 3, 4, 3, 2, 3].map((h, i) => <span key={i} style={{ height: `${h * 10}%`, animationDelay: `${1.4 + i * 0.05}s` }} />)}</div>
-              <p className="ph-saved">Saved ✓ &nbsp;14 nights in a row</p>
-            </div>
-          </div>
-          <div className="tracker-copy">
-            <p className="eyebrow" style={{ marginBottom: 14 }}>The daily tracker</p>
-            <h2>The tracker <em>is</em> Plan B for {c.name}.</h2>
-            <ul>
-              <li><b>Thirty seconds</b> before bed.</li>
-              <li><b>Patterns</b> one bad week hides.</li>
-              <li><b>Research</b> that helps the next family.</li>
-            </ul>
-            <a href={`${APP}/signup${from}&next=/tracker`} className="cta-teal">Start the free tracker</a>
-            <p style={{ marginTop: 18 }}>
-              <a href="/learning" className="link-sweep" style={{ color: 'var(--ink)', fontSize: 'var(--t-small)' }}>What we&rsquo;re learning from tracking &rarr;</a>
-            </p>
-          </div>
-        </div>
-      </section>
+      <PlanBTrack id="how" fig={`How families use Plan B for ${c.name}`} />
 
       <section style={{ padding: 'clamp(56px,8vw,96px) 24px', background: 'var(--cream-light)', color: 'var(--ink)', borderTop: '1px solid var(--rule)', borderBottom: '1px solid var(--rule)' }}>
         <div className="pb-container" style={{ maxWidth: 780, margin: '0 auto', textAlign: 'center' }}>
@@ -255,7 +155,7 @@ export default function ConditionHome({ k }: { k: ConditionKey }) {
             Every family that tracks helps us find what makes symptoms rise and fall, and the way out.
           </p>
           <p className="serif" style={{ fontSize: 'var(--t-h3)', fontStyle: 'italic', color: 'var(--teal)', margin: 0 }}>
-            Together, we pull each other out.
+            Together we get out.
           </p>
         </div>
       </section>
@@ -311,6 +211,8 @@ export default function ConditionHome({ k }: { k: ConditionKey }) {
           </div>
         </div>
       </section>
+
+      {c.root && <RachelClose />}
     </main>
   )
 }

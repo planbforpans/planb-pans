@@ -182,6 +182,9 @@ export default function Page() {
             <a href={BOOK} style={{ color: teal, fontWeight: 600 }}>Book a Case Review &rarr;</a>
           </p>
         </div>
+        <p style={{ fontSize: 'var(--t-small)', margin: '12px 0 0', color: soft }}>
+          Each week Rachel does one free Case Review on the Plan B podcast. <a href="/case-review/free" style={{ color: teal }}>Apply for the free Case Review of the week &rarr;</a>
+        </p>
         <MorningAfter />
         <p style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(22px, 2.6vw, 28px)', lineHeight: 1.3, marginTop: 22, maxWidth: 640 }}>
           <a href={SIGNUP} style={{ color: ink, textDecorationColor: rule }}>The free tools</a> get you started. The Case Review gets you to the bottom of it.
@@ -351,6 +354,7 @@ export default function Page() {
         <p style={{ fontSize: 14, lineHeight: 1.6, color: soft, margin: '18px 0 0' }}>
           Everything you upload to the free tools is ready for Rachel when you book.
         </p>
+        <p className="tagline" style={{ fontSize: 'var(--t-h2)', lineHeight: 1.1, margin: '40px 0 0' }}>Together we get out.</p>
       </section>
     </main>
   )

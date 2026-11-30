@@ -10,11 +10,12 @@ export function SiteHeader() {
   return (
     <header className="site-header">
       <div className="site-header-in">
-        <Link href="/" style={{ textDecoration: 'none' }}>
+        <Link href="/" style={{ textDecoration: 'none', display: 'block' }}>
           <p className="site-logo">
             Plan B{' '}
             <span style={{ fontStyle: 'italic', color: 'var(--teal)' }}>for PANS</span>
           </p>
+          <span className="tagline site-logo-tag">Together we get out.</span>
         </Link>
         {/* Trimmed to the essentials 1 Oct 2026; "Get the Tracker" back 7 Oct
             (Rachel: installing the tracker needs to be a link). Oct 13
@@ -22,10 +23,11 @@ export function SiteHeader() {
         <nav className="site-nav">
           <HeaderLang />
           <a href="/start" className="strong">Start Here</a>
-          <a href="/sample-synthesis" className="strong">Free sample synthesis</a>
-          <a href="/minta">Meet Minta</a>
           <a href="/daily-tracker#install">The Tracker</a>
-          <a href="/case-review">Book a Case Review</a>
+          <a href="/minta">Minta</a>
+          <a href="/case-review">Case Review</a>
+          <a href="/case-review/free">Free Case Review</a>
+          <a href="/podcast">Podcast</a>
           <Link href="/about">About</Link>
           <Link href="/donate">Donate</Link>
           <a href="https://app.planbforpans.com/sign-in" rel="noopener" className="quiet">Sign in</a>
@@ -56,6 +58,7 @@ export function SiteFooter() {
         }}
       >
         <div style={{ maxWidth: 820, margin: '0 auto', fontSize: 13, lineHeight: 1.8 }}>
+          <p className="tagline" style={{ fontSize: 'clamp(22px, 3vw, 28px)', lineHeight: 1.2, margin: '0 0 22px' }}>Together we get out.</p>
           <p
             className="eyebrow"
             style={{ marginBottom: 18, color: 'var(--sand-dark)' }}
@@ -122,7 +125,7 @@ export function SiteFooter() {
               textDecoration: 'none',
             }}
           >
-            Donate → Keep Minta free
+            Donate → Keep Plan B going
           </Link>
           {/* Rachel, 2026-11-15: Instagram, the public Page and the private group on every page. */}
           <p style={{ marginTop: 22, fontSize: 14, color: 'var(--ink)' }}>
@@ -221,16 +224,35 @@ export function SiteFooter() {
             <Link href="/learning" style={{ color: 'var(--sand-dark)' }}>
               What we&rsquo;re learning
             </Link>
-            {/* Podcast link removed 2026-10-07: Google for Nonprofits rejected
-                the Workspace application citing "primarily placeholder content
-                … specifically in the tab podcast (Coming Soon pages)". The page
-                still exists at /podcast — it is simply not linked until there
-                are real episodes. Re-add this link when episode 1 ships. */}
+            {/* Podcast re-linked 2026-11-29 (Rachel). It was unlinked 2026-10-07 after Google for
+                Nonprofits called the old "Coming soon" page placeholder content; the page now explains
+                the show and takes free Case Review applications. */}
+            <Link href="/podcast" style={{ color: 'var(--sand-dark)' }}>
+              Podcast
+            </Link>
+            <Link href="/case-review/free" style={{ color: 'var(--sand-dark)' }}>
+              Free Case Review
+            </Link>
             <Link href="/minta" style={{ color: 'var(--sand-dark)' }}>
               Meet Minta
             </Link>
             <Link href="/daily-tracker" style={{ color: 'var(--sand-dark)' }}>
               Tracker
+            </Link>
+            <Link href="/why-track" style={{ color: 'var(--sand-dark)' }}>
+              Why tracking gets us out
+            </Link>
+            <Link href="/method" style={{ color: 'var(--sand-dark)' }}>
+              The Plan B Method
+            </Link>
+            <Link href="/directory" style={{ color: 'var(--sand-dark)' }}>
+              Practitioner directory
+            </Link>
+            <Link href="/about" style={{ color: 'var(--sand-dark)' }}>
+              About
+            </Link>
+            <Link href="/stay-in-touch" style={{ color: 'var(--sand-dark)' }}>
+              Newsletter
             </Link>
             <a
               href="https://app.planbforpans.com/community"
