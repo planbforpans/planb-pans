@@ -62,9 +62,10 @@ export function CaseReviewLong({ dark = false }: { dark?: boolean }) {
   )
 }
 
-export default function CaseReviewVoices({ dark = false, title = 'After a Case Review, in their words', withoutLong = false }: { dark?: boolean; title?: string; withoutLong?: boolean }) {
+export default function CaseReviewVoices({ dark = false, title = 'After a Case Review, in their words', withoutLong = false, exclude = [] }: { dark?: boolean; title?: string; withoutLong?: boolean; exclude?: string[] }) {
   // withoutLong: the page also shows the full letter, so its excerpt card would repeat it.
-  const rest = withoutLong ? CASE_REVIEW_VOICES.filter((v) => v.who !== CASE_REVIEW_LONG.who) : CASE_REVIEW_VOICES // all equal cards, 3 across (Rachel 2026-11-19: 'even it out')
+  // exclude: voices (by `who`) already shown elsewhere on the same page.
+  const rest = (withoutLong ? CASE_REVIEW_VOICES.filter((v) => v.who !== CASE_REVIEW_LONG.who) : CASE_REVIEW_VOICES).filter((v) => !exclude.includes(v.who)) // all equal cards, 3 across (Rachel 2026-11-19: 'even it out')
   const fg = dark ? '#F3F7F6' : ink
   const sub = dark ? '#B9CCC9' : soft
   const accent = dark ? '#9fd0c6' : teal
