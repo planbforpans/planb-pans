@@ -84,6 +84,17 @@ const FAQ: Array<[string, React.ReactNode]> = [
 const TOP_WHO = ['E., Florida · after her Case Review', 'C., New York · after her Case Review', 'M., Florida · after her Case Review']
 const TOP_VOICES = TOP_WHO.map((w) => CASE_REVIEW_VOICES.find((v) => v.who === w)).filter((v): v is (typeof CASE_REVIEW_VOICES)[number] => Boolean(v))
 
+// E., Florida, the morning after her Case Review. Shared with her permission
+// (recorded in the grant materials, Nov 2026). Separate from her full letter.
+function MorningAfter() {
+  return (
+    <figure className="crp-pull">
+      <blockquote>&ldquo;That was an incredible experience and worth 10&times; the price. I can&rsquo;t wait to shout it from the rooftops to every mom I know&hellip;&rdquo;</blockquote>
+      <figcaption>E., Florida &mdash; the morning after her Case Review</figcaption>
+    </figure>
+  )
+}
+
 function Letters() {
   return (
     <div className="crp-letters">
@@ -171,6 +182,7 @@ export default function Page() {
             <a href={BOOK} style={{ color: teal, fontWeight: 600 }}>Book a Case Review &rarr;</a>
           </p>
         </div>
+        <MorningAfter />
         <p style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(22px, 2.6vw, 28px)', lineHeight: 1.3, marginTop: 22, maxWidth: 640 }}>
           <a href={SIGNUP} style={{ color: ink, textDecorationColor: rule }}>The free tools</a> get you started. The Case Review gets you to the bottom of it.
         </p>
@@ -365,6 +377,10 @@ const PAGE_CSS = `
 .crp-quotes figure { margin: 0; border-top: 2px solid ${teal}; padding-top: 14px; }
 .crp-quotes blockquote { margin: 0 0 10px; font-family: var(--font-display); font-size: 21px; line-height: 1.4; }
 .crp-quotes figcaption { font-family: var(--font-mono); font-size: var(--t-label); letter-spacing: .1em; text-transform: uppercase; color: ${soft}; }
+.crp-pull { margin: 30px 0 0; max-width: 640px; position: relative; padding: 4px 0 0 26px; }
+.crp-pull::before { content: '“'; position: absolute; left: -6px; top: -22px; font-family: var(--font-display); font-size: 96px; line-height: 1; color: rgba(46,110,112,.28); }
+.crp-pull blockquote { margin: 0 0 10px; font-family: var(--f-hand), cursive; font-size: clamp(24px, 3vw, 31px); line-height: 1.3; color: #1F2D3A; transform: rotate(-1deg); }
+.crp-pull figcaption { font-family: var(--font-mono); font-size: var(--t-label); letter-spacing: .1em; text-transform: uppercase; color: ${teal}; }
 .crp-letters { display: grid; align-items: start; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(20px, 3vw, 36px); margin-top: 18px; }
 .crp-letters figure { position: relative; margin: 0; padding: 34px 26px 24px; background-color: #FFFEF8; background-image: repeating-linear-gradient(transparent 0 31px, rgba(46,110,112,.13) 31px 32px); background-position: 0 22px; border: 1px solid #ECE8DA; box-shadow: 0 18px 30px -22px rgba(31,36,36,.45), 0 1px 0 #fff inset; transform: rotate(var(--r, 0deg)); transition: transform .35s cubic-bezier(.2,.7,.2,1); }
 .crp-letters figure:hover { transform: rotate(0deg) translateY(-4px); }

@@ -103,7 +103,7 @@ export function FoundStrip() {
     <div className="cr-found">
       <div className="cr-counts">
         {COUNTS.map((c) => (
-          <p key={c.k}><b>{c.n}</b><span>{c.k}</span></p>
+          <p key={c.k} className={c.wide ? 'wide' : undefined}><b>{c.n}</b><span>{c.k}</span></p>
         ))}
       </div>
       <ul className="cr-found-l">
@@ -166,12 +166,14 @@ export const RESEARCH_CSS = `
 .cr-counts p { margin: 0; background: #fff; padding: 16px 18px; display: grid; }
 .cr-counts b { font-family: var(--font-display); font-weight: 400; font-size: clamp(36px, 4vw, 52px); line-height: 1; color: var(--teal); }
 .cr-counts span { font-family: var(--font-mono); font-size: var(--t-label); letter-spacing: .12em; text-transform: uppercase; color: var(--sand-dark); margin-top: 6px; }
+.cr-counts p.wide b { font-size: clamp(26px, 2.6vw, 32px); line-height: 1.1; }
+.cr-counts p.wide span { text-transform: none; letter-spacing: .02em; font-size: 13px; line-height: 1.45; color: var(--ink-soft); }
 .cr-found-l { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; background: var(--sand); border: 1px solid var(--sand); }
 .cr-found-l li { background: #fff; padding: 16px 18px; display: grid; gap: 4px; font-size: var(--t-body); line-height: 1.45; position: relative; }
 .cr-found-v { font-family: var(--f-hand), cursive; font-size: 22px; line-height: 1; color: var(--ember); transform: rotate(-2deg); transform-origin: left; display: inline-block; }
 @media (prefers-reduced-motion: no-preference) {
   .cr-found-l li { opacity: 0; animation: crRise .6s cubic-bezier(.2,.7,.2,1) forwards; animation-delay: var(--d, 0ms); transform: translateY(8px); }
 }
-@media (max-width: 820px) { .cr-found { grid-template-columns: 1fr; } .cr-counts { grid-template-columns: repeat(3, minmax(0, 1fr)); } .cr-counts p { padding: 12px; } .cr-counts span { font-size: 10px; letter-spacing: .06em; } }
+@media (max-width: 820px) { .cr-found { grid-template-columns: 1fr; } .cr-counts { grid-template-columns: repeat(2, minmax(0, 1fr)); } .cr-counts p.wide { grid-column: 1 / -1; } .cr-counts p { padding: 12px; } .cr-counts span { font-size: 10px; letter-spacing: .06em; } }
 @media (max-width: 560px) { .cr-found-l { grid-template-columns: 1fr; } .cr-iep > div { grid-template-columns: 1fr; gap: 3px; } .cr-iep-h span:last-child { display: none; } }
 `

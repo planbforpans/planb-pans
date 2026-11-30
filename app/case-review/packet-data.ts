@@ -295,12 +295,13 @@ export const FOUND: Array<{ verb: string; line: string }> = [
   { verb: 'Revived', line: 'A treatment that helped once and was stopped with no outcome recorded' },
   { verb: 'Pulled in', line: 'Years of missing records with releases written for the family to send' },
 ]
-// 2,300+ and 75+ are counted from the Plan B database (Nov 2026). [N] is for
-// Rachel to fill in; don't ship with the placeholder showing.
-export const COUNTS: Array<{ n: string; k: string }> = [
+// 2,300+ and 75+ are counted from the Plan B database (Nov 2026: 2,309 lab
+// files, 75 children). There is no reliable count of Case Reviews, so the third
+// item states what is true instead of a number.
+export const COUNTS: Array<{ n: string; k: string; wide?: boolean }> = [
   { n: '2,300+', k: 'lab reports read' },
   { n: '75+', k: 'children’s labs read' },
-  { n: '[N]', k: 'Case Reviews completed' },
+  { n: 'Every Case Review', k: 'done by Rachel, personally — including 3 presented live at Documenting Hope, Orlando', wide: true },
 ]
 
 // ---- slots that stay hidden until Rachel fills them -----------------------
