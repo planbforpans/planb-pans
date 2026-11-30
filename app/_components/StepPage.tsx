@@ -23,6 +23,7 @@ export default function StepPage({
   get,
   getAside,
   getNote,
+  afterGet,
   cost,
   costId,
   cta,
@@ -41,6 +42,7 @@ export default function StepPage({
   get: ReactNode[]
   getAside?: ReactNode
   getNote?: ReactNode
+  afterGet?: ReactNode
   cost: ReactNode
   costId?: string
   cta: { label: string; href: string; ext?: boolean }
@@ -112,6 +114,8 @@ export default function StepPage({
           {getAside && <div className="stp-aside">{getAside}</div>}
         </div>
       </section>
+
+      {afterGet}
 
       <section id={costId} className="stp-sec stp-cost stp-reveal" style={costId ? { scrollMarginTop: 80 } : undefined} aria-labelledby={`stp-cost-${n}`}>
         <div className="stp-in">

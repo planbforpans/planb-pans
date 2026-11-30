@@ -4,8 +4,8 @@ import { BirthToNowFig } from '../_components/StepFigures'
 import { Compare, PACKET_CSS, PacketThumbs } from './Packet'
 import Showcase from './Showcase'
 import { SHOWCASE_CSS } from './showcase-css'
-import { FoundStrip, RESEARCH_CSS } from './Research'
-import { FAMILY_QUOTES, MONTHLY_CAPACITY, RACHEL_VIDEO_URL } from './packet-data'
+import { EXTRA_SHEETS, FoundStrip, RESEARCH_CSS } from './Research'
+import { EXTRA_DOCS, FAMILY_QUOTES, MONTHLY_CAPACITY, RACHEL_VIDEO_URL } from './packet-data'
 import { hand } from './hand'
 // The Case Review — what it IS. Built 28 Oct 2026.
 //
@@ -138,6 +138,24 @@ export default function Page() {
         <><b>Your child&rsquo;s timeline</b>, and who to see and why.</>,
       ]}
       getNote={<>About thirty pages, yours to keep. <a href="/case-review/sample">See a sample packet, page by page &rarr;</a></>}
+      afterGet={
+        <section id="research" className="stp-detail" style={{ scrollMarginTop: 80 }}>
+          <style>{PACKET_CSS + RESEARCH_CSS}</style>
+          <div className="stp-in">
+            <p style={kicker}>The extra research</p>
+            <h2 style={h2}>When the case calls for it, Rachel keeps digging.</h2>
+            <ul className="crp-extra">
+              <li><b>Research, before and after</b>The current studies on what she finds, read before the call; the open questions chased down after it.</li>
+              <li><b>Medications, checked</b>Current SSRIs and every other medication checked against antibiotics, steroids and supplements, with the questions for the prescriber.</li>
+              <li><b>The environment around your home</b>Nearby farms and spray seasons, water, mold history and air, read for your child.</li>
+              <li><b>IEP and 504 help</b>Accommodation requests written around your child&rsquo;s actual flare pattern.</li>
+              <li><b>A letter to the school</b>For the teacher and the nurse: what to watch for, what helps, when to call home.</li>
+            </ul>
+            <p style={sampleFlag}>Sample — fictional child</p>
+            <PacketThumbs docs={EXTRA_DOCS} sheets={EXTRA_SHEETS} />
+          </div>
+        </section>
+      }
       costId="book"
       cost={
         <>
@@ -154,7 +172,7 @@ export default function Page() {
       cta={{ label: 'Book a Case Review', href: BOOK }}
       next={<>After the Case Review, keep troubleshooting with Minta and keep tracking until you&rsquo;re out.</>}
     >
-      <style>{PACKET_CSS + SHOWCASE_CSS + RESEARCH_CSS + PAGE_CSS}</style>
+      <style>{SHOWCASE_CSS + PAGE_CSS}</style>
 
       {/* Who it's for */}
       <section className="stp-detail">
@@ -258,6 +276,9 @@ export default function Page() {
 }
 
 const PAGE_CSS = `
+.crp-extra { list-style: none; margin: 8px 0 40px; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1px; background: ${rule}; border: 1px solid ${rule}; }
+.crp-extra li { background: #fff; padding: 18px 18px 20px; font-size: 15px; line-height: 1.5; color: ${soft}; }
+.crp-extra b { display: block; font-family: var(--font-display); font-weight: 500; font-size: 20px; line-height: 1.2; color: ${ink}; margin: 0 0 6px; }
 .crp-time { list-style: none; margin: 16px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1px; background: ${rule}; border: 1px solid ${rule}; }
 .crp-time li { background: var(--cream-light); padding: 10px 12px; }
 .crp-time span { display: block; }
