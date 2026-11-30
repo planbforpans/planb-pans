@@ -173,7 +173,7 @@ export default function GetTheApp() {
           <p className="ga-fig">Fig. 06 &middot; Just for your family</p>
           <h2 className="ga-h2">Keep logging, and these are yours</h2>
           <div className="ga-gifts">
-            <div><span className="ga-ic"><Icon name="file" /></span><h3>{PERK_UPDATE.rank}</h3><p>Every 90 days, when you’ve logged 40+ nights in that time. Rachel reviews it before you see it.</p></div>
+            <div><span className="ga-ic"><Icon name="file" /></span><h3>{PERK_UPDATE.title}</h3><p>{PERK_UPDATE.line}</p></div>
             <div><span className="ga-ic"><Icon name="gift" /></span><h3>{PERK_BRACELET.title}</h3><p>{PERK_BRACELET.line}</p></div>
             <div><span className="ga-ic"><Icon name="layers" /></span><h3>Every night counts</h3><p>{LADDER_HOW}</p></div>
             <div><span className="ga-ic"><Icon name="spark" /></span><h3>Beacon</h3><p>{BEACON_LINE}</p></div>

@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { APP_STORE_URL } from './GetTheApp'
 import { StepLabel, StepNext, StepStyles } from './StepRail'
-import { PATH, BEACON_LINE, LADDER_KEEP } from '@/lib/pathfinder-ladder'
+import { UNLOCKS, NAMES_LINE, LADDER_KEEP } from '@/lib/pathfinder-ladder'
 
 // "On the website we have to specifically tell families: when they track for
 // seven days they get rewarded with our behind-the-scenes research." / "They
@@ -24,7 +24,7 @@ export const FLOW = [
   { h: 'That makes them clues, and the unlock.', p: 'When you write them down, patterns appear: the meltdowns that follow a cold, the bad week after a sibling’s strep, the evenings that crash after a long school day, what changed when a medicine started or stopped. Labs give a snapshot. Behaviors, tracked night after night, show the movie.' },
   { h: 'It takes one minute a night.', p: 'A few taps: how today went, sleep, anything new, anyone sick at home. Or let Minta call you and just talk.' },
   { h: 'Track 3 nights for a first look at your child’s trends. At 7, full analytics.', p: 'And you join the families who see what we’re finding before anyone else: which behaviors go with which infections, what other parents tried, and what moved.' },
-  { h: 'Every night moves you up the Pathfinder ladder.', p: `${LADDER_KEEP} Every night you log helps your child, and helps the next family find their way faster.` },
+  { h: 'Every night unlocks more.', p: `${LADDER_KEEP} Every night you log helps your child, and helps the next family find their way faster.` },
 ]
 
 const APP = process.env.NEXT_PUBLIC_APP_ORIGIN || 'https://app.planbforpans.com'
@@ -147,20 +147,19 @@ export default function TrackReward({
               </figure>
 
               <div className="tr-list-w">
-                <p className="tr-list-h">The Pathfinder path</p>
+                <p className="tr-list-h">What unlocks as you track</p>
                 <ol className="tr-list">
-                  {PATH.map((r, i) => (
-                    <li key={r.rank ?? r.unlock} className={r.nights === 7 ? 'is-open' : ''} style={{ transitionDelay: `${1.9 + i * 0.14}s` }}>
+                  {UNLOCKS.map((r, i) => (
+                    <li key={r.unlock} className={r.nights === 7 ? 'is-open' : ''} style={{ transitionDelay: `${1.9 + i * 0.14}s` }}>
                       <span className="tr-n">{String(i + 1).padStart(2, '0')}</span>
                       <div>
-                        <p className="tr-tagline">{r.every ?? (r.years ? `${r.years} ${r.years === 1 ? 'year' : 'years'}` : `${r.nights} ${r.nights === 1 ? 'night' : 'nights'}`)}</p>
-                        <h3>{r.rank ?? r.unlock}</h3>
-                        {r.rank && <p className="tr-line-t">{r.unlock}</p>}
+                        <p className="tr-tagline">{r.every ?? `${r.nights} ${r.nights === 1 ? 'night' : 'nights'}`}</p>
+                        <h3>{r.unlock}</h3>
                       </div>
                     </li>
                   ))}
                 </ol>
-                <p className="tr-beacon"><b>Beacon</b> {BEACON_LINE.replace(/^Beacon /, '')}</p>
+                <p className="tr-beacon"><b>Pathfinder · Trailblazer · Beacon</b> {NAMES_LINE}</p>
               </div>
             </div>
             <div className="tr-keep-w">

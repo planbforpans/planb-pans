@@ -24,7 +24,7 @@ export default function Page() {
         { h: 'One minute before bed.', p: 'A few taps: how today went, sleep, food, anything new, anyone sick at home. Or talk it through out loud, or let Minta call you at the time you choose.' },
         { h: 'Note what changed.', p: 'A new supplement, a dose, a cold in the house. The rage, the fears, the tics and the not eating are clues, and so is what came before them.' },
         { h: 'Three nights: a first look. Seven: your child’s full analytics.', p: 'At 7 nights: what comes before the flares, and what helps, like the meltdowns that follow a cold, or the bad week after a sibling’s strep.' },
-        { h: 'Keep going, along the Pathfinder path.', p: 'Every night unlocks more (the full path is below). Ranks count every night you’ve ever logged, so a missed night never takes anything away.' },
+        { h: 'Keep going. Every night unlocks more.', p: 'Unlocks count every night you’ve ever logged, so a missed night never takes anything away. Your name changes when your child’s nights get better: Pathfinder, then Trailblazer, then Beacon (the full path is below).' },
       ]}
       fig={<PhoneFig />}
       figLabel="One night, logged"

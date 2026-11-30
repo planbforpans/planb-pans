@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import NumberedPage from '../_components/NumberedPage'
 import PrivacyPromise from '../_components/PrivacyPromise'
 import { POSITIONING, POSITIONING_LINE, POSITIONING_WHY, SEEN_SO_FAR_LABEL, SEEN_HEADLINE, SEEN_LINE } from '@/lib/plan-b-order'
-import { LADDER_LINE, LADDER_HOW, BEACON_LINE, RUNGS } from '@/lib/pathfinder-ladder'
+import { LADDER_LINE, LADDER_HOW, NAMES_LINE, NAMES } from '@/lib/pathfinder-ladder'
 
 // /why-track (Rachel, 2026-11-29): "We have to explain on our pages why
 // behaviors lead us out, why tracking is essential, and why everyone's info,
@@ -136,12 +136,12 @@ export default function WhyTrack() {
                 <p className="np-box-h">The Pathfinder ladder</p>
                 <p><b>{LADDER_LINE}</b></p>
                 <p>{LADDER_HOW}</p>
-                <ol className="np-ladder" aria-label="The ranks and the nights for each">
-                  {RUNGS.map((r) => (
-                    <li key={r.rank}><span>{'years' in r ? `${r.years} yr${r.years === 1 ? '' : 's'}` : r.nights}</span><b>{r.rank}</b></li>
+                <ol className="np-ladder" aria-label="Names you earn as nights get better">
+                  {NAMES.map((n) => (
+                    <li key={n.name}><span>{n.when}</span><b>{n.name}</b></li>
                   ))}
                 </ol>
-                <p style={{ margin: 0 }}>{BEACON_LINE}</p>
+                <p style={{ margin: 0 }}>{NAMES_LINE}</p>
               </div>
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: '14px 26px', alignItems: 'center' }}>
                 <a href="/get-app" className="cta-teal">Start the Tracker &mdash; free</a>
