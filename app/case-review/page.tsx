@@ -1,7 +1,8 @@
 import { CASE_REVIEW_VOICES, CaseReviewLong } from '../_components/CaseReviewVoices'
 import StepPage, { type HowStep } from '../_components/StepPage'
 import { BirthToNowFig } from '../_components/StepFigures'
-import { Compare, PACKET_CSS, PacketThumbs } from './Packet'
+import { PACKET_CSS, PacketThumbs } from './Packet'
+import HelpLadder from '../_components/HelpLadder'
 import Showcase from './Showcase'
 import { SHOWCASE_CSS } from './showcase-css'
 import { EXTRA_SHEETS, FoundStrip, RESEARCH_CSS } from './Research'
@@ -76,7 +77,7 @@ const FAQ: Array<[string, React.ReactNode]> = [
   ['Is this medical advice?', <>No. &ldquo;Medical detective&rdquo; describes how I work, not a license. I&rsquo;m not a doctor, and this isn&rsquo;t medical advice &mdash; not a diagnosis, not a prescription. You take it to your child&rsquo;s own doctors, who decide what is tested and treated. Nobody can promise a child will get better; what a Case Review does is make sure the next decision is made with the whole picture in front of you.</>],
   ['Is there a free option?', <>Each week Rachel does one free Case Review as a Case File on Plan B for PANS, the podcast. <a href="/case-review/free" style={{ color: teal }}>Apply to be a Case File</a>.</>],
   ['How long does it take?', <>Research before we talk, a session of 90 minutes to 3 hours, more research afterward on the open questions, and then the packet, in writing.</>],
-  ['Where does the money go?', <>Plan B for PANS is a 501(c)(3) nonprofit. The Case Review is the only thing we charge for, and it pays for everything that is free &mdash; the vault, the daily tracker, Minta, and the synthesis every family gets without being asked for anything. It funds the hours, the lab-reading and the software. Nobody takes a dividend.</>],
+  ['Where does the money go?', <>Plan B for PANS is a 501(c)(3) nonprofit. Rachel&rsquo;s Lab Review and Case Review are the only things we charge for, and they pay for everything that is free &mdash; the vault, the daily tracker, Minta, and the synthesis every family gets without being asked for anything. They fund the hours, the lab-reading and the software. Nobody takes a dividend.</>],
 ]
 
 // The strongest Case Review voices go high on the page as letter cards; the
@@ -209,14 +210,8 @@ export default function Page() {
         </div>
       </section>
 
-      {/* Synthesis vs Case Review */}
-      <section className="stp-detail" style={{ background: 'var(--cream-light)' }}>
-        <div className="stp-in">
-          <p style={kicker}>Two different things</p>
-          <h2 style={h2}>The free Synthesis reads your labs. The Case Review works the whole case.</h2>
-          <Compare />
-        </div>
-      </section>
+      {/* How much help do you want? Minta, Lab Review, Case Review, with the full comparison collapsed. */}
+      <HelpLadder here="case-review" accuracy />
 
       {/* Proof */}
       <section className="stp-detail">
