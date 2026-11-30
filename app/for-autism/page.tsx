@@ -9,7 +9,7 @@ import { CONDITION_LINKS, conditionHref } from '../_components/conditions'
 // Homepage theme, white background (Rachel, 2026-11-26: "All websites should be the same color as Plan B for PANS.").
 // Same offer as every Plan B site (free Synthesis, Minta the troubleshooter, tracker, Case Review, app),
 // packaged for autism families. Language: autism and the body; never "cure", never the puzzle piece.
-const DESC = 'Your child’s autism is real. So are the gut, the sleep, the infections and the inflammation that can make everything harder. Free help from Plan B, a nonprofit that follows children night by night.'
+const DESC = 'When a child loses skills they once had, something happened to them, and what happened can be found. Many autistic kids also have PANS or PANDAS. Plan B is a nonprofit on a mission to understand regressive autism and beat it. Join free.'
 export const metadata: Metadata = {
   title: 'Plan B for Autism · Autism and the body',
   description: DESC,
@@ -20,6 +20,8 @@ export const metadata: Metadata = {
 
 const APP = 'https://app.planbforpans.com'
 const FROM = 'autism'
+const PANS_GUIDE = 'https://planbforpans.com/pans-and-autism.html'
+const GET_APP = 'https://planbforpans.com/get-app'
 const BEHAVIORS = 'https://planbforpans.com/learning/behaviors-are-a-clue'
 
 const css = `
@@ -99,6 +101,16 @@ body:has(.pa) > footer { display:none !important }
 .pa .teaser{ display:flex; justify-content:space-between; gap:20px; align-items:center; border:1px solid var(--rule); border-radius:18px; padding:26px; background:#fff; text-decoration:none; margin-top:18px }
 .pa .clue{ font-family: var(--f-bodoni), Georgia, serif; font-size:var(--t-h3); line-height:1.3; margin:0 0 6px }
 @media (max-width:760px){ .pa .ages{ grid-template-columns:1fr } .pa .research{ grid-template-columns:1fr; gap:8px } }
+.pa .start{ padding:clamp(50px,7vw,90px) 0 20px }
+.pa .steps{ list-style:none; padding:0; margin:26px 0 0; display:grid; grid-template-columns:repeat(3,1fr); gap:16px; counter-reset:st }
+.pa .step{ background:#fff; border:1px solid var(--rule); border-radius:18px; padding:22px; opacity:0; animation:rise .9s cubic-bezier(.2,.7,.2,1) forwards }
+.pa .step:nth-child(1){animation-delay:.75s} .pa .step:nth-child(2){animation-delay:.9s} .pa .step:nth-child(3){animation-delay:1.05s}
+.pa .step svg{ width:64px; height:64px; display:block; margin-bottom:10px }
+.pa .step h3{ font-family: var(--f-bodoni), Georgia, serif; font-weight:400; font-size:var(--t-h3); margin:6px 0 6px }
+.pa .step p{ margin:0; font-size:var(--t-body); color:#4A4E5E }
+.pa .private{ font-size:var(--t-small); color:var(--ink-soft); margin:18px 0 22px; max-width:720px }
+@media (max-width:760px){ .pa .steps{ grid-template-columns:1fr } }
+@media (prefers-reduced-motion: reduce){ .pa .step{ animation:none; opacity:1 } }
 @keyframes fade{ to{ opacity:1 } }
 @keyframes rise{ from{ opacity:0; transform:translateY(16px) } to{ opacity:1; transform:none } }
 .pa .r{ opacity:0; animation:rise .9s cubic-bezier(.2,.7,.2,1) forwards } .pa .d1{animation-delay:.1s} .pa .d2{animation-delay:.35s} .pa .d3{animation-delay:.6s}
@@ -129,17 +141,50 @@ export default function PlanBForAutism() {
         <div className="wrap grid">
           <div>
             <p className="mono r d1" style={{ color: 'var(--lilac)', margin: '0 0 16px' }}>Autism and the body · free · a nonprofit</p>
-            <h1 className="serif r d2">Your child’s autism is real. <em>So is everything else.</em></h1>
-            <p className="lede r d3">The gut, the sleep, the infections, the inflammation, the sudden rages and lost words that nobody can explain. Plan B helps you read your child’s whole story, find what makes everything harder, and track what helps. Free.</p>
+            <h1 className="serif r d2">When a child loses skills they once had, something happened to them. <em>And what happened can be found.</em></h1>
+            <p className="lede r d3">I believe autism that began with a regression is not the end of the story. Many autistic kids also have <a href={PANS_GUIDE} style={{ color: 'var(--teal)', textUnderlineOffset: 4 }}>PANS or PANDAS</a>, an immune reaction to infection that can look like autism, or make it worse. It’s worth ruling in or out. Plan B’s mission is to understand it — and to beat it. Join me.</p>
+            <p className="sig r d3" style={{ margin: '-12px 0 24px' }}>— Rachel</p>
             <div className="btns r d3">
-              <a className="btn p" href={`${APP}/ask?from=${FROM}`}>Ask Minta now</a>
-              <a className="btn g" href={`${APP}/signup?from=${FROM}`}>Start your child’s free Synthesis</a>
+              <a className="btn p" href={`${APP}/signup?from=${FROM}`}>Join me</a>
+              <a className="btn g" href={`${APP}/ask?from=${FROM}`}>Ask Minta now</a>
             </div>
             <p className="r d3" style={{ margin: '18px 0 0' }}><a href="/for-autism/non-speakers" style={{ color: 'var(--teal)', fontWeight: 600, textUnderlineOffset: 4 }}>Interventions for non-speakers →</a></p>
           </div>
           <div className="girl"><img src="/kid-cover.png" alt="" /></div>
         </div>
       </header>
+
+      <section className="start">
+        <div className="wrap">
+          <p className="mono" style={{ color: 'var(--dusk2)', margin: 0 }}>The free tracker and the app</p>
+          <h2 className="serif">Start here: <em>track it, and we’ll help you read it.</em></h2>
+          <ol className="steps">
+            <li className="step">
+              <svg viewBox="0 0 64 64" fill="none" stroke="var(--teal)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d="M40 10a18 18 0 1 0 14 30A20 20 0 0 1 40 10Z" /><path d="M14 52h36" /><path d="M14 46l7-6 6 4 8-9 7 5" stroke="var(--ink)" strokeWidth="1.5" /></svg>
+              <span className="mono k" style={{ color: 'var(--dusk2)' }}>01 · Each night</span>
+              <h3>Log a minute a night</h3>
+              <p>Words, signs, sleep, meltdowns, the gut, and who is sick at home. Small notes add up to a pattern you can see.</p>
+            </li>
+            <li className="step">
+              <svg viewBox="0 0 64 64" fill="none" stroke="var(--teal)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d="M18 8h20l10 10v38H18Z" /><path d="M38 8v10h10" /><path d="M24 30h16M24 37h16M24 44h10" stroke="var(--ink)" strokeWidth="1.5" /><circle cx="44" cy="46" r="7" /><path d="M49 51l5 5" /></svg>
+              <span className="mono k" style={{ color: 'var(--dusk2)' }}>02 · Your labs</span>
+              <h3>Upload your child’s labs</h3>
+              <p>We read them and write you a free Synthesis: what they show, and what to ask for next.</p>
+            </li>
+            <li className="step">
+              <svg viewBox="0 0 64 64" fill="none" stroke="var(--teal)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d="M10 14h34a4 4 0 0 1 4 4v18a4 4 0 0 1-4 4H26l-10 8v-8h-6a4 4 0 0 1-4-4V18a4 4 0 0 1 4-4Z" /><path d="M16 25h22M16 31h14" stroke="var(--ink)" strokeWidth="1.5" /><path d="M48 46c2 3 5 5 8 5l2-4-4-3-2 2c-2-1-3-2-4-4l2-2-3-4-4 2c0 3 2 6 5 8" /></svg>
+              <span className="mono k" style={{ color: 'var(--dusk2)' }}>03 · Anytime</span>
+              <h3>Ask Minta anytime</h3>
+              <p>Type a question, or have her call you at night so you don’t have to type.</p>
+            </li>
+          </ol>
+          <p className="private">Free and private. You control what is shared, and with whom.</p>
+          <div className="btns">
+            <a className="btn p" href={`${APP}/signup?from=${FROM}`}>Start free</a>
+            <a className="btn g" href={GET_APP}>Get the app</a>
+          </div>
+        </div>
+      </section>
 
       <section style={{ padding: '28px 0' }}>
         <div className="wrap">
