@@ -110,3 +110,23 @@
 @keyframes tg-walk { from { stroke-dashoffset: 400; opacity: 0; } to { stroke-dashoffset: 0; opacity: 1; } }
 @keyframes tg-pop { from { opacity: 0; transform: scale(.4); transform-origin: center; transform-box: fill-box; } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .tg *, .tg *::before { animation: none !important; transition: none !important; } }
+
+/* ?demo=1 — SAMPLE ONLY. A banner that cannot be missed and a watermark over every figure. */
+.tg-sample-top { position: relative; z-index: 5; display: flex; flex-wrap: wrap; gap: 4px 14px; align-items: baseline; justify-content: center; padding: 12px 16px; background: var(--signal); color: #fff; text-align: center; }
+.tg-sample-top b { font-family: var(--font-mono); font-size: 13px; letter-spacing: .18em; text-transform: uppercase; }
+.tg-sample-top span { font-size: 14px; opacity: .92; }
+.tg-serial .tg-sample-tag { color: var(--signal); }
+.tg-wm { position: relative; }
+.tg-wm::after { content: ''; position: absolute; inset: 0; pointer-events: none; z-index: 3; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='150'%3E%3Ctext x='130' y='86' text-anchor='middle' transform='rotate(-24 130 75)' font-family='monospace' font-size='30' font-weight='700' letter-spacing='8' fill='%23A3242F' fill-opacity='0.13'%3ESAMPLE%3C/text%3E%3C/svg%3E"); }
+.tg-wm-block .tg-sample-banner { position: absolute; top: 16px; left: 50%; transform: translateX(-50%); z-index: 4; }
+.tg-sample-banner { display: inline-flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px 12px; padding: 10px 18px; border: 2px solid var(--signal); background: #fff; color: var(--signal); box-shadow: 4px 4px 0 rgba(163, 36, 47, .18); }
+.tg-sample-banner b { font-family: var(--font-mono); font-size: 14px; letter-spacing: .22em; text-transform: uppercase; }
+.tg-sample-banner span { font-family: var(--font-mono); font-size: 12px; letter-spacing: .1em; text-transform: uppercase; }
+.tg-sample-banner.is-big { grid-column: 1 / -1; justify-self: stretch; padding: 16px 20px; background: var(--signal); color: #fff; box-shadow: none; }
+.tg-sample-banner.is-big b { font-size: clamp(20px, 3.4vw, 30px); }
+.tg-sample-banner.is-big span { font-size: clamp(12px, 1.6vw, 15px); }
+.tg-tile text.tg-dot-ab { font-size: 7.5px; letter-spacing: .06em; fill: var(--sand-dark); }
+.tg-star { fill: var(--teal); opacity: 0; animation: tg-twinkle-in 1.4s ease forwards, tg-twinkle 3.6s ease-in-out infinite; }
+.tg-legend li i.dot { border-radius: 50%; width: 10px; height: 10px; margin-left: 2px; }
+@keyframes tg-twinkle-in { 0% { opacity: 0; } 40% { opacity: 1; } 70% { opacity: .35; } 100% { opacity: 1; } }
+@keyframes tg-twinkle { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }

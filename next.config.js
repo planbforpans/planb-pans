@@ -7,6 +7,13 @@ const ANDROID = { type: 'header', key: 'user-agent', value: '.*Android.*' }
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
+  async headers() {
+    return [
+      // /together?demo=1 is a SAMPLE map with made-up numbers (2026-11-30), for
+      // decks and pitches. Never indexed, never linked.
+      { source: '/together', has: [{ type: 'query', key: 'demo' }], headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }] },
+    ]
+  },
   async redirects() {
     return [
       // One address for Google: www → apex (Search Console "Duplicate without

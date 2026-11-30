@@ -13,7 +13,7 @@ import { WORLD_ROWS, WORLD_STEP, WORLD_TOP } from './world-dots'
 const APP = process.env.NEXT_PUBLIC_APP_ORIGIN || 'https://app.planbforpans.com'
 
 type Region = { code: string; name: string; families: number }
-type MapData = {
+export type MapData = {
   families_tracking: number | null
   logged_tonight: number | null
   countries: number
@@ -71,13 +71,14 @@ function shade(n: number, max: number) {
   return t > 0.75 ? 'var(--teal-deep)' : t > 0.5 ? 'var(--teal)' : t > 0.25 ? '#5E9C9A' : 'var(--teal-light)'
 }
 
-export default function TrackingMap({ fig = 'Fig. 06' }: { fig?: string }) {
+export default function TrackingMap({ fig = 'Fig. 06', sample }: { fig?: string; sample?: MapData }) {
   const ref = useRef<HTMLElement | null>(null)
   const [on, setOn] = useState(false)
   const [m, setM] = useState<MapData | null>(null)
   const [demo, setDemo] = useState(false)
 
   useEffect(() => {
+    if (sample) { Promise.resolve().then(() => { setDemo(true); setM(sample) }); return }
     const sp = new URLSearchParams(window.location.search)
     if (process.env.NODE_ENV === 'development' && sp.get('mapdemo')) {
       const low = !!sp.get('low')
@@ -87,7 +88,7 @@ export default function TrackingMap({ fig = 'Fig. 06' }: { fig?: string }) {
     let live = true
     fetch(`${APP}/api/public/tracking-map`).then((r) => (r.ok ? r.json() : null)).then((j) => { if (live && j && typeof j.low === 'boolean') setM(j) }).catch(() => {})
     return () => { live = false }
-  }, [])
+  }, [sample])
 
   useEffect(() => {
     const el = ref.current
