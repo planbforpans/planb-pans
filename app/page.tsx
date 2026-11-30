@@ -270,7 +270,7 @@ export default function Home() {
           <StepHead n={4} title={<>Case Review, <em>if you want it.</em></>} />
           <div className="hs-grid">
             <div className="hs-copy">
-              <p>{PLAN_B_ORDER[3].line.replace(/\.$/, '')}, birth to now. <a href="/case-review" className="tl">What a Case Review is</a>.</p>
+              <p>Want a human hand? <a href="/case-review" className="tl">Book a Case Review with Rachel &rarr;</a></p>
             </div>
             <div className="hs-fig">
               <p className="hs-fig-h"><span>Fig. 05 &middot; Birth to now</span><span>Illustration</span></p>

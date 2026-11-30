@@ -109,8 +109,8 @@ export default function Method() {
           body: (
             <>
               <p>
-                Rachel goes through your child&rsquo;s whole record herself, birth to now, and works out the order of
-                operations with you: what to do first, what can wait, and the testing to run.
+                Want a human hand on your child&rsquo;s case? Book with Rachel: for when you want to turbocharge healing,
+                leave no stone unturned, or need someone to go through every record, every lab, every note, with you.
               </p>
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: '14px 26px', alignItems: 'center', marginTop: 10 }}>
                 <a href="/case-review" className="cta-teal">What a Case Review is</a>

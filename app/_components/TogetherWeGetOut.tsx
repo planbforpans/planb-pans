@@ -22,25 +22,25 @@ const BEATS = [
 const LANES = [18, 44, 70, 96, 122, 148, 174]
 
 const CSS = `
-.tg{padding:clamp(72px,9vw,128px) 24px;background:var(--ink);color:#F3F1EA;position:relative;overflow:hidden}
-.tg::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(800px 380px at 90% 0%,rgba(46,110,112,.35),transparent 60%)}
+.tg{padding:clamp(72px,9vw,128px) 24px;background:var(--cream-light);color:var(--ink);position:relative;overflow:hidden;border-bottom:1px solid var(--sand)}
+.tg::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(800px 380px at 90% 0%,rgba(156,199,195,.28),transparent 60%)}
 .tg-in{position:relative;max-width:1200px;margin:0 auto}
-.tg-k{font-family:var(--font-mono);font-size:var(--t-label);letter-spacing:.2em;text-transform:uppercase;color:var(--teal-light);margin:0 0 14px}
-.tg h2{font-family:var(--font-display);font-style:italic;font-weight:400;font-size:var(--t-h2);line-height:1.02;letter-spacing:-.02em;margin:0 0 clamp(26px,4vw,44px);color:#F3F1EA}
+.tg-k{font-family:var(--font-mono);font-size:var(--t-label);letter-spacing:.2em;text-transform:uppercase;color:var(--teal);margin:0 0 14px}
+.tg h2{font-family:var(--font-display);font-style:italic;font-weight:400;font-size:var(--t-h2);line-height:1.02;letter-spacing:-.02em;margin:0 0 clamp(26px,4vw,44px);color:var(--ink)}
 .tg-fig{width:100%;height:auto;display:block;margin:0 0 clamp(26px,4vw,44px)}
-.tg-fig .ln{fill:none;stroke:rgba(243,241,234,.5);stroke-width:1.3;vector-effect:non-scaling-stroke;stroke-dasharray:1400;stroke-dashoffset:1400}
-.tg-fig .out{fill:none;stroke:var(--teal-light);stroke-width:3;vector-effect:non-scaling-stroke;stroke-dasharray:400;stroke-dashoffset:400}
-.tg-fig .fam{fill:#F3F1EA;opacity:0}
+.tg-fig .ln{fill:none;stroke:rgba(31,36,36,.35);stroke-width:1.3;vector-effect:non-scaling-stroke;stroke-dasharray:1400;stroke-dashoffset:1400}
+.tg-fig .out{fill:none;stroke:var(--teal);stroke-width:3;vector-effect:non-scaling-stroke;stroke-dasharray:400;stroke-dashoffset:400}
+.tg-fig .fam{fill:var(--ink-soft);opacity:0}
 .tg.on .ln{animation:tgDraw 2.2s cubic-bezier(.4,.1,.2,1) forwards}
 .tg.on .out{animation:tgDraw 1s 2s ease-out forwards}
 .tg.on .fam{animation:tgFade .5s forwards}
 .tg-beats{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,3vw,40px);counter-reset:tg}
-.tg-beats li{counter-increment:tg;border-top:1px solid rgba(243,241,234,.3);padding-top:16px;font-size:var(--t-body);line-height:1.6;color:rgba(243,241,234,.88);max-width:42ch}
-.tg-beats li::before{content:counter(tg,decimal-leading-zero);display:block;font-family:var(--font-mono);font-size:var(--t-label);letter-spacing:.16em;color:var(--teal-light);margin:0 0 8px}
-.tg-beats li:last-child{color:#F3F1EA}
-.tg-foot{display:flex;flex-wrap:wrap;gap:10px 28px;align-items:baseline;margin-top:clamp(26px,4vw,40px);font-size:var(--t-small);color:rgba(243,241,234,.7)}
-.tg-foot a{color:#F3F1EA;text-decoration:underline;text-underline-offset:3px;display:inline-block;padding:12px 0}
-.tg-count{font-family:var(--font-mono);letter-spacing:.06em;color:#F3F1EA}
+.tg-beats li{counter-increment:tg;border-top:1px solid var(--ink);padding-top:16px;font-size:var(--t-body);line-height:1.6;color:var(--ink-soft);max-width:42ch}
+.tg-beats li::before{content:counter(tg,decimal-leading-zero);display:block;font-family:var(--font-mono);font-size:var(--t-label);letter-spacing:.16em;color:var(--teal);margin:0 0 8px}
+.tg-beats li:last-child{color:var(--ink)}
+.tg-foot{display:flex;flex-wrap:wrap;gap:10px 28px;align-items:baseline;margin-top:clamp(26px,4vw,40px);font-size:var(--t-small);color:var(--sand-dark)}
+.tg-foot a{color:var(--teal);text-decoration:underline;text-underline-offset:3px;display:inline-block;padding:12px 0}
+.tg-count{font-family:var(--font-mono);letter-spacing:.06em;color:var(--ink)}
 .tg-count b{font-family:var(--font-display);font-weight:500;font-size:var(--t-h3);margin-right:6px}
 @keyframes tgDraw{to{stroke-dashoffset:0}}
 @keyframes tgFade{to{opacity:1}}
