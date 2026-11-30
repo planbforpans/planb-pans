@@ -98,6 +98,7 @@ const CASES: (Group & { short: string })[] = [
       { title: 'Leucovorin, cerebral folate deficiency, and the FRAT test', blurb: 'Serum folate can look normal while the brain is starved of it. The antibody test that says whether leucovorin is the right lever.', href: `${APP}/learn/cerebral-folate-frat` },
       { title: 'When safe foods suddenly become inedible', blurb: 'ARFID in a PANS child is often the illness wearing a food costume. Why the food range collapses, and what helps.', href: `${APP}/learn/arfid-food-window` },
       { title: 'Uploaded is not the same as read', blurb: 'A positive result can sit in a chart for years. How to make sure every lab actually gets looked at.', href: `${APP}/learn/uploaded-not-extracted` },
+      { title: 'Rage flares and siblings: a family safety plan', blurb: 'When a flare makes a child violent toward a brother or sister. Safe room, code word, when to call 988 or 911, and caring for everyone else.', href: `${APP}/learn/rage-flare-safety-plan` },
     ],
   },
   {
@@ -113,6 +114,7 @@ const CASES: (Group & { short: string })[] = [
       { title: 'Babesia: the co-infection most often missed', blurb: 'Air hunger, night sweats, bone-deep fatigue. Why it’s overlooked, and why it needs its own treatment.', href: `${APP}/learn/babesia-missed` },
       { title: 'Constipation is stealing your child’s appetite', blurb: 'No lunch, then a huge dinner. Why a backed-up gut does exactly that, and why fixing it comes first.', href: `${APP}/learn/constipation-and-appetite` },
       { title: 'Genetics is the blueprint, not the whole picture', blurb: 'What a methylation panel can and can’t tell you. The gene is the lock, not whether it’s turned.', href: `${APP}/learn/genetics-is-the-blueprint` },
+      { title: 'Going under anesthesia? Make it count.', blurb: 'A procedure can set off a flare. How to prepare, and how to get blood, swabs, a tonsil and dental exam done under one anesthesia.', href: `${APP}/learn/anesthesia-make-it-count` },
     ],
   },
   {
@@ -133,6 +135,8 @@ const CASES: (Group & { short: string })[] = [
       { title: 'Die-off reactions: a Herx, or getting worse?', blurb: 'What a Herxheimer reaction looks like, how to tell it from treatment failure, and exactly what to do.', href: `${APP}/learn/herx-reactions` },
       { title: 'When the supplement is the problem: overmethylation', blurb: 'Methylfolate, methyl-B12 and TMG can drive irritability, aggression and agitation in the wrong child. How to spot it.', href: `${APP}/learn/overmethylation` },
       { title: 'What a PANS flare actually is, and how to catch one early', blurb: 'Flaring vs regressing, what usually triggers it, and what to do in the first 48 hours.', href: `${APP}/learn/what-is-a-flare` },
+      { title: 'Every fall, and worst after Halloween', blurb: 'Why so many PANS kids flare in the fall, and an October checklist: swabs, vitamin D, a candy plan, allergies, sleep.', href: `${APP}/learn/october-flare-checklist` },
+      { title: 'Antihistamines and PANS: what we know', blurb: 'Zyrtec, Pepcid, DAO and quercetin, honestly graded. No PANS trial yet, and the warnings that matter for a PANS child.', href: `${APP}/learn/antihistamines-and-pans` },
       { title: 'The nose and sinuses: the reservoir nobody checks', blurb: 'Chronic nasal and sinus colonization is a recognized PANS driver, and one of the least-ordered tests.', href: `${APP}/learn/nasal-sinus-reservoir` },
       { title: 'Drops are not a dose: reading tincture strength', blurb: 'Twelve drops of one brand isn’t twelve of another. How to compare tinctures and avoid under- or over-dosing.', href: `${APP}/learn/drops-are-not-a-dose` },
       { title: 'Classical homeopathy, dosing frequency, and provings', blurb: 'Why a well-chosen remedy can start making things worse, and classical practice vs frequent dosing.', href: `${APP}/learn/homeopathy-provings` },
