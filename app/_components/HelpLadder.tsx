@@ -3,7 +3,9 @@ import { LAB_REVIEW_BOOK } from '@/lib/plan-b-order'
 
 // "How much help do you want?" (Rachel, 2026-11-30). One calm ladder, three rungs left to right by depth:
 // Minta (free), Lab Review ($250), Case Review ($400). The free rung leads and stands on its own; the paid rungs are
-// what-it-is, who-it-helps, price and one quiet text link. No superlatives, no urgency, no testimonials in here.
+// what-it-is, who-it-helps and price. Rachel, 2026-11-30: "The Case Review is BARELY a sell. At least let them know my
+// read is currently better than AI." Then: "keep it light." So the Case Review rung carries the accuracy line,
+// three proof points and a button the same weight as Minta's. No featured border, no tag, no quote, no urgency.
 // The full comparison sits behind "Compare in detail", collapsed. The accuracy row shows only on /case-review
 // (`accuracy`). Placed once per page, low on the page: the end of /synthesis and /labs, and on /case-review.
 
@@ -63,9 +65,9 @@ function CaseArt() {
   )
 }
 
-export default function HelpLadder({ here, accuracy = false, id = 'how-much-help' }: { here?: 'case-review'; accuracy?: boolean; id?: string }) {
+export default function HelpLadder({ here, accuracy = false, note, id = 'how-much-help' }: { here?: 'case-review'; accuracy?: boolean; note?: ReactNode; id?: string }) {
   const caseHref = here === 'case-review' ? '#book' : '/case-review#book'
-  const cols: { key: Col; name: string; price: string; line: string; who: string; art: ReactNode; link: ReactNode }[] = [
+  const cols: { key: Col; name: string; price: string; line: string; who: string; art: ReactNode; link: ReactNode; extra?: ReactNode }[] = [
     {
       key: 'minta',
       name: 'Minta',
@@ -91,7 +93,17 @@ export default function HelpLadder({ here, accuracy = false, id = 'how-much-help
       line: 'Rachel works your whole case, birth to now: what’s going on, why, and a clear path forward.',
       who: 'For families who want a human hand on the whole case.',
       art: <CaseArt />,
-      link: <a className="hl-link" href={caseHref}>Book a Case Review &rarr;</a>,
+      extra: (
+        <>
+          <p className="hl-acc">Rachel&rsquo;s read is still more accurate than AI &mdash; for now.</p>
+          <ul className="hl-proof">
+            <li>Every record, lab and note &mdash; birth to now</li>
+            <li>Research before and after (school, environment, medications)</li>
+            <li>Findings in writing with test codes</li>
+          </ul>
+        </>
+      ),
+      link: <a className="cta-teal hl-btn" href={caseHref}>Book a Case Review &rarr;</a>,
     },
   ]
   const rows = ROWS.filter((r) => !r.only || accuracy)
@@ -103,6 +115,7 @@ export default function HelpLadder({ here, accuracy = false, id = 'how-much-help
         <p className="hl-k">After your Synthesis</p>
         <h2 id={`${id}-t`}>How much help do you want?</h2>
         <p className="hl-dek">The tools are free. Rachel&rsquo;s Lab Review and Case Review are there when you want a human read.</p>
+        {note && <p className="hl-note">{note}</p>}
 
         <ol className="hl-rungs">
           {cols.map((c, i) => (
@@ -112,7 +125,9 @@ export default function HelpLadder({ here, accuracy = false, id = 'how-much-help
               <h3><span>{c.name}</span><b>{c.price}</b></h3>
               <p className="hl-line">{c.line}</p>
               <p className="hl-who">{c.who}</p>
+              {c.extra}
               <div className="hl-go">{c.link}</div>
+
             </li>
           ))}
         </ol>
@@ -163,9 +178,15 @@ const CSS = `
 .hl-k{font-family:var(--font-mono);font-size:var(--t-label);letter-spacing:.2em;text-transform:uppercase;color:var(--teal);margin:0 0 22px;padding-top:14px;border-top:1px solid var(--ink)}
 .hl h2{font-family:var(--font-display);font-weight:400;font-size:var(--t-h2);line-height:1.04;letter-spacing:-.02em;margin:0 0 12px}
 .hl-dek{font-size:var(--t-body);line-height:1.6;color:var(--ink-soft);margin:0 0 clamp(28px,4vw,44px);max-width:60ch}
-.hl-rungs{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--sand);border:1px solid var(--sand);position:relative}
-.hl-rung{background:#fff;padding:clamp(20px,2.4vw,30px);display:flex;flex-direction:column}
-.hl-minta{background:#fff;box-shadow:inset 0 3px 0 var(--teal)}
+.hl-rungs{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--sand);border:1px solid var(--sand);position:relative;align-items:stretch}
+.hl-rung{background:#fff;padding:clamp(20px,2.4vw,30px);display:flex;flex-direction:column;position:relative}
+.hl-acc{font-family:var(--font-display);font-size:20px;line-height:1.3;color:var(--teal);margin:0 0 12px}
+.hl-proof{list-style:none;margin:0 0 20px;padding:0}
+.hl-proof li{position:relative;padding:7px 0 7px 22px;border-top:1px solid var(--sand);font-size:var(--t-small);line-height:1.5;color:var(--ink)}
+.hl-proof li:last-child{border-bottom:1px solid var(--sand)}
+.hl-proof li::before{content:'+';position:absolute;left:3px;top:6px;font-family:var(--font-mono);color:var(--teal)}
+.hl-case .hl-who{flex:none;margin-bottom:14px}
+.hl-note{font-family:var(--font-display);font-size:clamp(20px,2.2vw,24px);line-height:1.35;color:var(--ink);margin:-18px 0 clamp(28px,4vw,40px);padding-inline-start:14px;border-inline-start:3px solid var(--teal);max-width:60ch}
 .hl-art svg{width:120px;height:64px;display:block;fill:none;stroke:var(--ink);stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round;margin:0 0 14px}
 .hl-art .hl-soft{stroke:var(--teal)}
 .hl-art .hl-fill{fill:var(--teal-light);stroke:var(--teal)}
@@ -203,7 +224,8 @@ const CSS = `
 .hl-fine{font-size:var(--t-small);color:var(--sand-dark);margin:14px 0 0}
 @media (max-width:900px){
 .hl{padding-left:16px;padding-right:16px}
-.hl-rungs{grid-template-columns:1fr}
+.hl-rungs{grid-template-columns:1fr;gap:14px;background:transparent;border:0}
+.hl-rung{border:1px solid var(--sand)}
 .hl-table{display:none}
 .hl-cards{display:grid;gap:14px;margin:14px 0 0}
 .hl-card{background:#fff;border:1px solid var(--sand);padding:16px 16px 6px}

@@ -45,7 +45,7 @@ export default function Page() {
       cta={{ label: 'Start your free Synthesis', href: `${SIGNUP}?from=synthesis-page`, ext: true }}
       next={<>Your Synthesis names the tests that are still missing. Step 3 is getting them done.</>}
     >
-      <HelpLadder />
+      <HelpLadder note={<>Want the most accurate read? Right now that&rsquo;s Rachel, not AI.</>} />
     </StepPage>
   )
 }
