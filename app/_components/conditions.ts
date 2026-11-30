@@ -65,6 +65,9 @@ export type Condition = {
   cites?: [string, string][]
   bugNotes?: Partial<Record<BugKey, BugNote>>
   lead?: { text: string; bugs: string[] }
+  // "What we think is going on" (Rachel, 2026-11-29): the label is often a sign of an immune flare underneath.
+  // Always "we think", never a promise. `label` fills the sentence; `behaviors` feeds the tracking lines.
+  root?: { label: string; behaviors: string; cite?: [string, string, string] }
 }
 
 const BOY = { src: '/kid-cover.png', alt: 'Silhouette of a child, Plan B for PANS', w: 900, h: 1200 }
@@ -72,6 +75,11 @@ const BOY = { src: '/kid-cover.png', alt: 'Silhouette of a child, Plan B for PAN
 export const CONDITIONS: Record<ConditionKey, Condition> = {
   ocd: {
     k: 'ocd',
+    root: {
+      label: 'OCD',
+      behaviors: 'A new ritual, a fear that won’t let go, a hard bedtime',
+      cite: ['Children whose OCD and tics began or flared after strep infections were first described in 1998.', 'Swedo SE, et al. Am J Psychiatry. 1998;155(2):264–71.', 'https://pubmed.ncbi.nlm.nih.gov/9464208/'],
+    },
     name: 'OCD',
     issue: 'The OCD Issue',
     kid: BOY,
@@ -117,6 +125,11 @@ export const CONDITIONS: Record<ConditionKey, Condition> = {
   },
   arfid: {
     k: 'arfid',
+    root: {
+      label: 'ARFID',
+      behaviors: 'A dropped safe food, a new fear of choking, a belly that hurts',
+      cite: ['Restricted eating is common in children with PANS and PANDAS, and often arrives with the other symptoms.', 'Toufexis MD, et al. J Child Adolesc Psychopharmacol. 2015;25(1):48–56.', 'https://pubmed.ncbi.nlm.nih.gov/25329522/'],
+    },
     name: 'ARFID',
     issue: 'The ARFID Issue',
     kid: BOY,
@@ -167,6 +180,11 @@ export const CONDITIONS: Record<ConditionKey, Condition> = {
   },
   adhd: {
     k: 'adhd',
+    root: {
+      label: 'ADHD',
+      behaviors: 'A scattered school day, a wild afternoon, a restless night',
+      cite: ['Low iron stores (ferritin) were far more common in children with ADHD than in children without it.', 'Konofal E, et al. Arch Pediatr Adolesc Med. 2004;158(12):1113–5.', 'https://pubmed.ncbi.nlm.nih.gov/15583094/'],
+    },
     name: 'ADHD',
     issue: 'The ADHD Issue',
     kid: BOY,
@@ -177,7 +195,7 @@ export const CONDITIONS: Record<ConditionKey, Condition> = {
       { top: '56%', left: '34%', t: 'Mood' },
     ],
     h1: ['Focus fell apart ', 'after an illness', '? Look at the body too, and take the ', 'next step', ' to your doctor.'],
-    dek: 'ADHD is real, and medicine and support help many children. But when attention or hyperactivity came on suddenly, got much worse fast, or flares with every cold, it can also be a sign that something in the body is driving the brain.',
+    dek: 'The struggle is real, and medicine and support help many children. And when attention or hyperactivity came on suddenly, crept in and got worse with illness, or flares with every cold, it can be a sign that something in the body is driving the brain.',
     monitor: ['Focus 4/10 ▲', 'Restless 6/10 ▼', 'Ferritin 16 ng/mL ▼', 'Snoring nights 5', 'Mycoplasma IgM ▲', 'Sleep 8.1 h ▲', 'Nights tracked 14', 'Pattern found: 1'],
     signs: ['focus'],
     bugs: ['strep', 'myco', 'virus', 'mold', 'stress', 'lyme', 'yeast', 'bartonella', 'clostridia'],

@@ -13,6 +13,7 @@ import TrackReward from './TrackReward'
 import { CONDITIONS, type ConditionKey } from './conditions'
 import { FiguresStyle, StrepConnection, EarlySigns, BugPersonalities } from './ConditionFigures'
 import { DepthStyle, SelfCheck, Compare, Mechanism, DoctorReplies, Research, Faq } from './ConditionDepth'
+import { RootCause, RachelClose } from './RootCause'
 
 const APP = 'https://app.planbforpans.com'
 
@@ -107,6 +108,8 @@ export default function ConditionHome({ k }: { k: ConditionKey }) {
           </div>
         </div>
       </div>
+
+      <RootCause c={c} />
 
       <TrackReward from={`${k}-track7`} />
 
@@ -311,6 +314,8 @@ export default function ConditionHome({ k }: { k: ConditionKey }) {
           </div>
         </div>
       </section>
+
+      {c.root && <RachelClose />}
     </main>
   )
 }
