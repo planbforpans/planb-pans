@@ -1,0 +1,55 @@
+import type { Metadata } from 'next'
+import StepPage from '../_components/StepPage'
+import { TubesFig } from '../_components/StepFigures'
+
+// Step 3 of 5: additional labs (Rachel, 2026-11-30). Opens with her line: "Your Synthesis already lists every test
+// and its codes. Here's how to get them done." The test-by-test reference (what each finds, prices, where to order)
+// stays at /tests.
+
+const APP = 'https://app.planbforpans.com'
+
+export const metadata: Metadata = {
+  title: 'Step 3: Additional labs | Plan B for PANS',
+  description:
+    'Step 3 of Plan B for PANS: order the tests your Synthesis flagged. Bring the codes and the reasons to your doctor, or order many tests yourself, then upload the results to the app.',
+  alternates: { canonical: '/labs' },
+}
+
+const DIRECT: [string, string][] = [
+  ['Ulta Lab Tests', 'https://www.ultalabtests.com'],
+  ['Quest', 'https://www.questhealth.com'],
+  ['Labcorp OnDemand', 'https://www.ondemand.labcorp.com'],
+  ['Walk-In Lab', 'https://www.walkinlab.com'],
+]
+
+export default function Page() {
+  return (
+    <StepPage
+      n={3}
+      title={<>Additional labs. <em>Fill the gaps.</em></>}
+      what="Your Synthesis already lists every test and its codes. Here’s how to get them done."
+      how={[
+        { h: 'Bring the list to your doctor.', p: 'Each test comes with its CPT and ICD-10 codes and the reason it matters. Ask as a team: “Here’s what we’re wondering. What do you think?”' },
+        { h: 'If they push back, use the why.', p: 'Your Synthesis says what each test could find and what it would change. Gentle and curious works better than pushing.' },
+        {
+          h: 'Or order them yourself.',
+          p: <>Much of the bloodwork can be ordered online and drawn at a Labcorp or Quest site: {DIRECT.map(([t, h], i) => <span key={h}>{i ? ', ' : ''}<a href={h} rel="noopener" target="_blank">{t}</a></span>)}. Check each lab’s rules for children. Specialty tests, like full tick-borne panels, may need a clinician; a PANS-literate telehealth visit can order them.</>,
+        },
+        { h: 'Upload the results.', p: 'Add them in the app. Minta reads them alongside everything else, and they’re on file for what comes next.' },
+      ]}
+      fig={<TubesFig />}
+      figLabel="What’s still missing"
+      getTitle={<>Biology first. <em>Then the rest.</em></>}
+      get={[
+        <><b>The missing pieces, filled in</b>: infection, immune, inflammation and nutrient markers first.</>,
+        <><b>Codes a doctor’s office can use</b>, so the order is quick to place.</>,
+        <><b>The words for pushback</b>, ready in your Synthesis.</>,
+        <><b>Every result in one place</b>, next to your child’s nights.</>,
+      ]}
+      getNote={<>What each test finds, what it costs and where to order it: <a href="/tests">The Tests &rarr;</a></>}
+      cost={<p><b style={{ color: 'var(--ink)' }}>Plan B’s help is free.</b> The lab bills for the test itself. Many are covered by insurance; direct prices are listed on <a href="/tests" style={{ color: 'var(--teal)' }}>The Tests</a>.</p>}
+      cta={{ label: 'Upload your results', href: `${APP}/labs`, ext: true }}
+      next={<>Want someone to work the whole case, birth to now? That’s a Case Review, if you want it.</>}
+    />
+  )
+}

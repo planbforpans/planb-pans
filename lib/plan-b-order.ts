@@ -74,3 +74,10 @@ checkOrder()
 export function absolute(href: string, origin = 'https://planbforpans.com'): string {
   return href.startsWith('/') ? `${origin}${href}` : href
 }
+
+// Each step's own page (Rachel, 2026-11-30: "We want parents to fully understand how the five steps work.
+// Everything else is extra."). The top nav is these five, numbered, in this order; every step page links to the
+// one before and after it. /tracker stays the straight-through link into the app, so step 1 lives at /daily-tracker.
+export const STEP_PAGES: readonly string[] = ['/daily-tracker', '/synthesis', '/labs', '/case-review', '/minta']
+
+export const STEP_NAV = PLAN_B_ORDER.map((s, i) => ({ n: i + 1, label: s.short, href: STEP_PAGES[i] }))
