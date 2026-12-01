@@ -7,7 +7,7 @@
 
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import {
-  CHART_EVENTS, DRAWS, FLARES, GAPS, GAP_STATES, KID, LEADING, NIGHTS, STORY, TESTS, THEORIES, TREE,
+  CHART_EVENTS, NO_TWO_ALIKE, DRAWS, FLARES, GAPS, GAP_STATES, KID, LEADING, NIGHTS, STORY, TESTS, THEORIES, TREE,
 } from './wren'
 import { LabTrends, LeadingHypothesis, OrderSlip, StoryTimeline } from '../_components/SynthesisShowcase'
 import SynthesisVideo from '../_components/SynthesisVideo'
@@ -101,6 +101,7 @@ function Hero() {
             <a href="#story" className="link-sweep ss-jump">Read Wren&rsquo;s &darr;</a>
           </div>
           <p className="ss-track-line ss-rise" style={{ ['--d' as string]: '300ms' }}>{TRACK_LINE} <a href={SIGNUP}>Or start with your free Synthesis intake.</a></p>
+          <p className="ss-alike ss-rise" style={{ ['--d' as string]: '320ms' }}><span>{NO_TWO_ALIKE.k}</span>{NO_TWO_ALIKE.t}</p>
           <p className="ss-fine ss-rise" style={{ ['--d' as string]: '340ms' }}>
             Wren is invented. Every name, date and number on this page is made up to show the format. No real child&rsquo;s information is used.
           </p>
@@ -458,6 +459,8 @@ export default function SampleSynthesis() {
 }
 
 const CSS = `
+.ss-alike { margin: 18px 0 0; max-width: 600px; padding-left: 14px; border-left: 2px solid var(--teal); font-family: var(--font-display); font-style: italic; font-size: 18px; line-height: 1.45; color: var(--ink-soft); }
+.ss-alike span { display: block; margin-bottom: 3px; font-family: var(--font-mono); font-style: normal; font-size: var(--t-label); letter-spacing: .2em; text-transform: uppercase; color: var(--teal); }
 .ss { color: var(--ink); background: var(--cream); overflow-x: clip; }
 .ss-in { max-width: 1180px; margin: 0 auto; }
 .ss em { font-style: italic; color: var(--teal); }

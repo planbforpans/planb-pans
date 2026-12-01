@@ -1,6 +1,6 @@
 'use client'
 
-import { DRAWS, KID, LEADING, TRACK } from '../sample-synthesis/wren'
+import { DRAWS, KID, LEADING, NO_TWO_ALIKE, TRACK } from '../sample-synthesis/wren'
 import { LabTrends, NeverDone, OrderSlip, StoryTimeline } from './SynthesisShowcase'
 
 // Step 2 on the homepage. Rachel, 2026-11-30: "The free call-out for the Synthesis needs to look amazing and
@@ -30,6 +30,8 @@ const CSS = `
 .sx-lead{font-family:var(--font-display);font-size:clamp(17px,1.9vw,20px);line-height:1.35;color:var(--ink);border-left:3px solid var(--teal-deep);padding-left:12px}
 .sx-watch{margin-top:0!important;padding-top:10px;font-size:13px;line-height:1.45;color:var(--ink-soft)}
 .sx-watch b{display:inline-block;margin-right:10px;font-family:var(--font-mono);font-size:10px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--teal)}
+.sx-alike{order:3;flex-basis:100%;font-family:var(--font-display);font-style:italic;font-size:14.5px;line-height:1.4;color:var(--ink-soft);margin-top:4px!important}
+.sx-alike b{font-style:normal;font-weight:600;color:var(--teal)}
 @media (max-width:600px){.sx-from{display:none}.sx-h span{display:none}}
 `
 
@@ -42,6 +44,7 @@ export default function SynthesisPreview() {
           <p className="sx-eb">Sample &mdash; fictional child</p>
           <p className="sx-t">{KID.name}&rsquo;s Synthesis</p>
         </div>
+        <p className="sx-alike"><b>{NO_TWO_ALIKE.k}.</b> {NO_TWO_ALIKE.t}</p>
         <p className="sx-from">{DRAWS.length} lab days &middot; {YEARS}<br />age {KID.age}</p>
       </div>
 

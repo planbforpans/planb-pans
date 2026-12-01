@@ -4,6 +4,12 @@
 
 export const KID = { name: 'Wren', age: 9, born: '2017-03-14', today: '2026-11-28' }
 
+// Rachel, 2026-11-30: so no one reads Wren's sample as "Plan B just looks for strep". Said once per surface.
+export const NO_TWO_ALIKE = {
+  k: 'Every Synthesis is different',
+  t: 'No two are alike. Wren’s points to strep. Yours might point to mycoplasma, mold, Lyme, a gut infection, an immune gap, or something no one has checked yet. We follow your child’s own clues.',
+}
+
 export type Kind = 'exposure' | 'illness' | 'behavior' | 'treatment' | 'test' | 'turn'
 export type StoryEvent = { when: string; age: string; kind: Kind; what: string; after?: string; approx?: boolean; date: string; short: string }
 

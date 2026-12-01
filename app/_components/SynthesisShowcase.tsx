@@ -11,7 +11,7 @@
 
 import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import SynthesisVideo from './SynthesisVideo'
-import { DOCTOR_LETTER, DRAWS, FLARES, GAPS, GAP_STATES, INTENSITY, KID, LEADING, QUESTIONS, SPANS, STORY, TESTS, TRACK, TRENDS, type Kind, type LeadLink, type Trend } from '../sample-synthesis/wren'
+import { DOCTOR_LETTER, NO_TWO_ALIKE, DRAWS, FLARES, GAPS, GAP_STATES, INTENSITY, KID, LEADING, QUESTIONS, SPANS, STORY, TESTS, TRACK, TRENDS, type Kind, type LeadLink, type Trend } from '../sample-synthesis/wren'
 
 const useIso = typeof window === 'undefined' ? useEffect : useLayoutEffect
 const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
@@ -1144,6 +1144,7 @@ export default function SynthesisShowcase() {
         <div className="sc-show-top">
           <p className="sc-show-k"><span>Sample &mdash; fictional child</span>Inside Wren&rsquo;s Synthesis</p>
           <h2 id="sc-show-h">Her whole story, <em>read together.</em></h2>
+          <p className="sc-show-alike"><span>{NO_TWO_ALIKE.k}</span>{NO_TWO_ALIKE.t}</p>
         </div>
 
         <div className="sc-show-video">
@@ -1201,6 +1202,8 @@ const SHOW_CSS = `
 .sc-show-k span{color:var(--ink);letter-spacing:.16em}
 .sc-show h2{font-family:var(--font-display);font-weight:400;font-size:var(--t-h2);line-height:1.05;letter-spacing:-.02em;margin:0;max-width:20ch}
 .sc-show h2 em{color:var(--teal)}
+.sc-show-alike{margin:16px 0 0;max-width:62ch;font-family:var(--font-display);font-style:italic;font-size:clamp(17px,1.9vw,20px);line-height:1.45;color:var(--ink-soft)}
+.sc-show-alike span{display:block;margin-bottom:4px;font-family:var(--font-mono);font-style:normal;font-size:var(--t-label);letter-spacing:.2em;text-transform:uppercase;color:var(--teal)}
 .sc-show-fig{background:var(--paper);border:1px solid var(--sand);padding:clamp(16px,2.6vw,30px);margin-bottom:clamp(18px,2.4vw,28px)}
 .sc-show-fh{display:flex;align-items:center;gap:10px;margin:0 0 4px;font-family:var(--font-mono);font-size:var(--t-label);letter-spacing:.2em;text-transform:uppercase;color:var(--ink)}
 .sc-show-fh b{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--teal);color:#fff;font-weight:500;letter-spacing:0;font-size:11px}
