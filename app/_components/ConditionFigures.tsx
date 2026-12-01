@@ -125,7 +125,7 @@ export function StrepConnection({ fig, signs }: { fig: string; signs: string[] }
 const RANGE: { h: string; items: [SignKey, string][] }[] = [
   { h: 'Quieter', items: [['constipation', 'Constipation'], ['picky', 'Picky eating'], ['worries', 'Worries'], ['focus', 'Focus slipping']] },
   { h: 'Getting louder', items: [['sleep', 'Sleep falling apart'], ['tics', 'Tics'], ['food', 'Food restriction']] },
-  { h: 'Full PANS', items: [['ocd', 'Sudden OCD'], ['rage', 'Rage'], ['regression', 'Regression']] },
+  { h: 'Full PANS', items: [['ocd', 'New OCD'], ['rage', 'Rage'], ['regression', 'Regression']] },
 ]
 
 // Early signs: a range from quieter to full PANS, with the same bugs across the whole range.
@@ -166,7 +166,7 @@ const BUGS: Record<BugKey, { name: string; tier: string; tell: string; shows: st
   strep: {
     name: 'Strep', tier: 'Well studied',
     tell: 'Often arrives overnight, in a child who was fine. It can also creep in and flare with each new strep.',
-    shows: 'Sudden OCD and rituals, tics, fear-based food restriction, separation anxiety, rage storms, handwriting changes, peeing often.',
+    shows: 'OCD and rituals (fast or creeping), tics, fear-based food restriction, separation anxiety, rage storms, handwriting changes, peeing often.',
     hides: 'In the throat, around the bottom (perianal strep), and in a brother, sister or parent who carries it without getting sick.',
     test: 'Throat and perianal swab (culture or PCR, LabCorp 180800), and swab the household. ASO tends to peak about 3–6 weeks after strep and anti-DNase B later, about 6–8 weeks, so run both and repeat.',
     href: '/pans-and-strep.html', read: 'PANDAS and strep',
