@@ -144,14 +144,14 @@ function Short() {
     <Fig id="short" n="00" label="The short version" title={<>Three things stand out. <em>Four are getting better.</em></>}>
       <div className="ss-short">
         <p className="ss-tldr ss-fade" style={{ ['--d' as string]: '80ms' }}>
-          Wren&rsquo;s symptoms crept in over months after a strep throat at five, and every big flare since has followed an infection in the house.
-          The first move is to find where strep is hiding, in her and in the people around her, before anything else is added.
+          Wren&rsquo;s symptoms crept in over months while her family lived with a leak, and every big flare since has followed an infection in the house.
+          The first move is to check the home and look for what never cleared, mycoplasma and strep, in her and in the people around her, before anything else is added.
         </p>
         <div className="ss-two">
           <div className="ss-col ss-fade" style={{ ['--d' as string]: '200ms' }}>
             <p className="ss-k">What stands out</p>
             <ol className="ss-list">
-              <li><b>Flares follow infections at home.</b> Strep at five, croup with a steroid burst at six, her brother&rsquo;s strep this January.</li>
+              <li><b>Flares follow infections at home.</b> Strep at five, croup with a steroid burst at six, her brother&rsquo;s strep this January. Azithromycin helped more than amoxicillin.</li>
               <li><b>It didn&rsquo;t start overnight.</b> The checking and hand-washing built slowly through 2023. PANS doesn&rsquo;t have to be sudden.</li>
               <li><b>Hard evenings come long after food.</b> Seven of her nine worst evenings came three or more hours after she last ate.</li>
             </ol>

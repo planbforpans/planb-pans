@@ -7,7 +7,7 @@ export const KID = { name: 'Wren', age: 9, born: '2017-03-14', today: '2026-11-2
 // Rachel, 2026-11-30: so no one reads Wren's sample as "Plan B just looks for strep". Said once per surface.
 export const NO_TWO_ALIKE = {
   k: 'Every Synthesis is different',
-  t: 'No two are alike. Wren’s points to strep. Yours might point to mycoplasma, mold, Lyme, a gut infection, an immune gap, or something no one has checked yet. We follow your child’s own clues.',
+  t: 'No two are alike. Wren’s points to mold, mycoplasma and strep together. Yours might point to Lyme, a gut infection, an immune gap, or something no one has checked yet. We follow your child’s own clues.',
 }
 
 export type Kind = 'exposure' | 'illness' | 'behavior' | 'treatment' | 'test' | 'turn'
@@ -28,7 +28,7 @@ export const STORY: StoryEvent[] = [
   { date: '2018-06-01', short: 'Constipation', when: 'Age 1–2', age: '1', kind: 'behavior', what: 'Constipation starts with whole milk', after: 'On a stool softener for a year. Can be an early sign, not a cause.', approx: true },
   { date: '2019-05-01', short: '4 ear infections', when: 'Age 2', age: '2', kind: 'illness', what: 'Four ear infections, three rounds of amoxicillin', after: 'Ear tubes at 2½.' },
   { date: '2021-06-01', short: 'Beige foods only', when: 'Age 4', age: '4', kind: 'behavior', what: 'Food list narrows to beige foods', after: 'Down to 11 safe foods by age 5.', approx: true },
-  { date: '2022-09-15', short: 'Leaking rental', when: 'Fall 2022', age: '5', kind: 'exposure', what: 'Moves into a rental with a slow roof leak', after: 'Stained ceiling in her bedroom closet.' },
+  { date: '2022-09-15', short: 'Leaking rental', when: 'Fall 2022', age: '5', kind: 'exposure', what: 'Moves into a rental with a slow roof leak', after: 'Stained ceiling in her bedroom closet, and a cough that winter that wouldn’t quit.' },
   { date: '2023-01-09', short: 'Strep throat', when: 'Jan 2023', age: '5', kind: 'illness', what: 'Strep throat, 10 days of amoxicillin', after: 'Over the next months, hand-washing and "did I touch it?" questions creep in. Not sudden.' },
   { date: '2024-02-06', short: 'Croup + steroid', when: 'Feb 2024', age: '6', kind: 'illness', what: 'Croup and an oral steroid burst', after: 'Two weeks later, her worst stretch yet: rage, bedwetting back, cannot separate.' },
   { date: '2024-08-20', short: 'ASO high', when: 'Aug 2024', age: '7', kind: 'test', what: 'First strep antibodies: ASO high', after: 'Told it was "post-strep" and would pass.' },
@@ -122,36 +122,28 @@ export const TRENDS: Trend[] = [
 export type Theory = { name: string; level: 'Leading' | 'Possible' | 'Less likely'; w: number; why: string; test: string; ifYes: string; ifNo: string }
 export const THEORIES: Theory[] = [
   {
-    name: 'Strep keeps coming back into the house',
+    name: 'Mold lowered her defenses; Mycoplasma and strep never fully cleared',
     level: 'Leading', w: 100,
-    why: 'Each of her three biggest flares followed an infection at home, and her second strep antibody rose after her brother’s strep.',
-    test: 'Throat PCR swab for Wren and everyone at home, on the same day',
-    ifYes: 'Treat whoever carries it, then re-swab. The flares have a source to close.',
-    ifNo: 'Strep moves down the list and Mycoplasma moves up.',
+    why: 'It crept in while they lived with the leak, azithromycin helped more than amoxicillin, and her flares follow illness at home.',
+    test: 'A home mold check, plus swabs and one blood draw for Mycoplasma and strep',
+    ifYes: 'Clear the source and treat what’s found, in that order, with her doctor.',
+    ifNo: 'Lyme and co-infections move to the top.',
   },
   {
-    name: 'Mycoplasma was never checked',
-    level: 'Possible', w: 62,
-    why: 'A cough every winter, and azithromycin (which also covers Mycoplasma) helped more than amoxicillin did.',
-    test: 'Mycoplasma IgM + IgG, with a PCR swab',
-    ifYes: 'A second infection to sequence with her doctor.',
-    ifNo: 'One less thing to wonder about.',
+    name: 'Lyme and co-infections were never checked',
+    level: 'Possible', w: 58,
+    why: 'She spends every summer at her grandparents’ lake cabin in the woods, and no one has ever tested for a tick-borne infection.',
+    test: 'IGeneX Lyme ImmunoBlots and Bartonella Panel 4I',
+    ifYes: 'A third thread, sequenced with her doctor after the home and the swabs.',
+    ifNo: 'Not a full clear: these hide well. Revisit if the rest doesn’t move her.',
   },
   {
     name: 'Low iron and blood-sugar dips make every flare louder',
-    level: 'Possible', w: 55,
+    level: 'Possible', w: 50,
     why: 'Ferritin has stayed low for two years, and the tracker shows the hard evenings come long after she last ate.',
     test: 'Ferritin + iron panel, and meal times in the tracker',
     ifYes: 'Not the cause, an amplifier. Easier to fix than most of the rest.',
     ifNo: 'Look elsewhere for why evenings are hardest.',
-  },
-  {
-    name: 'The leaking rental is still driving it',
-    level: 'Less likely', w: 28,
-    why: 'Sleep got better after the move, but the flares kept following infections.',
-    test: 'No test first. Revisit if the swabs and iron come back clean.',
-    ifYes: '—',
-    ifNo: '—',
   },
 ]
 
@@ -166,8 +158,10 @@ export const GAP_STATES: Record<GapState, { label: string; verb: string; color: 
   aside: { label: 'Set aside, not hers', verb: 'Not used', color: '#2E6E70' },
 }
 export const GAPS: Array<{ what: string; state: GapState; detail: string }> = [
-  { what: 'Strep throat PCR, Wren + household', state: 'never', detail: 'Only a rapid strep in 2023. Nobody at home has been swabbed.' },
+  { what: 'Home mold check', state: 'never', detail: 'The rental leaked for two and a half years. Nobody has checked her body or the house she lives in now.' },
   { what: 'Mycoplasma IgM / IgG / PCR', state: 'never', detail: 'Not in any file you uploaded.' },
+  { what: 'Strep throat PCR, Wren + household', state: 'never', detail: 'Only a rapid strep in 2023. Nobody at home has been swabbed.' },
+  { what: 'Lyme + co-infections (IGeneX)', state: 'never', detail: 'Not in any file you uploaded.' },
   { what: 'IgG subclasses + pneumococcal titers', state: 'ordered', detail: 'On the February 2026 requisition, but no result came back. Call the lab first.' },
   { what: '2025 allergist letter', state: 'unread', detail: 'It’s a locked PDF. Try her birthday as the password and re-upload.' },
   { what: 'Zinc', state: 'parent', detail: 'You remember it was “low” at a naturopath last year. Real, but we won’t quote a number we haven’t seen.' },
@@ -179,20 +173,28 @@ export const GAPS: Array<{ what: string; state: GapState; detail: string }> = [
 export type Test = { name: string; tier: 'Essential' | 'Recommended'; codes: string; icd: string; finding: string; pos: string; neg: string; say: string }
 export const TESTS: Test[] = [
   {
+    name: 'Home mold check — the house she lives in now', tier: 'Essential',
+    codes: 'Home test · ERMI dust sample or an inspector', icd: 'Z77.120',
+    finding: 'Her symptoms crept in while they lived with a slow roof leak, and her sleep got better after they moved out.',
+    pos: 'Fix the water damage first. Then urine mycotoxins, to see whether her body is still carrying it.',
+    neg: 'The house is clear. Urine mycotoxins only if her symptoms still point to mold.',
+    say: '“She got worse while we lived with a leak. We’re checking our home now. If it points to mold, could we test her too?”',
+  },
+  {
+    name: 'Mycoplasma IgM + IgG, with respiratory PCR — Wren, and a swab for everyone at home', tier: 'Essential',
+    codes: 'Labcorp 139845 · CPT 86738 ×2, 87581', icd: 'A49.3',
+    finding: 'A cough every winter, and azithromycin helped her more than amoxicillin ever did.',
+    pos: 'Treat with her doctor, and swab whoever she lives with, since it passes around a house.',
+    neg: 'Mycoplasma moves down her list. Mold and strep stay on it.',
+    say: '“Azithromycin helped her and amoxicillin didn’t. I’d like to know whether Mycoplasma is part of this.”',
+  },
+  {
     name: 'Strep A throat PCR — Wren and everyone at home', tier: 'Essential',
     codes: 'Labcorp 180800 · CPT 87651', icd: 'Z20.818 · A49.1',
     finding: 'Flared within 48 hours of her brother’s strep (Jan 2026). Anti-DNase B rose to 395 that February.',
-    pos: 'Anyone positive is treated with their doctor, then everyone re-swabs. The flares have a source to close.',
-    neg: 'Strep moves down her list, and Mycoplasma moves up.',
+    pos: 'Anyone positive is treated with their doctor, then everyone re-swabs.',
+    neg: 'Strep moves down her list. Mold and Mycoplasma stay on it.',
     say: '“Her strep antibody went up after her brother had strep. I’d like a PCR swab for her and the household so we aren’t guessing.”',
-  },
-  {
-    name: 'Mycoplasma IgM + IgG, with respiratory PCR', tier: 'Essential',
-    codes: 'Labcorp 139845 · CPT 86738 ×2, 87581', icd: 'A49.3',
-    finding: 'Winter cough every year; azithromycin helped more than amoxicillin.',
-    pos: 'A second infection to treat, sequenced with her doctor.',
-    neg: 'One less thing to wonder about. Strep stays the lead.',
-    say: '“Azithromycin helped her and amoxicillin didn’t. I’d like to know whether Mycoplasma is part of this.”',
   },
   {
     name: 'Ferritin + iron + TIBC', tier: 'Essential',
@@ -203,11 +205,19 @@ export const TESTS: Test[] = [
     say: '“She’s taken iron for two years and her ferritin has barely moved. Can we look at why?”',
   },
   {
+    name: 'Lyme ImmunoBlots + Bartonella Panel 4I', tier: 'Recommended',
+    codes: 'IGeneX BART4I, $765 self-pay · CPT 86617 ×2, 86611 ×2, 87471', icd: 'Z20.818',
+    finding: 'Summers at a lake cabin in the woods, and never tested for a tick-borne infection.',
+    pos: 'A third thread, sequenced with her doctor after the home and the swabs.',
+    neg: 'Not a full clear: these hide inside cells. Revisit if the rest doesn’t move her.',
+    say: '“She’s outdoors in the woods every summer and has never been tested. Could we send these to IGeneX?”',
+  },
+  {
     name: 'IgG subclasses + pneumococcal titers', tier: 'Recommended',
     codes: 'CPT 82787 ×4, 86317 ×23', icd: 'D80.3 · D89.9',
     finding: 'Ordered in February 2026 and never resulted. Chase it before ordering again.',
     pos: 'Low: she may not make enough antibody to clear infections, which changes how the next one is treated.',
-    neg: 'Her antibody-making is fine. The focus stays on where the strep comes from.',
+    neg: 'Her antibody-making is fine. The focus stays on the sources.',
     say: '“This was ordered in February and never ran. Can we find the requisition and get it drawn?”',
   },
   {
@@ -226,7 +236,7 @@ export const TREE = {
   branches: [
     { see: 'A flare within 2–3 days of a sore throat or a sick sibling', do: 'Swab Wren and the household the same day. Bring the tracker chart.', then: 'Positive → treat with her doctor, re-swab after. Negative → ask about the Mycoplasma panel.' },
     { see: 'Meltdowns 3+ hours after eating, or right after sports', do: 'Protein at every meal and a snack before activity. Log meal times.', then: 'Not diabetes, and the A1c will probably be normal. The tracker is the test here.' },
-    { see: 'A slow creep: more checking, more hand-washing, no illness', do: 'Look at her tonsils with a flashlight for stones or deep pockets. Check iron.', then: 'Bring what you see, and the last 30 nights, to her doctor.' },
+    { see: 'A slow creep: more checking, more hand-washing, no illness', do: 'Think about the house: a new leak, a musty room? Look at her tonsils with a flashlight. Check iron.', then: 'Bring what you see, and the last 30 nights, to her doctor.' },
     { see: 'A good stretch', do: 'Write down what changed this week, even small things.', then: 'What helped is data too. Minta looks for it across months.' },
   ],
 }
@@ -242,20 +252,20 @@ export const TRACK = [
 // Links: tl = a timeline marker (by its short label), lab = a lab chart, slip = the order slip, track = the tracker.
 export type LeadLink = { tl?: string; lab?: string; slip?: true; track?: true; label: string }
 export const LEADING = {
-  did: 'We think a strep infection at five was never fully cleared, and that each hit since, a steroid burst for croup and then her brother’s strep, re-lit it into an immune flare. Low iron and the leaking rental look like amplifiers that made each flare louder, not the cause.',
-  short: 'An uncleared strep, re-lit by illness at home',
-  oneLine: 'An uncleared strep, re-lit by illness at home. Her flares follow infections, and her second strep antibody rose after her brother’s strep.',
+  did: 'We think Wren’s immune system got stuck fighting more than one thing at once: mold from the leaking rental lowering her defenses, and infections it never fully cleared, mycoplasma and strep, re-lit each time someone at home got sick.',
+  short: 'Mold, plus mycoplasma and strep that never fully cleared',
+  oneLine: 'Mold from the leaking rental, plus mycoplasma and strep that never fully cleared. It crept in while they lived with the leak, and azithromycin helped more than amoxicillin.',
   why: [
-    { text: 'It crept in over months after strep at five. It didn’t start overnight.', link: { tl: 'Strep throat', label: 'Strep, Jan 2023' } as LeadLink },
-    { text: 'Her worst stretch came two weeks after a steroid burst for croup: an immune hit landing on an infection that was never cleared.', link: { tl: 'Croup + steroid', label: 'Croup, Feb 2024' } as LeadLink },
-    { text: 'She flared within two days of her brother’s strep, and her second strep antibody rose after it.', link: { lab: 'Anti-DNase B', label: 'Anti-DNase B chart' } as LeadLink },
-    { text: 'Azithromycin helped more than amoxicillin ever did. That fits strep, and it’s why Mycoplasma is on her list too.', link: { tl: 'Azithromycin', label: 'Azithromycin, Oct 2024' } as LeadLink },
+    { text: 'It crept in the first winter in the rental with the leak, and her worst stretch came while they still lived there. Sleep got better after they moved out.', link: { tl: 'Leaking rental', label: 'Leaking rental, 2022' } as LeadLink },
+    { text: 'Azithromycin helped more than amoxicillin ever did. That points to mycoplasma, which amoxicillin doesn’t touch.', link: { tl: 'Azithromycin', label: 'Azithromycin, Oct 2024' } as LeadLink },
+    { text: 'Her flares follow illness at home, and her strep antibody rose after her brother’s strep.', link: { lab: 'Anti-DNase B', label: 'Anti-DNase B chart' } as LeadLink },
+    { text: 'Her iron won’t come up on a supplement, which is common when the body is inflamed or has been living with mold.', link: { lab: 'Ferritin (iron stores)', label: 'Ferritin chart' } as LeadLink },
   ],
-  changeMind: 'If Wren and everyone at home swab negative and her strep antibodies come down on the retest, strep moves down the list, and Mycoplasma, then the house, move up.',
+  changeMind: 'If the home checks clean, the swabs come back negative and her mycoplasma antibodies are normal, Lyme and co-infections move to the top of the list.',
   fix: [
-    { phase: 1, t: 'Find it', d: 'Swab Wren and everyone at home for strep on the same day (PCR). Put the essential blood work on one stick: Mycoplasma and an iron panel.', link: { slip: true, label: 'The order slip' } as LeadLink },
-    { phase: 1, t: 'Treat what’s found, with her doctor', d: 'Clear the source too: anyone at home who carries strep gets treated, then everyone re-swabs.' },
-    { phase: 1, t: 'Bring the engine markers to normal', d: 'Ask why iron isn’t absorbing. Protein at every meal, which builds glutathione, the body’s own detox, and a snack before sports.', link: { lab: 'Ferritin (iron stores)', label: 'Ferritin chart' } as LeadLink },
+    { phase: 1, t: 'Find it', d: 'Swab Wren and everyone at home for strep and mycoplasma. One blood draw for her, including mycoplasma antibodies and an iron panel. Check the home for water damage; urine mycotoxins if it points to mold.', link: { slip: true, label: 'The order slip' } as LeadLink },
+    { phase: 1, t: 'Treat what’s found, with her doctor', d: 'Clear the source at home too: fix any water damage or mold, and anyone who carries strep or mycoplasma gets treated.' },
+    { phase: 1, t: 'Bring the engine markers to normal', d: 'Ask why iron isn’t absorbing. Protein at every meal, which builds glutathione, the body’s own detox, and a snack before sports.' },
     { phase: 2, t: 'Only once her labs are normal', d: 'If symptoms persist, add what her behavior calls for: homeopathy, behavioral therapy, biomagnetism, phage and more.' },
     { phase: 0, t: 'Keep tracking every night', d: 'It shows what moves, and what doesn’t, as each step lands.', link: { track: true, label: 'What to watch tonight' } as LeadLink },
   ],
@@ -264,14 +274,14 @@ export const LEADING = {
 // ---- doctor_letter (the app's copy-paste card: gentle, a team) -------------
 export const DOCTOR_LETTER = `Dear Dr. ____,
 
-Thank you for looking after Wren. I’ve been keeping a nightly log since September, and I’d value your advice on a pattern I keep seeing: her hardest stretches seem to follow an illness in the house. The latest was after her brother’s strep in January, and her anti-DNase B rose after it.
+Thank you for looking after Wren. I’ve been keeping a nightly log since September, and I’d value your advice on a pattern I keep seeing. Her symptoms crept in while we lived in a rental with a roof leak, her hardest stretches follow an illness in the house, and azithromycin helped her more than amoxicillin did.
 
-I wondered whether these three would be worth doing together, so we aren’t guessing:
-  • A strep PCR throat swab for Wren, and for the rest of us at home
+I wondered whether these would be worth doing together, so we aren’t guessing:
   • Mycoplasma IgM and IgG, with a respiratory PCR
+  • A strep PCR throat swab for Wren, and for the rest of us at home
   • Ferritin and an iron panel, since her ferritin has barely moved on iron
 
-I’ve attached the codes and her tracker chart in case they help. If you see it differently, I’d really like to hear what you think. We’re glad you’re on her team.
+We’re also having our home checked for water damage. I’ve attached the codes and her tracker chart in case they help. If you see it differently, I’d really like to hear what you think. We’re glad you’re on her team.
 
 Thank you,
 Wren’s mom`

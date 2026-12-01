@@ -172,7 +172,7 @@ export function StoryTimeline({ compact = false }: { compact?: boolean }) {
   const rv = useReveal<HTMLDivElement>(0.25)
   const box = useWidth<HTMLDivElement>(compact ? 560 : 1100)
   const scroller = useRef<HTMLDivElement | null>(null)
-  const startAt = Math.max(0, ITEMS.findIndex((it) => it.short === 'Strep throat'))
+  const startAt = Math.max(0, ITEMS.findIndex((it) => it.short === 'Leaking rental'))
   const [sel, setSel] = useState<number>(startAt)
   const hatch = useId().replace(/:/g, '')
   const grad = `${hatch}g`
@@ -187,7 +187,7 @@ export function StoryTimeline({ compact = false }: { compact?: boolean }) {
   const laneHome = 262, laneCare = 290, laneLab = compact ? 152 : 340
   const H = compact ? 166 : 362
 
-  const keyShorts = compact ? new Set(['Strep throat', 'Croup + steroid', 'Brother’s strep']) : null
+  const keyShorts = compact ? new Set(['Leaking rental', 'Croup + steroid', 'Brother’s strep']) : null
   const labels = useMemo(() => {
     const ch = compact ? 5.9 : 6.5
     const right: number[] = Array(LEVELS).fill(-1e9)
@@ -587,7 +587,7 @@ export function LabTrends({ compact = false }: { compact?: boolean }) {
           <div className="watch">
             <p className="k">Still to watch</p>
             <ul>
-              <li><b>Anti-DNase B</b> <span className="m">{a(dn)} → {z(dn)}</span> rose after her brother&rsquo;s strep. It&rsquo;s why the strep swab is first on her list.</li>
+              <li><b>Anti-DNase B</b> <span className="m">{a(dn)} → {z(dn)}</span> rose after her brother&rsquo;s strep. It&rsquo;s why the household swabs are on her list.</li>
             </ul>
           </div>
         </div>
@@ -660,7 +660,7 @@ const LT_CSS = `${MOTION}
 
 export function NeverDone({ compact = false }: { compact?: boolean }) {
   const rv = useReveal<HTMLDivElement>(0.2)
-  const never = GAPS.filter((g) => g.state === 'never')
+  const never = GAPS.filter((g) => g.state === 'never').slice(0, compact ? 3 : undefined)
   const chase = GAPS.find((g) => g.state === 'ordered')
   return (
     <div ref={rv.ref} className={`sc-nd${compact ? ' compact' : ''} ${rv.cls}`}>
@@ -714,8 +714,8 @@ const SLIP = TESTS.map((t) => ({
   ...t,
   short: t.name.split(' — ')[0],
   who: t.name.includes(' — ') ? t.name.split(' — ')[1] : '',
-  cpt: (t.codes.match(/CPT (.+)$/)?.[1] || '').trim(),
-  lab: (t.codes.match(/^(Labcorp \d+)/)?.[1] || '').trim(),
+  cpt: (t.codes.match(/CPT (.+)$/)?.[1] || '—').trim(),
+  lab: t.codes.startsWith('CPT') ? '' : t.codes.split(' · ')[0].trim(),
   chase: GAPS.some((g) => g.state === 'ordered' && t.name.startsWith(g.what.split(' + ')[0])),
 }))
 
@@ -808,7 +808,7 @@ export function OrderSlip({ compact = false, open = 'first', printable = false }
           {compact
             ? <p>+ {SLIP.length - rows.length} more on Wren&rsquo;s list, each with why it matters.</p>
             : <>
-                <p><b>Swabs:</b> 1, and the PCR in 2 &middot; <b>One blood draw, one stick:</b> 2, 3, 4, 5</p>
+                <p><b>Home:</b> 1 &middot; <b>Swabs:</b> 2, 3 &middot; <b>One blood draw, one stick:</b> 2, 4, 6, 7 &middot; <b>IGeneX send-out:</b> 5</p>
                 <p>Codes are a starting point. Her doctor picks the final codes. Education, not medical advice.</p>
               </>}
         </footer>
