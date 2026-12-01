@@ -10,8 +10,8 @@ import './globals.css'
 export const metadata: Metadata = {
   metadataBase: new URL('https://planbforpans.com'),
   alternates: { canonical: './' },
-  title: 'Plan B for PANS & PANDAS — A path out of the fire',
-  description: 'A path out of the fire — built from every modality, every family, every hard-won answer. A clinical synthesis engine for PANS, PANDAS, autism, and severe dysregulation.',
+  title: 'Plan B for PANS · When the protocols fail',
+  description: 'When the protocols fail, this is your Plan B. Free tracker, free Synthesis, and Minta. Together, we find a way out.',
   openGraph: {
     siteName: 'Plan B for PANS',
     type: 'website',
