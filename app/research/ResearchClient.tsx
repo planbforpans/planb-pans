@@ -3,7 +3,8 @@
 import ResearchSection from '../_components/ResearchSection'
 import Manifesto from '../_components/Manifesto'
 import { HubStyles, Patterns, OurStudies, EngineTrials, Vote } from './HubSections'
-import type { Counter, FindingsWeek, Study, Trial } from '../../lib/research-data'
+import type { Counter, FindingsWeek, Paper, Study, Trial } from '../../lib/research-data'
+import Papers from './Papers'
 import TrackReward from '../_components/TrackReward'
 import NonspeakerBanner from '../_components/NonspeakerBanner'
 
@@ -11,14 +12,16 @@ type Props = {
   findings: { weeks: FindingsWeek[]; counter: Counter }
   studies: Study[] | null
   trials: { trials: Trial[]; topics: Record<string, string>; updated_at: string | null } | null
+  papers?: Paper[]
 }
 
-export default function ResearchPage({ findings, studies, trials }: Props) {
+export default function ResearchPage({ findings, studies, trials, papers = [] }: Props) {
   return (
     <main style={{ background: 'var(--cream)' }}>
       {/* WE ARE THE RESEARCH — the Research hub opens with the manifesto (Rachel, 2026-11-26). */}
       <HubStyles />
       <Manifesto fig="Fig. 01" as="h1" showLinks={false} />
+      <Papers papers={papers} />
       <NonspeakerBanner />
       <TrackReward from="research-track7" />
       <Patterns weeks={findings.weeks} counter={findings.counter} />

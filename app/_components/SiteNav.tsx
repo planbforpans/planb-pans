@@ -51,7 +51,11 @@ export default function SiteNav() {
   const caseReview = (
     <Link href={CASE_REVIEW_TAB.href} className="nav-tab" aria-current={on(CASE_REVIEW_TAB.href) ? 'page' : undefined}>{CASE_REVIEW_TAB.label}</Link>
   )
-  const more = MORE.map((m) => (
+  // Research (Rachel, 2026-12-01: "a tab marked Research"): quiet, after the steps and the Case Review tab.
+  const research = (
+    <Link href="/research" className="nav-extra" aria-current={on('/research') ? 'page' : undefined}>Research</Link>
+  )
+  const more = MORE.filter((m) => m.href !== '/research').map((m) => (
     <Link key={m.href} href={m.href} aria-current={on(m.href) ? 'page' : undefined}>{m.t}</Link>
   ))
   return (
@@ -59,6 +63,7 @@ export default function SiteNav() {
       <nav className="site-nav" aria-label="Main">
         <span className="nav-steps">{steps}</span>
         {caseReview}
+        {research}
         <a href={COMMUNITY} rel="noopener" className="nav-extra">Community</a>
         <Fold className="nav-more" label="More pages" summary={<>More<i aria-hidden="true" /></>}>
           <div className="nav-more-list">{more}</div>
@@ -72,6 +77,7 @@ export default function SiteNav() {
           <div className="nav-panel-cr">{caseReview}</div>
           <p className="nav-panel-h">Also</p>
           <div className="nav-panel-more">
+            {research}
             <a href={COMMUNITY} rel="noopener">Community</a>
             {more}
           </div>
