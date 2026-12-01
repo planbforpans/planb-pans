@@ -17,7 +17,6 @@ const APP = 'https://app.planbforpans.com'
 const TEAL = '#2E6E70'
 const input: React.CSSProperties = { width: '100%', boxSizing: 'border-box', padding: '11px 12px', fontSize: 16, border: '1px solid #E1E5E4', borderRadius: 6, background: '#F5F7F6', fontFamily: 'inherit', color: '#1F2424' }
 const lbl: React.CSSProperties = { display: 'block', fontSize: 13, fontWeight: 600, margin: '14px 0 5px', color: '#3A4242' }
-const btn: React.CSSProperties = { marginTop: 18, padding: '13px 22px', minHeight: 48, background: TEAL, color: '#FFFFFF', border: 'none', borderRadius: 4, fontSize: 12.5, letterSpacing: '0.18em', textTransform: 'uppercase', fontWeight: 600, cursor: 'pointer' }
 const hp: React.CSSProperties = { position: 'absolute', left: -9999, width: 1, height: 1, overflow: 'hidden' }
 const hint: React.CSSProperties = { display: 'block', fontWeight: 400, color: '#6b6357', fontSize: 13, margin: '2px 0 6px' }
 const choice: React.CSSProperties = { display: 'flex', gap: 10, alignItems: 'flex-start', fontSize: 15.5, lineHeight: 1.45, padding: '10px 0', minHeight: 44, cursor: 'pointer' }
@@ -184,7 +183,7 @@ export default function ApplyForm() {
           </label>
         ))}
       </div>
-      <button type="submit" disabled={state === 'busy'} style={{ ...btn, opacity: state === 'busy' ? 0.6 : 1 }}>Send my application</button>
+      <button type="submit" disabled={state === 'busy'} className="apply-now" style={{ marginTop: 22 }}>{state === 'busy' ? 'Sending…' : 'Apply now'}<span aria-hidden="true">&rarr;</span></button>
       {err && <p role="alert" style={{ color: '#9b2c2c', marginTop: 10 }}>{err}</p>}
     </form>
   )
