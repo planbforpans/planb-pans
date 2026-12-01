@@ -17,7 +17,7 @@ import { PLAN_B_ORDER, POSITIONING, POSITIONING_LINE, TRACKER_START } from '@/li
 // HOMEPAGE. Rachel, 2026-11-30: "Nothing that isn't deliberate and on task", and "it kind of says the
 // same thing three times." Each idea has exactly one home:
 //   hero (the cover she loves + her headline + one button)
-//   -> "Plan B for PANS in two minutes" (the intro video, v5, 2026-12-01)
+//   -> "Plan B for PANS in two minutes" (the intro video, v6, 2026-12-01)
 //   -> the four steps, in lib/plan-b-order.ts order, each with its drawing (the Case Review is a nav tab, not a step)
 //   -> "Also free" (only the tools the steps don't explain)
 //   -> "Together we get out" (the one place the research idea is explained)
