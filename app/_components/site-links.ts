@@ -8,11 +8,11 @@
 // │  real URL.                                                              │
 // └──────────────────────────────────────────────────────────────────────┘
 // Every "Book a consult" / "Talk to Rachel" CTA site-wide reads from this one
-// constant, including the header button. Pointed at the $400 Case Review event
-// 1 Oct 2026 — a first-time booking should always be the Case Review, never a
-// generic call. The $100 follow-up hour is only offered from /packages, below
+// constant, including the header button. Since 2026-12-01 the Case Review is
+// by application (no instant booking), so this points at /case-review/apply.
+// A first contact should always be the Case Review, never a generic call. The $100 follow-up hour is only offered from /packages, below
 // the Case Review, and only to families who have already had one.
-export const CALENDLY_URL: string = 'https://app.planbforpans.com/book/case-review?source=website-details'
+export const CALENDLY_URL: string = '/case-review/apply'
 
 // The extras (Rachel, 2026-11-30: "Everything else is extra"): reachable from More and the footer, never competing
 // with the four steps and the Case Review tab in the top nav. Field Guide moved here ("not totally necessary. Put it on the bottom.").

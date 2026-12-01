@@ -17,6 +17,8 @@ const nextConfig = {
       // sees. Ad Grants rejection 2026-10-29 cited "copied text". One canonical
       // money page now: /packages. 301 so link equity and existing links follow.
       { source: '/pricing', destination: '/packages', permanent: true },
+      // One Case Review application for free (podcast) and paid (2026-12-01).
+      { source: '/case-review/free', destination: '/case-review/apply', permanent: false },
       // One privacy policy (2026-11-29): the app's, at app.planbforpans.com/privacy.
       // The site's own copy had drifted from it. 308 so search engines and old
       // links move for good; /delete-my-data follows so both live in one place.

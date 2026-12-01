@@ -27,7 +27,7 @@ export const SEEN_LINE =
 export const MISSION = 'Together we get out.'
 
 // Rachel, 2026-11-30: "Lab reviews are important." The tools are free; Rachel's Lab Review ($250) and Case Review
-// ($400) are the human reads; Minta is pay-only-for-your-own-usage. Say it plainly wherever tools or prices are listed
+// ($600) are the human reads; Minta is pay-only-for-your-own-usage. Say it plainly wherever tools or prices are listed
 // (homepage showcase, /start, /packages).
 export const FREE_EXCEPT_ONE = 'The tools are free. Rachel’s Lab Review and Case Review are there when you want a human read — and Minta, where you pay only for your own usage.'
 
@@ -40,7 +40,12 @@ export const RACHEL_EMAIL = 'mailto:rachel@planbforpans.com'
 export const STUCK_LINE = 'Stuck, or want to turbocharge healing?'
 export const STUCK_CTA = 'Reach out to Rachel'
 
-export const FREE_CASE_REVIEW = '/case-review/free'
+// Rachel, 2026-12-01: "Make the paid case studies limited and by application. I offer the free ones for the podcast
+// online." One application form for both: the free podcast Case Review, and a box to tick to be considered for a paid
+// one ("It's just a box to tick. Case studies that are paid are $600."). No instant booking for the paid Case Review.
+export const CASE_REVIEW_APPLY = '/case-review/apply'
+export const FREE_CASE_REVIEW = CASE_REVIEW_APPLY
+export const CASE_REVIEW_PRICE = '$600'
 
 const APP = 'https://app.planbforpans.com'
 
@@ -98,12 +103,12 @@ export const STEP_NAV = PLAN_B_ORDER.map((s, i) => ({ n: i + 1, label: s.short, 
 // turbocharge healing, if you want to leave no stone unturned, book with me. Once AI catches up to the Case Review
 // they will no longer be offered, but right now, it's still better."). Never undersell it, never a hard sell.
 export const CASE_REVIEW_LEAD =
-  'Want a human hand on your child’s case? Book with Rachel — for when you want to turbocharge healing, leave no stone unturned, or have someone go through every record, lab and note with you.'
+  'Want a human hand on your child’s case? Apply to work with Rachel — for when you want to turbocharge healing, leave no stone unturned, or have someone go through every record, lab and note with you.'
 export const CASE_REVIEW_WHAT =
   'Rachel brings your Synthesis and every lab together into the full picture: what’s going on, why, and a clear path forward.'
 // Rachel, 2026-11-30: "Case reviews are limited and will eventually not be offered once AI catches up." Stated
 // plainly, never as urgency: no spot counts, no timers.
 export const CASE_REVIEW_LIMITED =
-  'Case Reviews are limited — Rachel reads each one herself. When AI catches up, we’ll stop offering them, and everything we learn goes into the free Synthesis.'
+  'Case Reviews are limited and by application — Rachel reads each one herself. When AI catches up, we’ll stop offering them, and everything we learn goes into the free Synthesis.'
 export const CASE_REVIEW_HONEST =
   'AI is getting close. It isn’t there yet. When you want the most accurate read on your child’s case, a Case Review with Rachel is still the better choice.'

@@ -33,7 +33,7 @@ const ROUTES: { path: string; priority: number }[] = [
   { path: '/case-review', priority: 0.9 },
   { path: '/method', priority: 0.8 },
   { path: '/why-track', priority: 0.8 },
-  { path: '/case-review/free', priority: 0.8 },
+  { path: '/case-review/apply', priority: 0.8 },
   { path: '/stay-in-touch', priority: 0.5 },
   { path: '/practitioners', priority: 0.7 },
   { path: '/directory', priority: 0.9 },
