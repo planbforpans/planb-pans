@@ -3,6 +3,7 @@
 import { useEffect, type ReactNode } from 'react'
 import { VOICES } from './_components/voices'
 import WelcomeVideo from './_components/WelcomeVideo'
+import IntroVideo from './_components/IntroVideo'
 import CarePath from './_components/CarePath'
 import SynthesisPreview from './_components/SynthesisPreview'
 import SynthesisVideo from './_components/SynthesisVideo'
@@ -16,6 +17,7 @@ import { PLAN_B_ORDER, POSITIONING, POSITIONING_LINE, TRACKER_START } from '@/li
 // HOMEPAGE. Rachel, 2026-11-30: "Nothing that isn't deliberate and on task", and "it kind of says the
 // same thing three times." Each idea has exactly one home:
 //   hero (the cover she loves + her headline + one button)
+//   -> "Plan B for PANS in two minutes" (the intro video, v5, 2026-12-01)
 //   -> the four steps, in lib/plan-b-order.ts order, each with its drawing (the Case Review is a nav tab, not a step)
 //   -> "Also free" (only the tools the steps don't explain)
 //   -> "Together we get out" (the one place the research idea is explained)
@@ -165,6 +167,8 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      <IntroVideo />
 
       {/* STEP 1: THE TRACKER. The phone, shown not described. */}
       <section className="hs alt tracker-show reveal" id="step-1">
