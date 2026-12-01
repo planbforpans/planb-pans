@@ -117,8 +117,8 @@ function Capacity() {
 export default function Page() {
   return (
     <StepPage
-      title={<>Want a human hand <em>on your child’s case?</em></>}
-      what="Apply to work with Rachel — for when you want to turbocharge healing, leave no stone unturned, or have someone go through every record, lab and note with you."
+      title={<>Case Reviews start <em>on the podcast.</em></>}
+      what={<>Apply for a free Case Review, done on <a href="/podcast" style={{ color: teal }}>Plan B for PANS, the podcast</a>. Paid Case Reviews ({CASE_REVIEW_PRICE}) are limited and by application, one box on the same form.</>}
       intro={<><p className="does">{CASE_REVIEW_WHAT}</p><p>{CASE_REVIEW_HONEST}</p><p style={{ border: 0, padding: 0, margin: '14px 0 0', fontFamily: 'var(--font-display)', fontStyle: 'italic', fontSize: 18, lineHeight: 1.45, color: soft }}>{CASE_REVIEW_LIMITED}</p></>}
       afterHero={<SynthesisPlusCaseReview here="case-review" />}
       how={HOW}
