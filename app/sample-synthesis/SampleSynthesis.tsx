@@ -7,9 +7,9 @@
 
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import {
-  CHART_EVENTS, DRAWS, FLARES, GAPS, GAP_STATES, KID, NIGHTS, STEPS, STORY, TESTS, THEORIES, TRACK, TREE,
+  CHART_EVENTS, DRAWS, FLARES, GAPS, GAP_STATES, KID, LEADING, NIGHTS, STORY, TESTS, THEORIES, TREE,
 } from './wren'
-import { LabTrends, OrderSlip, StoryTimeline } from '../_components/SynthesisShowcase'
+import { LabTrends, LeadingHypothesis, OrderSlip, StoryTimeline } from '../_components/SynthesisShowcase'
 import SynthesisVideo from '../_components/SynthesisVideo'
 
 const APP = 'https://app.planbforpans.com'
@@ -115,7 +115,7 @@ function Hero() {
             <div><dt>Tests to ask for</dt><dd>{TESTS.length}</dd></div>
           </dl>
           <p className="ss-card-k">Leading theory</p>
-          <p className="ss-card-v">{THEORIES[0].name}</p>
+          <p className="ss-card-v">{LEADING.short}</p>
           <p className="ss-card-k">Getting better</p>
           <p className="ss-card-v">Flares went from {FLARES[0].days} nights to {FLARES[1].days}.</p>
         </aside>
@@ -127,7 +127,7 @@ function Hero() {
       <nav className="ss-in ss-key ss-rise" style={{ ['--d' as string]: '400ms' }} aria-label="What is in this sample">
         <p className="ss-key-t">What you are looking at</p>
         <ol>
-          {[['story', 'Timeline', 'Her story, birth to now'], ['nights', 'Patterns', 'What the flares follow'], ['labs', 'Labs', 'Every result, in order'], ['next', 'Next steps', 'What to ask for and do']].map(([h, l, d], i) => (
+          {[['story', 'Timeline', 'Her story, birth to now'], ['nights', 'Patterns', 'What the flares follow'], ['labs', 'Labs', 'Every result, in order'], ['leading', 'Leading hypothesis', 'What did it, and how to fix it']].map(([h, l, d], i) => (
             <li key={h}><a href={`#${h}`}><span className="ss-key-n">0{i + 1}</span><span className="ss-key-l">{l}</span><span className="ss-key-d">{d}</span></a></li>
           ))}
         </ol>
@@ -272,33 +272,41 @@ function Labs() {
   )
 }
 
-/* ─────────────────────── Theories ─────────────────────── */
+/* ─────────────────────── Leading hypothesis ─────────────────────── */
 
-function Theories() {
-  const [open, setOpen] = useState(0)
+// The app's hypothesis card: one leading theory in full, then the rest of the ranking, each with its deciding test.
+function Leading() {
+  const [open, setOpen] = useState(-1)
+  const rest = THEORIES.filter((t) => t.level !== 'Leading')
   return (
-    <Fig id="theories" n="04" label="Where Minta’s thinking is going" title={<>What could be driving this, <em>most to least likely.</em></>} tint
-      intro={<>A ranking, not a diagnosis. Each theory comes with the one test that settles it, and what a positive and a normal result would each change.</>}>
-      <div className="ss-ladder">
-        {THEORIES.map((t, i) => (
-          <div key={t.name} className={`ss-rung${open === i ? ' open' : ''}`}>
-            <button type="button" className="ss-rung-btn" onClick={() => setOpen(open === i ? -1 : i)} aria-expanded={open === i}>
-              <span className="ss-rung-top">
-                <b>{t.name}</b>
-                <em className={t.level === 'Leading' ? 'lead' : ''}>{t.level}</em>
-              </span>
-              <span className="ss-bar"><span className="ss-barfill" style={{ width: `${t.w}%`, ['--d' as string]: `${200 + i * 160}ms`, background: t.level === 'Leading' ? 'var(--teal-deep)' : t.level === 'Possible' ? 'var(--teal)' : 'var(--teal-light)' }} /></span>
-            </button>
-            {open === i && (
-              <div className="ss-rung-body">
-                <p><span>Why we think so</span>{t.why}</p>
-                <p><span>The test</span>{t.test}</p>
-                {t.ifYes !== '—' && <p><span>If positive</span>{t.ifYes}</p>}
-                {t.ifNo !== '—' && <p><span>If normal</span>{t.ifNo}</p>}
-              </div>
-            )}
-          </div>
-        ))}
+    <Fig id="leading" n="04" label="What we think is driving it" title={<>Our leading hypothesis: <em>what did it, and how to fix it.</em></>} tint
+      intro={<>A theory to test with her doctor, never a verdict. Each reason points to the place in her own story or labs that shows it.</>}>
+      <div className="ss-plate">
+        <LeadingHypothesis />
+      </div>
+      <div className="ss-also">
+        <p className="ss-k">Also on the list, if the leading one doesn&rsquo;t hold</p>
+        <div className="ss-ladder">
+          {rest.map((t, i) => (
+            <div key={t.name} className={`ss-rung${open === i ? ' open' : ''}`}>
+              <button type="button" className="ss-rung-btn" onClick={() => setOpen(open === i ? -1 : i)} aria-expanded={open === i}>
+                <span className="ss-rung-top">
+                  <b>{t.name}</b>
+                  <em>{t.level}</em>
+                </span>
+                <span className="ss-bar"><span className="ss-barfill" style={{ width: `${t.w}%`, ['--d' as string]: `${200 + i * 160}ms`, background: t.level === 'Possible' ? 'var(--teal)' : 'var(--teal-light)' }} /></span>
+              </button>
+              {open === i && (
+                <div className="ss-rung-body">
+                  <p><span>Why we think so</span>{t.why}</p>
+                  <p><span>The test</span>{t.test}</p>
+                  {t.ifYes !== '—' && <p><span>If positive</span>{t.ifYes}</p>}
+                  {t.ifNo !== '—' && <p><span>If normal</span>{t.ifNo}</p>}
+                </div>
+              )}
+            </div>
+          ))}
+        </div>
       </div>
     </Fig>
   )
@@ -363,33 +371,6 @@ function Tree() {
               <p className="ss-then"><span>Then</span>{b.then}</p>
             </div>
           ))}
-        </div>
-      </div>
-    </Fig>
-  )
-}
-
-/* ─────────────────────── Next steps + tracking ─────────────────────── */
-
-function Next() {
-  return (
-    <Fig id="next" n="08" label="What to do next" title={<>{STEPS.length} steps, <em>in order.</em></>} tint>
-      <div className="ss-two">
-        <ol className="ss-path">
-          {STEPS.map((s, i) => (
-            <li key={s} className="ss-fade" style={{ ['--d' as string]: `${150 + i * 150}ms` }}>
-              <b className={i === 0 ? 'first' : ''}>{i + 1}</b><span>{s}</span>
-            </li>
-          ))}
-        </ol>
-        <div className="ss-track ss-fade" style={{ ['--d' as string]: '400ms' }}>
-          <p className="ss-k">Track these each night</p>
-          <p className="ss-track-lede">Thirty seconds at bedtime. Minta reads it every night and tells you when a pattern shows up.</p>
-          <ul>
-            {TRACK.map((t) => (
-              <li key={t.k}><b>{t.k}</b><span className="sc">{t.scale}</span><span className="tl">{t.tells}</span></li>
-            ))}
-          </ul>
         </div>
       </div>
     </Fig>
@@ -466,11 +447,10 @@ export default function SampleSynthesis() {
       <MidCta />
       <Nights />
       <Labs />
-      <Theories />
+      <Leading />
       <Missing />
       <Tests />
       <Tree />
-      <Next />
       <Cta />
       <Sticky />
     </main>
@@ -610,6 +590,9 @@ const CSS = `
 
 /* theories */
 .ss-ladder { display: grid; gap: 10px; max-width: 920px; }
+.ss-also { margin-top: clamp(24px,3vw,36px); }
+.ss-also .ss-k { margin-bottom: 12px; }
+#leading .ss-plate { padding: clamp(16px,2.6vw,30px); }
 .ss-rung { background: var(--paper); border: 1px solid var(--sand); }
 .ss-rung.open { border-color: var(--teal); }
 .ss-rung-btn { all: unset; box-sizing: border-box; display: block; width: 100%; padding: 16px 18px; cursor: pointer; }

@@ -1,6 +1,6 @@
 'use client'
 
-import { DRAWS, KID } from '../sample-synthesis/wren'
+import { DRAWS, KID, LEADING, TRACK } from '../sample-synthesis/wren'
 import { LabTrends, NeverDone, OrderSlip, StoryTimeline } from './SynthesisShowcase'
 
 // Step 2 on the homepage. Rachel, 2026-11-30: "The free call-out for the Synthesis needs to look amazing and
@@ -27,6 +27,9 @@ const CSS = `
 .sx .sc-os-head{padding-right:92px}
 .sx .sc-os-stamp{font-size:8.5px}
 
+.sx-lead{font-family:var(--font-display);font-size:clamp(17px,1.9vw,20px);line-height:1.35;color:var(--ink);border-left:3px solid var(--teal-deep);padding-left:12px}
+.sx-watch{margin-top:0!important;padding-top:10px;font-size:13px;line-height:1.45;color:var(--ink-soft)}
+.sx-watch b{display:inline-block;margin-right:10px;font-family:var(--font-mono);font-size:10px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--teal)}
 @media (max-width:600px){.sx-from{display:none}.sx-h span{display:none}}
 `
 
@@ -48,19 +51,26 @@ export default function SynthesisPreview() {
       </div>
 
       <div className="sx-s">
-        <p className="sx-h"><b>2</b>Lab trends<span>against the lab&rsquo;s own range</span></p>
+        <p className="sx-h"><b>2</b>Leading hypothesis<span>what did it, and why</span></p>
+        <p className="sx-lead">{LEADING.oneLine}</p>
+      </div>
+
+      <div className="sx-s">
+        <p className="sx-h"><b>3</b>Lab trends<span>against the lab&rsquo;s own range</span></p>
         <LabTrends compact />
       </div>
 
       <div className="sx-s">
-        <p className="sx-h"><b>3</b>What&rsquo;s missing</p>
+        <p className="sx-h"><b>4</b>What&rsquo;s missing</p>
         <NeverDone compact />
       </div>
 
       <div className="sx-s">
-        <p className="sx-h"><b>4</b>Tests to order<span>with the insurance codes</span></p>
+        <p className="sx-h"><b>5</b>Tests to order<span>with the insurance codes</span></p>
         <OrderSlip compact />
       </div>
+
+      <p className="sx-watch"><b>Watch tonight</b>{TRACK.map((t) => t.k.replace(/\?.*$/, '?').replace(', at the hardest moment', '')).join(' · ')}</p>
     </figure>
   )
 }

@@ -11,7 +11,7 @@
 
 import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import SynthesisVideo from './SynthesisVideo'
-import { DRAWS, FLARES, GAPS, INTENSITY, KID, SPANS, STORY, TESTS, TRENDS, type Kind, type Trend } from '../sample-synthesis/wren'
+import { DOCTOR_LETTER, DRAWS, FLARES, GAPS, GAP_STATES, INTENSITY, KID, LEADING, QUESTIONS, SPANS, STORY, TESTS, TRACK, TRENDS, type Kind, type LeadLink, type Trend } from '../sample-synthesis/wren'
 
 const useIso = typeof window === 'undefined' ? useEffect : useLayoutEffect
 const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
@@ -229,6 +229,14 @@ export function StoryTimeline({ compact = false }: { compact?: boolean }) {
       if (x < sc.scrollLeft + 40 || x > sc.scrollLeft + sc.clientWidth - 40) sc.scrollTo({ left: x - sc.clientWidth / 3, behavior: 'smooth' })
     }
   }
+  // The leading hypothesis links to a marker by its short label.
+  useEffect(() => {
+    if (compact) return
+    const on = (e: Event) => { const k = ITEMS.findIndex((it) => it.short === (e as CustomEvent<string>).detail); if (k >= 0) go(k) }
+    window.addEventListener('wren:tl', on)
+    return () => window.removeEventListener('wren:tl', on)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [compact, W])
   // On a phone the full timeline scrolls inside its plate. Open it at the years that matter.
   useEffect(() => {
     const sc = scroller.current
@@ -239,7 +247,7 @@ export function StoryTimeline({ compact = false }: { compact?: boolean }) {
   const delay = (d: string) => `${(0.35 + frac(d) * 1.4).toFixed(2)}s`
 
   return (
-    <div ref={rv.ref} className={`sc-tl${compact ? ' compact' : ''} ${rv.cls}`}>
+    <div ref={rv.ref} id={compact ? undefined : 'wren-timeline'} className={`sc-tl${compact ? ' compact' : ''} ${rv.cls}`}>
       <style dangerouslySetInnerHTML={{ __html: TL_CSS }} />
       <div ref={(el) => { box.ref.current = el; scroller.current = el }} className="sc-tl-scroll" tabIndex={compact ? undefined : 0} aria-label={compact ? undefined : 'Timeline, scrolls sideways'}>
         <svg viewBox={`0 0 ${W} ${H}`} width={compact ? '100%' : W} height={H} role="img" aria-label={`Wren’s story from before birth to age ${KID.age}: ${STORY.length} events, ${FLARES.length} tracked flares and ${DRAWS.length} lab days.`} style={{ display: 'block', overflow: 'visible' }}>
@@ -447,6 +455,8 @@ const STATUS: Record<Trend['status'], { label: string; tone: 'ok' | 'out' | 'wat
   still_out: { label: 'Low · rising', tone: 'watch' },
 }
 
+const labId = (name: string) => `wren-lab-${name.toLowerCase().replace(/\(.*\)/, '').trim().replace(/[^a-z0-9]+/g, '-')}`
+
 function TrendChart({ tr, i, compact }: { tr: Trend; i: number; compact: boolean }) {
   const box = useWidth<HTMLDivElement>(compact ? 240 : 420)
   const id = useId().replace(/:/g, '')
@@ -470,7 +480,7 @@ function TrendChart({ tr, i, compact }: { tr: Trend; i: number; compact: boolean
   const dateShown = pts.map((p, k) => k === 0 || k === pts.length - 1 || (p.X - pts[0].X > 62 && pts[pts.length - 1].X - p.X > 62))
   const name = tr.name.replace(' (strep antibody)', '').replace(' (iron stores)', '')
   return (
-    <div className={`sc-lt-card ${st.tone}`}>
+    <div id={compact ? undefined : labId(tr.name)} className={`sc-lt-card ${st.tone}`}>
       <div className="sc-lt-h">
         <p className="sc-lt-name">{name}{!compact && tr.name.includes('(') && <span> {tr.name.slice(tr.name.indexOf('('))}</span>}</p>
         <span className={`sc-lt-chip ${st.tone}`}>{st.label}</span>
@@ -564,7 +574,7 @@ export function LabTrends({ compact = false }: { compact?: boolean }) {
       {compact ? (
         <p className="sc-lt-better1"><b>Getting better:</b> ASO and vitamin D back in range; ferritin rising.</p>
       ) : (
-        <div className="sc-lt-better sc-fade" style={{ ['--d' as string]: '1.2s' }}>
+        <div id="wren-better" className="sc-lt-better sc-fade" style={{ ['--d' as string]: '1.2s' }}>
           <div>
             <p className="k">What&rsquo;s getting better</p>
             <ul>
@@ -672,6 +682,11 @@ export function NeverDone({ compact = false }: { compact?: boolean }) {
         )}
       </ul>
       <p className="sc-nd-note">A test that was never run isn&rsquo;t a normal result.</p>
+      {!compact && (
+        <p className="sc-nd-five">
+          A result can be missing for five reasons: {Object.values(GAP_STATES).map((g) => g.label.toLowerCase()).join(' · ')}. Only the first means &ldquo;order it.&rdquo;
+        </p>
+      )}
     </div>
   )
 }
@@ -685,6 +700,7 @@ const ND_CSS = `${MOTION}
 .sc-nd-tag.soft{background:none;color:var(--sand-dark);border:1px solid var(--sand-dark)}
 .sc-nd-d{grid-column:2;font-size:14px;line-height:1.5;color:var(--ink-soft)}
 .sc-nd-note{margin:10px 0 0!important;font-family:var(--font-display);font-style:italic;font-size:16px;color:var(--signal)}
+.sc-nd-five{margin:10px 0 0!important;padding-top:10px;border-top:1px solid var(--sand);font-size:13px;line-height:1.5;color:var(--ink-soft)}
 .sc-nd.compact li{padding:8px 10px 8px 12px;gap:2px 10px}
 .sc-nd.compact li b{font-size:15px}
 .sc-nd.compact .sc-nd-tag{font-size:8.5px;padding:2px 5px}
@@ -722,7 +738,7 @@ export function OrderSlip({ compact = false, open = 'first', printable = false }
   const dob = `${KID.born.slice(5, 7)}/${KID.born.slice(8, 10)}/${KID.born.slice(0, 4)}`
   const prepared = `${MON[+KID.today.slice(5, 7) - 1]} ${+KID.today.slice(8, 10)}, ${KID.today.slice(0, 4)}`
   return (
-    <div ref={rv.ref} className={`sc-os-wrap ${rv.cls}`}>
+    <div ref={rv.ref} id={compact ? undefined : 'wren-order'} className={`sc-os-wrap ${rv.cls}`}>
       <style dangerouslySetInnerHTML={{ __html: OS_CSS }} />
       <div ref={slipRef} className={`sc-os${compact ? ' compact' : ''}`}>
         <span className="sc-os-stamp">Sample &middot; fictional child</span>
@@ -772,11 +788,12 @@ export function OrderSlip({ compact = false, open = 'first', printable = false }
                 {!compact && (
                   <>
                     <button type="button" className="sc-os-more" aria-expanded={isOpen} onClick={() => toggle(i)}>
-                      {isOpen ? '− Hide why + what to say' : '+ Why it matters + what to say'}
+                      {isOpen ? '− Hide why, results + what to say' : '+ Why it matters, what it will show + what to say'}
                     </button>
                     {isOpen && (
                       <div className="sc-os-why">
-                        <p><span>Why it matters</span>{t.finding} {t.changes}</p>
+                        <p><span>Why it matters</span>{t.finding}</p>
+                        <div className="show"><span>What it will show us</span><p><b>If it&rsquo;s positive</b>{t.pos}</p><p><b>If it&rsquo;s normal</b>{t.neg}</p></div>
                         <p className="say"><span>If the doctor pushes back</span>{t.say}</p>
                       </div>
                     )}
@@ -855,6 +872,9 @@ const OS_CSS = `${MOTION}
 .sc-os-more:hover,.sc-os-more:focus-visible{text-decoration:underline;text-underline-offset:3px}
 .sc-os-why{margin:2px 0 4px 36px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px 22px;animation:scFade .35s ease both}
 .sc-os-why p{font-size:14px;line-height:1.55;color:var(--ink-soft)}
+.sc-os-why .show p{margin:0 0 4px!important}
+.sc-os-why .show b{display:inline-block;margin-right:6px;font-family:var(--font-mono);font-size:10px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--teal-deep)}
+.sc-os-why .say{grid-column:1 / -1}
 .sc-os-why span,.sc-os-say1 span{display:block;font-family:var(--font-mono);font-size:9.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--sand-dark);margin-bottom:2px}
 .sc-os-why .say,.sc-os-say1{font-family:var(--font-display);font-style:italic;font-size:16.5px;line-height:1.4;color:var(--teal-deep);border-left:2px solid var(--teal);padding-left:12px}
 .sc-os-say1{margin:8px 0 2px 34px!important;font-size:14.5px}
@@ -897,7 +917,224 @@ body.sc-print-slip .sc-os-target{position:absolute;left:0;top:0;width:100%;box-s
 }
 `
 
-/* ───────────── All four, for the /synthesis step page ───────────── */
+/* ───────────── 5. The leading hypothesis ───────────── */
+// Mirrors the app's hypothesis card: exactly one `leading`, plain words, no lab values (the charts own those),
+// each reason pointing at the place in her own story that shows it. Then the plan, Phase 1 before Phase 2,
+// what to rate tonight (daily_tracking), and two quiet tabs: the doctor letter and the questions only a parent can answer.
+
+const TRACK_HREF = `https://app.planbforpans.com/signup?from=synthesis-leading&next=${encodeURIComponent('/tracker')}`
+
+function flash(el: Element | null) {
+  if (!el) return
+  el.scrollIntoView({ behavior: window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center' })
+  el.classList.remove('sc-lh-hit')
+  void (el as HTMLElement).offsetWidth
+  el.classList.add('sc-lh-hit')
+  setTimeout(() => el.classList.remove('sc-lh-hit'), 2200)
+}
+
+function Jump({ link }: { link: LeadLink }) {
+  const target = link.tl ? '#wren-timeline' : link.lab ? `#${labId(link.lab)}` : link.slip ? '#wren-order' : '#wren-watch'
+  return (
+    <a
+      className="sc-lh-jump"
+      href={target}
+      onClick={(e) => {
+        const el = document.querySelector(target)
+        if (!el) return
+        e.preventDefault()
+        if (link.tl) window.dispatchEvent(new CustomEvent('wren:tl', { detail: link.tl }))
+        flash(el)
+      }}
+    >
+      <span aria-hidden="true">&#8599;</span>{link.label}
+    </a>
+  )
+}
+
+const PHASE = { 1: 'Phase 1 · the biology', 2: 'Phase 2 · if needed', 0: 'Throughout' } as const
+
+export function LeadingHypothesis() {
+  const rv = useReveal<HTMLDivElement>(0.12)
+  const [tab, setTab] = useState<'letter' | 'ask'>('letter')
+  const [copied, setCopied] = useState(false)
+  const letterRef = useRef<HTMLDivElement | null>(null)
+  const tabsId = useId().replace(/:/g, '')
+  const copy = async () => {
+    try { await navigator.clipboard.writeText(DOCTOR_LETTER); setCopied(true); setTimeout(() => setCopied(false), 2000) } catch { /* no clipboard */ }
+  }
+  const print = () => {
+    const el = letterRef.current
+    if (!el) return
+    el.classList.add('sc-lh-print-target')
+    document.body.classList.add('sc-lh-print')
+    const done = () => { document.body.classList.remove('sc-lh-print'); el.classList.remove('sc-lh-print-target'); window.removeEventListener('afterprint', done) }
+    window.addEventListener('afterprint', done)
+    window.print()
+    setTimeout(done, 1500)
+  }
+  return (
+    <div ref={rv.ref} className={`sc-lh ${rv.cls}`}>
+      <style dangerouslySetInnerHTML={{ __html: LH_CSS }} />
+
+      <div className="sc-lh-did sc-fade" style={{ ['--d' as string]: '.05s' }}>
+        <p className="sc-lh-k"><span className="sc-lh-lead">Leading</span>What we think did it</p>
+        <p className="sc-lh-did-t">{LEADING.did}</p>
+      </div>
+
+      <div className="sc-lh-two">
+        <div className="sc-lh-why">
+          <p className="sc-lh-k">Why we think so</p>
+          <ol>
+            {LEADING.why.map((w, i) => (
+              <li key={w.text} className="sc-fade" style={{ ['--d' as string]: `${0.25 + i * 0.12}s` }}>
+                <b>{String(i + 1).padStart(2, '0')}</b>
+                <p>{w.text} <Jump link={w.link} /></p>
+              </li>
+            ))}
+          </ol>
+        </div>
+        <aside className="sc-lh-mind sc-fade" style={{ ['--d' as string]: '.75s' }}>
+          <p className="sc-lh-k">What would change our mind</p>
+          <p className="sc-lh-mind-t">{LEADING.changeMind}</p>
+          <p className="sc-lh-better">What&rsquo;s already getting better is named in the lab trends. <a href="#wren-better" onClick={(e) => { const el = document.querySelector('#wren-better'); if (el) { e.preventDefault(); flash(el) } }}>See it &rarr;</a></p>
+        </aside>
+      </div>
+
+      <div className="sc-lh-fix">
+        <p className="sc-lh-k">How to fix it &middot; in order, with her doctor</p>
+        <ol>
+          {LEADING.fix.map((f, i) => (
+            <li key={f.t} className={`sc-fade ph${f.phase}`} style={{ ['--d' as string]: `${0.35 + i * 0.12}s` }}>
+              <span className="sc-lh-ph">{PHASE[f.phase as 0 | 1 | 2]}</span>
+              <b className="n">{i + 1}</b>
+              <p className="t">{f.t}</p>
+              <p className="d">{f.d}</p>
+              {f.link && <Jump link={f.link} />}
+            </li>
+          ))}
+        </ol>
+      </div>
+
+      <div id="wren-watch" className="sc-lh-watch">
+        <div className="sc-lh-watch-h">
+          <p className="sc-lh-k">What to watch at home, starting tonight</p>
+          <p className="sc-lh-watch-l">Three taps at bedtime. They&rsquo;re already loaded in her tracker, and you can add or remove any of them.</p>
+        </div>
+        <ul>
+          {TRACK.map((t) => (
+            <li key={t.k}><b>{t.k}</b><span className="sc">{t.scale}</span><span className="tl">{t.tells}</span></li>
+          ))}
+        </ul>
+        <a className="cta-teal" href={TRACK_HREF} rel="noopener">Start tracking tonight &rarr;</a>
+      </div>
+
+      <div className="sc-lh-tabs">
+        <div className="sc-lh-tablist" role="tablist" aria-label="More from Wren’s Synthesis">
+          <button type="button" role="tab" id={`${tabsId}-l`} aria-controls={`${tabsId}-lp`} aria-selected={tab === 'letter'} onClick={() => setTab('letter')}>A note for her doctor</button>
+          <button type="button" role="tab" id={`${tabsId}-a`} aria-controls={`${tabsId}-ap`} aria-selected={tab === 'ask'} onClick={() => setTab('ask')}>Questions only you can answer</button>
+        </div>
+        {tab === 'letter' ? (
+          <div role="tabpanel" id={`${tabsId}-lp`} aria-labelledby={`${tabsId}-l`} className="sc-lh-panel">
+            <p className="sc-lh-pl">Gentle, and written as a team. Copy it into an email or the patient portal, or print it for the visit.</p>
+            <div ref={letterRef} className="sc-lh-letter"><pre>{DOCTOR_LETTER}</pre></div>
+            <div className="sc-lh-btns">
+              <button type="button" onClick={copy}>{copied ? 'Copied' : 'Copy the letter'}</button>
+              <button type="button" className="ghost" onClick={print}>Print</button>
+            </div>
+          </div>
+        ) : (
+          <div role="tabpanel" id={`${tabsId}-ap`} aria-labelledby={`${tabsId}-a`} className="sc-lh-panel">
+            <p className="sc-lh-pl">Quick checks no lab can do. If you see any of these, tell her doctor.</p>
+            <ul className="sc-lh-ask">
+              {QUESTIONS.map((q) => <li key={q.q}><b>{q.q}</b><span>{q.why}</span></li>)}
+            </ul>
+          </div>
+        )}
+      </div>
+    </div>
+  )
+}
+
+const LH_CSS = `${MOTION}
+.sc-lh{color:var(--ink)}
+.sc-lh p{margin:0}
+.sc-lh-k{display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px;font-family:var(--font-mono);font-size:10.5px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--teal);margin:0 0 10px!important}
+.sc-lh-lead{color:#fff;background:var(--teal-deep);padding:3px 8px;letter-spacing:.14em}
+.sc-lh-did{border-left:4px solid var(--teal-deep);padding:4px 0 4px clamp(14px,2.4vw,26px);margin-bottom:clamp(22px,3vw,34px)}
+.sc-lh-did-t{font-family:var(--font-display);font-size:clamp(22px,2.7vw,31px);line-height:1.28;letter-spacing:-.005em;max-width:46ch;color:var(--ink)}
+.sc-lh-two{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(18px,3vw,40px);align-items:start;margin-bottom:clamp(24px,3.4vw,40px)}
+.sc-lh-why ol{list-style:none;margin:0;padding:0;border-top:1px solid var(--ink)}
+.sc-lh-why li{display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;padding:12px 0;border-bottom:1px solid var(--sand)}
+.sc-lh-why li b{font-family:var(--font-mono);font-size:12px;font-weight:600;color:var(--teal);padding-top:4px}
+.sc-lh-why li p{font-size:15.5px;line-height:1.55;color:var(--ink-soft)}
+.sc-lh-jump{display:inline-flex;align-items:center;gap:4px;margin-left:2px;font-family:var(--font-mono);font-size:11px;letter-spacing:.04em;color:var(--teal);text-decoration:none;border-bottom:1px dotted var(--teal);white-space:nowrap}
+.sc-lh-jump:hover{color:var(--teal-deep);border-bottom-style:solid}
+.sc-lh-mind{border:1px dashed var(--sand-dark);padding:16px 18px;background:repeating-linear-gradient(-45deg,rgba(31,36,36,.025) 0 6px,transparent 6px 12px),var(--paper)}
+.sc-lh-mind .sc-lh-k{color:var(--ink)}
+.sc-lh-mind-t{font-family:var(--font-display);font-style:italic;font-size:19px;line-height:1.38;color:var(--ink)}
+.sc-lh-better{margin-top:14px!important;padding-top:12px;border-top:1px solid var(--sand);font-size:13.5px;line-height:1.5;color:var(--ink-soft)}
+.sc-lh-better a{color:var(--teal);text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+.sc-lh-fix{margin-bottom:clamp(22px,3vw,36px)}
+.sc-lh-fix ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1px;background:var(--sand);border:1px solid var(--sand)}
+.sc-lh-fix li{position:relative;background:var(--paper);padding:14px 14px 16px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.sc-lh-ph{font-family:var(--font-mono);font-size:9.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--teal);padding-bottom:8px;border-bottom:3px solid var(--teal);min-height:2.4em}
+.sc-lh-fix li.ph2 .sc-lh-ph{color:var(--ink);border-bottom-color:var(--ink)}
+.sc-lh-fix li.ph0 .sc-lh-ph{color:var(--sand-dark);border-bottom:3px dotted var(--sand-dark)}
+.sc-lh-fix li.ph1+li.ph1 .sc-lh-ph{color:transparent}
+.sc-lh-fix .n{font-family:var(--font-display);font-weight:400;font-size:38px;line-height:1;color:var(--teal-deep);margin-top:4px}
+.sc-lh-fix li.ph2 .n{color:var(--ink)}
+.sc-lh-fix li.ph0 .n{color:var(--sand-dark)}
+.sc-lh-fix .t{font-family:var(--font-display);font-size:19px;font-weight:500;line-height:1.2}
+.sc-lh-fix .d{font-size:13.5px;line-height:1.5;color:var(--ink-soft);flex:1}
+.sc-lh-fix .sc-lh-jump{align-self:flex-start;margin:4px 0 0}
+.sc-lh-watch{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr) auto;gap:14px clamp(18px,3vw,36px);align-items:center;padding:18px 0;border-top:2px solid var(--ink);border-bottom:1px solid var(--ink);margin-bottom:clamp(20px,3vw,30px)}
+.sc-lh-watch .sc-lh-k{color:var(--ink);margin-bottom:6px!important}
+.sc-lh-watch-l{font-size:14px;line-height:1.5;color:var(--ink-soft)}
+.sc-lh-watch ul{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.sc-lh-watch li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:7px 0;border-bottom:1px dotted var(--sand-dark)}
+.sc-lh-watch li:last-child{border-bottom:0}
+.sc-lh-watch li b{font-weight:600;font-size:14.5px;line-height:1.35}
+.sc-lh-watch .sc{font-family:var(--font-mono);font-size:11px;color:var(--teal);white-space:nowrap;align-self:baseline}
+.sc-lh-watch .tl{grid-column:1 / -1;font-size:12.5px;color:var(--sand-dark);line-height:1.4}
+.sc-lh-watch .cta-teal{white-space:nowrap}
+.sc-lh-tablist{display:flex;flex-wrap:wrap;gap:4px 22px;border-bottom:1px solid var(--sand)}
+.sc-lh-tablist button{appearance:none;background:none;border:0;border-bottom:2px solid transparent;margin-bottom:-1px;padding:8px 0;font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--sand-dark);cursor:pointer}
+.sc-lh-tablist button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--teal)}
+.sc-lh-tablist button:focus-visible{outline:2px solid var(--teal);outline-offset:3px}
+.sc-lh-panel{padding-top:14px}
+.sc-lh-pl{font-size:13.5px;color:var(--ink-soft);margin-bottom:10px!important}
+.sc-lh-letter{max-width:68ch;background:var(--cream-soft);border-left:3px solid var(--teal);padding:16px clamp(14px,2.4vw,22px)}
+.sc-lh-letter pre{margin:0;white-space:pre-wrap;word-break:break-word;font-family:var(--font-display);font-size:17px;line-height:1.5;color:var(--ink)}
+.sc-lh-btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.sc-lh-btns button{appearance:none;cursor:pointer;font-family:var(--font-mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;padding:9px 14px;background:var(--teal-deep);color:#fff;border:1px solid var(--teal-deep)}
+.sc-lh-btns button.ghost{background:none;color:var(--teal-deep)}
+.sc-lh-ask{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--sand);border:1px solid var(--sand)}
+.sc-lh-ask li{background:var(--paper);padding:12px 14px;display:flex;flex-direction:column;gap:4px}
+.sc-lh-ask b{font-family:var(--font-display);font-weight:500;font-size:17.5px;line-height:1.3}
+.sc-lh-ask span{font-size:13.5px;line-height:1.5;color:var(--ink-soft)}
+.sc-lh-hit{animation:scLhHit 2.2s ease}
+@keyframes scLhHit{0%,40%{box-shadow:0 0 0 3px var(--teal)}100%{box-shadow:0 0 0 3px transparent}}
+@media (max-width:960px){
+.sc-lh-fix ol{grid-template-columns:minmax(0,1fr)}
+.sc-lh-fix li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:2px 12px;padding:12px 14px}
+.sc-lh-fix .sc-lh-ph{grid-column:1 / -1;border-bottom-width:2px;padding-bottom:6px;margin-bottom:6px;min-height:0}
+.sc-lh-fix li.ph1+li.ph1 .sc-lh-ph{display:none}
+.sc-lh-fix .n{grid-row:span 3;font-size:32px;margin-top:0}
+.sc-lh-fix .t,.sc-lh-fix .d,.sc-lh-fix .sc-lh-jump{grid-column:2}
+.sc-lh-watch{grid-template-columns:minmax(0,1fr)}
+.sc-lh-watch .cta-teal{justify-self:start}
+}
+@media (max-width:760px){.sc-lh-two{grid-template-columns:minmax(0,1fr)}.sc-lh-ask{grid-template-columns:minmax(0,1fr)}}
+@media print{
+body.sc-lh-print *{visibility:hidden!important}
+body.sc-lh-print .sc-lh-print-target,body.sc-lh-print .sc-lh-print-target *{visibility:visible!important}
+body.sc-lh-print .sc-lh-print-target{position:absolute;left:0;top:0;width:100%;background:#fff;border:0}
+.sc-lh .sc-fade{opacity:1!important;animation:none!important}
+}
+`
+
+/* ───────────── All of it, for the /synthesis step page ───────────── */
 
 export default function SynthesisShowcase() {
   return (
@@ -921,20 +1158,27 @@ export default function SynthesisShowcase() {
           <StoryTimeline />
         </div>
 
+        <div className="sc-show-fig sc-show-lead" id="leading">
+          <p className="sc-show-fh"><b>B</b>What we think is driving it</p>
+          <p className="sc-show-ttl">Our leading hypothesis</p>
+          <p className="sc-show-line">What did it, why we think so, and how to fix it. A theory to test with her doctor, never a verdict.</p>
+          <LeadingHypothesis />
+        </div>
+
         <div className="sc-show-fig">
-          <p className="sc-show-fh"><b>B</b>Lab trends</p>
+          <p className="sc-show-fh"><b>C</b>Lab trends</p>
           <p className="sc-show-line">Every result tested twice or more, against the lab&rsquo;s own range. Better and worse, both named.</p>
           <LabTrends />
         </div>
 
         <div className="sc-show-fig sc-show-two">
           <div>
-            <p className="sc-show-fh"><b>C</b>What&rsquo;s missing</p>
+            <p className="sc-show-fh"><b>D</b>What&rsquo;s missing</p>
             <p className="sc-show-line">Tests nobody ever ran, pulled out so they can&rsquo;t hide.</p>
             <NeverDone />
           </div>
           <div>
-            <p className="sc-show-fh"><b>D</b>Tests to order</p>
+            <p className="sc-show-fh"><b>E</b>Tests to order</p>
             <p className="sc-show-line"><strong>Every test your child needs, with the insurance codes, and how to order it.</strong> You get the list when your Synthesis is ready.</p>
             <OrderSlip open="first" printable />
           </div>
@@ -961,6 +1205,8 @@ const SHOW_CSS = `
 .sc-show-fh{display:flex;align-items:center;gap:10px;margin:0 0 4px;font-family:var(--font-mono);font-size:var(--t-label);letter-spacing:.2em;text-transform:uppercase;color:var(--ink)}
 .sc-show-fh b{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--teal);color:#fff;font-weight:500;letter-spacing:0;font-size:11px}
 .sc-show-line{font-family:var(--font-display);font-size:clamp(18px,2vw,22px);line-height:1.35;color:var(--ink-soft);margin:6px 0 18px;max-width:60ch}
+.sc-show-ttl{font-family:var(--font-display);font-weight:400;font-size:clamp(30px,4vw,46px);line-height:1.02;letter-spacing:-.015em;margin:10px 0 0!important;color:var(--ink)}
+.sc-show-lead{border-top:3px solid var(--teal-deep)}
 .sc-show-line strong{color:var(--ink);font-weight:500}
 .sc-show-video{max-width:920px;margin:0 0 clamp(36px,5vw,64px)}
 .sc-show-two{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.4fr);gap:clamp(24px,3.6vw,48px);align-items:start}
