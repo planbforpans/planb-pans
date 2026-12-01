@@ -1,3 +1,16 @@
+const fs = require('fs')
+const path = require('path')
+
+// Every article in public/ is a static .html file. Without the extension each
+// one returned 404, so an ad or link to planbforpans.com/how-to-get-pans-diagnosis
+// was disapproved by Google Ads ("Destination not working", 2026-12-01). Every
+// short address now redirects to its page. Built from the folder, so a new
+// article is covered automatically.
+const HTML_PAGES = fs
+  .readdirSync(path.join(__dirname, 'public'))
+  .filter((f) => f.endsWith('.html'))
+  .map((f) => f.slice(0, -5))
+
 const APP_STORE = 'https://apps.apple.com/us/app/plan-b-for-pans/id6816483159'
 const PLAY_STORE = 'https://play.google.com/store/apps/details?id=com.planbforpans.app'
 const PLAY_LIVE = process.env.NEXT_PUBLIC_PLAY_STORE_LIVE === 'true'
@@ -26,6 +39,7 @@ const nextConfig = {
       // links move for good; /delete-my-data follows so both live in one place.
       { source: '/privacy', destination: 'https://app.planbforpans.com/privacy', permanent: true },
       { source: '/delete-my-data', destination: 'https://app.planbforpans.com/delete-my-data', permanent: true },
+      ...HTML_PAGES.filter((slug) => slug !== 'tree').map((slug) => ({ source: `/${slug}`, destination: `/${slug}.html`, permanent: true })),
       { source: '/tree', destination: '/tree.html', permanent: false },
       { source: '/map', destination: '/tree.html', permanent: false },
       // THE TRACKER LINK, STRAIGHT THROUGH. Rachel, 2026-11-05: "Can you make
