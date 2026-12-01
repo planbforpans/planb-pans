@@ -1,14 +1,14 @@
 'use client'
 
-// "Plan B for PANS in two minutes": the narrated intro (v5), approved by Rachel 2026-12-01. Sits right
+// "Plan B for PANS in two minutes": the narrated intro (v6, Case Review plug removed), approved by Rachel 2026-12-01. Sits right
 // under the homepage hero, before the four steps. Nothing loads until a parent presses play; never
 // autoplays. Phones get the square cut, wider screens the 1080p one. Captions on by default.
 
 import { useEffect, useRef, useState } from 'react'
 
-const WIDE = { src: '/video/plan-b-intro-v5.mp4', poster: '/video/plan-b-intro-v5.jpg' }
-const SQUARE = { src: '/video/plan-b-intro-v5-square.mp4', poster: '/video/plan-b-intro-v5-square.jpg' }
-const VTT = '/video/plan-b-intro-v5.vtt'
+const WIDE = { src: '/video/plan-b-intro-v6.mp4', poster: '/video/plan-b-intro-v6.jpg' }
+const SQUARE = { src: '/video/plan-b-intro-v6-square.mp4', poster: '/video/plan-b-intro-v6-square.jpg' }
+const VTT = '/video/plan-b-intro-v6.vtt'
 const PHONE = '(max-width: 600px)'
 
 export default function IntroVideo() {
@@ -60,7 +60,7 @@ export default function IntroVideo() {
                   <circle cx="12" cy="12" r="11" fill="none" stroke="currentColor" strokeWidth="1.25" />
                   <path d="M9.75 7.75 L16.5 12 L9.75 16.25 Z" fill="none" stroke="currentColor" strokeWidth="1.25" strokeLinejoin="round" />
                 </svg>
-                <span>Play &middot; 2:22</span>
+                <span>Play &middot; 2:18</span>
               </button>
             )}
           </div>
