@@ -4,6 +4,7 @@ import { BirthToNowFig } from '../_components/StepFigures'
 import { PACKET_CSS, PacketThumbs } from './Packet'
 import HelpLadder from '../_components/HelpLadder'
 import SynthesisPlusCaseReview from '../_components/SynthesisPlusCaseReview'
+import ApplyNow from '../_components/ApplyNow'
 import Showcase from './Showcase'
 import { SHOWCASE_CSS } from './showcase-css'
 import { EXTRA_SHEETS, FoundStrip, RESEARCH_CSS } from './Research'
@@ -115,6 +116,7 @@ export default function Page() {
   return (
     <StepPage
       title={<>Apply for a <em>free Case Review.</em></>}
+      heroCta={<ApplyNow />}
       what={<>Done on <a href="/podcast" style={{ color: teal }}>Plan B for PANS, the podcast</a>, with names and details changed. One short form.</>}
       intro={<><p className="does">{CASE_REVIEW_WHAT}</p><p>{CASE_REVIEW_HONEST}</p><p style={{ border: 0, padding: 0, margin: '14px 0 0', fontFamily: 'var(--font-display)', fontStyle: 'italic', fontSize: 18, lineHeight: 1.45, color: soft }}>{CASE_REVIEW_LIMITED}</p></>}
       afterHero={<SynthesisPlusCaseReview here="case-review" />}
@@ -250,6 +252,10 @@ export default function Page() {
                 <p>{a}</p>
               </details>
             ))}
+          </div>
+          <div style={{ borderTop: `1px solid ${ink}`, marginTop: 40, paddingTop: 28 }}>
+            <h2 style={{ ...h2, margin: 0 }}>Apply for a <em>free Case Review.</em></h2>
+            <ApplyNow sub="One short form. Rachel reads every application herself." />
           </div>
         </div>
       </section>

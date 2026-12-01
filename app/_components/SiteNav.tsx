@@ -55,7 +55,11 @@ export default function SiteNav() {
   const research = (
     <Link href="/research" className="nav-extra" aria-current={on('/research') ? 'page' : undefined}>Research</Link>
   )
-  const more = MORE.filter((m) => m.href !== '/research').map((m) => (
+  // Podcast (Rachel, 2026-12-01: "Make a podcast tab and write coming soon!").
+  const podcast = (
+    <Link href="/podcast" className="nav-extra" aria-current={on('/podcast') ? 'page' : undefined}>Podcast</Link>
+  )
+  const more = MORE.filter((m) => m.href !== '/research' && m.href !== '/podcast').map((m) => (
     <Link key={m.href} href={m.href} aria-current={on(m.href) ? 'page' : undefined}>{m.t}</Link>
   ))
   return (
@@ -63,6 +67,7 @@ export default function SiteNav() {
       <nav className="site-nav" aria-label="Main">
         <span className="nav-steps">{steps}</span>
         {caseReview}
+        {podcast}
         {research}
         <a href={COMMUNITY} rel="noopener" className="nav-extra">Community</a>
         <Fold className="nav-more" label="More pages" summary={<>More<i aria-hidden="true" /></>}>
@@ -77,6 +82,7 @@ export default function SiteNav() {
           <div className="nav-panel-cr">{caseReview}</div>
           <p className="nav-panel-h">Also</p>
           <div className="nav-panel-more">
+            {podcast}
             {research}
             <a href={COMMUNITY} rel="noopener">Community</a>
             {more}

@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import NewsletterForm from '../_components/NewsletterForm'
+import ApplyNow from '../_components/ApplyNow'
 
 // /podcast (Rachel, 2026-11-29: "We need a tab for the podcast and for applications for free case
 // studies."). Name decided 2026-11-30: the show is "Plan B for PANS"; the free Case Review
@@ -23,13 +24,22 @@ export default function Podcast() {
         <div style={{ maxWidth: 760, margin: '0 auto' }}>
           <p style={{ fontFamily: 'var(--font-mono)', fontSize: 'var(--t-label)', letterSpacing: '.2em', textTransform: 'uppercase', color: teal, margin: '0 0 20px' }}>Plan B for PANS &middot; the podcast</p>
           <h1 style={{ fontFamily: 'var(--font-display)', fontWeight: 300, fontSize: 'clamp(38px,6.4vw,72px)', lineHeight: 1, letterSpacing: '-0.03em', margin: '0 0 22px' }}>
-            One child&rsquo;s case, <em style={{ color: teal }}>every week.</em>
+            The Plan B for PANS podcast <em style={{ color: teal, whiteSpace: 'nowrap' }}>&middot; coming soon</em>
           </h1>
-          <ul style={{ fontSize: 'var(--t-body)', lineHeight: 1.7, color: 'var(--ink-soft)', margin: '0 0 30px', paddingInlineStart: 20 }}>
-            <li><b>Case Files:</b> each week Rachel walks through one free Case Review, start to finish. Names and details are changed.</li>
+          <p style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(20px,2.3vw,26px)', lineHeight: 1.4, color: 'var(--ink-soft)', margin: 0, maxWidth: '36ch' }}>
+            Real families, real cases. Rachel reviews one child&rsquo;s case for free, on the show.
+          </p>
+          <ApplyNow label="Apply now for a free Case Review" sub="One short form. Names and details are changed on the show." />
+        </div>
+      </section>
+
+      <section style={{ padding: 'clamp(40px,7vw,80px) 16px', borderBottom: '1px solid var(--rule)' }}>
+        <div style={{ maxWidth: 760, margin: '0 auto' }}>
+          <h2 style={{ fontFamily: 'var(--font-display)', fontWeight: 400, fontSize: 'var(--t-h2)', margin: '0 0 18px' }}>What the show will be</h2>
+          <ul style={{ fontSize: 'var(--t-body)', lineHeight: 1.7, color: 'var(--ink-soft)', margin: 0, paddingInlineStart: 20 }}>
+            <li><b>Case Files:</b> Rachel walks through one free Case Review, start to finish. Names and details are changed.</li>
             <li>New research, made usable: what a study found and what a family can do with it.</li>
           </ul>
-          <a href="/case-review/apply" className="cta-teal">Apply to be a Case File (free Case Review) &rarr;</a>
         </div>
       </section>
 

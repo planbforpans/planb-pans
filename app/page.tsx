@@ -12,6 +12,7 @@ import FoundingTotals from './_components/FoundingTotals'
 import { AlsoFree } from './_components/EverythingInPlanB'
 import TogetherWeGetOut from './_components/TogetherWeGetOut'
 import TrackUnlocks from './_components/TrackUnlocks'
+import ApplyNow from './_components/ApplyNow'
 import { PLAN_B_ORDER, POSITIONING, POSITIONING_LINE, TRACKER_START } from '@/lib/plan-b-order'
 
 // HOMEPAGE. Rachel, 2026-11-30: "Nothing that isn't deliberate and on task", and "it kind of says the
@@ -30,6 +31,12 @@ const SIGNUP = `${APP}/signup`
 const CSS = `
 .hs{padding:clamp(72px,9vw,128px) 24px;border-bottom:1px solid var(--sand);background:var(--cream)}
 .hs.alt{background:var(--cream-light)}
+.apply-strip{padding-top:clamp(48px,6vw,80px);padding-bottom:clamp(48px,6vw,80px);border-top:1px solid var(--sand)}
+.apply-strip-k{font-family:var(--font-mono);font-size:var(--t-label);letter-spacing:.2em;text-transform:uppercase;color:var(--teal);margin:0 0 12px}
+.apply-strip-h{font-family:var(--font-display);font-weight:400;font-size:var(--t-h2);line-height:1.15;margin:0 0 12px;max-width:24ch}
+.apply-strip-h em{color:var(--teal)}
+.apply-strip-p{font-size:var(--t-body);line-height:1.6;color:var(--ink-soft);margin:0;max-width:60ch}
+@media (max-width:640px){.apply-strip{padding-left:16px;padding-right:16px}}
 .hs-in{max-width:1200px;margin:0 auto}
 .hs-intro{font-family:var(--font-mono);font-size:var(--t-label);letter-spacing:.2em;text-transform:uppercase;color:var(--teal);margin:0 0 clamp(28px,4vw,44px)}
 .hs-head{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 clamp(20px,3vw,40px);align-items:end;border-top:1px solid var(--ink);padding-top:22px;margin:0 0 clamp(32px,4.5vw,56px)}
@@ -281,6 +288,17 @@ export default function Home() {
             </div>
             <p className="hs-fine">Free to try, no sign-up. After that you pay only for your own use: the AI&rsquo;s cost, plus 25% to keep Minta running.</p>
           </div>
+        </div>
+      </section>
+
+      {/* Free Case Reviews on the podcast (Rachel, 2026-12-01: a BIG "Apply now" so we can get a list going). One calm
+          strip below the four steps; the hero stays as it is. No countdowns, no spot counts. */}
+      <section className="hs alt apply-strip">
+        <div className="hs-in">
+          <p className="apply-strip-k">Plan B for PANS, the podcast</p>
+          <h2 className="apply-strip-h">Free Case Reviews on the podcast &mdash; <em>apply now.</em></h2>
+          <p className="apply-strip-p">Rachel reviews one child&rsquo;s whole case for free, on the show, with names and details changed. One short form.</p>
+          <ApplyNow />
         </div>
       </section>
 

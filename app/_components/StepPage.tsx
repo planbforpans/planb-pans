@@ -16,6 +16,7 @@ export default function StepPage({
   n = 0,
   title,
   what,
+  heroCta,
   intro,
   afterHero,
   how,
@@ -38,6 +39,7 @@ export default function StepPage({
   n?: number
   title: ReactNode
   what: ReactNode
+  heroCta?: ReactNode
   intro?: ReactNode
   afterHero?: ReactNode
   how: HowStep[]
@@ -83,6 +85,7 @@ export default function StepPage({
             {!solo && <p className="stp-num" aria-hidden="true">{nn}</p>}
             {!solo && <p className="stp-of">Step {n} of {STEP_NAV.length}</p>}
             <h1>{title}</h1>
+            {heroCta}
             <p className="stp-what">{what}</p>
             {intro && <div className="stp-intro">{intro}</div>}
           </div>
