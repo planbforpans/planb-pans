@@ -2,6 +2,7 @@ import { PACKET_CSS, SHEETS } from '../case-review/Packet'
 import { DOCS } from '../case-review/packet-data'
 import { CASE_REVIEW_HONEST, CASE_REVIEW_LIMITED } from '@/lib/plan-b-order'
 
+// Rachel, 2026-12-01: "Not as a hard sell, but as a deeper look." Title + framing below are hers; one text link, no buttons.
 // "Your free Synthesis" next to "+ Case Review with Rachel ($400)" (Rachel, 2026-12-01: "We should show parents what
 // they get with a $400 Case Review that goes with the Synthesis."). On /synthesis after the showcase, and near the
 // top of /case-review. Light on purpose (CORE: no hard sell, no urgency): what each one is, three real sample pages
@@ -35,9 +36,9 @@ export default function SynthesisPlusCaseReview({ here }: { here: 'synthesis' | 
     <section className="spc" aria-labelledby="spc-t">
       <style dangerouslySetInnerHTML={{ __html: PACKET_CSS + CSS }} />
       <div className="spc-in">
-        <p className="spc-k">{onCR ? 'How it goes with your Synthesis' : 'If you want a human read'}</p>
-        <h2 id="spc-t">Your free Synthesis, <em>and what a Case Review adds.</em></h2>
-        <p className="spc-dek">The Synthesis is yours either way. A Case Review is Rachel working your whole case on top of it, like a medical detective.</p>
+        <p className="spc-k">{onCR ? "How it goes with your Synthesis" : "After your Synthesis"}</p>
+        <h2 id="spc-t">Want a <em>deeper look?</em></h2>
+        <p className="spc-dek">Your Synthesis is a strong start. A Case Review is Rachel reading every record herself.</p>
 
         <div className="spc-cols">
           <div className="spc-col">
@@ -76,8 +77,7 @@ export default function SynthesisPlusCaseReview({ here }: { here: 'synthesis' | 
           {!onCR && <p>{CASE_REVIEW_LIMITED}</p>}
           <p>&ldquo;If it isn&rsquo;t worth it to you, tell me within 14 days and I&rsquo;ll refund you.&rdquo; &mdash; Rachel</p>
           <p className="spc-links">
-            <a href="/case-review/sample">See the whole sample packet &rarr;</a>
-            {onCR ? <a href="#book">Price and booking &darr;</a> : <a href="/case-review">About the Case Review &rarr;</a>}
+            {onCR ? <a href="/case-review/sample">See the whole sample packet &rarr;</a> : <a href="/case-review">About the Case Review &rarr;</a>}
           </p>
         </div>
       </div>
