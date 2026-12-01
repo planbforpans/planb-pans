@@ -6,7 +6,7 @@
 // Plan B's positioning (Rachel, 2026-11-30, her own words): the headline plays on the name. POSITIONING leads
 // everywhere; POSITIONING_LINE is the one supporting line beneath it. POSITIONING_WHY is the longer explanation,
 // used at most once per page where a second line fits ("almost no research", never "no research").
-export const POSITIONING = 'When the protocols fail, this is your Plan B. Together, we find a way out.'
+export const POSITIONING = 'When the protocols fail, this is your Plan B for PANS. Together, we find a way out.'
 
 export const POSITIONING_LINE = 'Some kids get stuck. We’re finding out why.'
 
