@@ -3,6 +3,7 @@ import StepPage, { type HowStep } from '../_components/StepPage'
 import { BirthToNowFig } from '../_components/StepFigures'
 import { PACKET_CSS, PacketThumbs } from './Packet'
 import HelpLadder from '../_components/HelpLadder'
+import SynthesisPlusCaseReview from '../_components/SynthesisPlusCaseReview'
 import Showcase from './Showcase'
 import { SHOWCASE_CSS } from './showcase-css'
 import { EXTRA_SHEETS, FoundStrip, RESEARCH_CSS } from './Research'
@@ -118,6 +119,7 @@ export default function Page() {
       title={<>Want a human hand <em>on your child’s case?</em></>}
       what="Book with Rachel — for when you want to turbocharge healing, leave no stone unturned, or have someone go through every record, lab and note with you."
       intro={<><p className="does">{CASE_REVIEW_WHAT}</p><p>{CASE_REVIEW_HONEST}</p><p style={{ border: 0, padding: 0, margin: '14px 0 0', fontFamily: 'var(--font-display)', fontStyle: 'italic', fontSize: 18, lineHeight: 1.45, color: soft }}>{CASE_REVIEW_LIMITED}</p></>}
+      afterHero={<SynthesisPlusCaseReview here="case-review" />}
       how={HOW}
       fig={<BirthToNowFig />}
       figLabel="Birth to now"
