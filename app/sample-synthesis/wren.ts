@@ -150,13 +150,14 @@ export const THEORIES: Theory[] = [
 ]
 
 // ---- what's missing, and why (the source ledger) --------------------------
-export type GapState = 'never' | 'ordered' | 'unread' | 'parent' | 'stale'
+// The same five reasons the app's source ledger sorts every gap into. Only "never" means order it.
+export type GapState = 'never' | 'ordered' | 'parent' | 'unread' | 'aside'
 export const GAP_STATES: Record<GapState, { label: string; verb: string; color: string }> = {
   never: { label: 'Never done', verb: 'Order it', color: '#A3242F' },
   ordered: { label: 'Ordered, never resulted', verb: 'Chase the order, don’t re-order', color: '#B7791F' },
+  parent: { label: 'You told us, no page yet', verb: 'Send the page', color: '#6B46C1' },
   unread: { label: 'Uploaded, not read yet', verb: 'We read the file', color: '#2B6CB0' },
-  parent: { label: 'You told us, no page yet', verb: 'Get the page', color: '#6B46C1' },
-  stale: { label: 'Done, but old', verb: 'Recheck on the next draw', color: '#2E6E70' },
+  aside: { label: 'Set aside, not hers', verb: 'Not used', color: '#2E6E70' },
 }
 export const GAPS: Array<{ what: string; state: GapState; detail: string }> = [
   { what: 'Strep throat PCR, Wren + household', state: 'never', detail: 'Only a rapid strep in 2023. Nobody at home has been swabbed.' },
@@ -164,45 +165,51 @@ export const GAPS: Array<{ what: string; state: GapState; detail: string }> = [
   { what: 'IgG subclasses + pneumococcal titers', state: 'ordered', detail: 'On the February 2026 requisition, but no result came back. Call the lab first.' },
   { what: '2025 allergist letter', state: 'unread', detail: 'It’s a locked PDF. Try her birthday as the password and re-upload.' },
   { what: 'Zinc', state: 'parent', detail: 'You remember it was “low” at a naturopath last year. Real, but we won’t quote a number we haven’t seen.' },
-  { what: 'CBC with differential', state: 'stale', detail: 'Last run August 2024.' },
+  { what: 'A 2024 CBC in the uploads', state: 'aside', detail: 'It’s printed with her brother’s name, so we kept it out of her reading.' },
 ]
 
 // ---- tests to ask for ------------------------------------------------------
-export type Test = { name: string; tier: 'Essential' | 'Recommended'; codes: string; icd: string; finding: string; changes: string; say: string }
+// finding = why it matters (her own record). pos / neg = what it will show us: what each result would change in her plan.
+export type Test = { name: string; tier: 'Essential' | 'Recommended'; codes: string; icd: string; finding: string; pos: string; neg: string; say: string }
 export const TESTS: Test[] = [
   {
     name: 'Strep A throat PCR — Wren and everyone at home', tier: 'Essential',
     codes: 'Labcorp 180800 · CPT 87651', icd: 'Z20.818 · A49.1',
     finding: 'Flared within 48 hours of her brother’s strep (Jan 2026). Anti-DNase B rose to 395 that February.',
-    changes: 'A positive in anyone at home explains why the flares keep re-lighting.',
+    pos: 'Anyone positive is treated with their doctor, then everyone re-swabs. The flares have a source to close.',
+    neg: 'Strep moves down her list, and Mycoplasma moves up.',
     say: '“Her strep antibody went up after her brother had strep. I’d like a PCR swab for her and the household so we aren’t guessing.”',
   },
   {
     name: 'Mycoplasma IgM + IgG, with respiratory PCR', tier: 'Essential',
     codes: 'Labcorp 139845 · CPT 86738 ×2, 87581', icd: 'A49.3',
     finding: 'Winter cough every year; azithromycin helped more than amoxicillin.',
-    changes: 'Names a second infection, or rules it out.',
+    pos: 'A second infection to treat, sequenced with her doctor.',
+    neg: 'One less thing to wonder about. Strep stays the lead.',
     say: '“Azithromycin helped her and amoxicillin didn’t. I’d like to know whether Mycoplasma is part of this.”',
   },
   {
     name: 'Ferritin + iron + TIBC', tier: 'Essential',
     codes: 'CPT 82728, 83540, 83550', icd: 'E61.1 · D50.9',
     finding: 'Ferritin 14 → 17 → 19 over two years, on an iron supplement.',
-    changes: 'If it’s still low, ask why the supplement isn’t absorbing.',
+    pos: 'Still low: find out why iron isn’t absorbing before adding more.',
+    neg: 'One amplifier closed. Keep the dose her doctor sets.',
     say: '“She’s taken iron for two years and her ferritin has barely moved. Can we look at why?”',
   },
   {
     name: 'IgG subclasses + pneumococcal titers', tier: 'Recommended',
     codes: 'CPT 82787 ×4, 86317 ×23', icd: 'D80.3 · D89.9',
     finding: 'Ordered in February 2026 and never resulted. Chase it before ordering again.',
-    changes: 'Shows whether her immune system makes enough antibody to clear infections.',
+    pos: 'Low: she may not make enough antibody to clear infections, which changes how the next one is treated.',
+    neg: 'Her antibody-making is fine. The focus stays on where the strep comes from.',
     say: '“This was ordered in February and never ran. Can we find the requisition and get it drawn?”',
   },
   {
     name: 'Plasma zinc + copper + ceruloplasmin', tier: 'Recommended',
     codes: 'CPT 84630, 82525, 82390', icd: 'E60 · E61.0',
     finding: 'A zinc result you remember as low, with no page yet.',
-    changes: 'Zinc runs low in many kids with picky eating; it’s simple to correct.',
+    pos: 'Low: a simple amplifier to correct, with copper checked so the two stay balanced.',
+    neg: 'Zinc is ruled out as a reason for the chewing and picky eating.',
     say: '“A past zinc was low but I don’t have the report. Could we add it to the same draw?”',
   },
 ]
@@ -218,19 +225,55 @@ export const TREE = {
   ],
 }
 
-export const STEPS = [
-  'This week: swab Wren and everyone at home for strep (PCR)',
-  'Call the lab about the February immune order before re-ordering',
-  'Protein at breakfast and a snack before sports; log meal times',
-  'Look at her tonsils and note what you see',
-  'One blood draw, one stick: iron, Mycoplasma, zinc and copper, CBC',
-  'Bring this page and the tracker chart to her doctor',
+// daily_tracking: names, not descriptions. Each one tests a piece of the leading hypothesis.
+export const TRACK = [
+  { k: 'Anyone sick at home? Sore throat?', scale: 'yes / no', tells: 'Whether flares keep following illness in the house' },
+  { k: 'Hours since she last ate, at the hardest moment', scale: 'hours', tells: 'Whether blood-sugar dips make it louder' },
+  { k: 'Rage', scale: '0–10', tells: 'The flare itself, night by night' },
 ]
 
-export const TRACK = [
-  { k: 'Rage', scale: '0–10', tells: 'The flare signal' },
-  { k: 'Checking / hand-washing', scale: '0–10', tells: 'Slow creep vs. a flare' },
-  { k: 'Hours since she last ate, at the hardest moment', scale: 'hours', tells: 'Blood-sugar dips' },
-  { k: 'Anyone sick at home?', scale: 'yes / no', tells: 'The strep re-light' },
-  { k: 'Eye-blinking tic', scale: '0–10', tells: 'Whether it fades with the flare' },
+// ---- the leading hypothesis (the app's hypothesis card: one `leading`, no numbers) ----
+// Links: tl = a timeline marker (by its short label), lab = a lab chart, slip = the order slip, track = the tracker.
+export type LeadLink = { tl?: string; lab?: string; slip?: true; track?: true; label: string }
+export const LEADING = {
+  did: 'We think a strep infection at five was never fully cleared, and that each hit since, a steroid burst for croup and then her brother’s strep, re-lit it into an immune flare. Low iron and the leaking rental look like amplifiers that made each flare louder, not the cause.',
+  short: 'An uncleared strep, re-lit by illness at home',
+  oneLine: 'An uncleared strep, re-lit by illness at home. Her flares follow infections, and her second strep antibody rose after her brother’s strep.',
+  why: [
+    { text: 'It crept in over months after strep at five. It didn’t start overnight.', link: { tl: 'Strep throat', label: 'Strep, Jan 2023' } as LeadLink },
+    { text: 'Her worst stretch came two weeks after a steroid burst for croup: an immune hit landing on an infection that was never cleared.', link: { tl: 'Croup + steroid', label: 'Croup, Feb 2024' } as LeadLink },
+    { text: 'She flared within two days of her brother’s strep, and her second strep antibody rose after it.', link: { lab: 'Anti-DNase B', label: 'Anti-DNase B chart' } as LeadLink },
+    { text: 'Azithromycin helped more than amoxicillin ever did. That fits strep, and it’s why Mycoplasma is on her list too.', link: { tl: 'Azithromycin', label: 'Azithromycin, Oct 2024' } as LeadLink },
+  ],
+  changeMind: 'If Wren and everyone at home swab negative and her strep antibodies come down on the retest, strep moves down the list, and Mycoplasma, then the house, move up.',
+  fix: [
+    { phase: 1, t: 'Find it', d: 'Swab Wren and everyone at home for strep on the same day (PCR). Put the essential blood work on one stick: Mycoplasma and an iron panel.', link: { slip: true, label: 'The order slip' } as LeadLink },
+    { phase: 1, t: 'Treat what’s found, with her doctor', d: 'Clear the source too: anyone at home who carries strep gets treated, then everyone re-swabs.' },
+    { phase: 1, t: 'Bring the engine markers to normal', d: 'Ask why iron isn’t absorbing. Protein at every meal, which builds glutathione, the body’s own detox, and a snack before sports.', link: { lab: 'Ferritin (iron stores)', label: 'Ferritin chart' } as LeadLink },
+    { phase: 2, t: 'Only once her labs are normal', d: 'If symptoms persist, add what her behavior calls for: homeopathy, behavioral therapy, biomagnetism, phage and more.' },
+    { phase: 0, t: 'Keep tracking every night', d: 'It shows what moves, and what doesn’t, as each step lands.', link: { track: true, label: 'What to watch tonight' } as LeadLink },
+  ],
+}
+
+// ---- doctor_letter (the app's copy-paste card: gentle, a team) -------------
+export const DOCTOR_LETTER = `Dear Dr. ____,
+
+Thank you for looking after Wren. I’ve been keeping a nightly log since September, and I’d value your advice on a pattern I keep seeing: her hardest stretches seem to follow an illness in the house. The latest was after her brother’s strep in January, and her anti-DNase B rose after it.
+
+I wondered whether these three would be worth doing together, so we aren’t guessing:
+  • A strep PCR throat swab for Wren, and for the rest of us at home
+  • Mycoplasma IgM and IgG, with a respiratory PCR
+  • Ferritin and an iron panel, since her ferritin has barely moved on iron
+
+I’ve attached the codes and her tracker chart in case they help. If you see it differently, I’d really like to hear what you think. We’re glad you’re on her team.
+
+Thank you,
+Wren’s mom`
+
+// ---- next_questions (the app's "Questions only you can answer") ------------
+export const QUESTIONS = [
+  { q: 'Shine a flashlight on her tonsils. Any deep pockets, or small white stones?', why: 'Stones can hide strep where a short course doesn’t reach. Tell her doctor if you see them.' },
+  { q: 'Nosebleeds, or more nose picking, while she’s sick or getting over it?', why: 'The nose can hold an infection too. Worth mentioning at the next visit.' },
+  { q: 'Running to the bathroom during a flare, or unable to go?', why: 'Urinary urgency is an infection clue. If she can’t go at all, call her doctor the same day.' },
+  { q: 'Chewing shirts, pencils or other things that aren’t food?', why: 'It can point to low zinc or iron. Her zinc is already on the order slip.' },
 ]
