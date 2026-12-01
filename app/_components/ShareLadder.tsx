@@ -28,8 +28,8 @@ const RUNGS: Rung[] = [
     n: '5',
     tag: '5 families',
     title: 'Your Case Review, free',
-    short: 'When five families you invited have their child’s Synthesis released. Normally $400.',
-    long: 'When five families you invited have their child’s Synthesis released (Plan B’s plan for their child), your own Case Review with Rachel is free. It is normally $400. One free Case Review per family, ever.',
+    short: 'When five families you invited have their child’s Synthesis released. Normally $600.',
+    long: 'When five families you invited have their child’s Synthesis released (Plan B’s plan for their child), your own Case Review with Rachel is free. It is normally $600. One free Case Review per family, ever.',
   },
   {
     n: '+5',

@@ -341,7 +341,7 @@ export function Compare() {
         <div className="cr-cmp-col on">
           <div className="cr-stack" aria-hidden="true">{DOCS.map((d) => <i key={d.id} />)}</div>
           <p className="cr-cmp-name">The Case Review</p>
-          <p className="cr-cmp-tag">Research + a 90 min – 3 hr session · $400</p>
+          <p className="cr-cmp-tag">Research + a 90 min – 3 hr session · $600</p>
         </div>
       </div>
       {ROWS.map(([k, a, b], i) => (

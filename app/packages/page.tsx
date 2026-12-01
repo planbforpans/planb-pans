@@ -16,12 +16,12 @@
 //
 
 import CaseReviewVoices from '../_components/CaseReviewVoices'
-import { FREE_EXCEPT_ONE, LAB_REVIEW_BOOK } from '@/lib/plan-b-order'
+import { CASE_REVIEW_APPLY, CASE_REVIEW_PRICE, FREE_EXCEPT_ONE, LAB_REVIEW_BOOK } from '@/lib/plan-b-order'
 
 export const metadata = {
   title: 'What it costs | Plan B for PANS',
   description:
-    'The tools at Plan B are free. Rachel’s Lab Review ($250) and Case Review ($400) are there when you want a human read, and Minta is where you pay only for your own usage, at cost plus 25%.',
+    'The tools at Plan B are free. Rachel’s Lab Review ($250) and Case Review ($600, by application) are there when you want a human read, and Minta is where you pay only for your own usage, at cost plus 25%.',
 }
 
 const ink = '#1F2424'
@@ -35,7 +35,7 @@ const APP = 'https://app.planbforpans.com'
 // Booked AND paid through Calendly (book + pay in one step).
 // Case Review has its own dedicated event; the package + results-plan use the
 // base scheduling page until they get their own event slugs.
-const CASE_REVIEW_CAL = 'https://app.planbforpans.com/book/case-review?source=website-pricing'
+const CASE_REVIEW_CAL = CASE_REVIEW_APPLY
 
 const PACKS: { price: string; covers: string; note: string }[] = [
   { price: '$20', covers: 'A starter top-up', note: 'Try it and see how far it takes you' },
@@ -66,11 +66,11 @@ const TIERS: Tier[] = [
     badge: 'Step 3, if you want it',
   },
   {
-    price: '$400',
+    price: CASE_REVIEW_PRICE,
     name: 'The Case Review',
-    eyebrow: 'The whole case · book + pay in one step',
-    body: 'Want a human hand on your child\u2019s case? Book with Rachel \u2014 for when you want to turbocharge healing, leave no stone unturned, or have someone go through every record, lab and note with you. Rachel brings your Synthesis and every lab together into the full picture: what\u2019s going on, why, and a clear path forward. She works the case like a medical detective: research before, 90 minutes to 3 hours together, more research after, and the findings in writing, with the tests to run and their insurance codes. A fresh, dated Synthesis when the new results come in. Want the most accurate read? Right now that\u2019s Rachel, not AI.',
-    cta: 'Book a Case Review \u2014 $400 \u2192',
+    eyebrow: 'The whole case · limited, by application',
+    body: 'Want a human hand on your child\u2019s case? Apply to work with Rachel \u2014 for when you want to turbocharge healing, leave no stone unturned, or have someone go through every record, lab and note with you. Rachel brings your Synthesis and every lab together into the full picture: what\u2019s going on, why, and a clear path forward. She works the case like a medical detective: research before, 90 minutes to 3 hours together, more research after, and the findings in writing, with the tests to run and their insurance codes. A fresh, dated Synthesis when the new results come in. Want the most accurate read? Right now that\u2019s Rachel, not AI. Case Reviews are limited and by application; Rachel also does free ones on the podcast, and one form covers both.',
+    cta: `Apply for a Case Review \u2014 ${CASE_REVIEW_PRICE} \u2192`,
     href: CASE_REVIEW_CAL,
     accent: teal,
     featured: true,
@@ -128,7 +128,7 @@ export default function PricingPage() {
                 <p style={{ fontSize: 14.5, color: soft, lineHeight: 1.6, margin: '12px 0 20px', flex: 1 }}>{t.body}</p>
                 <a
                   href={t.href}
-                  target="_blank"
+                  target={t.href.startsWith('/') ? undefined : '_blank'}
                   rel="noopener noreferrer"
                   style={{ display: 'inline-block', textAlign: 'center', background: t.accent, color: '#FFFFFF', fontSize: 14.5, fontWeight: 700, padding: '13px 20px', borderRadius: 9, textDecoration: 'none' }}
                 >

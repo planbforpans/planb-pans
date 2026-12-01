@@ -1,6 +1,6 @@
 import { PACKET_CSS, SHEETS } from '../case-review/Packet'
 import { DOCS } from '../case-review/packet-data'
-import { CASE_REVIEW_HONEST, CASE_REVIEW_LIMITED } from '@/lib/plan-b-order'
+import { CASE_REVIEW_APPLY, CASE_REVIEW_HONEST, CASE_REVIEW_LIMITED, CASE_REVIEW_PRICE } from '@/lib/plan-b-order'
 
 // Rachel, 2026-12-01: "Not as a hard sell, but as a deeper look." Title + framing below are hers; one text link, no buttons.
 // "Your free Synthesis" next to "+ Case Review with Rachel ($400)" (Rachel, 2026-12-01: "We should show parents what
@@ -48,7 +48,7 @@ export default function SynthesisPlusCaseReview({ here }: { here: 'synthesis' | 
             </ul>
           </div>
           <div className="spc-col on">
-            <p className="spc-h"><span>+ Case Review with Rachel</span><b>$400</b></p>
+            <p className="spc-h"><span>+ Case Review with Rachel</span><b>{CASE_REVIEW_PRICE}</b></p>
             <p className="spc-sub">Everything in your Synthesis, plus:</p>
             <ul>
               {ADDS.map(([h, p]) => <li key={h}><b>{h}</b>{p}</li>)}
@@ -78,6 +78,7 @@ export default function SynthesisPlusCaseReview({ here }: { here: 'synthesis' | 
           <p>&ldquo;If it isn&rsquo;t worth it to you, tell me within 14 days and I&rsquo;ll refund you.&rdquo; &mdash; Rachel</p>
           <p className="spc-links">
             {onCR ? <a href="/case-review/sample">See the whole sample packet &rarr;</a> : <a href="/case-review">About the Case Review &rarr;</a>}
+            {' '}<a href={CASE_REVIEW_APPLY}>Apply for a Case Review &rarr;</a>
           </p>
         </div>
       </div>

@@ -8,7 +8,7 @@ import Showcase from './Showcase'
 import { SHOWCASE_CSS } from './showcase-css'
 import { EXTRA_SHEETS, FoundStrip, RESEARCH_CSS } from './Research'
 import { EXTRA_DOCS, FAMILY_QUOTES, MONTHLY_CAPACITY, RACHEL_VIDEO_URL } from './packet-data'
-import { CASE_REVIEW_HONEST, CASE_REVIEW_LIMITED, CASE_REVIEW_WHAT } from '@/lib/plan-b-order'
+import { CASE_REVIEW_APPLY, CASE_REVIEW_HONEST, CASE_REVIEW_LIMITED, CASE_REVIEW_PRICE, CASE_REVIEW_WHAT } from '@/lib/plan-b-order'
 // The Case Review — what it IS. Built 28 Oct 2026.
 //
 // Rachel: "I can't find the case review." She was right, and it predated the
@@ -40,7 +40,7 @@ import { CASE_REVIEW_HONEST, CASE_REVIEW_LIMITED, CASE_REVIEW_WHAT } from '@/lib
 export const metadata = {
   title: 'The Case Review | Plan B for PANS',
   description:
-    'Want a human hand on your child’s case? Book with Rachel — for when you want to turbocharge healing, leave no stone unturned, or have someone go through every record, lab and note with you. Rachel brings your Synthesis and every lab together into the full picture, then hands you the findings in writing: a decision tree, the tests to order with codes and the words to use, doctor letters, who to see and why.',
+    'Want a human hand on your child’s case? Apply to work with Rachel — for when you want to turbocharge healing, leave no stone unturned, or have someone go through every record, lab and note with you. Rachel brings your Synthesis and every lab together into the full picture, then hands you the findings in writing: a decision tree, the tests to order with codes and the words to use, doctor letters, who to see and why.',
 }
 
 const ink = '#1F2424'
@@ -48,7 +48,7 @@ const teal = '#2E6E70'
 const rule = '#E1E5E4'
 const soft = '#505858'
 
-const BOOK = 'https://app.planbforpans.com/book/case-review?source=website-case-review'
+const BOOK = CASE_REVIEW_APPLY
 
 const TIME: [string, string, string][] = [
   ['Before', 'Research', 'I read everything and look up the latest studies on what I find'],
@@ -75,7 +75,8 @@ const FAQ: Array<[string, React.ReactNode]> = [
   ['We’ve already done tons of testing.', <>That&rsquo;s when a whole-case read helps most. A thick file usually hides results that were never connected, tests drawn at the wrong time, and orders that never came back. Rachel reads all of it, in order, and finds what was missed, mis-timed, or never put together.</>],
   ['What if nothing new turns up?', <>If it isn&rsquo;t worth it to you, tell me within 14 days and I&rsquo;ll refund you in full.</>],
   ['Is this medical advice?', <>No. &ldquo;Medical detective&rdquo; describes how I work, not a license. I&rsquo;m not a doctor, and this isn&rsquo;t medical advice &mdash; not a diagnosis, not a prescription. You take it to your child&rsquo;s own doctors, who decide what is tested and treated. Nobody can promise a child will get better; what a Case Review does is make sure the next decision is made with the whole picture in front of you.</>],
-  ['Is there a free option?', <>Each week Rachel does one free Case Review as a Case File on Plan B for PANS, the podcast. <a href="/case-review/free" style={{ color: teal }}>Apply to be a Case File</a>.</>],
+  ['How do I get a Case Review?', <>Case Reviews are limited and by application. Fill out <a href={CASE_REVIEW_APPLY} style={{ color: teal }}>one short form</a>; Rachel reads every one herself and reaches out if it&rsquo;s a fit.</>],
+  ['Is there a free option?', <>Yes. Rachel does free Case Reviews on Plan B for PANS, the podcast, with names and details changed. <a href={CASE_REVIEW_APPLY} style={{ color: teal }}>Apply on the same form</a>.</>],
   ['How long does it take?', <>Research before we talk, a session of 90 minutes to 3 hours, more research afterward on the open questions, and then the packet, in writing.</>],
   ['Where does the money go?', <>Plan B for PANS is a 501(c)(3) nonprofit. Rachel&rsquo;s Lab Review and Case Review are the only things we charge for, and they pay for everything that is free &mdash; the vault, the daily tracker, Minta, and the synthesis every family gets without being asked for anything. They fund the hours, the lab-reading and the software. Nobody takes a dividend.</>],
 ]
@@ -116,8 +117,8 @@ function Capacity() {
 export default function Page() {
   return (
     <StepPage
-      title={<>Want a human hand <em>on your child’s case?</em></>}
-      what="Book with Rachel — for when you want to turbocharge healing, leave no stone unturned, or have someone go through every record, lab and note with you."
+      title={<>Case Reviews start <em>on the podcast.</em></>}
+      what={<>Apply for a free Case Review, done on <a href="/podcast" style={{ color: teal }}>Plan B for PANS, the podcast</a>. Paid Case Reviews ({CASE_REVIEW_PRICE}) are limited and by application, one box on the same form.</>}
       intro={<><p className="does">{CASE_REVIEW_WHAT}</p><p>{CASE_REVIEW_HONEST}</p><p style={{ border: 0, padding: 0, margin: '14px 0 0', fontFamily: 'var(--font-display)', fontStyle: 'italic', fontSize: 18, lineHeight: 1.45, color: soft }}>{CASE_REVIEW_LIMITED}</p></>}
       afterHero={<SynthesisPlusCaseReview here="case-review" />}
       how={HOW}
@@ -152,7 +153,7 @@ export default function Page() {
       costId="book"
       cost={
         <>
-          <p className="big">$400 <small>one Case Review, everything included</small></p>
+          <p className="big">{CASE_REVIEW_PRICE} <small>one Case Review, everything included &middot; by application</small></p>
           <ol className="crp-time">
             {TIME.map(([k, big, small]) => (
               <li key={k}><span className="k">{k}</span><span className="b">{big}</span><span className="s">{small}</span></li>
@@ -160,9 +161,12 @@ export default function Page() {
           </ol>
           <Capacity />
           <p className="promise" style={{ marginTop: 16 }}>&ldquo;If it isn&rsquo;t worth it to you, tell me within 14 days and I&rsquo;ll refund you in full.&rdquo; &mdash; Rachel</p>
+          <p style={{ fontSize: 'var(--t-body)', lineHeight: 1.55, margin: '14px 0 0', color: soft }}>
+            <b style={{ color: ink, fontWeight: 600 }}>Free Case Reviews on the podcast.</b> Rachel also does free Case Reviews on <a href="/podcast" style={{ color: teal }}>Plan B for PANS, the podcast</a>, with names and details changed. <a href={CASE_REVIEW_APPLY} style={{ color: teal }}>Apply on the same form &rarr;</a>
+          </p>
         </>
       }
-      cta={{ label: 'Book a Case Review', href: BOOK }}
+      cta={{ label: 'Apply for a Case Review', href: BOOK }}
       next={<>After the Case Review, keep troubleshooting with Minta and keep tracking until you&rsquo;re out.</>}
     >
       <style>{SHOWCASE_CSS + PAGE_CSS}</style>

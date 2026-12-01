@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react'
-import { CASE_REVIEW_LIMITED, LAB_REVIEW_BOOK } from '@/lib/plan-b-order'
+import { CASE_REVIEW_APPLY, CASE_REVIEW_LIMITED, CASE_REVIEW_PRICE, LAB_REVIEW_BOOK } from '@/lib/plan-b-order'
 
 // "How much help do you want?" (Rachel, 2026-11-30). One calm ladder, three rungs left to right by depth:
 // Minta (free), Lab Review ($250), Case Review ($400). The free rung leads and stands on its own; the paid rungs are
@@ -22,7 +22,7 @@ const ROWS: { k: string; v: Record<Col, string>; only?: 'accuracy' }[] = [
   { k: 'In writing', v: { minta: 'Your Synthesis.', lab: 'Written notes and a fresh, dated Synthesis.', case: 'Findings in writing with test codes, and a fresh, dated Synthesis when new results come in.' } },
   { k: 'Accuracy today', only: 'accuracy', v: { minta: 'AI is getting close. It isn’t there yet.', lab: 'A human read on your new results.', case: 'The most accurate read on your child’s case, for now.' } },
   { k: 'Who it suits', v: { minta: 'Families comfortable driving and troubleshooting.', lab: 'Families who got their labs and want a human read on the results.', case: 'Families who want a human hand, want to turbocharge healing, or want to leave no stone unturned.' } },
-  { k: 'Cost', v: { minta: 'Free. You pay only for your own Minta usage.', lab: '$250.', case: '$400, with a 14-day refund.' } },
+  { k: 'Cost', v: { minta: 'Free. You pay only for your own Minta usage.', lab: '$250.', case: `${CASE_REVIEW_PRICE}, by application, with a 14-day refund.` } },
 ]
 
 // 2026-11-30 (Rachel, "stay on brand"): the stock chat-bubble / test-tube / magnifier icons are replaced by three
@@ -71,7 +71,7 @@ function CaseArt() {
 }
 
 export default function HelpLadder({ here, accuracy = false, note, id = 'how-much-help' }: { here?: 'case-review'; accuracy?: boolean; note?: ReactNode; id?: string }) {
-  const caseHref = here === 'case-review' ? '#book' : '/case-review#book'
+  const caseHref = CASE_REVIEW_APPLY
   const cols: { key: Col; name: string; price: string; line: string; who: string; read: string; proof: string[]; art: ReactNode; link: ReactNode }[] = [
     {
       key: 'minta',
@@ -98,13 +98,13 @@ export default function HelpLadder({ here, accuracy = false, note, id = 'how-muc
     {
       key: 'case',
       name: 'Case Review',
-      price: '$400',
+      price: CASE_REVIEW_PRICE,
       line: 'Rachel works your whole case, birth to now: what’s going on, why, and a clear path forward.',
       who: 'For families who want a human hand on the whole case.',
       read: 'Rachel’s read is still more accurate than AI, for now.',
       proof: ['Every record, lab and note, birth to now', 'Research before and after (school, environment, medications)', 'Findings in writing with test codes'],
       art: <CaseArt />,
-      link: <a className="cta-teal hl-btn" href={caseHref}>Book a Case Review &rarr;</a>,
+      link: <a className="cta-teal hl-btn" href={caseHref}>Apply for a Case Review &rarr;</a>,
     },
   ]
   const rows = ROWS.filter((r) => !r.only || accuracy)
