@@ -3,7 +3,6 @@ import StepPage from '../_components/StepPage'
 import { TubesFig } from '../_components/StepFigures'
 import CarePath from '../_components/CarePath'
 import HelpLadder from '../_components/HelpLadder'
-import { LAB_REVIEW_BOOK } from '@/lib/plan-b-order'
 
 // Step 3 of 4: additional labs (Rachel, 2026-11-30). Opens with her line: "Your Synthesis already lists every test
 // and its codes. Here's how to get them done." The test-by-test reference (what each finds, prices, where to order)
@@ -38,7 +37,7 @@ export default function Page() {
           h: 'Or order them yourself.',
           p: <>Much of the bloodwork can be ordered online and drawn at a Labcorp or Quest site: {DIRECT.map(([t, h], i) => <span key={h}>{i ? ', ' : ''}<a href={h} rel="noopener" target="_blank">{t}</a></span>)}. Check each lab’s rules for children. Specialty tests, like full tick-borne panels, may need a clinician; a PANS-literate telehealth visit can order them.</>,
         },
-        { h: 'Upload the results.', p: <>You&rsquo;ll get a fresh, dated Synthesis. Got your results? Read them with Minta, free &mdash; or <a href={LAB_REVIEW_BOOK} rel="noopener">book a Lab Review</a> and read them with Rachel ($250).</> },
+        { h: 'Upload the results.', p: <>You&rsquo;ll get a fresh, dated Synthesis. Got your results? Read them with Minta, free.</> },
       ]}
       fig={<TubesFig />}
       figLabel="What’s still missing"

@@ -1,8 +1,9 @@
 import type { ReactNode } from 'react'
-import { CASE_REVIEW_APPLY, CASE_REVIEW_LIMITED, CASE_REVIEW_PRICE, LAB_REVIEW_BOOK } from '@/lib/plan-b-order'
+import { CASE_REVIEW_APPLY, CASE_REVIEW_LIMITED, CASE_REVIEW_PRICE } from '@/lib/plan-b-order'
 
-// "How much help do you want?" (Rachel, 2026-11-30). One calm ladder, three rungs left to right by depth:
-// Minta (free), Lab Review ($250), Case Review ($400). The free rung leads and stands on its own; the paid rungs are
+// "How much help do you want?" (Rachel, 2026-11-30). One calm ladder, two rungs left to right by depth:
+// Minta (free), Case Review (by application). Rachel, 2026-12-01: "Take out 'Book a Lab Review'." Lab Reviews are
+// booked only after a private Case Review, inside the app, so the public ladder no longer offers one. The free rung leads and stands on its own; the paid rungs are
 // what-it-is, who-it-helps and price. Rachel, 2026-11-30: "The Case Review is BARELY a sell. At least let them know my
 // read is currently better than AI." Then: "keep it light." So the Case Review rung carries the accuracy line,
 // three proof points and a button the same weight as Minta's. No featured border, no tag, no quote, no urgency.
@@ -11,23 +12,23 @@ import { CASE_REVIEW_APPLY, CASE_REVIEW_LIMITED, CASE_REVIEW_PRICE, LAB_REVIEW_B
 
 const APP = 'https://app.planbforpans.com'
 
-type Col = 'minta' | 'lab' | 'case'
+type Col = 'minta' | 'case'
 
 const ROWS: { k: string; v: Record<Col, string>; only?: 'accuracy' }[] = [
-  { k: 'Who reads it', v: { minta: 'Minta (AI), with your Synthesis.', lab: 'Rachel reads your new results with you.', case: 'Rachel, a medical detective, personally: every record, lab and note, birth to now.' } },
-  { k: 'Labs', v: { minta: 'You order the tests from your Synthesis and upload them; Minta reads them with you.', lab: 'You order the tests from your Synthesis, upload them, then book a session.', case: 'Rachel reads every result together and spots what the AI can miss.' } },
-  { k: 'Depth', v: { minta: 'Answers your questions as they come.', lab: 'One focused session on the new results: what’s off, what changed, what to do next.', case: 'About 6 hours of Rachel’s work: research before and after, and time together.' } },
-  { k: 'Extra research', v: { minta: '', lab: '', case: 'IEP and 504 help, letters to school, environmental exposures near home, medication interactions (for example, SSRIs with antibiotics).' } },
-  { k: 'Order of operations', v: { minta: 'Minta suggests next steps.', lab: 'Rachel tells you what the new results change and what to do next.', case: 'Rachel builds your plan in order: what first, what can wait, what to test.' } },
-  { k: 'In writing', v: { minta: 'Your Synthesis.', lab: 'Written notes and a fresh, dated Synthesis.', case: 'Findings in writing with test codes, and a fresh, dated Synthesis when new results come in.' } },
-  { k: 'Accuracy today', only: 'accuracy', v: { minta: 'AI is getting close. It isn’t there yet.', lab: 'A human read on your new results.', case: 'The most accurate read on your child’s case, for now.' } },
-  { k: 'Who it suits', v: { minta: 'Families comfortable driving and troubleshooting.', lab: 'Families who got their labs and want a human read on the results.', case: 'Families who want a human hand, want to turbocharge healing, or want to leave no stone unturned.' } },
-  { k: 'Cost', v: { minta: 'Free. You pay only for your own Minta usage.', lab: '$250.', case: `${CASE_REVIEW_PRICE}, by application, with a 14-day refund.` } },
+  { k: 'Who reads it', v: { minta: 'Minta (AI), with your Synthesis.', case: 'Rachel, a medical detective, personally: every record, lab and note, birth to now.' } },
+  { k: 'Labs', v: { minta: 'You order the tests from your Synthesis and upload them; Minta reads them with you.', case: 'Rachel reads every result together and spots what the AI can miss.' } },
+  { k: 'Depth', v: { minta: 'Answers your questions as they come.', case: 'About 6 hours of Rachel’s work: research before and after, and time together.' } },
+  { k: 'Extra research', v: { minta: '', case: 'IEP and 504 help, letters to school, environmental exposures near home, medication interactions (for example, SSRIs with antibiotics).' } },
+  { k: 'Order of operations', v: { minta: 'Minta suggests next steps.', case: 'Rachel builds your plan in order: what first, what can wait, what to test.' } },
+  { k: 'In writing', v: { minta: 'Your Synthesis.', case: 'Findings in writing with test codes, and a fresh, dated Synthesis when new results come in.' } },
+  { k: 'Accuracy today', only: 'accuracy', v: { minta: 'AI is getting close. It isn’t there yet.', case: 'The most accurate read on your child’s case, for now.' } },
+  { k: 'Who it suits', v: { minta: 'Families comfortable driving and troubleshooting.', case: 'Families who want a human hand, want to turbocharge healing, or want to leave no stone unturned.' } },
+  { k: 'Cost', v: { minta: 'Free. You pay only for your own Minta usage.', case: `${CASE_REVIEW_PRICE}, by application, with a 14-day refund.` } },
 ]
 
-// 2026-11-30 (Rachel, "stay on brand"): the stock chat-bubble / test-tube / magnifier icons are replaced by three
+// 2026-11-30 (Rachel, "stay on brand"): the stock chat-bubble / test-tube / magnifier icons are replaced by two
 // drawings of the page each rung actually hands you, in the same hairline ink as the packet: a conversation written
-// down, one lab sheet with a value circled, and a packet whose top page is the Decision Tree. All three rungs now
+// down, and a packet whose top page is the Decision Tree. Both rungs
 // share one structure (line, who, an honest note on the read, three points, one button).
 function MintaArt() {
   return (
@@ -37,19 +38,6 @@ function MintaArt() {
       <path className="hl-soft" d="M16 27v12M20 28h22M20 33h18M20 38h20" />
       <path d="M12 47h26M12 53h16" />
       <path className="hl-soft" d="M58 22h26M58 30h40M58 38h32" strokeDasharray="1 4" />
-    </svg>
-  )
-}
-
-function LabArt() {
-  return (
-    <svg viewBox="0 0 120 64" aria-hidden="true">
-      <rect x="6" y="4" width="44" height="56" className="hl-paper" />
-      <path d="M12 12h30" />
-      {[21, 29, 37, 45, 53].map((y) => <path key={y} d={`M12 ${y}h16M34 ${y}h8`} />)}
-      <path className="hl-soft" d="M30.5 37.5c1-4.5 9.5-5.4 12.8-2.2 3 3-.4 6.6-6 6.9-5.3.3-8.3-2-6.4-5.7 1-1.7 3.4-2.7 6-2.9" />
-      <path className="hl-soft" d="M58 42 C70 40 76 30 86 28 S104 22 114 18" />
-      {[[58, 42], [86, 28], [114, 18]].map(([x, y]) => <circle key={x} cx={x} cy={y} r="2.2" className="hl-dot" />)}
     </svg>
   )
 }
@@ -85,17 +73,6 @@ export default function HelpLadder({ here, accuracy = false, note, id = 'how-muc
       link: <a className="cta-teal hl-btn" href={`${APP}/try`} rel="noopener">Start with Minta &rarr;</a>,
     },
     {
-      key: 'lab',
-      name: 'Lab Review',
-      price: '$250',
-      line: 'Rachel reads your new results with you: what’s off, what changed, what’s next.',
-      who: 'For families who got their labs and want a human read.',
-      read: 'A human read on your new results.',
-      proof: ['One focused session on the new results', 'What changed since the last draw', 'Written notes and a fresh, dated Synthesis'],
-      art: <LabArt />,
-      link: <a className="cta-teal hl-btn" href={LAB_REVIEW_BOOK} rel="noopener">Book a Lab Review &rarr;</a>,
-    },
-    {
       key: 'case',
       name: 'Case Review',
       price: CASE_REVIEW_PRICE,
@@ -115,14 +92,14 @@ export default function HelpLadder({ here, accuracy = false, note, id = 'how-muc
       <div className="hl-in">
         <p className="hl-k">After your Synthesis</p>
         <h2 id={`${id}-t`}>How much help do you want?</h2>
-        <p className="hl-dek">The tools are free. Rachel&rsquo;s Lab Review and Case Review are there when you want a human read.</p>
+        <p className="hl-dek">The tools are free. Rachel&rsquo;s Case Review is there when you want a human read.</p>
         {note && <p className="hl-note">{note}</p>}
 
         <ol className="hl-rungs">
           {cols.map((c, i) => (
             <li key={c.key} className={`hl-rung hl-${c.key}`} style={{ ['--d' as string]: `${i * 120}ms` }}>
               <div className="hl-art">{c.art}</div>
-              <p className="hl-depth">{String(i + 1).padStart(2, '0')} <span>/ 03</span></p>
+              <p className="hl-depth">{String(i + 1).padStart(2, '0')} <span>/ {String(cols.length).padStart(2, '0')}</span></p>
               <h3><span>{c.name}</span><b>{c.price}</b></h3>
               <p className="hl-line">{c.line}</p>
               <p className="hl-who">{c.who}</p>
@@ -180,7 +157,7 @@ const CSS = `
 .hl-k{font-family:var(--font-mono);font-size:var(--t-label);letter-spacing:.2em;text-transform:uppercase;color:var(--teal);margin:0 0 22px;padding-top:14px;border-top:1px solid var(--ink)}
 .hl h2{font-family:var(--font-display);font-weight:400;font-size:var(--t-h2);line-height:1.04;letter-spacing:-.02em;margin:0 0 12px}
 .hl-dek{font-size:var(--t-body);line-height:1.6;color:var(--ink-soft);margin:0 0 clamp(28px,4vw,44px);max-width:60ch}
-.hl-rungs{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--sand);border:1px solid var(--sand);position:relative;align-items:stretch}
+.hl-rungs{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--sand);border:1px solid var(--sand);position:relative;align-items:stretch}
 .hl-rung{background:#fff;padding:clamp(20px,2.4vw,30px);display:flex;flex-direction:column;position:relative}
 .hl-acc{font-family:var(--font-display);font-style:italic;font-size:18px;line-height:1.35;color:var(--teal-deep);margin:0 0 12px;min-height:2.7em}
 .hl-proof{list-style:none;margin:0 0 20px;padding:0}
