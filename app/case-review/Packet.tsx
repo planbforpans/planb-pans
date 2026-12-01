@@ -326,7 +326,7 @@ const ROWS: Array<[string, string, string]> = [
   ['Who to see', '—', 'Named practitioners and clinics, and why each one fits your child'],
   ['Beyond the standard', '—', 'The whole map — phage, homeopathy, biomagnetism, supplements — and the order to try them in'],
   ['Extra research', '—', 'Medication interactions, the environment around your home, IEP / 504 accommodations and a letter to the school, when your child needs them'],
-  ['Talking it through', 'Minta, any time', '90 minutes to 3 hours with Rachel, follow-up in writing afterward, and Minta with the whole review loaded'],
+  ['Talking it through', 'Minta, any time', 'Time with Rachel (about 6 hours of her work in all), follow-up in writing afterward, and Minta with the whole review loaded'],
 ]
 
 export function Compare() {
@@ -341,7 +341,7 @@ export function Compare() {
         <div className="cr-cmp-col on">
           <div className="cr-stack" aria-hidden="true">{DOCS.map((d) => <i key={d.id} />)}</div>
           <p className="cr-cmp-name">The Case Review</p>
-          <p className="cr-cmp-tag">Research + a 90 min – 3 hr session · $600</p>
+          <p className="cr-cmp-tag">About 6 hours of Rachel’s work · $600</p>
         </div>
       </div>
       {ROWS.map(([k, a, b], i) => (

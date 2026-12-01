@@ -36,6 +36,9 @@ import { CASE_REVIEW_APPLY, CASE_REVIEW_HONEST, CASE_REVIEW_LIMITED, CASE_REVIEW
 //    for -> what you get -> proof -> extras -> price + contrast -> FAQ -> book.
 //    "What it is not" and "Where the money goes" now live in the FAQ. The
 //    quotes, video and capacity slots stay hidden until filled in packet-data.ts.
+//  - 2026-12-01 (Rachel: "It should just be: apply for the free Case Review. Check a box if you want a private
+//    read, by application only."): every button points to the one form. The private read is one short line here
+//    (about 6 hours of Rachel's work, not recorded, $600, 14-day refund). No comparison, no upsell.
 
 export const metadata = {
   title: 'The Case Review | Plan B for PANS',
@@ -50,12 +53,6 @@ const soft = '#505858'
 
 const BOOK = CASE_REVIEW_APPLY
 
-const TIME: [string, string, string][] = [
-  ['Before', 'Research', 'I read everything and look up the latest studies on what I find'],
-  ['The session', '90 min – 3 hours', 'You and me, on your child’s case'],
-  ['After', 'More research', 'On the open questions, then follow-up in writing'],
-]
-
 const WHO_FOR: string[] = [
   'You have a binder of labs, and nobody has ever read them together.',
   'Every specialist looks at one piece, and the pieces don’t add up.',
@@ -66,7 +63,7 @@ const WHO_FOR: string[] = [
 const HOW: HowStep[] = [
   { h: 'You send everything.', p: 'Every lab, every discharge summary, every portal screenshot. Photos of paper are fine, and nothing needs organizing. If records are missing, Rachel writes the requests for you.' },
   { h: 'Rachel researches first.', p: 'She works the case like a medical detective. Birth to now, in order, as one story: what was abnormal, what was never run, what was tried and what happened after, plus the latest studies on what she finds.' },
-  { h: 'You talk, 90 minutes to 3 hours.', p: 'You fill in what no record holds and ask everything you’ve been saving up.' },
+  { h: 'You talk.', p: 'You fill in what no record holds and ask everything you’ve been saving up.' },
   { h: 'More research, then the packet.', p: 'She chases the open questions, sends the findings in writing, and checks in afterward. Minta has the whole review loaded.' },
 ]
 
@@ -75,9 +72,9 @@ const FAQ: Array<[string, React.ReactNode]> = [
   ['We’ve already done tons of testing.', <>That&rsquo;s when a whole-case read helps most. A thick file usually hides results that were never connected, tests drawn at the wrong time, and orders that never came back. Rachel reads all of it, in order, and finds what was missed, mis-timed, or never put together.</>],
   ['What if nothing new turns up?', <>If it isn&rsquo;t worth it to you, tell me within 14 days and I&rsquo;ll refund you in full.</>],
   ['Is this medical advice?', <>No. &ldquo;Medical detective&rdquo; describes how I work, not a license. I&rsquo;m not a doctor, and this isn&rsquo;t medical advice &mdash; not a diagnosis, not a prescription. You take it to your child&rsquo;s own doctors, who decide what is tested and treated. Nobody can promise a child will get better; what a Case Review does is make sure the next decision is made with the whole picture in front of you.</>],
-  ['How do I get a Case Review?', <>Case Reviews are limited and by application. Fill out <a href={CASE_REVIEW_APPLY} style={{ color: teal }}>one short form</a>; Rachel reads every one herself and reaches out if it&rsquo;s a fit.</>],
-  ['Is there a free option?', <>Yes. Rachel does free Case Reviews on Plan B for PANS, the podcast, with names and details changed. <a href={CASE_REVIEW_APPLY} style={{ color: teal }}>Apply on the same form</a>.</>],
-  ['How long does it take?', <>Research before we talk, a session of 90 minutes to 3 hours, more research afterward on the open questions, and then the packet, in writing.</>],
+  ['How do I get a Case Review?', <>Fill out <a href={CASE_REVIEW_APPLY} style={{ color: teal }}>one short form</a>. Case Reviews are free and done on Plan B for PANS, the podcast, with names and details changed. Rachel reads every application herself and reaches out if it&rsquo;s a fit.</>],
+  ['Can it be private?', <>Yes. Tick the one box on the form for a private read: about 6 hours of Rachel&rsquo;s work, not recorded, {CASE_REVIEW_PRICE}, by application only.</>],
+  ['How long does it take?', <>About 6 hours of Rachel&rsquo;s work: research before you talk, the conversation, more research afterward on the open questions, and then the packet, in writing.</>],
   ['Where does the money go?', <>Plan B for PANS is a 501(c)(3) nonprofit. Rachel&rsquo;s Lab Review and Case Review are the only things we charge for, and they pay for everything that is free &mdash; the vault, the daily tracker, Minta, and the synthesis every family gets without being asked for anything. They fund the hours, the lab-reading and the software. Nobody takes a dividend.</>],
 ]
 
@@ -117,8 +114,8 @@ function Capacity() {
 export default function Page() {
   return (
     <StepPage
-      title={<>Case Reviews start <em>on the podcast.</em></>}
-      what={<>Apply for a free Case Review, done on <a href="/podcast" style={{ color: teal }}>Plan B for PANS, the podcast</a>. Paid Case Reviews ({CASE_REVIEW_PRICE}) are limited and by application, one box on the same form.</>}
+      title={<>Apply for a <em>free Case Review.</em></>}
+      what={<>Done on <a href="/podcast" style={{ color: teal }}>Plan B for PANS, the podcast</a>, with names and details changed. One short form.</>}
       intro={<><p className="does">{CASE_REVIEW_WHAT}</p><p>{CASE_REVIEW_HONEST}</p><p style={{ border: 0, padding: 0, margin: '14px 0 0', fontFamily: 'var(--font-display)', fontStyle: 'italic', fontSize: 18, lineHeight: 1.45, color: soft }}>{CASE_REVIEW_LIMITED}</p></>}
       afterHero={<SynthesisPlusCaseReview here="case-review" />}
       how={HOW}
@@ -153,20 +150,15 @@ export default function Page() {
       costId="book"
       cost={
         <>
-          <p className="big">{CASE_REVIEW_PRICE} <small>one Case Review, everything included &middot; by application</small></p>
-          <ol className="crp-time">
-            {TIME.map(([k, big, small]) => (
-              <li key={k}><span className="k">{k}</span><span className="b">{big}</span><span className="s">{small}</span></li>
-            ))}
-          </ol>
+          <p className="big">Free <small>on Plan B for PANS, the podcast &middot; by application</small></p>
           <Capacity />
-          <p className="promise" style={{ marginTop: 16 }}>&ldquo;If it isn&rsquo;t worth it to you, tell me within 14 days and I&rsquo;ll refund you in full.&rdquo; &mdash; Rachel</p>
           <p style={{ fontSize: 'var(--t-body)', lineHeight: 1.55, margin: '14px 0 0', color: soft }}>
-            <b style={{ color: ink, fontWeight: 600 }}>Free Case Reviews on the podcast.</b> Rachel also does free Case Reviews on <a href="/podcast" style={{ color: teal }}>Plan B for PANS, the podcast</a>, with names and details changed. <a href={CASE_REVIEW_APPLY} style={{ color: teal }}>Apply on the same form &rarr;</a>
+            Private read: about 6 hours of Rachel&rsquo;s work, not recorded, {CASE_REVIEW_PRICE}, by application only. One box on the same form.
           </p>
+          <p className="promise" style={{ marginTop: 12 }}>&ldquo;If it isn&rsquo;t worth it to you, tell me within 14 days and I&rsquo;ll refund you in full.&rdquo; &mdash; Rachel</p>
         </>
       }
-      cta={{ label: 'Apply for a Case Review', href: BOOK }}
+      cta={{ label: 'Apply for a free Case Review', href: BOOK }}
       next={<>After the Case Review, keep troubleshooting with Minta and keep tracking until you&rsquo;re out.</>}
     >
       <style>{SHOWCASE_CSS + PAGE_CSS}</style>
@@ -269,12 +261,6 @@ const PAGE_CSS = `
 .crp-extra { list-style: none; margin: 8px 0 40px; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1px; background: ${rule}; border: 1px solid ${rule}; }
 .crp-extra li { background: #fff; padding: 18px 18px 20px; font-size: 15px; line-height: 1.5; color: ${soft}; }
 .crp-extra b { display: block; font-family: var(--font-display); font-weight: 500; font-size: 20px; line-height: 1.2; color: ${ink}; margin: 0 0 6px; }
-.crp-time { list-style: none; margin: 16px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1px; background: ${rule}; border: 1px solid ${rule}; }
-.crp-time li { background: var(--cream-light); padding: 10px 12px; }
-.crp-time span { display: block; }
-.crp-time .k { font-family: var(--font-mono); font-size: var(--t-label); letter-spacing: .14em; text-transform: uppercase; color: ${soft}; }
-.crp-time .b { font-family: var(--font-display); font-size: clamp(20px, 2.4vw, 26px); line-height: 1.15; color: ${teal}; margin: 3px 0 2px; }
-.crp-time .s { font-size: 14px; line-height: 1.4; color: ${soft}; }
 .crp-who { list-style: none; margin: 8px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px; background: ${rule}; border: 1px solid ${rule}; }
 .crp-who li { background: #fff; padding: 22px 20px 24px; font-family: var(--font-display); font-size: clamp(19px, 1.9vw, 23px); line-height: 1.3; }
 .crp-who span { display: block; font-family: var(--font-mono); font-size: 11px; color: ${teal}; margin-bottom: 10px; letter-spacing: .1em; }

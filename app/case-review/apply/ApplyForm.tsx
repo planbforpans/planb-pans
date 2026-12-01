@@ -3,9 +3,9 @@
 import { useState } from 'react'
 import { CASE_REVIEW_PRICE, TRACKER_START } from '@/lib/plan-b-order'
 
-// The one Case Review application (Rachel, 2026-12-01: "Make the paid case studies limited and by application. I offer
-// the free ones for the podcast online." / "It's just a box to tick."). A family applies for the free podcast Case
-// Review, and can tick a box to be considered for a paid one too, or instead. Same fields and consent pattern as the
+// The one Case Review application (Rachel, 2026-12-01: "It should just be: apply for the free Case Review. Check a box
+// if you want a private read, by application only."). A family applies for the free podcast Case Review; one plain box
+// switches it to a private read instead. No upselling around the box, and the thank-you is tracking + Synthesis only. Same fields and consent pattern as the
 // Documenting Hope / Orlando live-case application (app repo: src/app/orlando/Forms.tsx), and it posts to the same
 // endpoint and event as the free Case Review of the week, so applications land in event_signups (admin/events) and in
 // Rachel's inbox the same way. No confirmation email to the parent. If the endpoint can't be reached, the parent's own
@@ -42,8 +42,8 @@ type ConsentKey = 'podcast' | 'not_advice' | 'prep'
 
 export default function ApplyForm() {
   const [f, setF] = useState<Record<string, string>>({ website: '' })
-  const [free, setFree] = useState(true)
   const [paid, setPaid] = useState(false)
+  const free = !paid
   const [labs, setLabs] = useState('')
   const [earbuds, setEarbuds] = useState<'' | 'yes' | 'no'>('')
   const [c, setC] = useState<Record<ConsentKey, boolean>>({ podcast: false, not_advice: false, prep: false })
@@ -77,12 +77,11 @@ export default function ApplyForm() {
     <form
       onSubmit={async (e) => {
         e.preventDefault(); setErr('')
-        if (!free && !paid) { setErr('Please choose at least one: the free podcast Case Review, a paid Case Review, or both.'); return }
         if (!labs) { setErr('Please tell us whether you have labs on hand.'); return }
         if (free && !earbuds) { setErr('Please answer the earbuds question.'); return }
         if (consents.some(([k]) => !c[k])) { setErr('Please check every box at the bottom to be considered.'); return }
         setState('busy')
-        const applying = free && paid ? 'free podcast + paid' : free ? 'free podcast' : 'paid'
+        const applying = free ? 'free podcast' : 'private read'
         const answers: Record<string, string> = { applying_for: applying, wants_free: free ? 'yes' : 'no', wants_paid: paid ? 'yes' : 'no' }
         for (const q of Q) answers[q.key] = f[q.key] || ''
         answers.labs_on_hand = labs
@@ -98,7 +97,7 @@ export default function ApplyForm() {
           const r = await fetch(ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
           if (r.ok) { setState('done'); window.scrollTo({ top: 0, behavior: 'smooth' }); return }
           const j = await r.json().catch(() => ({} as { error?: string }))
-          // A paid-only application (no podcast consent) falls through to email if the endpoint still requires it.
+          // A private-read application (no podcast consent) falls through to email if the endpoint still requires it.
           if (r.status === 400 && j.error && j.error !== 'Unknown event' && free) { setErr(j.error); setState('idle'); return }
         } catch {}
         const lines = [
@@ -115,17 +114,10 @@ export default function ApplyForm() {
         setState('mailed')
       }}
     >
-      <fieldset style={{ border: 0, padding: 0, margin: '8px 0 0' }}>
-        <legend style={{ ...lbl, margin: '10px 0 2px' }}>What are you applying for?</legend>
-        <label style={choice}>
-          <input type="checkbox" checked={free} onChange={(e) => setFree(e.target.checked)} style={{ marginTop: 4, width: 18, height: 18 }} />
-          <span>A free Case Review on the podcast</span>
-        </label>
-        <label style={{ ...choice, borderTop: '1px solid #E1E5E4' }}>
-          <input type="checkbox" checked={paid} onChange={(e) => setPaid(e.target.checked)} style={{ marginTop: 4, width: 18, height: 18 }} />
-          <span>Also consider me for a paid Case Review ({CASE_REVIEW_PRICE})</span>
-        </label>
-      </fieldset>
+      <label style={{ ...choice, margin: '8px 0 0' }}>
+        <input type="checkbox" checked={paid} onChange={(e) => setPaid(e.target.checked)} style={{ marginTop: 4, width: 18, height: 18 }} />
+        <span>I&rsquo;d like a private read instead: about 6 hours of Rachel&rsquo;s work, not recorded, {CASE_REVIEW_PRICE}, by application only.</span>
+      </label>
 
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '0 16px' }}>
         <label style={lbl}>Your name<input style={input} required value={f.parent_name || ''} onChange={set('parent_name')} autoComplete="name" /></label>

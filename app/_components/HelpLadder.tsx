@@ -16,7 +16,7 @@ type Col = 'minta' | 'lab' | 'case'
 const ROWS: { k: string; v: Record<Col, string>; only?: 'accuracy' }[] = [
   { k: 'Who reads it', v: { minta: 'Minta (AI), with your Synthesis.', lab: 'Rachel reads your new results with you.', case: 'Rachel, a medical detective, personally: every record, lab and note, birth to now.' } },
   { k: 'Labs', v: { minta: 'You order the tests from your Synthesis and upload them; Minta reads them with you.', lab: 'You order the tests from your Synthesis, upload them, then book a session.', case: 'Rachel reads every result together and spots what the AI can miss.' } },
-  { k: 'Depth', v: { minta: 'Answers your questions as they come.', lab: 'One focused session on the new results: what’s off, what changed, what to do next.', case: '90 minutes to 3 hours together, plus research before and after.' } },
+  { k: 'Depth', v: { minta: 'Answers your questions as they come.', lab: 'One focused session on the new results: what’s off, what changed, what to do next.', case: 'About 6 hours of Rachel’s work: research before and after, and time together.' } },
   { k: 'Extra research', v: { minta: '', lab: '', case: 'IEP and 504 help, letters to school, environmental exposures near home, medication interactions (for example, SSRIs with antibiotics).' } },
   { k: 'Order of operations', v: { minta: 'Minta suggests next steps.', lab: 'Rachel tells you what the new results change and what to do next.', case: 'Rachel builds your plan in order: what first, what can wait, what to test.' } },
   { k: 'In writing', v: { minta: 'Your Synthesis.', lab: 'Written notes and a fresh, dated Synthesis.', case: 'Findings in writing with test codes, and a fresh, dated Synthesis when new results come in.' } },
