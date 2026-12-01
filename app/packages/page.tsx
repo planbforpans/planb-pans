@@ -10,18 +10,18 @@
 // on one screen. The orientation is gone entirely.
 //
 // Now (Rachel, 2026-11-30): the free tools, Minta (pay only for your own usage, at cost + 25%), and
-// Rachel's two human reads: the Lab Review ($250, restored: "Lab reviews are important") and the
-// Case Review ($400, the deepest). The hourly calls stay off the site.
+// Rachel's human read: the Case Review (by application). Rachel, 2026-12-01: "Take out 'Book a Lab Review'."
+// Lab Reviews are booked only after a private Case Review, inside the app. The hourly calls stay off the site.
 // Prices must stay in sync with /api/synthesis-checkout in planb-app.
 //
 
 import CaseReviewVoices from '../_components/CaseReviewVoices'
-import { CASE_REVIEW_APPLY, CASE_REVIEW_PRICE, FREE_EXCEPT_ONE, LAB_REVIEW_BOOK } from '@/lib/plan-b-order'
+import { CASE_REVIEW_APPLY, CASE_REVIEW_PRICE, FREE_EXCEPT_ONE } from '@/lib/plan-b-order'
 
 export const metadata = {
   title: 'What it costs | Plan B for PANS',
   description:
-    'The tools at Plan B are free. Rachel’s Lab Review ($250) and Case Review ($600, by application) are there when you want a human read, and Minta is where you pay only for your own usage, at cost plus 25%.',
+    'The tools at Plan B are free. Rachel’s Case Review ($600, by application) is there when you want a human read, and Minta is where you pay only for your own usage, at cost plus 25%.',
 }
 
 const ink = '#1F2424'
@@ -56,16 +56,6 @@ type Tier = {
 }
 const TIERS: Tier[] = [
   {
-    price: '$250',
-    name: 'Lab Review',
-    eyebrow: 'New labs to go over · book + pay in one step',
-    body: 'When new results come back, Rachel goes over every page against your child\u2019s whole record: what\u2019s off, what changed, what it means, what is still missing, and what to do next. One focused session on the new results, then written notes and a fresh, dated Synthesis.',
-    cta: 'Book a Lab Review \u2014 $250 \u2192',
-    href: LAB_REVIEW_BOOK,
-    accent: teal,
-    badge: 'Step 3, if you want it',
-  },
-  {
     price: CASE_REVIEW_PRICE,
     name: 'The Case Review',
     eyebrow: 'The whole case · limited, by application',
@@ -89,8 +79,7 @@ export default function PricingPage() {
           </h1>
           <p style={{ fontSize: 18, lineHeight: 1.7, color: soft, maxWidth: 680, margin: 0 }}>
             <strong style={{ color: ink }}>{FREE_EXCEPT_ONE}</strong> Your records, your daily tracking and your
-            synthesis are free, and they come first for everybody. The Lab Review is Rachel reading your new results
-            with you; the Case Review is Rachel herself going through your child&rsquo;s whole record with you.
+            synthesis are free, and they come first for everybody. The Case Review is Rachel herself going through your child&rsquo;s whole record with you.
           </p>
           <div style={{ marginTop: 22 }}>
             <a href={`${APP}/signup`} style={{ display: 'inline-block', background: teal, color: '#FFFFFF', fontSize: 16, fontWeight: 700, padding: '14px 32px', borderRadius: 9, textDecoration: 'none' }}>Start free →</a>
@@ -103,7 +92,7 @@ export default function PricingPage() {
         <div className="pb-container" style={{ maxWidth: 1040, margin: '0 auto' }}>
           <p style={{ color: gold, fontSize: 12, letterSpacing: '0.14em', textTransform: 'uppercase', fontWeight: 700, margin: '0 0 12px' }}>When you&rsquo;d rather not do it alone</p>
 
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: 18 }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: 18, maxWidth: 640 }}>
             {TIERS.map((t) => (
               <div
                 key={t.name}
@@ -145,7 +134,7 @@ export default function PricingPage() {
           <p style={{ fontSize: 13.5, color: soft, lineHeight: 1.6, margin: '18px 0 0', maxWidth: 720 }}>
             Your first synthesis is free and self-serve. Working with Rachel is the human-reviewed path — the{' '}
             <strong style={{ color: ink }}>results plan</strong> is built from your real test results, and a full plan
-            only comes from one she has read by hand. The Lab Review and the Case Review are each booked and paid in one step.
+            only comes from one she has read by hand. The Case Review is by application.
             Always meant to bring to your child&rsquo;s doctor, not replace them.
           </p>
         </div>
@@ -258,8 +247,8 @@ export default function PricingPage() {
           <h2 style={{ fontFamily: 'var(--font-display)', fontSize: 28, fontWeight: 500, margin: '0 0 16px' }}>Where the money goes</h2>
           <p style={{ fontSize: 16.5, lineHeight: 1.65, color: soft, margin: 0 }}>
             Plan B for PANS is a <strong style={{ color: ink }}>501(c)(3) nonprofit</strong> (EIN 42&#8209;2258077).
-            Rachel&rsquo;s Lab Review and Case Review are the only services we charge for (Minta top-ups only
-            cover your own usage, at cost plus 25%), and they are what pays for everything that is free &mdash; the
+            Rachel&rsquo;s Case Review is the only service we charge for (Minta top-ups only
+            cover your own usage, at cost plus 25%), and it is what pays for everything that is free &mdash; the
             vault, the daily tracker, and the synthesis every family gets without being asked for anything. Every dollar goes back into the hours,
             the lab&#8209;reading and the software. Nobody takes a dividend.
           </p>

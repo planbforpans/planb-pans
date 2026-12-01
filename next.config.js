@@ -19,6 +19,8 @@ const nextConfig = {
       { source: '/pricing', destination: '/packages', permanent: true },
       // One Case Review application for free (podcast) and paid (2026-12-01).
       { source: '/case-review/free', destination: '/case-review/apply', permanent: false },
+      // No public Lab Review (Rachel, 2026-12-01: "Take out 'Book a Lab Review'."). Old links land on the Case Review.
+      ...['/lab-review', '/lab-reviews', '/book-lab-review'].map((source) => ({ source, destination: '/case-review', permanent: false })),
       // One privacy policy (2026-11-29): the app's, at app.planbforpans.com/privacy.
       // The site's own copy had drifted from it. 308 so search engines and old
       // links move for good; /delete-my-data follows so both live in one place.

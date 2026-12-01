@@ -76,7 +76,7 @@ const FAQ: Array<[string, React.ReactNode]> = [
   ['How do I get a Case Review?', <>Fill out <a href={CASE_REVIEW_APPLY} style={{ color: teal }}>one short form</a>. Case Reviews are free and done on Plan B for PANS, the podcast, with names and details changed. Rachel reads every application herself and reaches out if it&rsquo;s a fit.</>],
   ['Can it be private?', <>Yes. Tick the one box on the form for a private read: about 6 hours of Rachel&rsquo;s work, not recorded, {CASE_REVIEW_PRICE}, by application only.</>],
   ['How long does it take?', <>About 6 hours of Rachel&rsquo;s work: research before you talk, the conversation, more research afterward on the open questions, and then the packet, in writing.</>],
-  ['Where does the money go?', <>Plan B for PANS is a 501(c)(3) nonprofit. Rachel&rsquo;s Lab Review and Case Review are the only things we charge for, and they pay for everything that is free &mdash; the vault, the daily tracker, Minta, and the synthesis every family gets without being asked for anything. They fund the hours, the lab-reading and the software. Nobody takes a dividend.</>],
+  ['Where does the money go?', <>Plan B for PANS is a 501(c)(3) nonprofit. Rachel&rsquo;s Case Review is the only thing we charge for, and it pays for everything that is free &mdash; the vault, the daily tracker, Minta, and the synthesis every family gets without being asked for anything. It funds the hours, the lab-reading and the software. Nobody takes a dividend.</>],
 ]
 
 // The strongest Case Review voices go high on the page as letter cards; the
@@ -197,7 +197,7 @@ export default function Page() {
         </div>
       </section>
 
-      {/* How much help do you want? Minta, Lab Review, Case Review, with the full comparison collapsed. */}
+      {/* How much help do you want? Minta and Case Review, with the full comparison collapsed. */}
       <HelpLadder here="case-review" accuracy />
 
       {/* Proof */}
