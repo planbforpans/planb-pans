@@ -122,7 +122,7 @@ function Hero() {
         </aside>
       </div>
       <div className="ss-in ss-video ss-rise" style={{ ['--d' as string]: '360ms' }}>
-        <p className="ss-k">Watch it first &middot; 1 min</p>
+        <p className="ss-k">Watch it first &middot; 1&frac12; min</p>
         <SynthesisVideo />
       </div>
       <nav className="ss-in ss-key ss-rise" style={{ ['--d' as string]: '400ms' }} aria-label="What is in this sample">

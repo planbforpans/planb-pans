@@ -16,9 +16,13 @@ export const metadata: Metadata = {
     siteName: 'Plan B for PANS',
     type: 'website',
     locale: 'en_US',
+    title: 'Plan B for PANS',
+    description: 'When the protocols fail, this is your Plan B. Free tracker, free Synthesis, and Minta. Together, we find a way out.',
   },
   twitter: {
     card: 'summary_large_image',
+    title: 'Plan B for PANS',
+    description: 'When the protocols fail, this is your Plan B. Free tracker, free Synthesis, and Minta. Together, we find a way out.',
   },
   // Activates once NEXT_PUBLIC_GSC_VERIFICATION is set in the Vercel env.
   // Renders <meta name="google-site-verification" ...> for Search Console.

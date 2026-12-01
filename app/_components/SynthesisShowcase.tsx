@@ -1148,7 +1148,7 @@ export default function SynthesisShowcase() {
         </div>
 
         <div className="sc-show-video">
-          <p className="sc-show-k">Watch it first &middot; 1 min</p>
+          <p className="sc-show-k">Watch it first &middot; 1&frac12; min</p>
           <p className="sc-show-line">Minta walks through Wren&rsquo;s Synthesis, start to finish. Captions on; sound only when you press play.</p>
           <SynthesisVideo />
         </div>
