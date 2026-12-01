@@ -17,6 +17,7 @@ export default function StepPage({
   title,
   what,
   intro,
+  afterHero,
   how,
   fig,
   figLabel,
@@ -38,6 +39,7 @@ export default function StepPage({
   title: ReactNode
   what: ReactNode
   intro?: ReactNode
+  afterHero?: ReactNode
   how: HowStep[]
   fig: ReactNode
   figLabel: string
@@ -86,6 +88,8 @@ export default function StepPage({
           </div>
         </div>
       </header>
+
+      {afterHero}
 
       <section className="stp-sec stp-reveal" aria-labelledby={`stp-how-${id}`}>
         <div className="stp-in stp-grid">
