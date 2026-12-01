@@ -9,7 +9,7 @@ export default function OpengraphImage() {
   return new ImageResponse(
     (
       <div style={{ width: '100%', height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', background: '#FFFFFF', borderBottom: '14px solid #2E6E70', padding: '72px 84px', fontFamily: 'Georgia, serif', color: '#1F2424' }}>
-        <div style={{ display: 'flex', fontSize: 24, letterSpacing: '0.3em', textTransform: 'uppercase', color: '#2E6E70' }}>When focus changes suddenly · free · a nonprofit</div>
+        <div style={{ display: 'flex', fontSize: 24, letterSpacing: '0.3em', textTransform: 'uppercase', color: '#2E6E70' }}>When focus changes — fast or slowly · free</div>
         <div style={{ display: 'flex', flexDirection: 'column' }}>
           <div style={{ display: 'flex', fontSize: 112, lineHeight: 1.02, letterSpacing: '-0.02em' }}>
             Plan B<span style={{ color: '#2E6E70', fontStyle: 'italic', marginLeft: 26 }}>for ADHD</span>
