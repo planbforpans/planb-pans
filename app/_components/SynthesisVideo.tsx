@@ -43,7 +43,7 @@ function Player({ videoRef }: { videoRef?: RefObject<HTMLVideoElement> }) {
           playsInline
           poster={POSTER}
           onPlay={() => setStarted(true)}
-          aria-label="What a Plan B Synthesis looks like: a 1-minute narrated walkthrough of a sample for a fictional child"
+          aria-label="What a Plan B Synthesis looks like: a 1½-minute narrated walkthrough of a sample for a fictional child"
         >
           <source src={SRC_720} type="video/mp4" media="(max-width: 1099px)" />
           <source src={SRC_1080} type="video/mp4" />
@@ -53,7 +53,7 @@ function Player({ videoRef }: { videoRef?: RefObject<HTMLVideoElement> }) {
         {!started && (
           <button type="button" className="sv-play" onClick={start}>
             <PlayMark size={30} />
-            <span>Play &middot; 1:12</span>
+            <span>Play &middot; 1:37</span>
           </button>
         )}
       </div>
@@ -82,7 +82,7 @@ export default function SynthesisVideo({ compact = false, className = '' }: { co
         <>
           <button type="button" className="sv-watch" aria-expanded={open} aria-controls="sv-inline" onClick={toggle}>
             <PlayMark />
-            <span className="sv-watch-t">{open ? 'Hide the video' : <>Watch: what a Synthesis looks like <i>&middot; 1 min</i></>}</span>
+            <span className="sv-watch-t">{open ? 'Hide the video' : <>Watch: what a Synthesis looks like <i>&middot; 1&frac12; min</i></>}</span>
           </button>
           <div id="sv-inline" hidden={!open}><Player videoRef={vid} /></div>
         </>
