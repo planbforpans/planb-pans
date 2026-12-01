@@ -960,7 +960,7 @@ html[data-pb-lang-header] [data-pb-lang-corner] { display: none !important; }
 
 /* The big "Apply now" for the free Case Review (_components/ApplyNow.tsx, Rachel 2026-12-01). */
 .apply-now-wrap { margin: 28px 0 0; }
-.apply-now { display: inline-flex; align-items: center; justify-content: center; gap: 14px; min-height: 64px; padding: 20px 44px; background: var(--teal-deep); color: #fff; font-family: var(--font-display); font-size: clamp(22px, 2.4vw, 28px); font-weight: 500; line-height: 1.1; text-decoration: none; border: 0; border-radius: 6px; box-shadow: 0 12px 28px -14px rgba(32,87,90,.65); transition: background .2s, transform .2s, box-shadow .2s; cursor: pointer; }
+.apply-now { display: inline-flex; align-items: center; justify-content: center; gap: 14px; min-height: 64px; padding: 20px 44px; background: var(--teal-deep); color: #fff; font-family: var(--font-display); font-size: clamp(22px, 2.4vw, 28px); font-weight: 500; line-height: 1.1; text-align: center; text-decoration: none; border: 0; border-radius: 6px; box-shadow: 0 12px 28px -14px rgba(32,87,90,.65); transition: background .2s, transform .2s, box-shadow .2s; cursor: pointer; }
 .apply-now span { font-size: .9em; transition: transform .2s; }
 .apply-now:hover { background: #17474A; transform: translateY(-2px); box-shadow: 0 16px 32px -14px rgba(32,87,90,.75); color: #fff; }
 .apply-now:hover span { transform: translateX(4px); }
