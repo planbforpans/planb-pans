@@ -1,16 +1,14 @@
 import type { Metadata } from 'next'
 import ApplyForm from './ApplyForm'
-import { CASE_REVIEW_PRICE } from '@/lib/plan-b-order'
 
-// /case-review/apply — the one Case Review application (Rachel, 2026-12-01: "Make the paid case studies limited and
-// by application. I offer the free ones for the podcast online." / "It's just a box to tick. Case studies that are
-// paid are $600."). Replaces /case-review/free (redirected) and the instant paid booking link. Modeled on the
-// Documenting Hope / Orlando live-case application. No timers, no spot counts.
+// /case-review/apply — the one Case Review application (Rachel, 2026-12-01: "It should just be: apply for the free
+// Case Review. Check a box if you want a private read, by application only."). Replaces /case-review/free (redirected)
+// and the instant paid booking link. No upselling, no comparison, no timers, no spot counts.
 
 export const metadata: Metadata = {
-  title: 'Case Reviews start on the podcast | Plan B for PANS',
+  title: 'Apply for a free Case Review | Plan B for PANS',
   description:
-    'Case Reviews start on the podcast. Apply for a free Case Review, done on Plan B for PANS, the podcast, with names and details changed. Paid Case Reviews are limited and by application, on the same form.',
+    'Apply for a free Case Review with Rachel, done on Plan B for PANS, the podcast, with names and details changed. Private reads are by application only, on the same form.',
   alternates: { canonical: '/case-review/apply' },
 }
 
@@ -24,14 +22,10 @@ export default function ApplyForCaseReview() {
           <a href="/case-review" style={{ color: teal }}>Case Review</a> &middot; by application
         </p>
         <h1 style={{ fontFamily: 'var(--font-display)', fontWeight: 300, fontSize: 'clamp(34px,7vw,52px)', lineHeight: 1.05, margin: '0 0 18px' }}>
-          Case Reviews start <em style={{ color: teal }}>on the podcast.</em>
+          Apply for a <em style={{ color: teal }}>free Case Review.</em>
         </h1>
         <p style={{ fontSize: 18, lineHeight: 1.6, margin: '0 0 14px' }}>
-          Apply for a free Case Review, done on <a href="/podcast" style={{ color: teal }}>Plan B for PANS, the podcast</a>, with names and identifying details changed.
-        </p>
-        <p style={{ fontSize: 15.5, lineHeight: 1.6, color: soft, margin: '0 0 14px' }}>
-          Paid Case Reviews ({CASE_REVIEW_PRICE}) are limited and by application. One box below, if you&rsquo;d like to be considered for one.
-          If it isn&rsquo;t worth it to you, tell Rachel within 14 days and she&rsquo;ll refund you in full.
+          Done on <a href="/podcast" style={{ color: teal }}>Plan B for PANS, the podcast</a>, with names and identifying details changed.
         </p>
         <p style={{ fontSize: 15.5, lineHeight: 1.6, color: soft, margin: '0 0 24px' }}>
           Rachel reads every application herself. We&rsquo;re not doctors, and this isn&rsquo;t medical advice.

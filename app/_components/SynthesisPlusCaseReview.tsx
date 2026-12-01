@@ -18,7 +18,7 @@ const FREE: Array<[string, string]> = [
 ]
 
 const ADDS: Array<[string, string]> = [
-  ['Rachel reads every record herself', '90 minutes to 3 hours together, plus research before and after. Every lab, note and discharge summary, birth to now.'],
+  ['Rachel reads every record herself', 'About 6 hours of her work: research before and after, and time together. Every lab, note and discharge summary, birth to now.'],
   ['The Action Items packet', 'One thing at a time, in her fixed order: this week, the one-stick draw, draw day, safety, the house, food, when results land.'],
   ['A Decision Tree from behavior', 'Starts from what you see at home. Each branch names the one test that tells the causes apart, and what to do if yes or no.'],
   ['Letters to your doctors', 'Gentle, curious, written as a team, with the coded list inside. Ready to paste into the portal.'],
