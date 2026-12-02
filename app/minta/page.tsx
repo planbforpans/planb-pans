@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import StepPage from '../_components/StepPage'
 import { MintaChatFig } from '../_components/StepFigures'
+import { MintaStory } from '../_components/MintaStory'
 import { RACHEL_EMAIL, STUCK_CTA, STUCK_LINE } from '@/lib/plan-b-order'
 
 // Step 4 of 4: keep troubleshooting with Minta and keep tracking until you're out (Rachel, 2026-11-30).
@@ -28,6 +29,7 @@ export default function Page() {
       n={4}
       title={<>Ask Minta. <em>Keep tracking until you’re out.</em></>}
       what="Minta is Plan B’s PANS-trained AI guide, built into the tracker: ask her anything, any time, with your child’s labs and nights in front of her."
+      afterHero={<MintaStory />}
       how={[
         {
           h: 'Ask in your own words.',
