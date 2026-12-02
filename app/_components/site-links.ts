@@ -25,6 +25,7 @@ export const MORE: { t: string; href: string }[] = [
   { t: 'Field Guide', href: '/learn' },
   { t: 'Practitioner directory', href: '/directory' },
   { t: 'Research', href: '/research' },
+  { t: 'The Unheard Trees', href: '/unheard-trees' },
   { t: 'What we’re learning', href: '/together' },
   { t: 'Weekly updates', href: '/together/updates' },
   { t: 'Field notes', href: '/learning' },
