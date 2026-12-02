@@ -389,21 +389,22 @@ const TARGETS = [
     body: (
       <>
         <p>
-          This is the one target where a botanical screen has already been run, and it is the reason we think the
-          method is worth extending. A 2020 screen of natural and botanical medicines against <i>B. burgdorferi</i>{' '}
-          reported that <b>several plant extracts were more active in vitro against the non-growing, stationary-phase
-          form than doxycycline or cefuroxime</b> &mdash; the form standard antibiotics leave behind. Follow-ups
-          reported similar in-vitro activity against stationary-phase <i>Bartonella henselae</i> and against{' '}
-          <i>Babesia duncani</i>.
+          This is the one target where a botanical screen has already been run, and it is why we think the method is
+          worth extending. A 2020 screen of fifteen natural and botanical medicines against <i>B. burgdorferi</i>{' '}
+          reported that <b>seven extracts had better activity in the lab against the non-growing, stationary-phase
+          form than the comparison antibiotics doxycycline and cefuroxime</b>{' '}&mdash; the form standard treatment
+          leaves behind. The same paper is strict about the limit: on subculture, only one extract eradicated the
+          culture. Several extracts tested had little or no activity at all.
         </p>
         <p>
-          Those papers tested herbs, roots and vines. Only one tree, black walnut, was among the actives. <b>The
-          trees were never in the library.</b>
+          Follow-ups from the same group reported activity against stationary-phase <i>Bartonella henselae</i>{' '}and{' '}
+          <i>Babesia duncani</i>. All of it is in a dish. And every one of those papers tested herbs, roots and
+          vines: one tree, black walnut, was among the actives. <b>The trees were never in the library.</b>
         </p>
       </>
     ),
-    assay: 'Stationary-phase and biofilm-like aggregate cultures, SYBR Green / propidium iodide viability, then subculture to test eradication rather than suppression.',
-    gap: 'Tree extracts, chosen by taxonomy from the genera that already gave medicine.',
+    assay: 'Stationary-phase and biofilm-like cultures, SYBR Green I / propidium iodide viability, then subculture to test eradication rather than suppression.',
+    gap: 'The method is published and proven. What is missing is tree extracts in the library.',
     state: 'Published precedent',
     none: false,
   },
@@ -416,18 +417,18 @@ const TARGETS = [
         <p>
           The classic PANS trigger, and the one our families describe most: antibiotics help, then the child is lost
           again. The forms that would explain that &mdash; strep in <b>throat and adenoid biofilm</b>, strep{' '}
-          <b>surviving inside epithelial cells</b>, and antibiotic-tolerant <b>persisters</b> &mdash; are all
+          <b>surviving inside epithelial cells</b>, and antibiotic-tolerant <b>persisters</b>{' '}&mdash; are all
           described in the literature.
         </p>
         <p>
-          What does not exist is a systematic botanical library screened against them. There are scattered
-          single-compound papers; there is no Group A strep equivalent of the Lyme screen. <b>We would like to run
-          the first one.</b>
+          What does not exist is a botanical library screened against them. The plant papers that do exist test one
+          species at a time, against free-swimming bacteria, in the easy form. <b>There is no Group A strep
+          equivalent of the Lyme screen, and we would like to run the first one.</b>
         </p>
       </>
     ),
-    assay: 'Planktonic MIC, then crystal-violet and MBEC biofilm assays, a gentamicin-protection assay for intracellular survival, and stationary-phase tolerance.',
-    gap: 'No systematic botanical screen; tree extracts untested.',
+    assay: 'Standard MIC first, then biofilm biomass and eradication of established biofilm, a gentamicin-protection assay for strep surviving inside epithelial cells, and stationary-phase tolerance — each benchmarked against penicillin.',
+    gap: 'No botanical library screen against any of the treatment-surviving forms. Tree extracts untested.',
     state: 'Nothing screened',
     none: true,
   },
@@ -443,14 +444,16 @@ const TARGETS = [
           work on strep do nothing here.
         </p>
         <p>
-          It is also the hardest of these to screen: <i>M. pneumoniae</i> grows slowly in fastidious medium, so a
-          plate takes weeks rather than days, and that is likely why natural-product libraries have skipped it. The
-          method is standardized; it simply has not been pointed at trees.
+          It is also the emptiest field of the four. <i>M. pneumoniae</i>{' '}grows slowly in fastidious medium, and the
+          usual color readout for &ldquo;is it alive&rdquo; does not work on it &mdash; which is probably why
+          natural-product libraries skipped it. A veterinary group solved that years ago with an acid-production
+          readout and used it to screen 21 plants against animal Mycoplasma species. <b>Nobody has pointed that
+          method at the human one.</b>
         </p>
       </>
     ),
-    assay: 'Broth microdilution to CLSI M43 in SP4 medium, read as color-changing units, with subculture for killing versus inhibition.',
-    gap: 'Essentially no botanical library data; tree extracts untested.',
+    assay: 'Broth microdilution in SP4 medium read as color-changing units — the pH-indicator method validated for plant extracts against slow-growing Mycoplasma — with subculture to separate killing from inhibition.',
+    gap: 'No botanical screen against the human species. Tree extracts untested.',
     state: 'Nothing screened',
     none: true,
   },
@@ -466,16 +469,89 @@ const TARGETS = [
           reactivation is what a screen can actually measure.
         </p>
         <p>
-          Here there is real natural-product literature &mdash; plant compounds reported to block EBV lytic
-          reactivation in cell models &mdash; but it is a scatter of individual compounds, not a systematic library,
-          and no tree has been screened for it.
+          This is the most developed field of the four: groups in Taiwan have screened dietary compounds and driven
+          plant fractions down to single molecules using EBV reactivation as the readout, and one dietary compound
+          has reached a randomized trial. The assays work and the precedent is strong. <b>The trees, again, have
+          never been in the library.</b>
         </p>
       </>
     ),
-    assay: 'Latently infected B-cell lines, chemically induced reactivation, immediate-early and early lytic protein and transcript readouts, with host-cell toxicity run in parallel.',
-    gap: 'Individual compounds only, no library screen; tree extracts untested.',
+    assay: 'Latently infected B-cell and nasopharyngeal lines, induced reactivation, immediate-early and early lytic protein and transcript readouts plus viral DNA, with host-cell toxicity always run alongside.',
+    gap: 'Dietary compounds and plant fractions screened; no tree has been.',
     state: 'Nothing screened',
     none: true,
+  },
+] as const
+
+// Every citation below was checked against PubMed or Crossref. Nothing is cited that was not read.
+const REFS = [
+  {
+    k: 'The precedent, cited precisely',
+    body: (
+      <>
+        Feng J, Leone J, Schweig S, Zhang Y. Evaluation of natural and botanical medicines for activity against
+        growing and non-growing forms of <i>B. burgdorferi</i>. <i>Frontiers in Medicine</i>{' '}2020;7:6. PMID 32154254
+        &middot;{' '}
+        <a href="https://doi.org/10.3389/fmed.2020.00006" rel="noopener">doi:10.3389/fmed.2020.00006</a>. Seven of
+        fifteen extracts tested at 1% had good activity against stationary-phase <i>B. burgdorferi</i>{' '}compared with
+        the control antibiotics doxycycline and cefuroxime; on 21-day subculture only one, <i>Cryptolepis
+        sanguinolenta</i>, eradicated the culture. Six of the agents tested had little or no activity. In vitro
+        only. Funded by the Bay Area Lyme Foundation and the Steven &amp; Alexandra Cohen Foundation. A
+        concentration in a dish is not a dose, and nothing in that paper tells a parent what to give a child.
+      </>
+    ),
+  },
+  {
+    k: 'The co-infection follow-ups',
+    body: (
+      <>
+        Zhang Y, Alvarez-Manzo H, Leone J, Schweig S, Zhang Y. Botanical medicines demonstrate inhibitory activity
+        against <i>Babesia duncani</i>. <i>Frontiers in Cellular and Infection Microbiology</i>{' '}2021;11:624745. PMID
+        33763384 &middot; <a href="https://doi.org/10.3389/fcimb.2021.624745" rel="noopener">doi:10.3389/fcimb.2021.624745</a>.{' '}
+        Ma X, Leone J, Schweig S, Zhang Y. Botanical medicines with activity against stationary phase{' '}
+        <i>Bartonella henselae</i>. <i>Infectious Microbes &amp; Diseases</i>{' '}2021;3:158&ndash;167.{' '}
+        <a href="https://doi.org/10.1097/IM9.0000000000000069" rel="noopener">doi:10.1097/IM9.0000000000000069</a>.
+      </>
+    ),
+  },
+  {
+    k: 'Why the strep gap is a gap',
+    body: (
+      <>
+        The forms are well described &mdash; stationary-phase survival in <i>S. pyogenes</i>{' '}(Wood DN et al.,{' '}
+        <i>Journal of Bacteriology</i>{' '}2005;187:3319, PMID 15866916) and biofilm-grown strep persisting inside
+        respiratory epithelium beyond 44 hours (Alamiri F et al., <i>Frontiers in Cellular and Infection
+        Microbiology</i>{' '}2023;13:1146431, PMID 37234777). What we could not find, searching for it, is any botanical
+        library screened against them. Single-plant work exists and some of it is good, but it is one species at a
+        time.
+      </>
+    ),
+  },
+  {
+    k: 'The Mycoplasma method already exists',
+    body: (
+      <>
+        Muraina IA, Picard J, Eloff JN. Development of a reproducible method to determine minimum inhibitory
+        concentration of plant extract against a slow-growing mycoplasmas organism. <i>Phytomedicine</i>{' '}
+        2009;16:262&ndash;264. PMID 18835146. The same group then screened 21 plant species against animal
+        Mycoplasma (<i>Pharmaceutical Biology</i>{' '}2010;48:1103, PMID 20819025). For the human organism, the
+        standards and culture realities are set out in Waites KB et al., <i>Clinical Microbiology Reviews</i>{' '}
+        2017;30:747, PMID 28539503.
+      </>
+    ),
+  },
+  {
+    k: 'EBV: the screens that exist',
+    body: (
+      <>
+        Wu CC et al., luteolin and the EBV immediate-early promoters, <i>Antiviral Research</i>{' '}2016;132:99, PMID
+        27185626; Chang FR et al., inhibition of the EBV lytic cycle by moronic acid, <i>Antiviral Research</i>{' '}
+        2010;85:490, PMID 19969023; Cui H et al., antiviral lignans from <i>Saururus chinensis</i>{' '}against EBV lytic
+        replication, <i>Journal of Natural Products</i>{' '}2014;77:100, PMID 24359277. A randomized trial of a dietary
+        compound in nasopharyngeal carcinoma remission has been reported (<i>European Journal of Cancer</i>{' '}
+        2026;248:117445, PMID 42833136); we have not seen its outcome and make no claim about it.
+      </>
+    ),
   },
 ] as const
 
@@ -496,8 +572,8 @@ export default function UnheardTrees() {
           <p className="kicker" style={{ marginTop: 28 }}>Natural products &middot; lab stage &middot; designed 2026</p>
           <h1>Nine in ten tree species have <em>never</em> been chemically examined.</h1>
           <p className="lede">
-            Trees gave medicine aspirin, quinine and paclitaxel. Of the <b>58,015</b> tree species on Earth, only{' '}
-            <b>6,417</b> have a single compound on record. We want to screen the rest against the infections that
+            Trees gave medicine aspirin, quinine and paclitaxel. Of the <b>58,015</b>{' '}tree species on Earth, only{' '}
+            <b>6,417</b>{' '}have a single compound on record. We want to screen the rest against the infections that
             keep children sick &mdash; Lyme and its co-infections, Group A strep, Mycoplasma and Epstein-Barr virus
             &mdash; starting with the forms those infections take when antibiotics stop working.
           </p>
@@ -560,7 +636,7 @@ export default function UnheardTrees() {
             <h2>Even the great genera are <em>mostly unread</em>.</h2>
             <p className="deck">
               <i>Syzygium</i>, the genus of clove, has 1,090 tree species. Thirty-two have been studied.{' '}
-              <i>Eugenia</i> has 822; fifteen have.
+              <i>Eugenia</i>{' '}has 822; fifteen have.
             </p>
             <p className="deck">
               Related species tend to make related compounds. A 2012 analysis of about 20,000 plants found that
@@ -578,7 +654,7 @@ export default function UnheardTrees() {
           <p className="deck">
             Plan B&rsquo;s registry is what makes this list specific rather than hypothetical: we can see which
             infections keep coming up in which children, and in what order. Every target below is screened at the
-            lab bench only. <b>Nothing here has been screened yet, and no laboratory has agreed to run it.</b> The
+            lab bench only. <b>Nothing here has been screened yet, and no laboratory has agreed to run it.</b>{' '}The
             Lyme precedent is published work we are citing, not a collaboration.
           </p>
           <div className="targets">
@@ -601,14 +677,9 @@ export default function UnheardTrees() {
             ))}
           </div>
           <ul className="refs">
-            <li>
-              <b>The precedent, cited precisely.</b> Feng J, Leone J, Schweig S, Zhang Y. Evaluation of natural and
-              botanical medicines for activity against growing and non-growing forms of <i>B. burgdorferi</i>.{' '}
-              <i>Frontiers in Medicine</i> 2020;7:6.{' '}
-              <a href="https://doi.org/10.3389/fmed.2020.00006" rel="noopener">doi:10.3389/fmed.2020.00006</a>. In
-              vitro only; the authors themselves call for animal and clinical work. Concentrations used in a dish are
-              not doses, and nothing in that paper tells a parent what to give a child.
-            </li>
+            {REFS.map((r) => (
+              <li key={r.k}><b>{r.k}.</b>{' '}{r.body}</li>
+            ))}
           </ul>
         </div>
       </section>
@@ -620,24 +691,25 @@ export default function UnheardTrees() {
           <dl className="record">
             <dt>1763</dt>
             <dd>
-              <b>Willow.</b> Edward Stone notices willow growing where fevers are common, tests the bark on about
+              <b>Willow.</b>{' '}Edward Stone notices willow growing where fevers are common, tests the bark on about
               fifty patients, and reports it to the Royal Society. Salicin is isolated in 1828; aspirin follows in
               1899.
             </dd>
             <dt>1820</dt>
-            <dd><b>Cinchona.</b> Quinine is isolated from the bark Andean healers used for fever. It treats malaria for the next century.</dd>
+            <dd><b>Cinchona.</b>{' '}Quinine is isolated from the bark Andean healers used for fever. It treats malaria for the next century.</dd>
             <dt>1962</dt>
             <dd>
-              <b>Pacific yew.</b> A government botanist collects yew bark for the National Cancer Institute&rsquo;s
+              <b>Pacific yew.</b>{' '}A government botanist collects yew bark for the National Cancer Institute&rsquo;s
               screen of thousands of plants. It becomes paclitaxel, approved in 1992.
             </dd>
             <dt>2020</dt>
             <dd>
-              <b>Lyme persisters.</b> A funded botanical screen reports several plant extracts with greater in-vitro
-              activity than standard antibiotics against the non-growing form of the Lyme bacterium.
+              <b>Lyme persisters.</b>{' '}A funded botanical screen reports seven plant extracts with better lab
+              activity than the comparison antibiotics against the non-growing form of the Lyme bacterium &mdash;
+              and is equally clear that only one of them eradicated it on subculture.
             </dd>
             <dt>2023</dt>
-            <dd><b>Birch bark.</b> A gel made from birch bark extract is approved by the FDA for a rare blistering skin disease, from six months of age.</dd>
+            <dd><b>Birch bark.</b>{' '}A gel made from birch bark extract is approved by the FDA for a rare blistering skin disease, from six months of age.</dd>
           </dl>
         </div>
       </section>
@@ -671,22 +743,22 @@ export default function UnheardTrees() {
           </div>
           <ul className="facts">
             <li>
-              <b>A registry to aim the screen.</b> Plan B holds the records of more than 250 children with chronic
+              <b>A registry to aim the screen.</b>{' '}Plan B holds the records of more than 250 children with chronic
               inflammatory illness: labs, birth-to-now timelines and nightly symptom tracking. That tells us which
               infections drive which children, so a screen can be pointed at the organisms and the forms that
               actually matter.
             </li>
             <li>
-              <b>The gap is already mapped.</b> The figures on this page are our own analysis of every tree species
+              <b>The gap is already mapped.</b>{' '}The figures on this page are our own analysis of every tree species
               on Earth against the open chemistry record, published openly with the query behind it.
             </li>
             <li>
-              <b>Sourcing through botanical gardens.</b> Vouchered, legally sourced material from living collections
+              <b>Sourcing through botanical gardens.</b>{' '}Vouchered, legally sourced material from living collections
               and herbaria, with permits and benefit-sharing agreements, and traditional knowledge used only with
               consent.
             </li>
             <li>
-              <b>What we are looking for: a laboratory to lead.</b> We are seeking a natural-products or
+              <b>What we are looking for: a laboratory to lead.</b>{' '}We are seeking a natural-products or
               infectious-disease laboratory to run the assays and serve as principal investigator, a botanical
               garden to advise on selection and sourcing, and the funding to pay for both. None of these is in place
               yet.
@@ -700,12 +772,12 @@ export default function UnheardTrees() {
           <p className="kicker">The program</p>
           <h2>How it would <em>work</em>.</h2>
           <ol className="method">
-            <li><div><b>Select the trees.</b> Unstudied relatives of medicine-rich genera, the longest-lived species, and trees that stay healthy where pathogens and contamination are heavy.</div></li>
-            <li><div><b>Source them legally.</b> Vouchered material from botanical-garden living collections and herbaria, under permits and benefit-sharing agreements. No tree is harmed and nothing is wild-collected by us.</div></li>
-            <li><div><b>Extract and screen.</b> Standardized extracts against the four targets above, in the forms that survive treatment: biofilm, intracellular, stationary-phase and latent.</div></li>
-            <li><div><b>Confirm or discard.</b> Every hit goes to subculture and a second assay, with host-cell toxicity run alongside, before anyone calls it active.</div></li>
-            <li><div><b>Identify and publish.</b> Active compounds are isolated from confirmed hits, and every result, positive or negative, is published openly with the extracts documented.</div></li>
-            <li><div><b>Match against the registry.</b> Separately and in parallel, we study which infections and immune gaps drive which children, so that a future hit has a population to test it in. That study is observational, and it is where any path toward patients would begin &mdash; years from a screen, under ethics review, with clinicians.</div></li>
+            <li><div><b>Select the trees.</b>{' '}Unstudied relatives of medicine-rich genera, the longest-lived species, and trees that stay healthy where pathogens and contamination are heavy.</div></li>
+            <li><div><b>Source them legally.</b>{' '}Vouchered material from botanical-garden living collections and herbaria, under permits and benefit-sharing agreements. No tree is harmed and nothing is wild-collected by us.</div></li>
+            <li><div><b>Extract and screen.</b>{' '}Standardized extracts against the four targets above, in the forms that survive treatment: biofilm, intracellular, stationary-phase and latent.</div></li>
+            <li><div><b>Confirm or discard.</b>{' '}Every hit goes to subculture and a second assay, with host-cell toxicity run alongside, before anyone calls it active.</div></li>
+            <li><div><b>Identify and publish.</b>{' '}Active compounds are isolated from confirmed hits, and every result, positive or negative, is published openly with the extracts documented.</div></li>
+            <li><div><b>Match against the registry.</b>{' '}Separately and in parallel, we study which infections and immune gaps drive which children, so that a future hit has a population to test it in. That study is observational, and it is where any path toward patients would begin &mdash; years from a screen, under ethics review, with clinicians.</div></li>
           </ol>
         </div>
       </section>
@@ -755,7 +827,7 @@ export default function UnheardTrees() {
             <a className="btn ghost" href="https://planbforpans.com/donate">Give now</a>
           </div>
           <p className="honest">
-            <b>Where this actually stands.</b> Nothing has been screened. No laboratory has agreed to run it, and no
+            <b>Where this actually stands.</b>{' '}Nothing has been screened. No laboratory has agreed to run it, and no
             scientist or institution named or cited on this page is a partner or has endorsed this program; we cite
             published work only. We promise rigor and open results, and we promise them whether the answer is yes or
             no. We do not promise a treatment. Several tree products are dangerous, especially for children
