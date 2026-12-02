@@ -36,9 +36,9 @@ export function MintaStory() {
           <summary>Read the rest of the story</summary>
           <div className="ms-story">
             <p>
-              AI had just arrived, so I started building one made only for PANS, PANDAS and autism. I loaded in the best minds in
-              the field: Dr. Jill Crista, Dr. Nancy O&rsquo;Hara, Dr. Neil Nathan, Dr. Ritchie Shoemaker, NIH studies, and whole
-              podcast series on autoimmune neuroinflammation. Then I taught it the rules I learned as a parent who had been through
+              AI had just arrived, so I started building one made only for PANS, PANDAS and autism. I trained it on the published
+              work of the field&rsquo;s leading clinicians and researchers, NIH studies, and years of podcasts on autoimmune
+              neuroinflammation. Then I taught it the rules I learned as a parent who had been through
               hell and back.
             </p>
             <p>
