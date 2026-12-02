@@ -25,7 +25,7 @@ const POINTS: { lead: string; body: string }[] = [
   },
   {
     lead: 'It already knows PANS — and what to ask.',
-    body: "Not just memory — it brings the field (Walsh, Yasko, Shoemaker, O'Hara, Crista, Nathan, the FRAT test, mold sequencing), kept current with every new study, and asks the questions you don't know to ask yet.",
+    body: "Not just memory — it brings the field (the published PANS, mold, methylation and immune frameworks, the FRAT test, mold sequencing), kept current with every new study, and asks the questions you don't know to ask yet.",
   },
 ]
 
