@@ -14,7 +14,7 @@ import TogetherWeGetOut from './_components/TogetherWeGetOut'
 import TrackUnlocks from './_components/TrackUnlocks'
 import ApplyNow from './_components/ApplyNow'
 import { PLAN_B_ORDER, POSITIONING, POSITIONING_LINE, TRACKER_START } from '@/lib/plan-b-order'
-import { MINTA_SHORT } from './_components/MintaStory'
+import { MINTA_DEF, MintaOneExample } from './_components/MintaExamples'
 
 // HOMEPAGE. Rachel, 2026-11-30: "Nothing that isn't deliberate and on task", and "it kind of says the
 // same thing three times." Each idea has exactly one home:
@@ -56,6 +56,8 @@ const CSS = `
 .hs-copy li b{color:var(--ink)}
 .hs-cta{display:flex;flex-wrap:wrap;gap:14px 26px;align-items:center;margin-top:8px}
 .hs-cta a.link-sweep{color:var(--ink);font-size:var(--t-small);padding:12px 0}
+.hs-copy p.hs-minta{font-family:var(--font-display);font-size:clamp(21px,2.3vw,26px);line-height:1.35;max-width:36ch}
+.hs-copy p.hs-minta b{font-weight:400}
 .hs-copy p.hs-fine{font-size:var(--t-small);color:var(--sand-dark);font-style:italic;margin-top:22px}
 .hs-fig{border:1px solid var(--sand);background:var(--paper,#fff);padding:clamp(16px,2.4vw,26px)}
 .hs-fig-h{font-family:var(--font-mono);font-size:var(--t-label);letter-spacing:.16em;text-transform:uppercase;color:var(--sand-dark);margin:0 0 10px;display:flex;justify-content:space-between;gap:10px}
@@ -283,10 +285,11 @@ export default function Home() {
         <div className="hs-in">
           <StepHead n={4} title={<>Ask Minta <em>anything.</em> Keep tracking until you&rsquo;re out.</>} line={PLAN_B_ORDER[3].line} />
           <div className="hs-copy">
-            <p className="hs-minta">{MINTA_SHORT} <a href="/minta">Her story &rarr;</a></p>
-            <p>A symptom, a modality, a bad night: ask in your own words. Minta answers in plain English, with your child&rsquo;s labs and nights in front of her.</p>
+            <p className="hs-minta"><b>{MINTA_DEF}</b></p>
+            <MintaOneExample />
             <div className="hs-cta">
               <a href={`${APP}/try`} rel="noopener" className="cta-teal">Ask Minta now</a>
+              <a href="/minta" className="link-sweep">See more examples &rarr;</a>
             </div>
             <p className="hs-fine">Free to try, no sign-up. After that you pay only for your own use: the AI&rsquo;s cost, plus 25% to keep Minta running.</p>
           </div>

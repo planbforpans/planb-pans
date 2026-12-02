@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import StepPage from '../_components/StepPage'
 import { MintaChatFig } from '../_components/StepFigures'
 import { MintaStory } from '../_components/MintaStory'
+import { MINTA_DEF, MintaExamples } from '../_components/MintaExamples'
 import { RACHEL_EMAIL, STUCK_CTA, STUCK_LINE } from '@/lib/plan-b-order'
 
 // Step 4 of 4: keep troubleshooting with Minta and keep tracking until you're out (Rachel, 2026-11-30).
@@ -12,7 +13,7 @@ const APP = 'https://app.planbforpans.com'
 export const metadata: Metadata = {
   title: 'Step 4: Minta | Plan B for PANS',
   description:
-    'Step 4 of Plan B for PANS: keep troubleshooting with Minta, the PANS-trained AI guide built into the tracker, and keep tracking until you’re out. Free to try; then you pay only for your own usage.',
+    'Minta is a PANS expert in your pocket: she knows your child’s whole file, and she’s awake at 2 a.m. Step 4 of Plan B for PANS: keep troubleshooting with Minta, the PANS-trained AI guide built into the tracker, and keep tracking until you’re out. Free to try; then you pay only for your own usage.',
   alternates: { canonical: '/minta' },
 }
 
@@ -28,8 +29,9 @@ export default function Page() {
     <StepPage
       n={4}
       title={<>Ask Minta. <em>Keep tracking until you’re out.</em></>}
-      what="Minta is Plan B’s PANS-trained AI guide, built into the tracker: ask her anything, any time, with your child’s labs and nights in front of her."
-      afterHero={<MintaStory />}
+      what={MINTA_DEF}
+      intro={<p>She&rsquo;s Plan B&rsquo;s PANS-trained AI guide, built into the tracker. Ask her anything, any time, with your child&rsquo;s labs and nights in front of her.</p>}
+      afterHero={<><MintaExamples /><MintaStory /></>}
       how={[
         {
           h: 'Ask in your own words.',
