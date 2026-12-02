@@ -5,12 +5,21 @@ import type { Metadata } from 'next'
 //
 // Design (Rachel, 2026-12-02): "Have it look similar to Plan B for PANS but with more greens."
 // So this page is a sibling of planbforpans.com, not a separate brand: same editorial system
-// (white ground, ink #1F2424, Bodoni Moda headings with one italic accent, Instrument Sans body,
-// IBM Plex Mono labels at 11px tracked, faint graph-paper grid, hairline rules, square buttons),
-// with Plan B's teal swapped for a forest/leaf/sage green family. No Plan B child logo here.
+// (white ground, Bodoni Moda headings with one italic accent, Instrument Sans body, IBM Plex Mono
+// labels at 11px tracked, hairline rules, square buttons). No Plan B child logo here.
 //
-// Fig. 1 is a thin-layer chromatography (TLC) plate: the first test a lab runs on a plant extract.
-// Studied trees show lanes of compound spots; unheard trees are blank lanes.
+// Rachel, later the same day, on the live page: "I hate that weird picture of the solvent front.
+// Use warmer greens and no graph paper." And: "Maybe have some actual pictures of redwoods."
+// So: the chromatography plate is gone (no lab glassware anywhere on this page), the graph-paper
+// grid is gone, the cool forest green is now warm olive and moss, and the page opens on a real
+// photograph of a redwood grove. Photographs are stored in public/unheard-trees/ (never hotlinked);
+// both are public domain / CC0 and credited in the footer. Sources and licenses:
+//   redwood-grove.jpg  - Shawn Miller / Library of Congress, "Grove of redwood trees in Redwood
+//     National and State Parks," 2024-06-24. CC0 1.0. commons.wikimedia.org/wiki/File:Grove_of_
+//     redwood_trees_in_Redwood_National_and_State_Parks,_June_24,_2024.jpg
+//   giant-sequoias.jpg - National Park Service (NPGallery), "A group of five large sequoias near
+//     Sunset Rock in the Giant Forest sequoia grove," Sequoia National Park. Public domain (work of
+//     the U.S. federal government).
 //
 // Data: BGCI GlobalTreeSearch v1.10 x LOTUS/Wikidata, queried 2026-11-19 (compound counts per species).
 // Honesty rules on this page: lab stage only, no cure or outcome claims, no named scientist or
@@ -29,38 +38,23 @@ export const metadata: Metadata = {
 
 const APP = 'https://app.planbforpans.com'
 
-// Green palette: forest for type accents and buttons, leaf/moss for fills and charts, sage for bands.
+// Warm green palette (Rachel, 2026-12-02: "warmer greens and no graph paper"). Olive and moss with a
+// warm undertone rather than the cool forest green this page started with. Contrast on white, measured:
+// olive 7.8:1, soft text 7.9:1, mute 4.9:1, terracotta 5.9:1; moss and sage are fills and rules only.
 const C = {
   paper: '#FFFFFF',
-  tint: '#F4F7F2',
-  sage: '#E7EFE3',
-  ink: '#1F2424',
-  soft: '#505858',
-  mute: '#7C8585',
-  rule: '#E1E5E4',
-  forest: '#234D33',
-  deep: '#163322',
-  leaf: '#5A8A4E',
-  moss: '#8FAE7A',
-  rust: '#A3242F',
+  tint: '#F7F6EF',
+  sage: '#C9D3A8',
+  sageSoft: '#E8EDD6',
+  ink: '#20231E',
+  soft: '#4E5349',
+  mute: '#6F7369',
+  rule: '#E2E2D8',
+  olive: '#3E5A2B',
+  deep: '#2B3F1D',
+  moss: '#7A8B3A',
+  terracotta: '#A8482E',
 }
-
-// Lane pairs: a studied tree and an unexamined sibling. n = compounds on record (LOTUS, Nov 2026).
-const LANES = [
-  { sp: 'Taxus brevifolia', n: 67, lead: 'paclitaxel', rf: 0.46 },
-  { sp: 'Taxus contorta', n: 0 },
-  { sp: 'Cinchona calisaya', n: 70, lead: 'quinine', rf: 0.58 },
-  { sp: 'Cinchona barbacoensis', n: 0 },
-  { sp: 'Salix alba', n: 24, lead: 'salicin', rf: 0.32 },
-  { sp: 'Salix aegyptiaca', n: 0 },
-  { sp: 'Juglans mandshurica', n: 74, lead: 'juglone', rf: 0.66 },
-  { sp: 'Juglans californica', n: 0 },
-  { sp: 'Ceratonia siliqua', n: 31, lead: 'polyphenols', rf: 0.24 },
-  { sp: 'Ceratonia oreothauma', n: 0 },
-] as const
-
-// Vanillin-stain hues, pulled into the green family with ochre and rust as the sharp accents.
-const VAN = ['#2F6B43', '#5A8A4E', '#8FAE7A', '#A98B3C', '#3E7A6A', '#7A5C2E', '#A3242F']
 
 function rng(seed: number) {
   let x = seed >>> 0
@@ -72,102 +66,76 @@ function rng(seed: number) {
   }
 }
 
-function Plate() {
-  const W = 760, H = 470, top = 46, origin = 372, laneW = 62, x0 = 96
-  const r = rng(1921)
+// Fig. 1: the whole forest as one tree. 580 leaves, each one 100 tree species; 64 are filled, which is
+// the 6,417 species with any compound on record. The pale leaves are the 51,598 nobody has read.
+// Replaced the chromatography plate that used to sit here (Rachel, 2026-12-02: "I hate that weird
+// picture of the solvent front"). Nothing on this page is lab glassware now.
+const LEAF_TOTAL = 580
+const LEAF_LIT = 64
+
+function Canopy() {
+  const r = rng(58015)
+  const W = 760, H = 560
+  const cx = W / 2, cy = 232
+  // Rejection-sample a crown: a wide, slightly flattened cloud, denser toward the middle.
+  const pts: { x: number; y: number; a: number; s: number }[] = []
+  let guard = 0
+  while (pts.length < LEAF_TOTAL && guard < 200000) {
+    guard++
+    const x = r() * W, y = r() * (H - 160)
+    const dx = (x - cx) / 300, dy = (y - cy) / 196
+    const d = Math.sqrt(dx * dx + dy * dy)
+    if (d > 1) continue
+    // Thin the very edge so the crown reads as foliage rather than a disc.
+    if (r() > 1 - d * 0.55) continue
+    pts.push({ x, y, a: r() * 360, s: 0.78 + r() * 0.5 })
+  }
+  // Light the "read" leaves, spread through the crown rather than clumped.
+  const lit = new Set<number>()
+  while (lit.size < LEAF_LIT) lit.add(Math.floor(r() * pts.length))
+
   return (
     <svg
       viewBox={`0 0 ${W} ${H}`}
-      className="tlc"
+      className="fig canopy"
       role="img"
-      aria-label="A thin-layer chromatography plate with ten lanes. Five studied trees show columns of compound spots; their five unexamined sibling species show blank lanes."
+      aria-label={`A tree whose canopy is made of ${LEAF_TOTAL} leaves, each one standing for 100 tree species. ${LEAF_LIT} leaves are filled in: the species that have any chemistry on record. The rest are pale.`}
     >
       <defs>
-        <filter id="soft" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="1.6" /></filter>
-        <linearGradient id="wet" x1="0" y1="1" x2="0" y2="0">
-          <stop offset="0" stopColor={C.leaf} stopOpacity=".18" />
-          <stop offset="1" stopColor={C.leaf} stopOpacity=".05" />
-        </linearGradient>
-        <clipPath id="plateclip"><rect x="60" y="20" width={W - 120} height={H - 70} rx="2" /></clipPath>
+        <radialGradient id="warmth" cx="50%" cy="40%" r="62%">
+          <stop offset="0" stopColor={C.sageSoft} stopOpacity=".55" />
+          <stop offset="1" stopColor={C.sageSoft} stopOpacity="0" />
+        </radialGradient>
       </defs>
-      <rect x="60" y="20" width={W - 120} height={H - 70} rx="2" fill={C.paper} stroke={C.rule} />
-      <g clipPath="url(#plateclip)">
-        <rect className="wet" x="60" y={top} width={W - 120} height={origin - top + 40} fill="url(#wet)" />
+      <ellipse cx={cx} cy={cy} rx="312" ry="206" fill="url(#warmth)" />
+      {/* Trunk and limbs, drawn once, warm and simple. */}
+      <g fill="none" stroke={C.olive} strokeLinecap="round" opacity=".9">
+        <path d={`M${cx} ${H - 26} L${cx} 300`} strokeWidth="13" />
+        <path d={`M${cx} 352 C ${cx - 26} 318, ${cx - 70} 300, ${cx - 104} 268`} strokeWidth="7" />
+        <path d={`M${cx} 336 C ${cx + 24} 304, ${cx + 68} 288, ${cx + 100} 258`} strokeWidth="7" />
+        <path d={`M${cx} 306 C ${cx - 14} 276, ${cx - 40} 254, ${cx - 58} 226`} strokeWidth="5" />
+        <path d={`M${cx} 300 C ${cx + 14} 272, ${cx + 38} 250, ${cx + 56} 222`} strokeWidth="5" />
+        <path d={`M${cx} 292 L${cx} 244`} strokeWidth="5" />
       </g>
-      <line x1="70" y1={top} x2={W - 70} y2={top} stroke={C.leaf} strokeDasharray="4 4" strokeWidth=".8" />
-      <text x={W - 76} y={top - 7} className="tlab" textAnchor="end">solvent front</text>
-      <line x1="70" y1={origin} x2={W - 70} y2={origin} stroke={C.ink} strokeWidth=".8" />
-      <text x={W - 76} y={origin - 7} className="tlab" textAnchor="end">origin</text>
-      {LANES.map((l, i) => {
-        const cx = x0 + i * laneW + (i % 2 ? -8 : 8)
-        const spots = l.n ? Math.min(11, 4 + Math.round(Math.log2(l.n))) : 0
-        const studied = l.n > 0
+      <line x1="120" y1={H - 26} x2={W - 120} y2={H - 26} stroke={C.rule} strokeWidth="1.5" />
+      {pts.map((p, i) => {
+        const on = lit.has(i)
         return (
-          <g key={l.sp}>
-            <circle cx={cx} cy={origin} r="2.6" fill={C.ink} />
-            {studied && Array.from({ length: spots }).map((_, k) => {
-              const rf = 0.08 + r() * 0.84
-              const y = origin - rf * (origin - top)
-              const w = 6 + r() * 6, h = 3 + r() * 3.5
-              return (
-                <ellipse
-                  key={k}
-                  cx={cx + (r() - 0.5) * 3}
-                  cy={y}
-                  rx={w}
-                  ry={h}
-                  fill={VAN[Math.floor(r() * VAN.length)]}
-                  opacity={0.45 + r() * 0.45}
-                  filter="url(#soft)"
-                  className="spot"
-                  style={{ animationDelay: `${0.4 + (1 - rf) * 2.2}s` }}
-                />
-              )
-            })}
-            {studied && 'lead' in l && (() => {
-              const y = origin - l.rf * (origin - top)
-              return (
-                <g className="spot" style={{ animationDelay: `${0.4 + (1 - l.rf) * 2.2 + 0.2}s` }}>
-                  <ellipse cx={cx} cy={y} rx="12" ry="6" fill={VAN[i % VAN.length]} opacity=".95" filter="url(#soft)" />
-                  <text x={cx + 16} y={y + 4} className="tcmp">{l.lead}</text>
-                </g>
-              )
-            })()}
-            {!studied && <text x={cx} y={(origin + top) / 2} className="tq" textAnchor="middle">?</text>}
-            <text
-              x={cx}
-              y={origin + 18}
-              className={studied ? 'tsp' : 'tsp un'}
-              textAnchor="end"
-              transform={`rotate(-38 ${cx} ${origin + 18})`}
-            >
-              {l.sp}
-            </text>
-            {!studied && <text x={cx} y={origin - 6} className="tzero" textAnchor="middle">0</text>}
+          <g
+            key={i}
+            transform={`translate(${p.x.toFixed(1)} ${p.y.toFixed(1)}) rotate(${p.a.toFixed(0)}) scale(${p.s.toFixed(2)})`}
+            className="leaf"
+            style={{ animationDelay: `${(0.25 + (p.y / H) * 0.9 + r() * 0.5).toFixed(2)}s` }}
+          >
+            {/* One leaf: two arcs meeting at a point. */}
+            <path
+              d="M0 -7 C 5.2 -2.6, 5.2 2.6, 0 7 C -5.2 2.6, -5.2 -2.6, 0 -7 Z"
+              fill={on ? C.olive : C.sageSoft}
+              stroke={on ? C.olive : C.sage}
+              strokeWidth={on ? 0 : 0.9}
+            />
           </g>
         )
-      })}
-    </svg>
-  )
-}
-
-function DotField() {
-  const r = rng(6417)
-  const cols = 50, rows = 20, total = cols * rows
-  const lit = new Set<number>()
-  while (lit.size < 111) lit.add(Math.floor(r() * total))
-  return (
-    <svg
-      viewBox={`0 0 ${cols * 14} ${rows * 14}`}
-      className="fig"
-      role="img"
-      aria-label="1,000 marks, each about 58 tree species. 111 are filled: species with any compound on record."
-    >
-      {Array.from({ length: total }).map((_, i) => {
-        const x = (i % cols) * 14 + 7, y = Math.floor(i / cols) * 14 + 7
-        return lit.has(i)
-          ? <circle key={i} cx={x} cy={y} r={3.8} fill={C.forest} opacity=".9" />
-          : <circle key={i} cx={x} cy={y} r={3.2} fill="none" stroke={C.moss} strokeWidth=".9" opacity=".8" />
       })}
     </svg>
   )
@@ -181,18 +149,18 @@ function GenusBars() {
   const rows = [...GENERA].sort((a, b) => b.n - a.n).slice(0, 14), max = rows[0].n
   return (
     <svg
-      viewBox="0 0 640 430"
+      viewBox="0 0 700 430"
       className="fig"
       role="img"
       aria-label="Fourteen of the largest tree genera; bar length is species count, the filled part is species with any compound on record."
     >
       {rows.map((g, i) => {
-        const y = 14 + i * 29, L = (g.n / max) * 430, S = (g.h / g.n) * L
+        const y = 14 + i * 29, L = (g.n / max) * 420, S = (g.h / g.n) * L
         return (
           <g key={g.g}>
             <text x="150" y={y + 12} textAnchor="end" className="gname">{g.g}</text>
             <rect x="160" y={y} width={L} height="16" fill={C.sage} stroke={C.moss} strokeWidth=".9" />
-            <rect x="160" y={y} width={S} height="16" fill={C.forest} opacity=".92" className="bar" style={{ animationDelay: `${0.1 + i * 0.05}s` }} />
+            <rect x="160" y={y} width={S} height="16" fill={C.olive} opacity=".92" className="bar" style={{ animationDelay: `${0.1 + i * 0.05}s` }} />
             <text x={160 + L + 8} y={y + 12} className="gnum">{g.h} of {g.n.toLocaleString()}</text>
           </g>
         )
@@ -222,7 +190,7 @@ function AgeRings() {
                   cy="115"
                   r={R * ((i + 1) / n)}
                   fill="none"
-                  stroke={i === n - 1 ? C.forest : C.ink}
+                  stroke={i === n - 1 ? C.olive : C.ink}
                   strokeOpacity={i === n - 1 ? 0.8 : 0.18}
                   strokeWidth={i === n - 1 ? 1.3 : 0.7}
                 />
@@ -243,50 +211,46 @@ function AgeRings() {
 const css = `
 body:has(.ht) .site-header, body:has(.ht) > footer, body:has(.ht) .monitor { display:none !important }
 .ht{ --paper:${C.paper}; --tint:${C.tint}; --sagebg:${C.sage}; --ink:${C.ink}; --soft:${C.soft}; --mute:${C.mute};
-  --rule:${C.rule}; --forest:${C.forest}; --deep:${C.deep}; --leaf:${C.leaf}; --moss:${C.moss}; --rust:${C.rust};
-  --grid:rgba(35,77,51,.055); --grid-major:rgba(35,77,51,.1);
+  --rule:${C.rule}; --olive:${C.olive}; --deep:${C.deep}; --moss:${C.moss}; --terracotta:${C.terracotta};
+  --sagesoft:${C.sageSoft};
   color:var(--ink); background:var(--paper); font-family:var(--font-body); font-size:var(--t-body); line-height:1.7;
   color-scheme:light }
 .ht *{ box-sizing:border-box }
-.ht .paper{ background-image:
-    linear-gradient(var(--grid-major) 1px, transparent 1px), linear-gradient(90deg, var(--grid-major) 1px, transparent 1px),
-    linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
-  background-size:120px 120px,120px 120px,24px 24px,24px 24px; background-position:-1px -1px }
 .ht a{ color:inherit }
-.ht a:focus-visible, .ht .btn:focus-visible{ outline:2px solid var(--forest); outline-offset:3px }
+.ht a:focus-visible, .ht .btn:focus-visible{ outline:2px solid var(--olive); outline-offset:3px }
 .ht .wrap{ max-width:1200px; margin:0 auto; padding:0 24px }
-.ht .kicker{ font-family:var(--font-mono); font-size:var(--t-label); letter-spacing:.2em; text-transform:uppercase; color:var(--forest); margin:0 }
+.ht .kicker{ font-family:var(--font-mono); font-size:var(--t-label); letter-spacing:.2em; text-transform:uppercase; color:var(--olive); margin:0 }
 .ht .mast{ display:flex; justify-content:space-between; align-items:baseline; gap:16px; flex-wrap:wrap;
   padding:20px 0 14px; border-bottom:1px solid var(--rule) }
 .ht .mast b{ font-family:var(--font-display); font-weight:500; font-size:25px; letter-spacing:-.02em }
 .ht .mast span{ font-size:var(--t-small); color:var(--soft) }
-.ht .mast span em{ font-family:var(--font-display); font-style:italic; color:var(--forest) }
+.ht .mast span em{ font-family:var(--font-display); font-style:italic; color:var(--olive) }
 .ht h1{ font-family:var(--font-display); font-weight:400; font-size:var(--t-display); line-height:1.04;
   letter-spacing:-.025em; margin:clamp(34px,5vw,60px) 0 20px; max-width:19ch }
-.ht h1 em{ font-style:italic; color:var(--forest) }
+.ht h1 em{ font-style:italic; color:var(--olive) }
 .ht .lede{ font-size:clamp(17px,1.5vw,19px); line-height:1.7; color:var(--soft); max-width:62ch; margin:0 0 28px }
 .ht .lede b{ color:var(--ink); font-weight:600 }
 .ht .btns{ display:flex; gap:16px 26px; flex-wrap:wrap; align-items:center; margin-bottom:clamp(34px,5vw,54px) }
-.ht .btn{ display:inline-block; background:var(--forest); color:#fff; padding:17px 30px; text-decoration:none;
+.ht .btn{ display:inline-block; background:var(--olive); color:#fff; padding:17px 30px; text-decoration:none;
   font-family:var(--font-body); font-size:var(--t-label); font-weight:600; letter-spacing:.24em; text-transform:uppercase;
   transition:background .25s ease }
 .ht .btn:hover{ background:var(--deep); color:#fff }
 .ht .btn.ghost{ background:transparent; color:var(--ink); border:1px solid var(--ink) }
 .ht .btn.ghost:hover{ background:var(--ink); color:#fff }
-.ht .tl{ color:var(--forest); text-decoration:underline; text-underline-offset:4px; font-size:var(--t-small);
+.ht .tl{ color:var(--olive); text-decoration:underline; text-underline-offset:4px; font-size:var(--t-small);
   letter-spacing:.02em; padding:10px 0; display:inline-block }
 .ht figure.fr{ margin:0; border:1px solid var(--rule); background:var(--paper); padding:clamp(14px,2.4vw,26px) }
 .ht .fr-h{ display:flex; justify-content:space-between; gap:10px; font-family:var(--font-mono); font-size:var(--t-label);
   letter-spacing:.16em; text-transform:uppercase; color:var(--mute); margin:0 0 12px }
-.ht .fr-h span:first-child{ color:var(--forest) }
+.ht .fr-h span:first-child{ color:var(--olive) }
 .ht figcaption.cap{ margin-top:14px; font-size:var(--t-small); line-height:1.6; color:var(--soft); max-width:64ch }
 .ht .tlc{ width:100%; height:auto; display:block }
 .ht .tlab{ font-family:var(--font-mono); font-size:11px; fill:${C.mute} }
-.ht .tcmp{ font-family:var(--font-display); font-style:italic; font-size:14px; fill:${C.forest} }
+.ht .tcmp{ font-family:var(--font-display); font-style:italic; font-size:14px; fill:${C.olive} }
 .ht .tsp{ font-family:var(--font-display); font-style:italic; font-size:13px; fill:${C.ink} }
 .ht .tsp.un{ fill:${C.mute} }
 .ht .tq{ font-family:var(--font-display); font-size:30px; fill:${C.moss} }
-.ht .tzero{ font-family:var(--font-mono); font-size:11px; fill:${C.rust} }
+.ht .tzero{ font-family:var(--font-mono); font-size:11px; fill:${C.terracotta} }
 .ht .wet{ transform-box:fill-box; transform-origin:bottom; animation:ht-rise 2.8s cubic-bezier(.3,.6,.3,1) .2s both }
 .ht .spot{ opacity:0; animation:ht-show .7s ease-out forwards }
 @keyframes ht-rise{ from{ transform:scaleY(0) } to{ transform:scaleY(1) } }
@@ -298,7 +262,7 @@ body:has(.ht) .site-header, body:has(.ht) > footer, body:has(.ht) .monitor { dis
 .ht section > .in{ max-width:1200px; margin:0 auto }
 .ht h2{ font-family:var(--font-display); font-weight:400; font-size:var(--t-h2); line-height:1.04; letter-spacing:-.025em;
   margin:0 0 20px; max-width:26ch }
-.ht h2 em{ font-style:italic; color:var(--forest) }
+.ht h2 em{ font-style:italic; color:var(--olive) }
 .ht .deck{ font-size:var(--t-body); line-height:1.7; color:var(--soft); max-width:64ch; margin:0 0 18px }
 .ht .deck b{ color:var(--ink); font-weight:600 }
 .ht .cols{ display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.2fr); gap:clamp(32px,6vw,80px); align-items:start }
@@ -306,7 +270,7 @@ body:has(.ht) .site-header, body:has(.ht) > footer, body:has(.ht) .monitor { dis
 .ht .gname{ font-family:var(--font-display); font-style:italic; font-size:14px; fill:${C.ink} }
 .ht .gnum{ font-family:var(--font-mono); font-size:11px; fill:${C.soft} }
 .ht .fig{ width:100%; height:auto; display:block }
-.ht .bignum{ background:var(--forest); border-bottom:1px solid var(--deep) }
+.ht .bignum{ background:var(--olive); border-bottom:1px solid var(--deep) }
 .ht .huge{ font-family:var(--font-display); font-weight:300; font-size:clamp(84px,17vw,230px); line-height:.86;
   letter-spacing:-.04em; margin:0; color:#fff }
 .ht .huge-sub{ font-family:var(--font-display); font-size:clamp(20px,2.4vw,30px); line-height:1.35; max-width:36ch;
@@ -317,7 +281,7 @@ body:has(.ht) .site-header, body:has(.ht) > footer, body:has(.ht) .monitor { dis
 .ht .age i{ font-family:var(--font-display); font-style:italic; font-size:18px; color:var(--ink) }
 .ht .age span{ color:var(--soft) } .ht .dim{ color:var(--mute) }
 .ht .record{ display:grid; grid-template-columns:86px 1fr; gap:0 26px; max-width:900px; margin:0 }
-.ht .record dt{ font-family:var(--font-mono); font-size:var(--t-small); color:var(--forest); padding:16px 0 0;
+.ht .record dt{ font-family:var(--font-mono); font-size:var(--t-small); color:var(--olive); padding:16px 0 0;
   border-top:1px solid var(--rule) }
 .ht .record dd{ margin:0; padding:16px 0; border-top:1px solid var(--rule); color:var(--soft); max-width:62ch }
 .ht .record dd b{ color:var(--ink); font-weight:600 }
@@ -335,19 +299,19 @@ body:has(.ht) .site-header, body:has(.ht) > footer, body:has(.ht) .monitor { dis
   color:var(--mute); margin-top:10px }
 .ht .target dd{ margin:2px 0 0; color:var(--soft) }
 .ht .state{ display:inline-block; font-family:var(--font-mono); font-size:var(--t-label); letter-spacing:.16em;
-  text-transform:uppercase; padding:3px 8px; border:1px solid var(--moss); color:var(--forest); background:var(--sagebg) }
-.ht .state.none{ border-color:#E6CFC6; color:var(--rust); background:#FBF3F1 }
+  text-transform:uppercase; padding:3px 8px; border:1px solid var(--moss); color:var(--olive); background:var(--sagebg) }
+.ht .state.none{ border-color:#E6CFC6; color:var(--terracotta); background:#FBF3F1 }
 .ht ol.method{ list-style:none; counter-reset:m; padding:0; margin:28px 0 0 }
 .ht ol.method li{ counter-increment:m; display:grid; grid-template-columns:52px 1fr; gap:20px; padding:20px 0;
   border-top:1px solid var(--rule); max-width:900px }
 .ht ol.method li:before{ content:'0' counter(m); font-family:var(--font-mono); font-size:var(--t-small);
-  color:var(--forest); padding-top:4px }
+  color:var(--olive); padding-top:4px }
 .ht ol.method b{ font-weight:600; display:block; color:var(--ink) }
 .ht ol.method div{ color:var(--soft) }
 .ht .facts{ list-style:none; padding:0; margin:0; max-width:64ch }
 .ht .facts li{ position:relative; padding:14px 0 14px 26px; border-top:1px solid var(--rule); color:var(--soft) }
 .ht .facts li:last-child{ border-bottom:1px solid var(--rule) }
-.ht .facts li:before{ content:'+'; position:absolute; left:2px; top:13px; font-family:var(--font-mono); color:var(--forest) }
+.ht .facts li:before{ content:'+'; position:absolute; left:2px; top:13px; font-family:var(--font-mono); color:var(--olive) }
 .ht .facts li b{ color:var(--ink); font-weight:600 }
 .ht .tiers{ display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr)); gap:0;
   border:1px solid var(--rule); background:var(--paper); margin:30px 0 28px }
@@ -358,17 +322,73 @@ body:has(.ht) .site-header, body:has(.ht) > footer, body:has(.ht) .monitor { dis
 .ht .tier > span{ font-size:var(--t-small); color:var(--soft) }
 .ht .tier ul{ padding-inline-start:18px; margin:14px 0 0; font-size:var(--t-small); line-height:1.6; color:var(--soft) }
 .ht .honest{ max-width:74ch; font-size:var(--t-small); line-height:1.7; color:var(--soft);
-  border-inline-start:3px solid var(--rust); padding-inline-start:18px; margin:4px 0 0 }
+  border-inline-start:3px solid var(--terracotta); padding-inline-start:18px; margin:4px 0 0 }
 .ht .honest b{ color:var(--ink); font-weight:600 }
 .ht .refs{ list-style:none; padding:0; margin:26px 0 0; max-width:88ch; font-size:var(--t-small); line-height:1.65;
   color:var(--soft) }
 .ht .refs li{ padding:10px 0; border-top:1px solid var(--rule) }
-.ht .refs a{ color:var(--forest); text-decoration:underline; text-underline-offset:3px }
+.ht .refs a{ color:var(--olive); text-decoration:underline; text-underline-offset:3px }
 .ht .foot{ padding:36px 24px 56px; font-size:var(--t-small); color:var(--soft) }
 .ht .foot b{ font-family:var(--font-display); font-weight:500; font-size:19px; color:var(--ink) }
 .ht .foot nav{ display:flex; gap:8px 24px; flex-wrap:wrap; margin:12px 0 16px }
-.ht .foot nav a{ color:var(--forest); text-decoration:underline; text-underline-offset:3px }
+.ht .foot nav a{ color:var(--olive); text-decoration:underline; text-underline-offset:3px }
 .ht .foot .fine{ display:block; max-width:84ch; color:var(--mute); font-size:13px; line-height:1.6 }
+/* Documentary photography. Full-bleed, text beside the busy part of the frame, never on it,
+   with a scrim so white type stays readable; field-report credit beneath or inside the frame. */
+.ht .hero{ position:relative; display:flex; align-items:flex-end; min-height:clamp(540px,76vh,820px);
+  overflow:hidden; background:#181C14; margin:0 0 clamp(8px,1vw,16px) }
+.ht .hero-img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:58% 46% }
+.ht .hero::after{ content:''; position:absolute; inset:0; pointer-events:none; background:
+  linear-gradient(100deg, rgba(18,22,14,.94) 0%, rgba(18,22,14,.86) 30%, rgba(18,22,14,.5) 56%, rgba(18,22,14,.16) 82%),
+  linear-gradient(to top, rgba(18,22,14,.7), rgba(18,22,14,0) 42%) }
+.ht .hero-copy{ position:relative; z-index:2; width:100%; max-width:1200px; margin:0 auto;
+  padding:clamp(60px,9vw,130px) 24px clamp(76px,8vw,108px) }
+.ht .hero-copy > *{ max-width:60ch }
+.ht .hero h1{ color:#fff; margin:16px 0 20px; max-width:17ch }
+.ht .hero h1 em{ color:var(--sagebg) }
+.ht .hero .lede{ color:#E6E9DC; max-width:58ch }
+.ht .hero .lede b{ color:#fff; font-weight:600 }
+.ht .kicker.light{ color:var(--sagebg) }
+.ht .tl.light{ color:#DEE5C8 }
+.ht .hero .btn{ background:var(--sagebg); color:#1B2016; border:1px solid var(--sagebg) }
+.ht .hero .btn:hover{ background:#fff; border-color:#fff; color:#1B2016 }
+.ht .hero .btn.ghost{ background:transparent; color:#fff; border:1px solid rgba(255,255,255,.72) }
+.ht .hero .btn.ghost:hover{ background:#fff; color:#1B2016 }
+.ht .credit{ position:absolute; z-index:2; inset-inline-end:24px; bottom:14px; margin:0; max-width:60ch;
+  text-align:end; font-family:var(--font-mono); font-size:10.5px; letter-spacing:.14em; text-transform:uppercase;
+  color:rgba(255,255,255,.62) }
+.ht figure.band{ margin:0 0 clamp(28px,3.5vw,44px) }
+.ht figure.band img{ display:block; width:100%; height:clamp(300px,42vw,540px); object-fit:cover; object-position:50% 58% }
+.ht figure.band figcaption{ max-width:1200px; margin:0 auto; padding:14px 24px 0; display:flex; gap:6px 32px;
+  flex-wrap:wrap; justify-content:space-between; align-items:baseline; font-size:var(--t-small); line-height:1.6;
+  color:var(--soft) }
+.ht figure.band figcaption p{ margin:0; max-width:72ch }
+.ht figure.band .src{ font-family:var(--font-mono); font-size:var(--t-label); letter-spacing:.14em;
+  text-transform:uppercase; color:var(--mute); white-space:normal }
+.ht .in.bandtext{ padding:clamp(44px,5.5vw,76px) 24px 0 }
+/* The figures, set as a field table: thin rules, lining numerals, the source stated plainly. */
+.ht .figset{ margin:26px 0 0; max-width:52ch; border-top:1px solid var(--ink) }
+.ht .figset > div{ display:grid; grid-template-columns:minmax(0,auto) 1fr; gap:4px 20px; align-items:baseline;
+  padding:14px 0; border-bottom:1px solid var(--rule) }
+.ht .figset dt{ font-family:var(--font-display); font-weight:400; font-size:clamp(30px,3.4vw,40px); line-height:1;
+  letter-spacing:-.025em; font-variant-numeric:lining-nums tabular-nums; color:var(--ink) }
+.ht .figset dd{ margin:0; font-size:var(--t-small); line-height:1.5; color:var(--soft) }
+.ht .figset .lead dt{ color:var(--olive) }
+.ht .figset .lead dd{ color:var(--ink) }
+.ht .srcline{ margin:16px 0 0; max-width:52ch; font-size:13px; line-height:1.6; color:var(--mute) }
+.ht .leaf{ opacity:0; animation:ht-leaf .8s ease-out forwards }
+/* Opacity only: a CSS transform here would override each leaf's SVG transform attribute
+   and stack every leaf at the origin. */
+@keyframes ht-leaf{ from{ opacity:0 } to{ opacity:1 } }
+@media (max-width:640px){
+  .ht .hero{ min-height:0 }
+  .ht .hero-img{ position:relative; height:52vw; min-height:260px }
+  .ht .hero::after{ background:linear-gradient(to top, rgba(18,22,14,.92) 46%, rgba(18,22,14,.25)); inset:auto 0 0 0; height:100% }
+  .ht .hero{ display:block; background:#181C14 }
+  .ht .hero-copy{ padding:24px 16px 40px }
+  .ht .credit{ position:static; text-align:start; padding:0 16px; color:rgba(255,255,255,.6); margin-top:-24px }
+}
+@media (prefers-reduced-motion:reduce){ .ht .leaf{ animation:none; opacity:1; transform:none } }
 @media (max-width:900px){
   .ht .cols{ grid-template-columns:1fr }
   .ht .target + .target{ border-inline-start:0; padding-inline-start:0 }
@@ -560,16 +580,26 @@ export default function UnheardTrees() {
     <div className="ht">
       <style dangerouslySetInnerHTML={{ __html: css }} />
 
-      <div className="paper">
-        <div className="wrap">
-          <header className="mast">
-            <b>The Unheard Trees</b>
-            <span>
-              A research program of <a href="https://planbforpans.com" className="tl" style={{ fontSize: 'inherit', padding: 0 }}>Plan B for PANS</a>, <em>a nonprofit</em>
-            </span>
-          </header>
+      <div className="wrap">
+        <header className="mast">
+          <b>The Unheard Trees</b>
+          <span>
+            A research program of <a href="https://planbforpans.com" className="tl" style={{ fontSize: 'inherit', padding: 0 }}>Plan B for PANS</a>, <em>a nonprofit</em>
+          </span>
+        </header>
+      </div>
 
-          <p className="kicker" style={{ marginTop: 28 }}>Natural products &middot; lab stage &middot; designed 2026</p>
+      <div className="hero">
+        <img
+          className="hero-img"
+          src="/unheard-trees/redwood-grove.jpg"
+          width={1600}
+          height={1066}
+          alt="Morning light falling in shafts through a grove of coast redwoods in Redwood National and State Parks, California."
+          fetchPriority="high"
+        />
+        <div className="hero-copy">
+          <p className="kicker light">Natural products &middot; lab stage &middot; designed 2026</p>
           <h1>Nine in ten tree species have <em>never</em> been chemically examined.</h1>
           <p className="lede">
             Trees gave medicine aspirin, quinine and paclitaxel. Of the <b>58,015</b>{' '}tree species on Earth, only{' '}
@@ -580,18 +610,12 @@ export default function UnheardTrees() {
           <div className="btns">
             <a className="btn" href="#support">Fund the first screen</a>
             <a className="btn ghost" href="#partner">Partner with us</a>
-            <a className="tl" href={`${APP}/join?src=trees`}>Follow the research</a>
+            <a className="tl light" href={`${APP}/join?src=trees`}>Follow the research</a>
           </div>
-
-          <figure className="fr">
-            <p className="fr-h"><span>Fig. 1</span><span>Thin-layer chromatography &middot; vanillin stain</span></p>
-            <Plate />
-            <figcaption className="cap">
-              Run a plant extract on a chromatography plate and its compounds separate into spots. Each studied tree
-              here sits beside a close relative that has never been examined. Same genus. No chemistry on record.
-            </figcaption>
-          </figure>
         </div>
+        <p className="credit">
+          Coast redwoods, Redwood National and State Parks. Photograph by Shawn Miller, Library of Congress &middot; CC0
+        </p>
       </div>
 
       <section className="bignum">
@@ -610,16 +634,25 @@ export default function UnheardTrees() {
               We matched every species in Botanic Gardens Conservation International&rsquo;s GlobalTreeSearch against
               LOTUS, the open global database of natural-product chemistry.
             </p>
-            <p className="deck">
-              <span className="num">6,417</span> of <span className="num">58,015</span> tree species have at least one
-              compound on record. Only <span className="num">525</span> have fifty or more. The other{' '}
-              <span className="num">51,598</span> have none.
+            <dl className="figset">
+              <div><dt>58,015</dt><dd>tree species on Earth</dd></div>
+              <div><dt>6,417</dt><dd>with any compound on record</dd></div>
+              <div><dt>525</dt><dd>with fifty or more</dd></div>
+              <div className="lead"><dt>51,598</dt><dd>never chemically examined</dd></div>
+            </dl>
+            <p className="srcline">
+              Source: BGCI GlobalTreeSearch v1.10 matched against LOTUS natural products via Wikidata, queried
+              19 November 2026. Exact-name matching undercounts synonyms, so the examined share is, if anything,
+              slightly higher.
             </p>
           </div>
           <figure className="fr">
-            <p className="fr-h"><span>Fig. 2</span><span>1,000 marks &middot; 58 species each</span></p>
-            <DotField />
-            <figcaption className="cap">Filled: species with any compound on record.</figcaption>
+            <p className="fr-h"><span>Fig. 1</span><span>580 leaves &middot; 100 species each</span></p>
+            <Canopy />
+            <figcaption className="cap">
+              One tree standing for all of them. Each leaf is 100 tree species; the {LEAF_LIT} filled leaves are the
+              species with any chemistry on record. The pale ones are the rest.
+            </figcaption>
           </figure>
         </div>
       </section>
@@ -627,7 +660,7 @@ export default function UnheardTrees() {
       <section className="tint">
         <div className="in cols">
           <figure className="fr">
-            <p className="fr-h"><span>Fig. 3</span><span>Largest tree genera</span></p>
+            <p className="fr-h"><span>Fig. 2</span><span>Largest tree genera</span></p>
             <GenusBars />
             <figcaption className="cap">Outline: species in the genus. Filled: species with any compound on record.</figcaption>
           </figure>
@@ -714,8 +747,24 @@ export default function UnheardTrees() {
         </div>
       </section>
 
-      <section>
-        <div className="in">
+      <section className="hasband" style={{ paddingTop: 0, paddingInline: 0 }}>
+        <figure className="band">
+          <img
+            src="/unheard-trees/giant-sequoias.jpg"
+            width={1400}
+            height={787}
+            alt="Five giant sequoias standing in a row in the Giant Forest grove, Sequoia National Park, their fibrous trunks darkened at the base by old fire."
+            loading="lazy"
+          />
+          <figcaption>
+            <p>
+              Giant sequoias near Sunset Rock, Giant Forest grove, Sequoia National Park. Fire scars at the base;
+              the trees go on. Forty-five compounds from this species appear in the open chemistry record.
+            </p>
+            <span className="src">National Park Service &middot; Public domain</span>
+          </figcaption>
+        </figure>
+        <div className="in bandtext">
           <p className="kicker">The oldest living things</p>
           <h2>Thousands of years of <em>chemistry</em>, almost unread.</h2>
           <p className="deck">
@@ -854,6 +903,12 @@ export default function UnheardTrees() {
           Exact-name matching undercounts synonyms, so the number of examined species is, if anything, a little
           higher and the gap a little smaller. Educational information only; not medical advice, and nothing here is
           a treatment recommendation.
+        </span>
+        <span className="fine" style={{ marginTop: 10 }}>
+          Photographs. Coast redwoods, Redwood National and State Parks: Shawn Miller, Library of Congress, 2024,{' '}
+          <a href="https://creativecommons.org/publicdomain/zero/1.0/" rel="noopener">CC0 1.0</a>, via Wikimedia
+          Commons. Giant sequoias, Giant Forest grove, Sequoia National Park: National Park Service (NPGallery),
+          public domain as a work of the U.S. federal government.
         </span>
       </footer>
     </div>
