@@ -1,51 +1,103 @@
 import type { Metadata } from 'next'
 
-// The Unheard Trees (Rachel, 2026-11-19). Served at unheardtrees.org / .com / theunheardtreesproject.com.
-// Design: a herbarium sheet and a chromatography plate. Thin-layer chromatography (TLC) is the first test a
-// lab runs on a plant extract; studied trees show lanes of compound spots, unheard trees are blank lanes.
-// Sage + parchment (Rachel's palette). Scientific first, with heart; never spiritual ("too hippy").
+// The Unheard Trees (Rachel, 2026-11-19; screening program added 2026-12-02).
+// Served at unheardtrees.org / .com / theunheardtreesproject.com via middleware.ts.
+//
+// Design (Rachel, 2026-12-02): "Have it look similar to Plan B for PANS but with more greens."
+// So this page is a sibling of planbforpans.com, not a separate brand: same editorial system
+// (white ground, ink #1F2424, Bodoni Moda headings with one italic accent, Instrument Sans body,
+// IBM Plex Mono labels at 11px tracked, faint graph-paper grid, hairline rules, square buttons),
+// with Plan B's teal swapped for a forest/leaf/sage green family. No Plan B child logo here.
+//
+// Fig. 1 is a thin-layer chromatography (TLC) plate: the first test a lab runs on a plant extract.
+// Studied trees show lanes of compound spots; unheard trees are blank lanes.
+//
 // Data: BGCI GlobalTreeSearch v1.10 x LOTUS/Wikidata, queried 2026-11-19 (compound counts per species).
+// Honesty rules on this page: lab stage only, no cure or outcome claims, no named scientist or
+// institution as a partner (nobody has agreed), citations are published work only.
 export const metadata: Metadata = {
   title: 'The Unheard Trees',
-  description: 'Nine in ten of the world’s 58,015 tree species have never been chemically examined. A nonprofit research program to screen them against cancer, neurodegeneration, autoimmunity, inflammation and persistent infection.',
+  description:
+    'Nine in ten of the world’s 58,015 tree species have never been chemically examined. A nonprofit research program, designed and seeking lab partners, to screen tree chemistry against the infections that drive chronic childhood illness: Lyme and its co-infections, Group A strep, Mycoplasma and Epstein-Barr virus.',
   alternates: { canonical: 'https://unheardtrees.org' },
-  openGraph: { title: 'The Unheard Trees', description: '58,015 tree species. 6,417 with any chemistry on record.', url: 'https://unheardtrees.org' },
+  openGraph: {
+    title: 'The Unheard Trees',
+    description: '58,015 tree species. 6,417 with any chemistry on record.',
+    url: 'https://unheardtrees.org',
+  },
 }
 
 const APP = 'https://app.planbforpans.com'
-const C = { paper: '#E9EDE3', plate: '#FBF8EF', sage: '#5F8466', ink: '#1F2D27', stain: '#6B3F73', stamp: '#B0412E', rule: '#C9D2C3' }
-// Vanillin-sulfuric acid stain colors: plant compound classes develop as distinct hues on a TLC plate.
-const VAN = ['#C2477A', '#7A4BA0', '#2E8C8C', '#C9922B', '#4E8A3E', '#9A3B5E', '#3F6BB0']
+
+// Green palette: forest for type accents and buttons, leaf/moss for fills and charts, sage for bands.
+const C = {
+  paper: '#FFFFFF',
+  tint: '#F4F7F2',
+  sage: '#E7EFE3',
+  ink: '#1F2424',
+  soft: '#505858',
+  mute: '#7C8585',
+  rule: '#E1E5E4',
+  forest: '#234D33',
+  deep: '#163322',
+  leaf: '#5A8A4E',
+  moss: '#8FAE7A',
+  rust: '#A3242F',
+}
 
 // Lane pairs: a studied tree and an unexamined sibling. n = compounds on record (LOTUS, Nov 2026).
 const LANES = [
-  { sp: 'Taxus brevifolia', n: 67, lead: 'paclitaxel', rf: 0.46 }, { sp: 'Taxus contorta', n: 0 },
-  { sp: 'Cinchona calisaya', n: 70, lead: 'quinine', rf: 0.58 }, { sp: 'Cinchona barbacoensis', n: 0 },
-  { sp: 'Salix alba', n: 24, lead: 'salicin', rf: 0.32 }, { sp: 'Salix aegyptiaca', n: 0 },
-  { sp: 'Ceratonia siliqua', n: 31, lead: 'polyphenols', rf: 0.24 }, { sp: 'Ceratonia oreothauma', n: 0 },
-  { sp: 'Juglans mandshurica', n: 74, lead: 'juglone', rf: 0.66 }, { sp: 'Juglans californica', n: 0 },
+  { sp: 'Taxus brevifolia', n: 67, lead: 'paclitaxel', rf: 0.46 },
+  { sp: 'Taxus contorta', n: 0 },
+  { sp: 'Cinchona calisaya', n: 70, lead: 'quinine', rf: 0.58 },
+  { sp: 'Cinchona barbacoensis', n: 0 },
+  { sp: 'Salix alba', n: 24, lead: 'salicin', rf: 0.32 },
+  { sp: 'Salix aegyptiaca', n: 0 },
+  { sp: 'Juglans mandshurica', n: 74, lead: 'juglone', rf: 0.66 },
+  { sp: 'Juglans californica', n: 0 },
+  { sp: 'Ceratonia siliqua', n: 31, lead: 'polyphenols', rf: 0.24 },
+  { sp: 'Ceratonia oreothauma', n: 0 },
 ] as const
 
-function rng(seed: number) { let x = seed >>> 0; return () => { x ^= x << 13; x ^= x >>> 17; x ^= x << 5; return ((x >>> 0) % 100000) / 100000 } }
+// Vanillin-stain hues, pulled into the green family with ochre and rust as the sharp accents.
+const VAN = ['#2F6B43', '#5A8A4E', '#8FAE7A', '#A98B3C', '#3E7A6A', '#7A5C2E', '#A3242F']
+
+function rng(seed: number) {
+  let x = seed >>> 0
+  return () => {
+    x ^= x << 13
+    x ^= x >>> 17
+    x ^= x << 5
+    return ((x >>> 0) % 100000) / 100000
+  }
+}
 
 function Plate() {
   const W = 760, H = 470, top = 46, origin = 372, laneW = 62, x0 = 96
   const r = rng(1921)
   return (
-    <svg viewBox={`0 0 ${W} ${H}`} className="tlc" role="img" aria-label="A thin-layer chromatography plate with ten lanes. Five studied trees show columns of compound spots; their five unexamined sibling species show blank lanes.">
+    <svg
+      viewBox={`0 0 ${W} ${H}`}
+      className="tlc"
+      role="img"
+      aria-label="A thin-layer chromatography plate with ten lanes. Five studied trees show columns of compound spots; their five unexamined sibling species show blank lanes."
+    >
       <defs>
         <filter id="soft" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="1.6" /></filter>
-        <linearGradient id="wet" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stopColor={C.sage} stopOpacity=".16" /><stop offset="1" stopColor={C.sage} stopOpacity=".05" /></linearGradient>
+        <linearGradient id="wet" x1="0" y1="1" x2="0" y2="0">
+          <stop offset="0" stopColor={C.leaf} stopOpacity=".18" />
+          <stop offset="1" stopColor={C.leaf} stopOpacity=".05" />
+        </linearGradient>
         <clipPath id="plateclip"><rect x="60" y="20" width={W - 120} height={H - 70} rx="2" /></clipPath>
       </defs>
-      <rect x="60" y="20" width={W - 120} height={H - 70} rx="2" fill={C.plate} stroke={C.rule} />
+      <rect x="60" y="20" width={W - 120} height={H - 70} rx="2" fill={C.paper} stroke={C.rule} />
       <g clipPath="url(#plateclip)">
         <rect className="wet" x="60" y={top} width={W - 120} height={origin - top + 40} fill="url(#wet)" />
       </g>
-      <line x1="70" y1={top} x2={W - 70} y2={top} stroke={C.sage} strokeDasharray="4 4" strokeWidth=".8" />
-      <text x={W - 66} y={top + 4} className="tlab" textAnchor="start">solvent front</text>
+      <line x1="70" y1={top} x2={W - 70} y2={top} stroke={C.leaf} strokeDasharray="4 4" strokeWidth=".8" />
+      <text x={W - 76} y={top - 7} className="tlab" textAnchor="end">solvent front</text>
       <line x1="70" y1={origin} x2={W - 70} y2={origin} stroke={C.ink} strokeWidth=".8" />
-      <text x={W - 66} y={origin + 4} className="tlab" textAnchor="start">origin</text>
+      <text x={W - 76} y={origin - 7} className="tlab" textAnchor="end">origin</text>
       {LANES.map((l, i) => {
         const cx = x0 + i * laneW + (i % 2 ? -8 : 8)
         const spots = l.n ? Math.min(11, 4 + Math.round(Math.log2(l.n))) : 0
@@ -57,7 +109,20 @@ function Plate() {
               const rf = 0.08 + r() * 0.84
               const y = origin - rf * (origin - top)
               const w = 6 + r() * 6, h = 3 + r() * 3.5
-              return <ellipse key={k} cx={cx + (r() - 0.5) * 3} cy={y} rx={w} ry={h} fill={VAN[Math.floor(r() * VAN.length)]} opacity={0.45 + r() * 0.45} filter="url(#soft)" className="spot" style={{ animationDelay: `${0.4 + (1 - rf) * 2.2}s` }} />
+              return (
+                <ellipse
+                  key={k}
+                  cx={cx + (r() - 0.5) * 3}
+                  cy={y}
+                  rx={w}
+                  ry={h}
+                  fill={VAN[Math.floor(r() * VAN.length)]}
+                  opacity={0.45 + r() * 0.45}
+                  filter="url(#soft)"
+                  className="spot"
+                  style={{ animationDelay: `${0.4 + (1 - rf) * 2.2}s` }}
+                />
+              )
             })}
             {studied && 'lead' in l && (() => {
               const y = origin - l.rf * (origin - top)
@@ -69,7 +134,15 @@ function Plate() {
               )
             })()}
             {!studied && <text x={cx} y={(origin + top) / 2} className="tq" textAnchor="middle">?</text>}
-            <text x={cx} y={origin + 18} className={studied ? 'tsp' : 'tsp un'} textAnchor="end" transform={`rotate(-38 ${cx} ${origin + 18})`}>{l.sp}</text>
+            <text
+              x={cx}
+              y={origin + 18}
+              className={studied ? 'tsp' : 'tsp un'}
+              textAnchor="end"
+              transform={`rotate(-38 ${cx} ${origin + 18})`}
+            >
+              {l.sp}
+            </text>
             {!studied && <text x={cx} y={origin - 6} className="tzero" textAnchor="middle">0</text>}
           </g>
         )
@@ -79,13 +152,22 @@ function Plate() {
 }
 
 function DotField() {
-  const r = rng(6417); const cols = 50, rows = 20, total = cols * rows
-  const lit = new Set<number>(); while (lit.size < 111) lit.add(Math.floor(r() * total))
+  const r = rng(6417)
+  const cols = 50, rows = 20, total = cols * rows
+  const lit = new Set<number>()
+  while (lit.size < 111) lit.add(Math.floor(r() * total))
   return (
-    <svg viewBox={`0 0 ${cols * 14} ${rows * 14}`} className="fig" role="img" aria-label="1,000 marks, each about 58 tree species. 111 are filled: species with any compound on record.">
+    <svg
+      viewBox={`0 0 ${cols * 14} ${rows * 14}`}
+      className="fig"
+      role="img"
+      aria-label="1,000 marks, each about 58 tree species. 111 are filled: species with any compound on record."
+    >
       {Array.from({ length: total }).map((_, i) => {
         const x = (i % cols) * 14 + 7, y = Math.floor(i / cols) * 14 + 7
-        return lit.has(i) ? <circle key={i} cx={x} cy={y} r={3.8} fill={C.stain} opacity=".8" /> : <circle key={i} cx={x} cy={y} r={3.2} fill="none" stroke={C.sage} strokeWidth=".9" opacity=".7" />
+        return lit.has(i)
+          ? <circle key={i} cx={x} cy={y} r={3.8} fill={C.forest} opacity=".9" />
+          : <circle key={i} cx={x} cy={y} r={3.2} fill="none" stroke={C.moss} strokeWidth=".9" opacity=".8" />
       })}
     </svg>
   )
@@ -94,17 +176,23 @@ function DotField() {
 const GENERA: { g: string; n: number; h: number }[] = [
   { g: 'Acacia', n: 435, h: 107 }, { g: 'Ardisia', n: 229, h: 11 }, { g: 'Beilschmiedia', n: 263, h: 16 }, { g: 'Calophyllum', n: 179, h: 41 }, { g: 'Casearia', n: 173, h: 18 }, { g: 'Cinnamomum', n: 241, h: 23 }, { g: 'Clusia', n: 253, h: 22 }, { g: 'Cordia', n: 189, h: 17 }, { g: 'Croton', n: 372, h: 59 }, { g: 'Cryptocarya', n: 353, h: 33 }, { g: 'Diospyros', n: 753, h: 105 }, { g: 'Drypetes', n: 196, h: 9 }, { g: 'Elaeocarpus', n: 454, h: 19 }, { g: 'Eucalyptus', n: 724, h: 159 }, { g: 'Eugenia', n: 822, h: 15 }, { g: 'Euphorbia', n: 181, h: 24 }, { g: 'Ficus', n: 697, h: 34 }, { g: 'Garcinia', n: 318, h: 86 }, { g: 'Glochidion', n: 195, h: 2 }, { g: 'Guatteria', n: 180, h: 24 }, { g: 'Heptapleurum', n: 203, h: 4 }, { g: 'Ilex', n: 426, h: 64 }, { g: 'Inga', n: 269, h: 12 }, { g: 'Ixora', n: 211, h: 4 }, { g: 'Lithocarpus', n: 346, h: 9 }, { g: 'Litsea', n: 347, h: 27 }, { g: 'Macaranga', n: 252, h: 16 }, { g: 'Magnolia', n: 365, h: 42 }, { g: 'Memecylon', n: 203, h: 1 }, { g: 'Miconia', n: 746, h: 13 }, { g: 'Myrcia', n: 519, h: 10 }, { g: 'Ocotea', n: 443, h: 37 }, { g: 'Palicourea', n: 249, h: 13 }, { g: 'Pandanus', n: 313, h: 6 }, { g: 'Phyllanthus', n: 178, h: 17 }, { g: 'Pouteria', n: 219, h: 3 }, { g: 'Prunus', n: 223, h: 41 }, { g: 'Psychotria', n: 457, h: 7 }, { g: 'Quercus', n: 424, h: 39 }, { g: 'Rhododendron', n: 240, h: 37 }, { g: 'Saurauia', n: 189, h: 1 }, { g: 'Shorea', n: 186, h: 18 }, { g: 'Solanum', n: 206, h: 27 }, { g: 'Sorbus', n: 266, h: 14 }, { g: 'Swartzia', n: 185, h: 9 }, { g: 'Symplocos', n: 279, h: 12 }, { g: 'Syzygium', n: 1090, h: 32 }, { g: 'Terminalia', n: 238, h: 33 },
 ]
+
 function GenusBars() {
   const rows = [...GENERA].sort((a, b) => b.n - a.n).slice(0, 14), max = rows[0].n
   return (
-    <svg viewBox="0 0 640 430" className="fig" role="img" aria-label="Fourteen of the largest tree genera; bar length is species count, the filled part is species with any compound on record.">
+    <svg
+      viewBox="0 0 640 430"
+      className="fig"
+      role="img"
+      aria-label="Fourteen of the largest tree genera; bar length is species count, the filled part is species with any compound on record."
+    >
       {rows.map((g, i) => {
         const y = 14 + i * 29, L = (g.n / max) * 430, S = (g.h / g.n) * L
         return (
           <g key={g.g}>
             <text x="150" y={y + 12} textAnchor="end" className="gname">{g.g}</text>
-            <rect x="160" y={y} width={L} height="16" fill="none" stroke={C.sage} strokeWidth=".9" />
-            <rect x="160" y={y} width={S} height="16" fill={C.stain} opacity=".85" className="bar" style={{ animationDelay: `${0.1 + i * 0.05}s` }} />
+            <rect x="160" y={y} width={L} height="16" fill={C.sage} stroke={C.moss} strokeWidth=".9" />
+            <rect x="160" y={y} width={S} height="16" fill={C.forest} opacity=".92" className="bar" style={{ animationDelay: `${0.1 + i * 0.05}s` }} />
             <text x={160 + L + 8} y={y + 12} className="gnum">{g.h} of {g.n.toLocaleString()}</text>
           </g>
         )
@@ -126,8 +214,25 @@ function AgeRings() {
         const R = 30 + 78 * Math.sqrt(t.y / 4800), n = Math.round(t.y / 300)
         return (
           <figure key={t.n} className="age">
-            <svg viewBox="0 0 230 230" aria-hidden>{Array.from({ length: n }).map((_, i) => <circle key={i} cx="115" cy="115" r={R * ((i + 1) / n)} fill="none" stroke={C.ink} strokeOpacity={i === n - 1 ? 0.7 : 0.18} strokeWidth={i === n - 1 ? 1.3 : 0.7} />)}</svg>
-            <figcaption><i>{t.n}</i><span>{t.c}, up to {t.y.toLocaleString()} years</span><span className="dim">{t.k}</span></figcaption>
+            <svg viewBox="0 0 230 230" aria-hidden>
+              {Array.from({ length: n }).map((_, i) => (
+                <circle
+                  key={i}
+                  cx="115"
+                  cy="115"
+                  r={R * ((i + 1) / n)}
+                  fill="none"
+                  stroke={i === n - 1 ? C.forest : C.ink}
+                  strokeOpacity={i === n - 1 ? 0.8 : 0.18}
+                  strokeWidth={i === n - 1 ? 1.3 : 0.7}
+                />
+              ))}
+            </svg>
+            <figcaption>
+              <i>{t.n}</i>
+              <span>{t.c}, up to {t.y.toLocaleString()} years</span>
+              <span className="dim">{t.k}</span>
+            </figcaption>
           </figure>
         )
       })}
@@ -136,210 +241,548 @@ function AgeRings() {
 }
 
 const css = `
-@import url('https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Courier+Prime&display=swap');
-body:has(.ht) .site-header, body:has(.ht) > footer { display:none !important }
-body:has(.ht){ background:${C.paper} }
-.ht{ --paper:${C.paper}; --plate:${C.plate}; --sage:${C.sage}; --ink:${C.ink}; --stain:${C.stain}; --stamp:${C.stamp}; --rule:${C.rule};
-  color:var(--ink); background:var(--paper); font-family:'Spectral', Georgia, serif; font-weight:300; font-size:19px; line-height:1.7 }
+body:has(.ht) .site-header, body:has(.ht) > footer, body:has(.ht) .monitor { display:none !important }
+.ht{ --paper:${C.paper}; --tint:${C.tint}; --sagebg:${C.sage}; --ink:${C.ink}; --soft:${C.soft}; --mute:${C.mute};
+  --rule:${C.rule}; --forest:${C.forest}; --deep:${C.deep}; --leaf:${C.leaf}; --moss:${C.moss}; --rust:${C.rust};
+  --grid:rgba(35,77,51,.055); --grid-major:rgba(35,77,51,.1);
+  color:var(--ink); background:var(--paper); font-family:var(--font-body); font-size:var(--t-body); line-height:1.7;
+  color-scheme:light }
 .ht *{ box-sizing:border-box }
-.ht a{ color:inherit; text-decoration-color:var(--sage); text-underline-offset:3px }
-.ht a:focus-visible, .ht .btn:focus-visible{ outline:2px solid var(--stamp); outline-offset:3px }
-.ht h1,.ht h2,.ht h3,.ht p,.ht li,.ht dd,.ht dt{ color:inherit }
-.ht .wrap{ max-width:1080px; margin:0 auto; padding:0 24px }
-.ht .mast{ display:flex; justify-content:space-between; align-items:baseline; padding:26px 0 18px; border-bottom:1px solid var(--rule); gap:16px; flex-wrap:wrap }
-.ht .mast b{ font-weight:500; font-size:22px }
-.ht .mast span{ font-size:16px; color:#5B6A60 }
-.ht .label{ font-family:'Courier Prime', 'Courier New', monospace; font-size:14px; letter-spacing:.01em; color:#4E5A52 }
-.ht .stamp{ display:inline-block; border:1.5px solid var(--stamp); color:var(--stamp); font-family:'Courier Prime', monospace; font-size:13.5px; padding:2px 0; border:0; letter-spacing:.12em; text-transform:uppercase; color:var(--ink) }
-.ht h1{ font-weight:300; font-size:clamp(44px,7vw,92px); line-height:1.04; letter-spacing:-.012em; margin:44px 0 18px; max-width:15ch }
-.ht .lede{ font-size:clamp(19px,2vw,22px); max-width:60ch; margin:0 0 26px }
-.ht .btns{ display:flex; gap:14px; flex-wrap:wrap; margin-bottom:36px }
-.ht .btn{ font-family:'Spectral', serif; font-size:17px; font-weight:500; padding:12px 22px; border:1px solid var(--ink); text-decoration:none; background:transparent }
-.ht .btn.p{ background:var(--ink); color:var(--plate) }
-.ht .sheet{ background:var(--plate); border:1px solid var(--rule); padding:clamp(14px,3vw,30px); box-shadow: 0 1px 0 #fff inset, 0 18px 40px -30px rgba(38,59,48,.5) }
-.ht .sheet-foot{ display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap; margin-top:14px; align-items:flex-start }
-.ht .sheet-foot p{ margin:0; font-size:16px; max-width:62ch; color:#3E4B43 }
+.ht .paper{ background-image:
+    linear-gradient(var(--grid-major) 1px, transparent 1px), linear-gradient(90deg, var(--grid-major) 1px, transparent 1px),
+    linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size:120px 120px,120px 120px,24px 24px,24px 24px; background-position:-1px -1px }
+.ht a{ color:inherit }
+.ht a:focus-visible, .ht .btn:focus-visible{ outline:2px solid var(--forest); outline-offset:3px }
+.ht .wrap{ max-width:1200px; margin:0 auto; padding:0 24px }
+.ht .kicker{ font-family:var(--font-mono); font-size:var(--t-label); letter-spacing:.2em; text-transform:uppercase; color:var(--forest); margin:0 }
+.ht .mast{ display:flex; justify-content:space-between; align-items:baseline; gap:16px; flex-wrap:wrap;
+  padding:20px 0 14px; border-bottom:1px solid var(--rule) }
+.ht .mast b{ font-family:var(--font-display); font-weight:500; font-size:25px; letter-spacing:-.02em }
+.ht .mast span{ font-size:var(--t-small); color:var(--soft) }
+.ht .mast span em{ font-family:var(--font-display); font-style:italic; color:var(--forest) }
+.ht h1{ font-family:var(--font-display); font-weight:400; font-size:var(--t-display); line-height:1.04;
+  letter-spacing:-.025em; margin:clamp(34px,5vw,60px) 0 20px; max-width:19ch }
+.ht h1 em{ font-style:italic; color:var(--forest) }
+.ht .lede{ font-size:clamp(17px,1.5vw,19px); line-height:1.7; color:var(--soft); max-width:62ch; margin:0 0 28px }
+.ht .lede b{ color:var(--ink); font-weight:600 }
+.ht .btns{ display:flex; gap:16px 26px; flex-wrap:wrap; align-items:center; margin-bottom:clamp(34px,5vw,54px) }
+.ht .btn{ display:inline-block; background:var(--forest); color:#fff; padding:17px 30px; text-decoration:none;
+  font-family:var(--font-body); font-size:var(--t-label); font-weight:600; letter-spacing:.24em; text-transform:uppercase;
+  transition:background .25s ease }
+.ht .btn:hover{ background:var(--deep); color:#fff }
+.ht .btn.ghost{ background:transparent; color:var(--ink); border:1px solid var(--ink) }
+.ht .btn.ghost:hover{ background:var(--ink); color:#fff }
+.ht .tl{ color:var(--forest); text-decoration:underline; text-underline-offset:4px; font-size:var(--t-small);
+  letter-spacing:.02em; padding:10px 0; display:inline-block }
+.ht figure.fr{ margin:0; border:1px solid var(--rule); background:var(--paper); padding:clamp(14px,2.4vw,26px) }
+.ht .fr-h{ display:flex; justify-content:space-between; gap:10px; font-family:var(--font-mono); font-size:var(--t-label);
+  letter-spacing:.16em; text-transform:uppercase; color:var(--mute); margin:0 0 12px }
+.ht .fr-h span:first-child{ color:var(--forest) }
+.ht figcaption.cap{ margin-top:14px; font-size:var(--t-small); line-height:1.6; color:var(--soft); max-width:64ch }
 .ht .tlc{ width:100%; height:auto; display:block }
-.ht .tlab{ font-family:'Courier Prime', monospace; font-size:11.5px; fill:#6C766E }
-.ht .tcmp{ font-family:'Spectral', serif; font-style:italic; font-size:13.5px; fill:var(--stain) }
-.ht .tsp{ font-family:'Spectral', serif; font-style:italic; font-size:12.5px; fill:var(--ink) }
-.ht .tsp.un{ fill:#7C8A80 }
-.ht .tq{ font-family:'Spectral', serif; font-size:30px; fill:var(--sage); opacity:.55 }
-.ht .tzero{ font-family:'Courier Prime', monospace; font-size:11px; fill:var(--stamp) }
-.ht .wet{ transform-box: fill-box; transform-origin: bottom; animation: rise 2.8s cubic-bezier(.3,.6,.3,1) .2s both }
-.ht .spot{ opacity:0; animation: show .7s ease-out forwards }
-@keyframes rise{ from{ transform: scaleY(0) } to{ transform: scaleY(1) } }
-@keyframes show{ to{ opacity:1 } }
-.ht .bignum{ background:var(--ink); color:#EEF2EA; border-top:0 }
-.ht .huge{ font-family:'Spectral', serif; font-weight:300; font-size:clamp(84px,17vw,230px); line-height:.9; letter-spacing:-.03em; margin:0; color:#EEF2EA }
-.ht .huge-sub{ font-size:clamp(20px,2.4vw,28px); max-width:34ch; margin:14px 0 0; color:#C9D6C6 }
-.ht section{ padding: clamp(56px,7vw,96px) 0; border-top:1px solid var(--rule) }
-.ht h2{ font-weight:400; font-size:clamp(30px,3.8vw,44px); line-height:1.12; margin:0 0 18px; max-width:24ch }
-.ht .cols{ display:grid; grid-template-columns: 1fr 1.3fr; gap:44px; align-items:start }
-.ht .prose p{ margin:0 0 16px; max-width:62ch }
-.ht .num{ font-weight:400; font-variant-numeric: lining-nums }
+.ht .tlab{ font-family:var(--font-mono); font-size:11px; fill:${C.mute} }
+.ht .tcmp{ font-family:var(--font-display); font-style:italic; font-size:14px; fill:${C.forest} }
+.ht .tsp{ font-family:var(--font-display); font-style:italic; font-size:13px; fill:${C.ink} }
+.ht .tsp.un{ fill:${C.mute} }
+.ht .tq{ font-family:var(--font-display); font-size:30px; fill:${C.moss} }
+.ht .tzero{ font-family:var(--font-mono); font-size:11px; fill:${C.rust} }
+.ht .wet{ transform-box:fill-box; transform-origin:bottom; animation:ht-rise 2.8s cubic-bezier(.3,.6,.3,1) .2s both }
+.ht .spot{ opacity:0; animation:ht-show .7s ease-out forwards }
+@keyframes ht-rise{ from{ transform:scaleY(0) } to{ transform:scaleY(1) } }
+@keyframes ht-show{ to{ opacity:1 } }
+.ht .bar{ transform-box:fill-box; transform-origin:left; animation:ht-grow 1.2s ease-out both }
+@keyframes ht-grow{ from{ transform:scaleX(0) } to{ transform:scaleX(1) } }
+.ht section{ padding:clamp(60px,8vw,112px) 24px; border-bottom:1px solid var(--rule) }
+.ht section.tint{ background:var(--tint) }
+.ht section > .in{ max-width:1200px; margin:0 auto }
+.ht h2{ font-family:var(--font-display); font-weight:400; font-size:var(--t-h2); line-height:1.04; letter-spacing:-.025em;
+  margin:0 0 20px; max-width:26ch }
+.ht h2 em{ font-style:italic; color:var(--forest) }
+.ht .deck{ font-size:var(--t-body); line-height:1.7; color:var(--soft); max-width:64ch; margin:0 0 18px }
+.ht .deck b{ color:var(--ink); font-weight:600 }
+.ht .cols{ display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.2fr); gap:clamp(32px,6vw,80px); align-items:start }
+.ht .num{ font-variant-numeric:lining-nums tabular-nums; color:var(--ink); font-weight:600 }
+.ht .gname{ font-family:var(--font-display); font-style:italic; font-size:14px; fill:${C.ink} }
+.ht .gnum{ font-family:var(--font-mono); font-size:11px; fill:${C.soft} }
 .ht .fig{ width:100%; height:auto; display:block }
-.ht .gname{ font-family:'Spectral', serif; font-style:italic; font-size:14px; fill:var(--ink) }
-.ht .gnum{ font-family:'Courier Prime', monospace; font-size:11.5px; fill:#5B6A60 }
-.ht .bar{ transform-box: fill-box; transform-origin:left; animation: grow 1.2s ease-out both }
-@keyframes grow{ from{ transform: scaleX(0) } to{ transform: scaleX(1) } }
-.ht .ages{ display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr)); gap:18px }
-.ht .age{ margin:0 } .ht .age svg{ width:100%; max-width:200px; height:auto; display:block; margin:0 auto 8px }
-.ht .age figcaption{ display:flex; flex-direction:column; font-size:15.5px; line-height:1.45; text-align:center }
-.ht .age i{ font-size:17px } .ht .dim{ color:#5B6A60 }
-.ht .record{ display:grid; grid-template-columns: 90px 1fr; gap:6px 26px; max-width:860px; margin:0 }
-.ht .record dt{ font-family:'Courier Prime', monospace; font-size:15px; color:var(--stamp); padding-top:4px }
-.ht .record dd{ margin:0 0 14px }
-.ht .origin{ display:grid; grid-template-columns: 1.4fr .6fr; gap:40px; align-items:end }
-.ht .origin blockquote{ margin:0; font-size:clamp(21px,2.3vw,25px); line-height:1.6; font-weight:300 }
-.ht .origin blockquote p{ margin:0 0 16px; max-width:56ch }
-.ht .origin img{ width:100%; max-width:220px; opacity:.9; justify-self:end }
-.ht .sig{ font-style:italic; color:#4E5A52; margin-top:6px }
-.ht ol.method{ list-style:none; counter-reset:m; padding:0; margin:0; display:grid; gap:0 }
-.ht ol.method li{ counter-increment:m; display:grid; grid-template-columns: 56px 1fr; gap:18px; padding:18px 0; border-top:1px solid var(--rule) }
-.ht ol.method li:before{ content: counter(m); font-family:'Courier Prime', monospace; font-size:15px; color:var(--stamp); padding-top:4px }
-.ht ol.method b{ font-weight:500; display:block }
-.ht .tiers{ display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr)); gap:0; border:1px solid var(--rule); background:var(--plate); margin:22px 0 26px }
-.ht .tier{ padding:24px; border-inline-end:1px solid var(--rule) }
-.ht .tier:last-child{ border-inline-end:0; background:#E3EADF }
-.ht .tier .amt{ font-size:40px; font-weight:400; line-height:1; margin:6px 0 4px }
-.ht .tier ul{ padding-inline-start:18px; margin:12px 0 0; font-size:16px }
-.ht .honest{ max-width:72ch; font-size:16.5px; border-inline-start:3px solid var(--stamp); padding-inline-start:16px }
-.ht .foot{ border-top:1px solid var(--rule); padding:36px 0 50px; font-size:15.5px; color:#4E5A52 }
-.ht .foot nav{ display:flex; gap:8px 22px; flex-wrap:wrap; margin:10px 0 14px }
-@media (max-width:860px){ .ht .cols, .ht .origin{ grid-template-columns:1fr } .ht .origin img{ max-width:140px; justify-self:start } .ht .tier{ border-inline-end:0; border-bottom:1px solid var(--rule) } }
-@media (prefers-reduced-motion: reduce){ .ht .wet,.ht .spot,.ht .bar{ animation:none; opacity:1; transform:none } }
+.ht .bignum{ background:var(--forest); border-bottom:1px solid var(--deep) }
+.ht .huge{ font-family:var(--font-display); font-weight:300; font-size:clamp(84px,17vw,230px); line-height:.86;
+  letter-spacing:-.04em; margin:0; color:#fff }
+.ht .huge-sub{ font-family:var(--font-display); font-size:clamp(20px,2.4vw,30px); line-height:1.35; max-width:36ch;
+  margin:18px 0 0; color:#D8E6D2 }
+.ht .ages{ display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr)); gap:20px; margin-top:34px }
+.ht .age{ margin:0 } .ht .age svg{ width:100%; max-width:200px; height:auto; display:block; margin:0 auto 10px }
+.ht .age figcaption{ display:flex; flex-direction:column; font-size:var(--t-small); line-height:1.5; text-align:center }
+.ht .age i{ font-family:var(--font-display); font-style:italic; font-size:18px; color:var(--ink) }
+.ht .age span{ color:var(--soft) } .ht .dim{ color:var(--mute) }
+.ht .record{ display:grid; grid-template-columns:86px 1fr; gap:0 26px; max-width:900px; margin:0 }
+.ht .record dt{ font-family:var(--font-mono); font-size:var(--t-small); color:var(--forest); padding:16px 0 0;
+  border-top:1px solid var(--rule) }
+.ht .record dd{ margin:0; padding:16px 0; border-top:1px solid var(--rule); color:var(--soft); max-width:62ch }
+.ht .record dd b{ color:var(--ink); font-weight:600 }
+.ht .targets{ display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr)); gap:0;
+  border-top:1px solid var(--ink); margin:34px 0 0 }
+.ht .target{ padding:22px 26px 26px 0; border-bottom:1px solid var(--rule) }
+.ht .target + .target{ border-inline-start:1px solid var(--rule); padding-inline-start:26px }
+.ht .target h3{ font-family:var(--font-display); font-weight:500; font-size:21px; letter-spacing:-.01em; margin:10px 0 10px;
+  color:var(--ink) }
+.ht .target h3 i{ font-style:italic }
+.ht .target p{ margin:0 0 12px; font-size:var(--t-small); line-height:1.65; color:var(--soft) }
+.ht .target p b{ color:var(--ink); font-weight:600 }
+.ht .target dl{ margin:14px 0 0; font-size:var(--t-small); line-height:1.6 }
+.ht .target dt{ font-family:var(--font-mono); font-size:var(--t-label); letter-spacing:.14em; text-transform:uppercase;
+  color:var(--mute); margin-top:10px }
+.ht .target dd{ margin:2px 0 0; color:var(--soft) }
+.ht .state{ display:inline-block; font-family:var(--font-mono); font-size:var(--t-label); letter-spacing:.16em;
+  text-transform:uppercase; padding:3px 8px; border:1px solid var(--moss); color:var(--forest); background:var(--sagebg) }
+.ht .state.none{ border-color:#E6CFC6; color:var(--rust); background:#FBF3F1 }
+.ht ol.method{ list-style:none; counter-reset:m; padding:0; margin:28px 0 0 }
+.ht ol.method li{ counter-increment:m; display:grid; grid-template-columns:52px 1fr; gap:20px; padding:20px 0;
+  border-top:1px solid var(--rule); max-width:900px }
+.ht ol.method li:before{ content:'0' counter(m); font-family:var(--font-mono); font-size:var(--t-small);
+  color:var(--forest); padding-top:4px }
+.ht ol.method b{ font-weight:600; display:block; color:var(--ink) }
+.ht ol.method div{ color:var(--soft) }
+.ht .facts{ list-style:none; padding:0; margin:0; max-width:64ch }
+.ht .facts li{ position:relative; padding:14px 0 14px 26px; border-top:1px solid var(--rule); color:var(--soft) }
+.ht .facts li:last-child{ border-bottom:1px solid var(--rule) }
+.ht .facts li:before{ content:'+'; position:absolute; left:2px; top:13px; font-family:var(--font-mono); color:var(--forest) }
+.ht .facts li b{ color:var(--ink); font-weight:600 }
+.ht .tiers{ display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr)); gap:0;
+  border:1px solid var(--rule); background:var(--paper); margin:30px 0 28px }
+.ht .tier{ padding:26px; border-inline-end:1px solid var(--rule) }
+.ht .tier:last-child{ border-inline-end:0; background:var(--sagebg) }
+.ht .tier .amt{ font-family:var(--font-display); font-size:42px; font-weight:400; line-height:1; letter-spacing:-.025em;
+  margin:10px 0 4px; color:var(--ink) }
+.ht .tier > span{ font-size:var(--t-small); color:var(--soft) }
+.ht .tier ul{ padding-inline-start:18px; margin:14px 0 0; font-size:var(--t-small); line-height:1.6; color:var(--soft) }
+.ht .honest{ max-width:74ch; font-size:var(--t-small); line-height:1.7; color:var(--soft);
+  border-inline-start:3px solid var(--rust); padding-inline-start:18px; margin:4px 0 0 }
+.ht .honest b{ color:var(--ink); font-weight:600 }
+.ht .refs{ list-style:none; padding:0; margin:26px 0 0; max-width:88ch; font-size:var(--t-small); line-height:1.65;
+  color:var(--soft) }
+.ht .refs li{ padding:10px 0; border-top:1px solid var(--rule) }
+.ht .refs a{ color:var(--forest); text-decoration:underline; text-underline-offset:3px }
+.ht .foot{ padding:36px 24px 56px; font-size:var(--t-small); color:var(--soft) }
+.ht .foot b{ font-family:var(--font-display); font-weight:500; font-size:19px; color:var(--ink) }
+.ht .foot nav{ display:flex; gap:8px 24px; flex-wrap:wrap; margin:12px 0 16px }
+.ht .foot nav a{ color:var(--forest); text-decoration:underline; text-underline-offset:3px }
+.ht .foot .fine{ display:block; max-width:84ch; color:var(--mute); font-size:13px; line-height:1.6 }
+@media (max-width:900px){
+  .ht .cols{ grid-template-columns:1fr }
+  .ht .target + .target{ border-inline-start:0; padding-inline-start:0 }
+  .ht .target{ padding-inline-end:0 }
+  .ht .tier{ border-inline-end:0; border-bottom:1px solid var(--rule) }
+  .ht section{ padding-left:16px; padding-right:16px }
+  .ht .wrap{ padding:0 16px }
+}
+@media (prefers-reduced-motion:reduce){ .ht .wet,.ht .spot,.ht .bar{ animation:none; opacity:1; transform:none } }
 `
+
+// Screening targets. Status language is deliberate: nothing has been screened, no lab has agreed.
+const TARGETS = [
+  {
+    tag: 'Target 01',
+    name: <>Lyme and its co&#8209;infections</>,
+    latin: <><i>Borrelia burgdorferi</i>, <i>Bartonella</i>, <i>Babesia</i></>,
+    body: (
+      <>
+        <p>
+          This is the one target where a botanical screen has already been run, and it is the reason we think the
+          method is worth extending. A 2020 screen of natural and botanical medicines against <i>B. burgdorferi</i>{' '}
+          reported that <b>several plant extracts were more active in vitro against the non-growing, stationary-phase
+          form than doxycycline or cefuroxime</b> &mdash; the form standard antibiotics leave behind. Follow-ups
+          reported similar in-vitro activity against stationary-phase <i>Bartonella henselae</i> and against{' '}
+          <i>Babesia duncani</i>.
+        </p>
+        <p>
+          Those papers tested herbs, roots and vines. Only one tree, black walnut, was among the actives. <b>The
+          trees were never in the library.</b>
+        </p>
+      </>
+    ),
+    assay: 'Stationary-phase and biofilm-like aggregate cultures, SYBR Green / propidium iodide viability, then subculture to test eradication rather than suppression.',
+    gap: 'Tree extracts, chosen by taxonomy from the genera that already gave medicine.',
+    state: 'Published precedent',
+    none: false,
+  },
+  {
+    tag: 'Target 02',
+    name: <>Group A strep</>,
+    latin: <><i>Streptococcus pyogenes</i></>,
+    body: (
+      <>
+        <p>
+          The classic PANS trigger, and the one our families describe most: antibiotics help, then the child is lost
+          again. The forms that would explain that &mdash; strep in <b>throat and adenoid biofilm</b>, strep{' '}
+          <b>surviving inside epithelial cells</b>, and antibiotic-tolerant <b>persisters</b> &mdash; are all
+          described in the literature.
+        </p>
+        <p>
+          What does not exist is a systematic botanical library screened against them. There are scattered
+          single-compound papers; there is no Group A strep equivalent of the Lyme screen. <b>We would like to run
+          the first one.</b>
+        </p>
+      </>
+    ),
+    assay: 'Planktonic MIC, then crystal-violet and MBEC biofilm assays, a gentamicin-protection assay for intracellular survival, and stationary-phase tolerance.',
+    gap: 'No systematic botanical screen; tree extracts untested.',
+    state: 'Nothing screened',
+    none: true,
+  },
+  {
+    tag: 'Target 03',
+    name: <>Mycoplasma</>,
+    latin: <><i>Mycoplasma pneumoniae</i></>,
+    body: (
+      <>
+        <p>
+          Mycoplasma shows up again and again in our families&rsquo; records, often alongside strep. Macrolide
+          resistance is now common in much of the world, and the organism has no cell wall, so the antibiotics that
+          work on strep do nothing here.
+        </p>
+        <p>
+          It is also the hardest of these to screen: <i>M. pneumoniae</i> grows slowly in fastidious medium, so a
+          plate takes weeks rather than days, and that is likely why natural-product libraries have skipped it. The
+          method is standardized; it simply has not been pointed at trees.
+        </p>
+      </>
+    ),
+    assay: 'Broth microdilution to CLSI M43 in SP4 medium, read as color-changing units, with subculture for killing versus inhibition.',
+    gap: 'Essentially no botanical library data; tree extracts untested.',
+    state: 'Nothing screened',
+    none: true,
+  },
+  {
+    tag: 'Target 04',
+    name: <>Epstein&#8209;Barr virus</>,
+    latin: <>Human herpesvirus 4</>,
+    body: (
+      <>
+        <p>
+          Most adults carry EBV for life. For a subset of children, a mono-like illness is the point the parents
+          circle on the timeline. The virus persists latently in B cells and reactivates into lytic replication, and
+          reactivation is what a screen can actually measure.
+        </p>
+        <p>
+          Here there is real natural-product literature &mdash; plant compounds reported to block EBV lytic
+          reactivation in cell models &mdash; but it is a scatter of individual compounds, not a systematic library,
+          and no tree has been screened for it.
+        </p>
+      </>
+    ),
+    assay: 'Latently infected B-cell lines, chemically induced reactivation, immediate-early and early lytic protein and transcript readouts, with host-cell toxicity run in parallel.',
+    gap: 'Individual compounds only, no library screen; tree extracts untested.',
+    state: 'Nothing screened',
+    none: true,
+  },
+] as const
 
 export default function UnheardTrees() {
   return (
     <div className="ht">
       <style dangerouslySetInnerHTML={{ __html: css }} />
-      <div className="wrap">
-        <header className="mast">
-          <b>The Unheard Trees</b>
-          <span>A research program of <a href="https://planbforpans.com">Plan B for PANS</a>, a nonprofit</span>
-        </header>
 
-        <h1>Nine in ten tree species have never been chemically examined.</h1>
-        <p className="lede">Trees gave medicine aspirin, quinine and paclitaxel. Of the 58,015 tree species on Earth, only 6,417 have a single compound on record. We are screening the rest against cancer, neurodegeneration, autoimmunity, inflammation and infections that won’t clear.</p>
-        <div className="btns">
-          <a className="btn p" href="#support">Fund the first 100 trees</a>
-          <a className="btn" href={`${APP}/join?src=trees`}>Follow the research</a>
+      <div className="paper">
+        <div className="wrap">
+          <header className="mast">
+            <b>The Unheard Trees</b>
+            <span>
+              A research program of <a href="https://planbforpans.com" className="tl" style={{ fontSize: 'inherit', padding: 0 }}>Plan B for PANS</a>, <em>a nonprofit</em>
+            </span>
+          </header>
+
+          <p className="kicker" style={{ marginTop: 28 }}>Natural products &middot; lab stage &middot; designed 2026</p>
+          <h1>Nine in ten tree species have <em>never</em> been chemically examined.</h1>
+          <p className="lede">
+            Trees gave medicine aspirin, quinine and paclitaxel. Of the <b>58,015</b> tree species on Earth, only{' '}
+            <b>6,417</b> have a single compound on record. We want to screen the rest against the infections that
+            keep children sick &mdash; Lyme and its co-infections, Group A strep, Mycoplasma and Epstein-Barr virus
+            &mdash; starting with the forms those infections take when antibiotics stop working.
+          </p>
+          <div className="btns">
+            <a className="btn" href="#support">Fund the first screen</a>
+            <a className="btn ghost" href="#partner">Partner with us</a>
+            <a className="tl" href={`${APP}/join?src=trees`}>Follow the research</a>
+          </div>
+
+          <figure className="fr">
+            <p className="fr-h"><span>Fig. 1</span><span>Thin-layer chromatography &middot; vanillin stain</span></p>
+            <Plate />
+            <figcaption className="cap">
+              Run a plant extract on a chromatography plate and its compounds separate into spots. Each studied tree
+              here sits beside a close relative that has never been examined. Same genus. No chemistry on record.
+            </figcaption>
+          </figure>
         </div>
-
-        <figure className="sheet" style={{ margin: 0 }}>
-          <Plate />
-          <figcaption className="sheet-foot">
-            <p>Fig. 1. When a plant extract is run on a chromatography plate, its compounds separate into spots. Each studied tree here sits beside a close relative that has never been examined. Same genus, no chemistry on record.</p>
-            <span className="stamp">Unexamined</span>
-          </figcaption>
-        </figure>
       </div>
 
       <section className="bignum">
-        <div className="wrap">
+        <div className="in">
           <p className="huge">51,598</p>
           <p className="huge-sub">tree species with no chemistry on record. Not one compound. Not one test.</p>
         </div>
       </section>
+
       <section>
-        <div className="wrap cols">
-          <div className="prose">
-            <h2>Most of the forest has never been read.</h2>
-            <p>We matched every species in Botanic Gardens Conservation International’s GlobalTreeSearch against LOTUS, the open global database of natural-product chemistry.</p>
-            <p><span className="num">6,417</span> of <span className="num">58,015</span> tree species have at least one compound on record. Only <span className="num">525</span> have fifty or more. The other <span className="num">51,598</span> have none.</p>
+        <div className="in cols">
+          <div>
+            <p className="kicker">The gap, measured</p>
+            <h2>Most of the forest has <em>never been read</em>.</h2>
+            <p className="deck">
+              We matched every species in Botanic Gardens Conservation International&rsquo;s GlobalTreeSearch against
+              LOTUS, the open global database of natural-product chemistry.
+            </p>
+            <p className="deck">
+              <span className="num">6,417</span> of <span className="num">58,015</span> tree species have at least one
+              compound on record. Only <span className="num">525</span> have fifty or more. The other{' '}
+              <span className="num">51,598</span> have none.
+            </p>
           </div>
-          <figure className="sheet" style={{ margin: 0 }}>
+          <figure className="fr">
+            <p className="fr-h"><span>Fig. 2</span><span>1,000 marks &middot; 58 species each</span></p>
             <DotField />
-            <figcaption className="sheet-foot"><p>Fig. 2. One thousand marks, each about 58 species. Filled: any compound on record.</p></figcaption>
+            <figcaption className="cap">Filled: species with any compound on record.</figcaption>
           </figure>
         </div>
       </section>
 
-      <section>
-        <div className="wrap cols">
-          <figure className="sheet" style={{ margin: 0 }}>
+      <section className="tint">
+        <div className="in cols">
+          <figure className="fr">
+            <p className="fr-h"><span>Fig. 3</span><span>Largest tree genera</span></p>
             <GenusBars />
-            <figcaption className="sheet-foot"><p>Fig. 3. The largest tree genera. Outline: species. Filled: species with any compound on record.</p></figcaption>
+            <figcaption className="cap">Outline: species in the genus. Filled: species with any compound on record.</figcaption>
           </figure>
-          <div className="prose">
-            <h2>Even the great genera are mostly unread.</h2>
-            <p><i>Syzygium</i>, the genus of clove, has 1,090 tree species. Thirty-two have been studied. <i>Eugenia</i> has 822; fifteen have.</p>
-            <p>Related species tend to make related compounds. A 2012 study of about 20,000 plants found medicinal plants cluster on the same branches of the plant family tree across cultures that never met. The unstudied relatives of trees that already gave us medicine are where we start.</p>
+          <div>
+            <p className="kicker">Where to start</p>
+            <h2>Even the great genera are <em>mostly unread</em>.</h2>
+            <p className="deck">
+              <i>Syzygium</i>, the genus of clove, has 1,090 tree species. Thirty-two have been studied.{' '}
+              <i>Eugenia</i> has 822; fifteen have.
+            </p>
+            <p className="deck">
+              Related species tend to make related compounds. A 2012 analysis of about 20,000 plants found that
+              medicinal plants cluster on the same branches of the plant family tree, in cultures that never met. The
+              unstudied relatives of trees that already gave us medicine are where we start.
+            </p>
           </div>
         </div>
       </section>
 
       <section>
-        <div className="wrap">
-          <h2>The oldest living things on Earth are almost unread.</h2>
-          <p style={{ maxWidth: '62ch', marginTop: 0 }}>A tree that stands for thousands of years survives every fungus, insect and drought by chemistry, much of it stored in its heartwood. The Pacific yew, once studied, gave us paclitaxel.</p>
-          <AgeRings />
+        <div className="in">
+          <p className="kicker">What we would screen first</p>
+          <h2>Four infections that keep <em>driving</em> these children.</h2>
+          <p className="deck">
+            Plan B&rsquo;s registry is what makes this list specific rather than hypothetical: we can see which
+            infections keep coming up in which children, and in what order. Every target below is screened at the
+            lab bench only. <b>Nothing here has been screened yet, and no laboratory has agreed to run it.</b> The
+            Lyme precedent is published work we are citing, not a collaboration.
+          </p>
+          <div className="targets">
+            {TARGETS.map((t) => (
+              <div className="target" key={t.tag}>
+                <p className="kicker">{t.tag}</p>
+                <h3>{t.name}</h3>
+                <p style={{ marginTop: -6 }}>{t.latin}</p>
+                {t.body}
+                <dl>
+                  <dt>Assay it needs</dt>
+                  <dd>{t.assay}</dd>
+                  <dt>The gap</dt>
+                  <dd>{t.gap}</dd>
+                </dl>
+                <p style={{ marginTop: 16 }}>
+                  <span className={t.none ? 'state none' : 'state'}>{t.state}</span>
+                </p>
+              </div>
+            ))}
+          </div>
+          <ul className="refs">
+            <li>
+              <b>The precedent, cited precisely.</b> Feng J, Leone J, Schweig S, Zhang Y. Evaluation of natural and
+              botanical medicines for activity against growing and non-growing forms of <i>B. burgdorferi</i>.{' '}
+              <i>Frontiers in Medicine</i> 2020;7:6.{' '}
+              <a href="https://doi.org/10.3389/fmed.2020.00006" rel="noopener">doi:10.3389/fmed.2020.00006</a>. In
+              vitro only; the authors themselves call for animal and clinical work. Concentrations used in a dish are
+              not doses, and nothing in that paper tells a parent what to give a child.
+            </li>
+          </ul>
         </div>
       </section>
 
-      <section>
-        <div className="wrap">
-          <h2>When trees were tested, they gave us medicine.</h2>
+      <section className="tint">
+        <div className="in">
+          <p className="kicker">The historical record</p>
+          <h2>When trees were tested, they <em>gave us medicine</em>.</h2>
           <dl className="record">
-            <dt>1763</dt><dd>Edward Stone notices willow growing where fevers are common, tests the bark on about fifty patients, and reports to the Royal Society. Salicin is isolated in 1828; aspirin follows in 1899.</dd>
-            <dt>1820</dt><dd>Quinine is isolated from cinchona bark, used for fever by Andean healers. It treats malaria for the next century.</dd>
-            <dt>1921</dt><dd>Otto Loewi dreams an experiment, wakes in the night and runs it on two frog hearts, proving nerves signal with chemicals. Nobel Prize, 1936.</dd>
-            <dt>1962</dt><dd>A U.S. government botanist collects Pacific yew bark for the National Cancer Institute’s screen of thousands of plants. It becomes paclitaxel, approved in 1992.</dd>
-            <dt>2023</dt><dd>A gel made from birch bark is approved by the FDA for a rare blistering skin disease, from six months of age.</dd>
+            <dt>1763</dt>
+            <dd>
+              <b>Willow.</b> Edward Stone notices willow growing where fevers are common, tests the bark on about
+              fifty patients, and reports it to the Royal Society. Salicin is isolated in 1828; aspirin follows in
+              1899.
+            </dd>
+            <dt>1820</dt>
+            <dd><b>Cinchona.</b> Quinine is isolated from the bark Andean healers used for fever. It treats malaria for the next century.</dd>
+            <dt>1962</dt>
+            <dd>
+              <b>Pacific yew.</b> A government botanist collects yew bark for the National Cancer Institute&rsquo;s
+              screen of thousands of plants. It becomes paclitaxel, approved in 1992.
+            </dd>
+            <dt>2020</dt>
+            <dd>
+              <b>Lyme persisters.</b> A funded botanical screen reports several plant extracts with greater in-vitro
+              activity than standard antibiotics against the non-growing form of the Lyme bacterium.
+            </dd>
+            <dt>2023</dt>
+            <dd><b>Birch bark.</b> A gel made from birch bark extract is approved by the FDA for a rare blistering skin disease, from six months of age.</dd>
           </dl>
         </div>
       </section>
 
       <section>
-        <div className="wrap cols">
-          <div className="prose">
-            <h2>Why Plan B can run this.</h2>
-            <p>Most natural-product programs screen compounds in search of a disease. We start from patients.</p>
+        <div className="in">
+          <p className="kicker">The oldest living things</p>
+          <h2>Thousands of years of <em>chemistry</em>, almost unread.</h2>
+          <p className="deck">
+            A tree that stands for thousands of years survives every fungus, insect and drought by chemistry, much of
+            it stored in heartwood, bark and resin. The Pacific yew, once studied, gave us paclitaxel. No tree is
+            ever harmed for this work: material comes from fallen wood, garden-grown specimens and herbarium
+            collections.
+          </p>
+          <AgeRings />
+        </div>
+      </section>
+
+      <section className="tint" id="partner">
+        <div className="in cols">
+          <div>
+            <p className="kicker">Why Plan B can run this</p>
+            <h2>Most screens look for a disease. We <em>start from the children</em>.</h2>
+            <p className="deck">
+              We are a nonprofit, not a laboratory. What we bring is the thing natural-product programs usually
+              lack: a defined population, already measured.
+            </p>
+            <a className="btn" href="mailto:rachel@planbforpans.com?subject=The%20Unheard%20Trees%20%E2%80%94%20lab%20partnership">
+              Talk with Rachel
+            </a>
           </div>
-          <div className="prose">
-            <p><b style={{ fontWeight: 500 }}>A real population to match against.</b> Plan B for PANS holds a registry of more than 250 children with chronic inflammatory illness: their labs, their histories and nightly symptom tracking. That lets us test compounds against the deficiencies and drivers we actually see, not hypothetical ones.</p>
-            <p><b style={{ fontWeight: 500 }}>The gap is already mapped.</b> The figures on this page come from our own analysis of every tree species on Earth against the open chemistry record, and of which traditional uses later held up in trials.</p>
-            <p><b style={{ fontWeight: 500 }}>Partners, not a lab of our own.</b> We have reached out to a botanical garden with Pacific living collections, a natural-products laboratory that screens plant extracts against persistent infection, and a research foundation that funds this work.</p>
-          </div>
+          <ul className="facts">
+            <li>
+              <b>A registry to aim the screen.</b> Plan B holds the records of more than 250 children with chronic
+              inflammatory illness: labs, birth-to-now timelines and nightly symptom tracking. That tells us which
+              infections drive which children, so a screen can be pointed at the organisms and the forms that
+              actually matter.
+            </li>
+            <li>
+              <b>The gap is already mapped.</b> The figures on this page are our own analysis of every tree species
+              on Earth against the open chemistry record, published openly with the query behind it.
+            </li>
+            <li>
+              <b>Sourcing through botanical gardens.</b> Vouchered, legally sourced material from living collections
+              and herbaria, with permits and benefit-sharing agreements, and traditional knowledge used only with
+              consent.
+            </li>
+            <li>
+              <b>What we are looking for: a laboratory to lead.</b> We are seeking a natural-products or
+              infectious-disease laboratory to run the assays and serve as principal investigator, a botanical
+              garden to advise on selection and sourcing, and the funding to pay for both. None of these is in place
+              yet.
+            </li>
+          </ul>
         </div>
       </section>
 
       <section>
-        <div className="wrap">
-          <h2>How the program works</h2>
+        <div className="in">
+          <p className="kicker">The program</p>
+          <h2>How it would <em>work</em>.</h2>
           <ol className="method">
-            <li><div><b>Select the trees.</b> Unstudied relatives of medicine-rich genera, the longest-lived species, and trees that thrive in contaminated or pathogen-heavy places.</div></li>
-            <li><div><b>Source them legally.</b> Vouchered material from botanical-garden living collections and herbaria, with permits and benefit-sharing agreements. Traditional knowledge is used only with consent.</div></li>
-            <li><div><b>Screen in the lab.</b> Extracts are tested against cancer cells, neuroinflammation and neurodegeneration, autoimmunity, mast cells, and persistent infections such as strep, Bartonella and Lyme.</div></li>
-            <li><div><b>Match against real patients.</b> Plan B’s registry holds the labs of hundreds of chronically ill children. We compare their most common deficiencies and drivers with what each tree contains, and with plant combinations used together since ancient times.</div></li>
-            <li><div><b>Identify and publish.</b> Active compounds are isolated from every hit, and every result, positive or negative, is published openly.</div></li>
+            <li><div><b>Select the trees.</b> Unstudied relatives of medicine-rich genera, the longest-lived species, and trees that stay healthy where pathogens and contamination are heavy.</div></li>
+            <li><div><b>Source them legally.</b> Vouchered material from botanical-garden living collections and herbaria, under permits and benefit-sharing agreements. No tree is harmed and nothing is wild-collected by us.</div></li>
+            <li><div><b>Extract and screen.</b> Standardized extracts against the four targets above, in the forms that survive treatment: biofilm, intracellular, stationary-phase and latent.</div></li>
+            <li><div><b>Confirm or discard.</b> Every hit goes to subculture and a second assay, with host-cell toxicity run alongside, before anyone calls it active.</div></li>
+            <li><div><b>Identify and publish.</b> Active compounds are isolated from confirmed hits, and every result, positive or negative, is published openly with the extracts documented.</div></li>
+            <li><div><b>Match against the registry.</b> Separately and in parallel, we study which infections and immune gaps drive which children, so that a future hit has a population to test it in. That study is observational, and it is where any path toward patients would begin &mdash; years from a screen, under ethics review, with clinicians.</div></li>
           </ol>
         </div>
       </section>
 
-      <section id="support">
-        <div className="wrap">
-          <h2>Fund the first trees.</h2>
-          <p style={{ maxWidth: '62ch', marginTop: 0 }}>Planning estimates; final budgets are set with partner laboratories.</p>
+      <section className="tint" id="support">
+        <div className="in">
+          <p className="kicker">Status: designed &middot; seeking lab partners and funding</p>
+          <h2>Fund the <em>first screen</em>.</h2>
+          <p className="deck">
+            Planning estimates. Final budgets are set with whichever laboratory agrees to run the assays, and every
+            tier below starts with the lab partner, not the trees.
+          </p>
           <div className="tiers">
-            <div className="tier"><span className="label">Seed</span><div className="amt">$150,000</div><span>100 species, 12 months</span><ul><li>Selection and legal sourcing</li><li>Screening against our five targets</li><li>First results published</li></ul></div>
-            <div className="tier"><span className="label">Program</span><div className="amt">$750,000</div><span>1,000 species, 2 years</span><ul><li>Including redwood, sequoia and bristlecone</li><li>Active compounds identified for every hit</li><li>Patient-registry matching study</li></ul></div>
-            <div className="tier"><span className="label">Founding partner</span><div className="amt">$2M+</div><span>An institute, 5 years</span><ul><li>A standing screening program with gardens and labs</li><li>A permanent open atlas of tree chemistry</li><li>Founding recognition</li></ul></div>
+            <div className="tier">
+              <p className="kicker">Pilot</p>
+              <div className="amt">$150,000</div>
+              <span>100 species, one target, 12 months</span>
+              <ul>
+                <li>Selection, legal sourcing and extraction</li>
+                <li>One organism, screened in its treatment-surviving form</li>
+                <li>Confirmed hits re-run; all results published</li>
+              </ul>
+            </div>
+            <div className="tier">
+              <p className="kicker">Program</p>
+              <div className="amt">$750,000</div>
+              <span>1,000 species, four targets, 2 years</span>
+              <ul>
+                <li>Lyme and co-infections, strep, Mycoplasma, EBV</li>
+                <li>Includes redwood, sequoia and bristlecone material</li>
+                <li>Active compounds identified from every confirmed hit</li>
+              </ul>
+            </div>
+            <div className="tier">
+              <p className="kicker">Founding partner</p>
+              <div className="amt">$2M+</div>
+              <span>A standing program, 5 years</span>
+              <ul>
+                <li>A continuing screen with gardens and laboratories</li>
+                <li>A permanent open atlas of tree chemistry</li>
+                <li>Founding recognition</li>
+              </ul>
+            </div>
           </div>
           <div className="btns">
-            <a className="btn p" href="mailto:rachel@planbforpans.com?subject=The%20Unheard%20Trees">Talk with Rachel</a>
-            <a className="btn" href="https://planbforpans.com/donate">Give now</a>
+            <a className="btn" href="mailto:rachel@planbforpans.com?subject=The%20Unheard%20Trees">Talk with Rachel</a>
+            <a className="btn ghost" href="https://planbforpans.com/donate">Give now</a>
           </div>
-          <p className="honest">Most of these trees have never been tested against anything. We promise rigor and open results, not cures. Several tree products are dangerous, especially for children (camphor, eucalyptus and tea tree oils by mouth, willow bark, wild cherry bark, ginkgo seeds), which is why this work begins in laboratories, never with patients.</p>
+          <p className="honest">
+            <b>Where this actually stands.</b> Nothing has been screened. No laboratory has agreed to run it, and no
+            scientist or institution named or cited on this page is a partner or has endorsed this program; we cite
+            published work only. We promise rigor and open results, and we promise them whether the answer is yes or
+            no. We do not promise a treatment. Several tree products are dangerous, especially for children
+            (camphor, eucalyptus and tea tree oils by mouth, willow bark, wild cherry bark, ginkgo seeds), which is
+            why this work belongs in laboratories and not in a kitchen.
+          </p>
         </div>
       </section>
 
       <footer className="wrap foot">
-        <b>The Unheard Trees</b>, a research program of <a href="https://planbforpans.com">Plan B for PANS</a>, a Colorado nonprofit.
-        <nav><a href="https://planbforpans.com">Plan B for PANS</a><a href="https://askminta.org">Ask Minta</a><a href={`${APP}/join?src=trees`}>Mailing list</a><a href="https://planbforpans.com/donate">Donate</a></nav>
-        <span style={{ fontSize: 14 }}>Data: BGCI GlobalTreeSearch v1.10 and LOTUS natural products via Wikidata, queried November 19, 2026. Exact-name matching undercounts synonyms. Educational information only; not medical advice.</span>
+        <b>The Unheard Trees</b>
+        <span style={{ display: 'block', marginTop: 4 }}>
+          A research program of <a href="https://planbforpans.com">Plan B for PANS</a>, a Colorado nonprofit.
+        </span>
+        <nav>
+          <a href="https://planbforpans.com">Plan B for PANS</a>
+          <a href="https://askminta.org">Ask Minta</a>
+          <a href={`${APP}/join?src=trees`}>Mailing list</a>
+          <a href="https://planbforpans.com/donate">Donate</a>
+          <a href="mailto:rachel@planbforpans.com?subject=The%20Unheard%20Trees">Contact</a>
+        </nav>
+        <span className="fine">
+          Data: BGCI GlobalTreeSearch v1.10 and LOTUS natural products via Wikidata, queried November 19, 2026.
+          Exact-name matching undercounts synonyms, so the number of examined species is, if anything, a little
+          higher and the gap a little smaller. Educational information only; not medical advice, and nothing here is
+          a treatment recommendation.
+        </span>
       </footer>
     </div>
   )
