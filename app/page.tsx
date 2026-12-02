@@ -14,6 +14,7 @@ import TogetherWeGetOut from './_components/TogetherWeGetOut'
 import TrackUnlocks from './_components/TrackUnlocks'
 import ApplyNow from './_components/ApplyNow'
 import { PLAN_B_ORDER, POSITIONING, POSITIONING_LINE, TRACKER_START } from '@/lib/plan-b-order'
+import { MINTA_SHORT } from './_components/MintaStory'
 
 // HOMEPAGE. Rachel, 2026-11-30: "Nothing that isn't deliberate and on task", and "it kind of says the
 // same thing three times." Each idea has exactly one home:
@@ -282,6 +283,7 @@ export default function Home() {
         <div className="hs-in">
           <StepHead n={4} title={<>Ask Minta <em>anything.</em> Keep tracking until you&rsquo;re out.</>} line={PLAN_B_ORDER[3].line} />
           <div className="hs-copy">
+            <p className="hs-minta">{MINTA_SHORT} <a href="/minta">Her story &rarr;</a></p>
             <p>A symptom, a modality, a bad night: ask in your own words. Minta answers in plain English, with your child&rsquo;s labs and nights in front of her.</p>
             <div className="hs-cta">
               <a href={`${APP}/try`} rel="noopener" className="cta-teal">Ask Minta now</a>
