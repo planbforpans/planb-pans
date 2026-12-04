@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect, type ReactNode } from 'react'
-import { VOICES } from './_components/voices'
+import { VOICES, MINTA_VOICE } from './_components/voices'
 import WelcomeVideo from './_components/WelcomeVideo'
 import IntroVideo from './_components/IntroVideo'
 import CarePath from './_components/CarePath'
@@ -54,6 +54,9 @@ const CSS = `
 .hs-copy li:last-child{border-bottom:1px solid var(--sand)}
 .hs-copy li::before{content:'+';position:absolute;left:2px;top:13px;font-family:var(--font-mono);color:var(--teal)}
 .hs-copy li b{color:var(--ink)}
+.hs-voice{margin:28px 0 30px;padding:4px 0 4px 22px;border-left:2px solid var(--teal);max-width:56ch}
+.hs-voice blockquote{margin:0;font-family:var(--font-display);font-style:italic;font-size:clamp(18px,1.9vw,21px);line-height:1.45;color:var(--ink)}
+.hs-voice figcaption{margin-top:10px;font-family:var(--font-mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--sand-dark)}
 .hs-cta{display:flex;flex-wrap:wrap;gap:14px 26px;align-items:center;margin-top:8px}
 .hs-cta a.link-sweep{color:var(--ink);font-size:var(--t-small);padding:12px 0}
 .hs-copy p.hs-minta{font-family:var(--font-display);font-size:clamp(21px,2.3vw,26px);line-height:1.35;max-width:36ch}
@@ -287,6 +290,7 @@ export default function Home() {
           <div className="hs-copy">
             <p className="hs-minta"><b>{MINTA_DEF}</b></p>
             <MintaOneExample />
+            <figure className="hs-voice"><blockquote>&ldquo;{MINTA_VOICE.quote}&rdquo;</blockquote><figcaption>{MINTA_VOICE.who}</figcaption></figure>
             <div className="hs-cta">
               <a href={`${APP}/try`} rel="noopener" className="cta-teal">Ask Minta now</a>
               <a href="/minta" className="link-sweep">See more examples &rarr;</a>
