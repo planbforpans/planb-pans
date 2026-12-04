@@ -204,3 +204,11 @@ export const VOICES: Voice[] = [
   "strength": 2
  }
 ]
+
+// Minta voice. Caroline's own words (email, 2026-12-03); she approved sharing them,
+// credited "Caroline, Plan B mom", on 2026-12-04. Shown in the Minta step on the homepage.
+export const MINTA_VOICE: Voice = {
+  quote: 'Because of Minta, we are getting an endoscopy to rule out celiac as her screener came back positive… will be forever grateful for having this tool on this journey.',
+  who: 'Caroline, Plan B mom',
+  strength: 5,
+}
