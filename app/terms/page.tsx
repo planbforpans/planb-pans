@@ -40,7 +40,7 @@ export default function TermsPage() {
           Terms of Service
         </h1>
         <p style={{ fontSize: 13, color: muted, marginBottom: 24, fontFamily: 'ui-monospace, Menlo, monospace', letterSpacing: '0.02em' }}>
-          Last updated: June 27, 2026
+          Last updated: December 6, 2026
         </p>
 
         <FinalizingBanner />
@@ -275,7 +275,25 @@ export default function TermsPage() {
           a reorganization or transfer of the non-profit&apos;s operations.
         </p>
 
-        <h2 style={h2}>17 · Contact</h2>
+        <h2 style={h2} id="sms">17 · Text messages (SMS Terms)</h2>
+        <p style={p}>
+          <span style={strong}>Plan B for PANS nightly check-in texts.</span> If you choose &ldquo;Text me&rdquo; in
+          the Plan B app or website, enter your mobile number and agree, Plan B for PANS will text you a short
+          check-in about your child&apos;s day at the time you pick, a confirmation when your reply is saved, and
+          occasional account messages such as sign-in codes. See <a href="/text-messages" style={{ color: teal }}>how
+          to sign up for texts</a>.
+        </p>
+        <ul style={{ paddingInlineStart: 22, margin: '0 0 16px' }}>
+          <li style={li}><span style={strong}>How often:</span> about 1 message a day, plus replies to messages you send us. Message frequency varies.</li>
+          <li style={li}><span style={strong}>Message and data rates may apply.</span> Check with your mobile carrier.</li>
+          <li style={li}><span style={strong}>To stop:</span> reply <span style={strong}>STOP</span> to any message, or turn texts off in Settings. You will get one message confirming you are unsubscribed. Reply <span style={strong}>START</span> to sign up again.</li>
+          <li style={li}><span style={strong}>For help:</span> reply <span style={strong}>HELP</span>, or email <a href="mailto:rachel@planbforpans.com" style={{ color: teal }}>rachel@planbforpans.com</a>.</li>
+          <li style={li}>Agreeing to texts is not a condition of using Plan B or of any purchase.</li>
+          <li style={li}>Carriers are not liable for delayed or undelivered messages.</li>
+          <li style={li}>We do not sell or share your SMS opt-in data or personal information with third parties for marketing purposes. See our <a href="https://app.planbforpans.com/privacy" style={{ color: teal }}>Privacy Policy</a>.</li>
+        </ul>
+
+        <h2 style={h2}>18 · Contact</h2>
         <p style={p}>
           Questions about these Terms:{' '}
           <a href="mailto:rachel@planbforpans.com" style={{ color: teal }}>rachel@planbforpans.com</a>.
