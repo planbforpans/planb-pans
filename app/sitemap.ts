@@ -55,6 +55,7 @@ const ROUTES: { path: string; priority: number }[] = [
   { path: '/faq', priority: 0.7 },
   { path: '/disclaimer', priority: 0.3 },
   { path: '/terms', priority: 0.3 },
+  { path: '/text-messages', priority: 0.2 },
 ]
 
 // Field Guide HTML entries whose filename should rank 0.9 (the map + core driver pages).
