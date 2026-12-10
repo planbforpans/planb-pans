@@ -83,6 +83,8 @@
   copy.appendChild(kicker)
   var h1 = orig.querySelector('h1')
   if (h1) copy.appendChild(h1)
+  var byline = orig.querySelector('.byline')
+  if (byline) copy.appendChild(byline)
   var eyebrow = orig.querySelector('.eyebrow')
   if (eyebrow) eyebrow.classList.add('fgx-replaced')
 
