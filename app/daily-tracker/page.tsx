@@ -24,7 +24,7 @@ export default function Page() {
       n={1}
       className="trk"
       title={<>Meet <em>Minta.</em></>}
-      what="A trusted companion and a skilled PANS medical detective, in one."
+      what="An AI specialized in PANS and PANDAS. A trusted companion and a skilled medical detective, in one."
       intro={
         <>
           <p className="trk-core">Talk or tap. She files it away and helps you troubleshoot in real time.</p>
@@ -40,7 +40,7 @@ export default function Page() {
               <h2 id="trk-pic-h" className="trk-pic-h">Minta keeps <em>the whole picture</em> in view.</h2>
               <p className="trk-pic-sub">Symptoms, labs, medicines, who&rsquo;s sick at home. She helps you plan the next step.</p>
               <ul className="trk-who">
-                <li>An AI specialized in PANS, PANDAS and autism, built on what Plan B has learned from hundreds of families.</li>
+                <li>Specialized in PANS, PANDAS and autism, built on what Plan B has learned from hundreds of families.</li>
                 <li>Named for Araminta Ross, Harriet Tubman&rsquo;s birth name.</li>
                 <li>Up at 3 AM when you&rsquo;re trying to figure it out.</li>
               </ul>
