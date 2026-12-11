@@ -1,47 +1,92 @@
 import type { Metadata } from 'next'
 import StepPage from '../_components/StepPage'
-import { PhoneFig } from '../_components/StepFigures'
-import TrackUnlocks from '../_components/TrackUnlocks'
+import { MintaStar, TrackerChatFig } from '../_components/StepFigures'
 import { TRACKER_START } from '@/lib/plan-b-order'
 
-// Step 1 of 4: tell Minta about your day (Rachel, 2026-11-30: one page per step, same template; 2026-12-11: tracking
-// IS talking to Minta). /tracker stays the straight link into the app tracker (next.config.js), so the page that
-// explains it lives here.
+// Step 1 of 4: Meet Minta. Tracking IS talking to Minta (Rachel, 2026-12-11: "Talk or tap. We file it away and help
+// you troubleshoot in real time."; "Minta keeps the whole picture in view"; "a trusted companion and a skilled PANS medical detective, in one"; warm but professional).
+// Who she is comes first, then three steps, four things you get, free. The unlock ladder, earned names and analytics
+// sample no longer render here (TrackUnlocks etc. stay in the repo). /tracker stays the straight link into the app
+// tracker (next.config.js), so the page that explains it lives here.
 
 export const metadata: Metadata = {
-  title: 'Step 1: Tell Minta about your day | Plan B for PANS',
+  title: 'Step 1: Meet Minta, talk or tap about your child’s day | Plan B for PANS',
   description:
-    'Step 1 of Plan B for PANS: tell Minta, Plan B’s AI, about your child’s day. Type it, say it, or let her call you; she keeps track of everything. Behaviors are symptoms. 3 nights: a first look at your child’s trends. 7 nights: your child’s full analytics. Free.',
+    'Meet Minta, Plan B’s AI medical detective for PANS, PANDAS and autism. Talk or tap about your child’s day. She files it away and helps you troubleshoot in real time. Free for every family.',
   alternates: { canonical: '/daily-tracker' },
 }
+
+const START = `${TRACKER_START}&from=tracker-page`
 
 export default function Page() {
   return (
     <StepPage
       n={1}
-      title={<>Tell Minta about your day. <em>Behaviors are symptoms.</em></>}
-      what="Minta is Plan B’s AI. Each night you tell her how your child’s day went, and she keeps track of it all, so the patterns behind the rough days can come into view."
+      className="trk"
+      title={<>Meet <em>Minta.</em></>}
+      what="A trusted companion and a skilled PANS medical detective, in one."
+      intro={
+        <>
+          <p className="trk-core">Talk or tap. She files it away and helps you troubleshoot in real time.</p>
+          <a className="cta-teal" href={START} rel="noopener">Start free</a>
+        </>
+      }
+      afterHero={
+        <section className="stp-sec trk-pic stp-reveal" aria-labelledby="trk-pic-h">
+          <style dangerouslySetInnerHTML={{ __html: TRK_CSS }} />
+          <div className="stp-in trk-pic-in">
+            <MintaStar size={56} />
+            <div>
+              <h2 id="trk-pic-h" className="trk-pic-h">Minta keeps <em>the whole picture</em> in view (symptoms, labs, medicines, who&rsquo;s sick at home) and helps you plan the next step.</h2>
+              <ul className="trk-who">
+                <li>Plan B&rsquo;s AI medical detective for PANS, PANDAS and autism, built on what we&rsquo;ve learned from hundreds of families.</li>
+                <li>Named for Araminta Ross, Harriet Tubman&rsquo;s birth name.</li>
+                <li>Up at 3 AM when you&rsquo;re trying to figure it out.</li>
+              </ul>
+              <p className="trk-alone">You&rsquo;re not alone anymore.</p>
+              <p className="stp-fine">Minta isn&rsquo;t a doctor. Take what she finds to yours.</p>
+            </div>
+          </div>
+        </section>
+      }
       how={[
-        { h: 'Tell her about today.', p: 'Type it, say it out loud, or let Minta call you at the time you choose. How today went, sleep, food, anything new, anyone sick at home. No charts to fill out; taps are there if you’d rather.' },
-        { h: 'Note what changed.', p: 'A new supplement, a dose, a cold in the house. The rage, the fears, the tics and the not eating are clues, and so is what came before them.' },
-        { h: 'Three nights: a first look. Seven: your child’s full analytics.', p: 'At 7 nights: what comes before the flares, and what helps, like the meltdowns that follow a cold, or the bad week after a sibling’s strep.' },
-        { h: 'Keep going. Every night unlocks more.', p: 'Unlocks count every night you’ve ever logged, so a missed night never takes anything away. Your name changes when your child’s nights get better: Pathfinder, then Trailblazer, then Beacon (the full path is below).' },
+        { h: 'Tell Minta about the day.', p: 'Talk out loud, tap a few ratings, or have her call you at the time you choose.' },
+        { h: 'She files it away.', p: 'Sleep, food, meds, who’s sick at home, what changed. You don’t have to keep track.' },
+        { h: 'She helps you troubleshoot.', p: 'Right now, and over time: what comes before the flares, and what helps.' },
       ]}
-      fig={<PhoneFig />}
-      figLabel="One night, logged"
-      getTitle={<>Become a <em>Pathfinder.</em></>}
+      fig={<TrackerChatFig />}
+      figLabel="One night, with Minta"
       get={[
-        <><b>A first look at your child’s trends</b> after 3 nights, and <b>full analytics</b> at 7, plus what families like yours are finding.</>,
-        <><b>A sharper read on the triggers.</b> Every night you track sharpens Minta’s best guess at your child’s biggest triggers (a guess, not a diagnosis: talk with your doctor).</>,
-        <><b>What’s working</b>, night by night: which treatments help, and which don’t.</>,
-        <><b>A record for the doctor</b> of what changed, and when.</>,
-        <><b>A share in the research.</b> Every family who tracks helps us find out why some kids get stuck, and how they get out.</>,
+        <><b>A record for the doctor:</b> what changed, and when.</>,
+        <><b>What&rsquo;s working,</b> night by night.</>,
+        <><b>Minta&rsquo;s working hypothesis</b> of what&rsquo;s driving it. A best guess, not a diagnosis.</>,
+        <><b>A share in the research.</b> Every Pathfinder helps us find out why some kids get stuck, and how they get out.</>,
       ]}
-      getNote={<>Your child’s data is yours: never sold, deleted on request, shared only if you opt in. <a href="https://app.planbforpans.com/privacy">Privacy</a></>}
-      afterGet={<section className="stp-sec" aria-label="What every night unlocks"><div className="stp-in"><TrackUnlocks from="tracker-page-unlocks" /></div></section>}
-      cost={<p><b style={{ color: 'var(--ink)' }}>Free.</b> Logging your child’s days with Minta is free for every family, on the web or in the Plan B app.</p>}
-      cta={{ label: 'Become a Pathfinder — start free', href: `${TRACKER_START}&from=tracker-page`, ext: true }}
-      next={<>Once you’re tracking, add your child’s labs and records. Minta reads them together with your nights and writes your free Synthesis.</>}
+      cost={
+        <>
+          <p><b style={{ color: 'var(--ink)' }}>Free</b> for every family, on the web or in the Plan B app.</p>
+          <p className="stp-fine">Your child&rsquo;s data is yours: never sold, deleted on request, shared only if you opt in. <a href="https://app.planbforpans.com/privacy">Privacy</a></p>
+        </>
+      }
+      cta={{ label: 'Start free', href: START, ext: true }}
+      next={<>Have labs? <a href="/synthesis">Upload them for your free Synthesis.</a></>}
     />
   )
 }
+
+const TRK_CSS = `
+.trk .stp-what{color:var(--ink);font-size:clamp(22px,2.6vw,30px)}
+.trk .stp-intro p.trk-core{border:0;padding:0;margin:0 0 26px;font-family:var(--font-display);font-size:clamp(20px,2.2vw,25px);line-height:1.4;color:var(--ink-soft);max-width:30ch}
+.trk .stp-intro{grid-column:2}
+.trk-pic{background:var(--cream)}
+.trk-pic-in{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(18px,3vw,40px);align-items:start;max-width:900px}
+.trk-pic-h{font-family:var(--font-display);font-weight:400;font-size:clamp(26px,3.2vw,38px);line-height:1.2;letter-spacing:-.015em;margin:0 0 28px;max-width:30ch}
+.trk-pic-h em{color:var(--teal)}
+.trk-who{list-style:none;margin:0 0 22px;padding:0;max-width:56ch}
+.trk-who li{position:relative;padding:12px 0 12px 28px;border-top:1px solid var(--sand);font-size:var(--t-body);line-height:1.55;color:var(--ink-soft)}
+.trk-who li:last-child{border-bottom:1px solid var(--sand)}
+.trk-who li::before{content:'→';position:absolute;left:2px;top:12px;font-family:var(--font-mono);font-size:14px;color:var(--teal)}
+.trk-alone{font-family:var(--font-display);font-style:italic;font-size:clamp(22px,2.4vw,28px);line-height:1.3;color:var(--teal);margin:0}
+.trk .stp-get{max-width:52ch}
+@media (max-width:900px){.trk .stp-intro{grid-column:auto}.trk-pic-in{grid-template-columns:1fr}}
+`

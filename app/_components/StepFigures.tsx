@@ -107,3 +107,34 @@ const MCHAT_CSS = `
 .mchat .her>div{background:#fff;border:1px solid var(--sand);padding:14px 16px;border-radius:16px 16px 16px 4px;display:grid;gap:8px;color:var(--ink)}
 .mchat .fine{font-size:13.5px;color:var(--ink-soft)}
 `
+
+// One night, told to Minta (/daily-tracker, 2026-12-11: tracking IS talking to Minta). A made-up child, never a real family's.
+export function TrackerChatFig() {
+  return (
+    <div className="phone tchat" aria-label="An example night told to Minta, with a made-up child">
+      <style dangerouslySetInnerHTML={{ __html: TCHAT_CSS }} />
+      <div className="phone-screen">
+        <p className="ph-date">Tonight &middot; Tue &middot; Minta</p>
+        <div className="tc-msgs">
+          <p className="tc-me" style={{ animationDelay: '.3s' }}>Rough night. His sister has a sore throat.</p>
+          <p className="tc-tags" style={{ animationDelay: '.9s' }}><span>Rough night</span><span>Sister &middot; sore throat</span></p>
+          <p className="tc-her" style={{ animationDelay: '1.4s' }}>Logged. A sore throat at home matters for Leo. Let&rsquo;s get her swabbed for strep. How was bedtime?</p>
+          <p className="tc-me" style={{ animationDelay: '2.2s' }}>Took an hour. Checking the locks again.</p>
+          <p className="tc-her" style={{ animationDelay: '2.8s' }}>Saved. I&rsquo;ll watch the next few nights with you.</p>
+        </div>
+        <p className="ph-saved">Saved ✓ &nbsp;sleep &middot; food &middot; meds &middot; who&rsquo;s sick</p>
+      </div>
+    </div>
+  )
+}
+
+const TCHAT_CSS = `
+.tchat .tc-msgs{display:flex;flex-direction:column;gap:9px;margin:14px 0 auto}
+.tchat .tc-msgs p{margin:0;font-size:12.5px;line-height:1.45;padding:8px 11px;max-width:90%;opacity:0;animation:tcMsg .5s ease forwards}
+.tchat .tc-her{align-self:flex-start;background:#fff;border:1px solid var(--sand);color:var(--ink);border-radius:12px 12px 12px 3px}
+.tchat .tc-me{align-self:flex-end;background:var(--teal);color:#fff;border-radius:12px 12px 3px 12px}
+.tchat .tc-tags{align-self:flex-end;display:flex;flex-wrap:wrap;justify-content:flex-end;gap:4px;padding:0!important;background:none;border:0}
+.tchat .tc-tags span{font-family:var(--font-mono);font-size:8.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--teal);border:1px solid var(--teal-light,#9cc);border-radius:3px;padding:2px 5px;background:#fff}
+@keyframes tcMsg{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.tchat .tc-msgs p{animation:none;opacity:1}}
+`
