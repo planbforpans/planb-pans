@@ -111,16 +111,15 @@ const MCHAT_CSS = `
 // One night, told to Minta (/daily-tracker, 2026-12-11: tracking IS talking to Minta). A made-up child, never a real family's.
 export function TrackerChatFig() {
   return (
-    <div className="phone tchat" aria-label="A real conversation with Minta, shared by a Plan B parent">
+    <div className="phone tchat" aria-label="A real conversation with Minta during a flare, shared by a Plan B parent">
       <style dangerouslySetInnerHTML={{ __html: TCHAT_CSS }} />
       <div className="phone-screen">
-        <p className="ph-date">Tonight &middot; Tue &middot; Minta</p>
+        <p className="ph-date">Tue night &middot; day 4 of a flare &middot; Minta</p>
         <div className="tc-msgs">
-          <p className="tc-me" style={{ animationDelay: '.3s' }}>He could barely get the antibiotic down today. Said his body didn&rsquo;t want it.</p>
-          <p className="tc-tags" style={{ animationDelay: '.9s' }}><span>Antibiotic &middot; day 7</span><span>Hard to swallow</span></p>
-          <p className="tc-her" style={{ animationDelay: '1.4s' }}>Keep the doses going. Give it with food, ice cold, and a strong chaser like chocolate syrup. Ask the prescriber about chewables. If a dose won&rsquo;t go down, call today rather than skip it.</p>
-          <p className="tc-me" style={{ animationDelay: '2.2s' }}>I think it&rsquo;s the strep playing games to survive.</p>
-          <p className="tc-her" style={{ animationDelay: '2.8s' }}>Could be. Day 7 is also when yeast shows up: check his tongue for white, and watch for sugar cravings. I&rsquo;ve added both to tonight.</p>
+          <p className="tc-me" style={{ animationDelay: '.3s' }}>This is so hard. He&rsquo;s out of his mind.</p>
+          <p className="tc-her" style={{ animationDelay: '1s' }}>I know. He&rsquo;s not gone. This morning he was himself, and that kid is still in there. Tonight: dim, quiet, one adult, few words. Push for sleep. You don&rsquo;t need to fix anything tonight. Just get him, and yourself, to morning. I&rsquo;m here.</p>
+          <p className="tc-me" style={{ animationDelay: '2s' }}>How did I miss it?</p>
+          <p className="tc-her" style={{ animationDelay: '2.7s' }}>It was hidden. A flare starts with an infection no parent can see. You caught it, got him on an antibiotic and got every test drawn, all within days. You&rsquo;re doing it right. Put the phone down. We&rsquo;ll pick it up in the morning.</p>
         </div>
         <p className="ph-saved">Saved ✓ &nbsp;sleep &middot; food &middot; meds &middot; who&rsquo;s sick</p>
       </div>
