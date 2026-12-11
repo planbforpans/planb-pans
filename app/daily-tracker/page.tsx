@@ -41,7 +41,7 @@ export default function Page() {
               <p className="trk-pic-sub">Symptoms, labs, medicines, who&rsquo;s sick at home. She helps you plan the next step.</p>
               <ul className="trk-who">
                 <li>Specialized in PANS, PANDAS and autism, built on what Plan B has learned from hundreds of families.</li>
-                <li>Named for Araminta Ross, Harriet Tubman&rsquo;s birth name.</li>
+                <li>Named after Araminta Ross, Harriet Tubman&rsquo;s birth name.</li>
                 <li>Up at 3 AM when you&rsquo;re trying to figure it out.</li>
               </ul>
               <p className="trk-alone">You&rsquo;re not alone anymore.</p>
