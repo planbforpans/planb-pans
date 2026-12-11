@@ -27,7 +27,8 @@ export default function Page() {
       what="An AI specialized in PANS and PANDAS. A trusted companion and a skilled medical detective, in one."
       intro={
         <>
-          <p className="trk-core">Talk or tap. She files it away and helps you troubleshoot in real time.</p>
+          <p className="trk-hook">It&rsquo;s 3 AM. Your child is in a flare, and you&rsquo;re asking what changed.</p>
+          <p className="trk-core">Talk or tap. Minta files it away and helps you troubleshoot in real time.</p>
           <a className="cta-teal" href={START} rel="noopener">Start free</a>
         </>
       }
@@ -52,16 +53,16 @@ export default function Page() {
       }
       how={[
         { h: 'Tell Minta about the day.', p: 'Talk out loud, tap a few ratings, or have her call you at the time you choose.' },
-        { h: 'She files it away.', p: 'Sleep, food, meds, who’s sick at home, what changed. You don’t have to keep track.' },
-        { h: 'She helps you troubleshoot.', p: 'Right now, and over time: what comes before the flares, and what helps.' },
+        { h: 'She files it away.', p: 'Sleep, food, meds, who’s sick at home, what changed. You don’t have to remember any of it.' },
+        { h: 'She finds what you can’t see.', p: 'The supplement that stopped, the sore throat that started, the pattern before every flare. And what to do tonight.' },
       ]}
       fig={<TrackerChatFig />}
-      figLabel="A real night in a flare, shared by a Plan B parent"
+      figLabel="A real week in a flare, shared by a Plan B parent"
       get={[
-        <><b>A record for the doctor:</b> what changed, and when.</>,
-        <><b>What&rsquo;s working,</b> night by night.</>,
-        <><b>Minta&rsquo;s working hypothesis</b> of what&rsquo;s driving it. A best guess, not a diagnosis.</>,
-        <><b>A share in the research.</b> Every Pathfinder helps us find out why some kids get stuck, and how they get out.</>,
+        <><b>Answers at 3 AM,</b> in plain words: what to do tonight.</>,
+        <><b>The pattern you can&rsquo;t see from inside it:</b> what comes before the flares, and what helps.</>,
+        <><b>Minta&rsquo;s working hypothesis</b> of what&rsquo;s driving it, and the tests that would show it. A best guess, not a diagnosis.</>,
+        <><b>A record for the doctor,</b> and a share in the research. Every Pathfinder helps us find out why some kids get stuck, and how they get out.</>,
       ]}
       cost={
         <>
@@ -77,6 +78,7 @@ export default function Page() {
 
 const TRK_CSS = `
 .trk .stp-what{color:var(--ink);font-size:clamp(22px,2.6vw,30px)}
+.trk .stp-intro p.trk-hook{border:0;padding:0;margin:0 0 14px;font-family:var(--font-display);font-style:italic;font-size:clamp(20px,2.2vw,25px);line-height:1.4;color:var(--teal);max-width:32ch}
 .trk .stp-intro p.trk-core{border:0;padding:0;margin:0 0 26px;font-family:var(--font-display);font-size:clamp(20px,2.2vw,25px);line-height:1.4;color:var(--ink-soft);max-width:30ch}
 .trk .stp-intro{grid-column:2}
 .trk-pic{background:var(--cream)}

@@ -114,12 +114,13 @@ export function TrackerChatFig() {
     <div className="phone tchat" aria-label="A real conversation with Minta during a flare, shared by a Plan B parent">
       <style dangerouslySetInnerHTML={{ __html: TCHAT_CSS }} />
       <div className="phone-screen">
-        <p className="ph-date">Day 4 of a flare &middot; Minta</p>
+        <p className="ph-date">Day 4 of a flare &middot; 9:06 PM &middot; Minta</p>
         <div className="tc-msgs">
-          <p className="tc-me" style={{ animationDelay: '.3s' }}>Is he still herxing? Or is the antibiotic missing it?</p>
-          <p className="tc-her" style={{ animationDelay: '1s' }}>Maybe a small herx: you raised the dose this morning. But the 2 PM crash with hunger is his usual pattern. Here&rsquo;s how we&rsquo;ll know in two days: if it&rsquo;s a herx, his good mornings get longer and the crash comes later. If it hits every afternoon, ask about a higher dose. Tonight: dinner dose with food, a quiet evening, protein before bed.</p>
-          <p className="tc-sep" style={{ animationDelay: '2s' }}>Two days later &middot; blood results</p>
-          <p className="tc-her" style={{ animationDelay: '2.6s' }}>You were right: it&rsquo;s strep. His strep antibody (ASO) is 675, up from 553 in August. The antibiotic is aimed at the right target. Next: throat swabs for everyone in the house, to find where it keeps coming from.</p>
+          <p className="tc-me" style={{ animationDelay: '.3s' }}>Two days ago he seemed 80% better. Why is he so bad now?</p>
+          <p className="tc-her" style={{ animationDelay: '1s' }}>I went back through his log. His supplements have been off for six days for the blood draw, and every time they&rsquo;ve stopped, he&rsquo;s gotten worse. And a new sore throat started Sunday, the same day the intrusive thoughts jumped. Tomorrow: restart the supplements with breakfast.</p>
+          <p className="tc-tags" style={{ animationDelay: '1.7s' }}><span>Supplements off &middot; 6 days</span><span>Sore throat &middot; Sun</span></p>
+          <p className="tc-sep" style={{ animationDelay: '2.2s' }}>Two days later &middot; blood results</p>
+          <p className="tc-her" style={{ animationDelay: '2.8s' }}>The blood is back: it&rsquo;s strep. His strep antibody went from 553 to 675. The antibiotic is aimed at the right target. Next: throat swabs for everyone in the house, to find where it keeps coming from.</p>
         </div>
         <p className="ph-saved">Saved ✓ &nbsp;sleep &middot; food &middot; meds &middot; who&rsquo;s sick</p>
       </div>
