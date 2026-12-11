@@ -111,16 +111,16 @@ const MCHAT_CSS = `
 // One night, told to Minta (/daily-tracker, 2026-12-11: tracking IS talking to Minta). A made-up child, never a real family's.
 export function TrackerChatFig() {
   return (
-    <div className="phone tchat" aria-label="An example night told to Minta, with a made-up child">
+    <div className="phone tchat" aria-label="A real conversation with Minta, shared by a Plan B parent">
       <style dangerouslySetInnerHTML={{ __html: TCHAT_CSS }} />
       <div className="phone-screen">
         <p className="ph-date">Tonight &middot; Tue &middot; Minta</p>
         <div className="tc-msgs">
-          <p className="tc-me" style={{ animationDelay: '.3s' }}>Rough night. His sister has a sore throat.</p>
-          <p className="tc-tags" style={{ animationDelay: '.9s' }}><span>Rough night</span><span>Sister &middot; sore throat</span></p>
-          <p className="tc-her" style={{ animationDelay: '1.4s' }}>A sore throat at home matters for Leo. Tomorrow: a strep swab for her, and ask about one for Leo. Tonight: separate cups and toothbrushes. How was bedtime?</p>
-          <p className="tc-me" style={{ animationDelay: '2.2s' }}>Took an hour. He kept checking the locks.</p>
-          <p className="tc-her" style={{ animationDelay: '2.8s' }}>Try one check together, then &ldquo;the locks are done&rdquo; and something calm: a warm bath, an audiobook. Don&rsquo;t argue with the fear. If it&rsquo;s worse after her sore throat, that&rsquo;s a clue.</p>
+          <p className="tc-me" style={{ animationDelay: '.3s' }}>He could barely get the antibiotic down today. Said his body didn&rsquo;t want it.</p>
+          <p className="tc-tags" style={{ animationDelay: '.9s' }}><span>Antibiotic &middot; day 7</span><span>Hard to swallow</span></p>
+          <p className="tc-her" style={{ animationDelay: '1.4s' }}>Keep the doses going. Give it with food, ice cold, and a strong chaser like chocolate syrup. Ask the prescriber about chewables. If a dose won&rsquo;t go down, call today rather than skip it.</p>
+          <p className="tc-me" style={{ animationDelay: '2.2s' }}>I think it&rsquo;s the strep playing games to survive.</p>
+          <p className="tc-her" style={{ animationDelay: '2.8s' }}>Could be. Day 7 is also when yeast shows up: check his tongue for white, and watch for sugar cravings. I&rsquo;ve added both to tonight.</p>
         </div>
         <p className="ph-saved">Saved ✓ &nbsp;sleep &middot; food &middot; meds &middot; who&rsquo;s sick</p>
       </div>

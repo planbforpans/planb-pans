@@ -56,7 +56,7 @@ export default function Page() {
         { h: 'She helps you troubleshoot.', p: 'Right now, and over time: what comes before the flares, and what helps.' },
       ]}
       fig={<TrackerChatFig />}
-      figLabel="One night, with Minta"
+      figLabel="A real night, shared by a Plan B parent"
       get={[
         <><b>A record for the doctor:</b> what changed, and when.</>,
         <><b>What&rsquo;s working,</b> night by night.</>,
