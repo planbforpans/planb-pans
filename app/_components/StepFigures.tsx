@@ -118,9 +118,9 @@ export function TrackerChatFig() {
         <div className="tc-msgs">
           <p className="tc-me" style={{ animationDelay: '.3s' }}>Rough night. His sister has a sore throat.</p>
           <p className="tc-tags" style={{ animationDelay: '.9s' }}><span>Rough night</span><span>Sister &middot; sore throat</span></p>
-          <p className="tc-her" style={{ animationDelay: '1.4s' }}>Logged. A sore throat at home matters for Leo. Let&rsquo;s get her swabbed for strep. How was bedtime?</p>
-          <p className="tc-me" style={{ animationDelay: '2.2s' }}>Took an hour. Checking the locks again.</p>
-          <p className="tc-her" style={{ animationDelay: '2.8s' }}>Saved. I&rsquo;ll watch the next few nights with you.</p>
+          <p className="tc-her" style={{ animationDelay: '1.4s' }}>A sore throat at home matters for Leo. Tomorrow: a strep swab for her, and ask about one for Leo. Tonight: separate cups and toothbrushes. How was bedtime?</p>
+          <p className="tc-me" style={{ animationDelay: '2.2s' }}>Took an hour. He kept checking the locks.</p>
+          <p className="tc-her" style={{ animationDelay: '2.8s' }}>Try one check together, then &ldquo;the locks are done&rdquo; and something calm: a warm bath, an audiobook. Don&rsquo;t argue with the fear. If it&rsquo;s worse after her sore throat, that&rsquo;s a clue.</p>
         </div>
         <p className="ph-saved">Saved ✓ &nbsp;sleep &middot; food &middot; meds &middot; who&rsquo;s sick</p>
       </div>
