@@ -37,7 +37,8 @@ export default function Page() {
           <div className="stp-in trk-pic-in">
             <MintaStar size={56} />
             <div>
-              <h2 id="trk-pic-h" className="trk-pic-h">Minta keeps <em>the whole picture</em> in view (symptoms, labs, medicines, who&rsquo;s sick at home) and helps you plan the next step.</h2>
+              <h2 id="trk-pic-h" className="trk-pic-h">Minta keeps <em>the whole picture</em> in view.</h2>
+              <p className="trk-pic-sub">Symptoms, labs, medicines, who&rsquo;s sick at home. She helps you plan the next step.</p>
               <ul className="trk-who">
                 <li>Plan B&rsquo;s AI medical detective for PANS, PANDAS and autism, built on what we&rsquo;ve learned from hundreds of families.</li>
                 <li>Named for Araminta Ross, Harriet Tubman&rsquo;s birth name.</li>
@@ -80,7 +81,8 @@ const TRK_CSS = `
 .trk .stp-intro{grid-column:2}
 .trk-pic{background:var(--cream)}
 .trk-pic-in{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(18px,3vw,40px);align-items:start;max-width:900px}
-.trk-pic-h{font-family:var(--font-display);font-weight:400;font-size:clamp(26px,3.2vw,38px);line-height:1.2;letter-spacing:-.015em;margin:0 0 28px;max-width:30ch}
+.trk-pic-h{font-family:var(--font-display);font-weight:400;font-size:clamp(26px,3.2vw,38px);line-height:1.2;letter-spacing:-.015em;margin:0 0 10px;max-width:30ch}
+.trk-pic-sub{font-size:17px;line-height:1.5;color:var(--ink-soft,#4a5a58);margin:0 0 26px;max-width:46ch}
 .trk-pic-h em{color:var(--teal)}
 .trk-who{list-style:none;margin:0 0 22px;padding:0;max-width:56ch}
 .trk-who li{position:relative;padding:12px 0 12px 28px;border-top:1px solid var(--sand);font-size:var(--t-body);line-height:1.55;color:var(--ink-soft)}
