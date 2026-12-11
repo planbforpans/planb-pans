@@ -24,7 +24,7 @@ export function MintaStory() {
       <style>{CSS}</style>
       <div className="ms-in">
         <p className="ms-k">Why I built Minta</p>
-        <h2 id="ms-h" className="ms-h">Named after Araminta Ross, <em>Harriet Tubman&rsquo;s birth name.</em></h2>
+        <h2 id="ms-h" className="ms-h">Named after <em>Harriet Tubman.</em> Her birth name was Araminta &ldquo;Minta&rdquo; Ross.</h2>
         <p className="ms-name">Harriet led people out. That&rsquo;s what we&rsquo;re doing.</p>
         <div className="ms-story">
           <p>

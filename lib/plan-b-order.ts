@@ -24,7 +24,7 @@ export const HERO_LINE = 'A free nonprofit for PANS, PANDAS and autism families.
 // never a doctor or an expert; "detective" is fine. notAlone is verbatim.
 export const MEET_MINTA = {
   head: 'Meet Minta.',
-  who: 'Plan B’s AI, built on everything we’ve learned about PANS, PANDAS and autism. She’s named for Araminta “Minta” Ross, the girl who became Harriet Tubman.',
+  who: 'Plan B’s AI, built on everything we’ve learned about PANS, PANDAS and autism. She’s named after Harriet Tubman, whose birth name was Araminta “Minta” Ross.',
   does: 'Minta keeps track of everything for you: your child’s behaviors, the infections we suspect, the tests still missing, and how it all changes, day to day and over the years.',
   ask: 'Ask her anything, anytime. She’s your child’s detective, up at 3 AM when you’re trying to figure it out.',
   notAlone: 'You’re not alone anymore.',

@@ -20,7 +20,7 @@ Rendered by `app/_components/IntroVideo.tsx`. Target length is about 2:15, the s
 | 1 | 0:00–0:05 | When the protocols fail, this is your Plan B for PANS. | Masthead "Plan B *for PANS*" on cream, then the child silhouette from the cover. |
 | 2 | 0:05–0:12 | Welcome to Plan B for PANS: a free nonprofit for PANS, PANDAS and autism families. We help you find what's driving your child's symptoms, one step at a time. | Hero line types in under the masthead. |
 | 3 | 0:12–0:20 | First, meet Minta. Plan B's AI, built on everything we've learned about PANS, PANDAS and autism. | The teal star mark grows in the center; "Meet *Minta.*" in display type. |
-| 4 | 0:20–0:27 | She's named for Araminta "Minta" Ross, the girl who became Harriet Tubman. | A quiet night sky; one bright North Star. Name card: *Araminta "Minta" Ross*. (No photo of Tubman needed.) |
+| 4 | 0:20–0:27 | She's named after Harriet Tubman, whose birth name was Araminta "Minta" Ross. | A quiet night sky; one bright North Star. Name card: *Araminta "Minta" Ross*. (No photo of Tubman needed.) |
 | 5 | 0:27–0:37 | Minta keeps track of everything for you: your child's behaviors, the infections we suspect, the tests still missing, and how it all changes, day to day and over the years. | Four tags drop onto a timeline in order: Behaviors · Infections we suspect · Tests still missing · Over time. |
 | 6 | 0:37–0:46 | Ask her anything, anytime. She's your child's detective, up at 3 AM when you're trying to figure it out. You're not alone anymore. | Phone at night, clock reads 3:02 AM, a parent types a question, Minta answers. Hold on "You're not alone anymore." |
 | 7 | 0:46–0:49 | Here's how it works. Four steps. | Step rail: 1 Minta · 2 Synthesis · 3 Labs · 4 Hypothesis. |
@@ -46,7 +46,7 @@ Target length is about 1:45.
 
 | # | Narration | Change |
 |---|---|---|
-| 1 | Meet Minta, Plan B's AI, built on everything we've learned about PANS, PANDAS and autism. She's named for Araminta "Minta" Ross, the girl who became Harriet Tubman. | **New** (about 8 s). Star mark + name card, same as the intro video, shot 3–4. |
+| 1 | Meet Minta, Plan B's AI, built on everything we've learned about PANS, PANDAS and autism. She's named after Harriet Tubman, whose birth name was Araminta "Minta" Ross. | **New** (about 8 s). Star mark + name card, same as the intro video, shot 3–4. |
 | 2 | This is the free Synthesis Minta writes. All it needs is your child's story, told to Minta out loud or typed, and any labs you already have. We tell you the rest. Free. | Reworded from "The Plan B for PANS free Synthesis. All it needs is your child's story — written, or just talked through with Minta…" |
 | 3–13 | *Her story… timeline… when things really started… leading hypothesis (mold, mycoplasma, strep)… every Synthesis is different… how to fix it… the tests and what they'll show us… strep swab for everyone at home.* | **Unchanged** (the Wren sample, as approved 2026-11-30). |
 | 14 | Tonight. Watch for illness at home, hunger, and her rage. | Unchanged. |
