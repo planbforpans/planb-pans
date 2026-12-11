@@ -114,12 +114,12 @@ export function TrackerChatFig() {
     <div className="phone tchat" aria-label="A real conversation with Minta during a flare, shared by a Plan B parent">
       <style dangerouslySetInnerHTML={{ __html: TCHAT_CSS }} />
       <div className="phone-screen">
-        <p className="ph-date">Tue night &middot; day 4 of a flare &middot; Minta</p>
+        <p className="ph-date">Day 4 of a flare &middot; Minta</p>
         <div className="tc-msgs">
-          <p className="tc-me" style={{ animationDelay: '.3s' }}>This is so hard. He&rsquo;s out of his mind.</p>
-          <p className="tc-her" style={{ animationDelay: '1s' }}>I know. He&rsquo;s not gone. This morning he was himself, and that kid is still in there. Tonight: dim, quiet, one adult, few words. Push for sleep. You don&rsquo;t need to fix anything tonight. Just get him, and yourself, to morning. I&rsquo;m here.</p>
-          <p className="tc-me" style={{ animationDelay: '2s' }}>How did I miss it?</p>
-          <p className="tc-her" style={{ animationDelay: '2.7s' }}>It was hidden. A flare starts with an infection no parent can see. You caught it, got him on an antibiotic and got every test drawn, all within days. You&rsquo;re doing it right. Put the phone down. We&rsquo;ll pick it up in the morning.</p>
+          <p className="tc-me" style={{ animationDelay: '.3s' }}>Is he still herxing? Or is the antibiotic missing it?</p>
+          <p className="tc-her" style={{ animationDelay: '1s' }}>Maybe a small herx: you raised the dose this morning. But the 2 PM crash with hunger is his usual pattern. Here&rsquo;s how we&rsquo;ll know in two days: if it&rsquo;s a herx, his good mornings get longer and the crash comes later. If it hits every afternoon, ask about a higher dose. Tonight: dinner dose with food, a quiet evening, protein before bed.</p>
+          <p className="tc-sep" style={{ animationDelay: '2s' }}>Two days later &middot; blood results</p>
+          <p className="tc-her" style={{ animationDelay: '2.6s' }}>You were right: it&rsquo;s strep. His strep antibody (ASO) is 675, up from 553 in August. The antibiotic is aimed at the right target. Next: throat swabs for everyone in the house, to find where it keeps coming from.</p>
         </div>
         <p className="ph-saved">Saved ✓ &nbsp;sleep &middot; food &middot; meds &middot; who&rsquo;s sick</p>
       </div>
@@ -132,6 +132,7 @@ const TCHAT_CSS = `
 .tchat .tc-msgs p{margin:0;font-size:12.5px;line-height:1.45;padding:8px 11px;max-width:90%;opacity:0;animation:tcMsg .5s ease forwards}
 .tchat .tc-her{align-self:flex-start;background:#fff;border:1px solid var(--sand);color:var(--ink);border-radius:12px 12px 12px 3px}
 .tchat .tc-me{align-self:flex-end;background:var(--teal);color:#fff;border-radius:12px 12px 3px 12px}
+.tchat .tc-sep{align-self:center;font-family:var(--font-mono);font-size:8.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--teal);margin:6px 0 2px;padding:0!important;background:none;border:0}
 .tchat .tc-tags{align-self:flex-end;display:flex;flex-wrap:wrap;justify-content:flex-end;gap:4px;padding:0!important;background:none;border:0}
 .tchat .tc-tags span{font-family:var(--font-mono);font-size:8.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--teal);border:1px solid var(--teal-light,#9cc);border-radius:3px;padding:2px 5px;background:#fff}
 @keyframes tcMsg{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
