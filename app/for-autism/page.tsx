@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import { languageAlternates } from '@/lib/locales'
-import HomeSteps, { HOME_CSS } from '../_components/HomeSteps'
+import HomeSteps, { HOME_CSS, MeetMinta } from '../_components/HomeSteps'
 import StepRail, { StepStyles } from '../_components/StepRail'
 import RevealOnView from '../_components/RevealOnView'
 import TogetherWeGetOut from '../_components/TogetherWeGetOut'
@@ -68,6 +68,7 @@ export default function PlanBForAutism() {
         </div>
       </section>
 
+      <MeetMinta from={FROM} />
       <HomeSteps from={FROM} />
 
       <section className="hs alt reveal">

@@ -11,7 +11,7 @@ import { MintaStar } from './StepFigures'
 const APP = 'https://app.planbforpans.com'
 
 export const MINTA_DEF = (
-  <>Minta is a PANS expert in your pocket. She knows your child&rsquo;s whole file, and she&rsquo;s awake at 2&nbsp;a.m.</>
+  <>Minta is Plan B&rsquo;s AI, built on everything we&rsquo;ve learned about PANS, PANDAS and autism. She knows your child&rsquo;s whole file, and she&rsquo;s up at 3&nbsp;AM.</>
 )
 
 // A fact pulled from the child's file, drawn as a small tag so you can SEE her using the data.
@@ -129,7 +129,7 @@ export function MintaExamples() {
   )
 }
 
-// One compact exchange (homepage step 4).
+// One compact exchange (homepage Meet Minta).
 export function MintaOneExample() {
   const ex = EXAMPLES[0]
   return (
