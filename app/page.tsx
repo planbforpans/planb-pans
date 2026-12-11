@@ -3,7 +3,6 @@
 import { useEffect } from 'react'
 import { VOICES } from './_components/voices'
 import WelcomeVideo from './_components/WelcomeVideo'
-import IntroVideo from './_components/IntroVideo'
 import StepRail, { StepStyles } from './_components/StepRail'
 import FoundingTotals from './_components/FoundingTotals'
 import { AlsoFree } from './_components/EverythingInPlanB'
@@ -85,8 +84,6 @@ export default function Home() {
       </section>
 
       <MeetMinta from="home" />
-
-      <IntroVideo />
 
       <HomeSteps from="home" />
 
