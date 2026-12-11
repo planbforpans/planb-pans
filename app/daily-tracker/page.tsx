@@ -12,7 +12,7 @@ import { TRACKER_START } from '@/lib/plan-b-order'
 export const metadata: Metadata = {
   title: 'Step 1: Meet Minta, talk or tap about your child’s day | Plan B for PANS',
   description:
-    'Meet Minta, Plan B’s AI medical detective for PANS, PANDAS and autism. Talk or tap about your child’s day. She files it away and helps you troubleshoot in real time. Free for every family.',
+    'Meet Minta, an AI specialized in PANS, PANDAS and autism. Talk or tap about your child’s day. She files it away and helps you troubleshoot in real time. Free for every family.',
   alternates: { canonical: '/daily-tracker' },
 }
 
@@ -40,7 +40,7 @@ export default function Page() {
               <h2 id="trk-pic-h" className="trk-pic-h">Minta keeps <em>the whole picture</em> in view.</h2>
               <p className="trk-pic-sub">Symptoms, labs, medicines, who&rsquo;s sick at home. She helps you plan the next step.</p>
               <ul className="trk-who">
-                <li>Plan B&rsquo;s AI medical detective for PANS, PANDAS and autism, built on what we&rsquo;ve learned from hundreds of families.</li>
+                <li>An AI specialized in PANS, PANDAS and autism, built on what Plan B has learned from hundreds of families.</li>
                 <li>Named for Araminta Ross, Harriet Tubman&rsquo;s birth name.</li>
                 <li>Up at 3 AM when you&rsquo;re trying to figure it out.</li>
               </ul>
