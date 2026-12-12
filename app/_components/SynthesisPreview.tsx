@@ -35,7 +35,8 @@ const CSS = `
 @media (max-width:600px){.sx-from{display:none}.sx-h span{display:none}}
 `
 
-export default function SynthesisPreview() {
+// brief (homepage, 2026-12-12): the cover, the leading hypothesis and the lab trends only; the rest is on /sample-synthesis.
+export default function SynthesisPreview({ brief = false }: { brief?: boolean } = {}) {
   return (
     <figure className="sx" aria-label="Part of a sample Synthesis for a fictional child">
       <style dangerouslySetInnerHTML={{ __html: CSS }} />
@@ -48,22 +49,22 @@ export default function SynthesisPreview() {
         <p className="sx-from">{DRAWS.length} lab days &middot; {YEARS}<br />age {KID.age}</p>
       </div>
 
-      <div className="sx-s">
+      {!brief && <div className="sx-s">
         <p className="sx-h"><b>1</b>Birth to now<span>tap a marker</span></p>
         <StoryTimeline compact />
-      </div>
+      </div>}
 
       <div className="sx-s">
-        <p className="sx-h"><b>2</b>Leading hypothesis<span>what did it, and why</span></p>
+        <p className="sx-h"><b>{brief ? 1 : 2}</b>Leading hypothesis<span>what did it, and why</span></p>
         <p className="sx-lead">{LEADING.oneLine}</p>
       </div>
 
       <div className="sx-s">
-        <p className="sx-h"><b>3</b>Lab trends<span>against the lab&rsquo;s own range</span></p>
+        <p className="sx-h"><b>{brief ? 2 : 3}</b>Lab trends<span>against the lab&rsquo;s own range</span></p>
         <LabTrends compact />
       </div>
 
-      <div className="sx-s">
+      {!brief && <><div className="sx-s">
         <p className="sx-h"><b>4</b>What&rsquo;s missing</p>
         <NeverDone compact />
       </div>
@@ -71,7 +72,7 @@ export default function SynthesisPreview() {
       <div className="sx-s">
         <p className="sx-h"><b>5</b>Tests to order<span>with the insurance codes</span></p>
         <OrderSlip compact />
-      </div>
+      </div></>}
 
       <p className="sx-watch"><b>Watch tonight</b>{TRACK.map((t) => t.k.replace(/\?.*$/, '?').replace(', at the hardest moment', '')).join(' · ')}</p>
     </figure>

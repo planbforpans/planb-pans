@@ -2,26 +2,23 @@
 
 import { useEffect } from 'react'
 import { VOICES } from './_components/voices'
-import WelcomeVideo from './_components/WelcomeVideo'
-import IntroVideo from './_components/IntroVideo'
 import StepRail, { StepStyles } from './_components/StepRail'
 import FoundingTotals from './_components/FoundingTotals'
-import { AlsoFree } from './_components/EverythingInPlanB'
-import TogetherWeGetOut from './_components/TogetherWeGetOut'
 import ApplyNow from './_components/ApplyNow'
-import { POSITIONING, POSITIONING_LINE, TRACKER_START } from '@/lib/plan-b-order'
+import { HERO_LINE, POSITIONING, TRACKER_START } from '@/lib/plan-b-order'
 
 // HOMEPAGE. Rachel, 2026-11-30: "Nothing that isn't deliberate and on task", and "it kind of says the
 // same thing three times." Each idea has exactly one home:
-//   hero (the cover she loves + her headline + one button)
-//   -> "Plan B for PANS in two minutes" (the intro video, v6, 2026-12-01)
-//   -> the four steps, in lib/plan-b-order.ts order, each with its drawing (the Case Review is a nav tab, not a step)
-//   -> "Also free" (only the tools the steps don't explain)
-//   -> "Together we get out" (the one place the research idea is explained)
-//   -> Rachel's video -> three parents' words -> the totals and the last button -> slim footer.
+//   hero (the cover she loves + her headline + what Plan B is, in one line + one button)
+//   -> Meet Minta (2026-12-11, Rachel: "no one knows who minta is"; who she is, in Rachel's words, before anything she does)
+//   -> the four steps, in lib/plan-b-order.ts order: Minta, Synthesis, Labs, Hypothesis (the Case Review is a nav tab, not a step)
+//   -> the podcast apply strip -> three parents' words -> the totals and the last button -> slim footer.
+// 2026-12-12 (Rachel: "the website is a bit incoherent now that we have simplified the tracker and Minta"): step 1 shows
+// the app's calm Home (one question, this week, "We think"), step 4 the same "We think" card. The intro video (old
+// tracker script), "Also free", "Together we get out" and Rachel's video left the homepage; they live on their own pages.
 // The overview list of the steps is now only the sticky step indicator (StepRail).
 
-import HomeSteps, { HOME_CSS } from './_components/HomeSteps'
+import HomeSteps, { HOME_CSS, MeetMinta } from './_components/HomeSteps'
 
 const APP = 'https://app.planbforpans.com'
 
@@ -47,7 +44,7 @@ export default function Home() {
       <StepRail />
 
       {/* HERO: the magazine cover (Oct 13 2026, restored 2026-11-29: "Loved the other one"), Rachel's
-          own headline under the masthead, the one supporting line, one button. */}
+          own headline under the masthead, one line on what Plan B is (free, for whom, what we do), one button. */}
       <section className="cover">
         <div className="cover-top">
           <span>The PANS &amp; PANDAS Issue</span>
@@ -76,14 +73,14 @@ export default function Home() {
         <div className="cover-promise">
           <p className="eyebrow rise delay-3" style={{ marginBottom: 18 }}>A non-profit for PANS, PANDAS &amp; autism families</p>
           <h1 className="rise delay-3 cover-thesis">{POSITIONING}</h1>
-          <p className="cover-dek cover-thesis-line rise delay-4">{POSITIONING_LINE}</p>
+          <p className="cover-dek cover-thesis-line rise delay-4">{HERO_LINE}</p>
           <div className="rise delay-5">
             <a href={`${TRACKER_START}&from=home-hero`} rel="noopener" className="cta-teal">Start free</a>
           </div>
         </div>
       </section>
 
-      <IntroVideo />
+      <MeetMinta from="home" />
 
       <HomeSteps from="home" />
 
@@ -98,12 +95,6 @@ export default function Home() {
           <ApplyNow />
         </div>
       </section>
-
-      <AlsoFree />
-
-      <TogetherWeGetOut />
-
-      <WelcomeVideo />
 
       {/* PARENT VOICES: three, verbatim (voices.ts). */}
       <section className="hv voices">

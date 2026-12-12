@@ -15,6 +15,21 @@ export const POSITIONING_WHY =
 
 export const THESIS = `${POSITIONING} ${POSITIONING_LINE}`
 
+// The homepage hero's one line (2026-12-11): what Plan B is, in plain words. Minta's own introduction comes right
+// after it (MEET_MINTA), so the hero doesn't repeat her lines.
+export const HERO_LINE = 'A free nonprofit for PANS, PANDAS and autism families. We help you find what’s driving your child’s symptoms, one step at a time.'
+
+// Meet Minta (Rachel, 2026-12-11, her exact words). Minta is introduced BEFORE anything she does, everywhere a parent
+// first meets Plan B ("no one knows who minta is"). "Built on everything we've learned", never "trained on". She is
+// never a doctor or an expert; "detective" is fine. notAlone is verbatim.
+export const MEET_MINTA = {
+  head: 'Meet Minta.',
+  who: 'Plan B’s AI, built on everything we’ve learned about PANS, PANDAS and autism. She’s named for Araminta “Minta” Ross, the girl who became Harriet Tubman.',
+  does: 'Minta keeps track of everything for you: your child’s behaviors, the infections we suspect, the tests still missing, and how it all changes, day to day and over the years.',
+  ask: 'Ask her anything, anytime. She’s your child’s detective, up at 3 AM when you’re trying to figure it out.',
+  notAlone: 'You’re not alone anymore.',
+} as const
+
 // "What we've seen so far": supporting, never the headline. Only on /method and /why-track.
 export const SEEN_SO_FAR_LABEL = 'What we’ve seen so far'
 
@@ -46,7 +61,7 @@ export const CASE_REVIEW_PRICE = '$600'
 
 const APP = 'https://app.planbforpans.com'
 
-// Every "Start free" on the website starts at step 1, the tracker (sign up, then straight to the tracker),
+// Every "Start free" on the website starts at step 1, telling Minta about tonight (sign up, then straight to the tracker),
 // never at step 2. It is an app /signup link, so the Ads "Start free click" conversion still fires.
 export const TRACKER_START = `${APP}/signup?next=/tracker`
 
@@ -61,16 +76,17 @@ export type OrderStep = {
 }
 
 export const PLAN_B_ORDER: OrderStep[] = [
-  { title: 'The Tracker', short: 'Tracker', tag: 'Free', line: `One minute a night. Behaviors are symptoms. ${FIRST_PATTERN}`, cta: 'Start tracking', href: '/get-app' },
+  { title: 'Tell Minta about your day', short: 'Minta', tag: 'Free', line: 'Type it, say it, or let her call you. She keeps track of everything. No charts to fill out.', cta: 'Start with Minta', href: '/get-app' },
   { title: 'Your free Synthesis', short: 'Synthesis', tag: 'Free', line: 'Upload your child’s labs and records. Minta reads them all together and writes what she sees.', cta: 'Upload labs', href: `${APP}/signup` },
-  { title: 'Additional labs', short: 'Labs', tag: 'Codes + reasons', line: 'Get every test from your Synthesis done and uploaded, so we see the full picture of what’s going on.', cta: 'See a sample', href: '/sample-synthesis' },
-  { title: 'Keep troubleshooting with Minta and tracking until you’re out', short: 'Minta', tag: 'Together', line: 'Track every night, add new labs as they come in, and ask Minta when you’re stumped.', cta: 'Ask Minta', href: `${APP}/try` },
+  { title: 'Get the labs done', short: 'Labs', tag: 'Codes + reasons', line: 'Get every test from your Synthesis done and uploaded, so we see the full picture of what’s going on.', cta: 'See a sample', href: '/sample-synthesis' },
+  { title: 'Minta’s working hypothesis', short: 'Hypothesis', tag: 'Updated as you go', line: 'What we think is driving it, what to test next, and what to watch tonight. It changes as new labs and nights come in.', cta: 'Ask Minta', href: `${APP}/try` },
 ]
 
-// Rachel, 2026-11-30: "Skip step 4 and put the Case Review in a tab." The order is four steps — Tracker, Synthesis,
-// Labs, Minta — and the Case Review is never one of them; it has its own top-nav tab (CASE_REVIEW_TAB). This fails
+// Rachel, 2026-11-30: "Skip step 4 and put the Case Review in a tab." 2026-12-11: "minta is the tracker means nothing
+// to people", "no one knows who minta is": Minta is introduced first (Meet Minta), and tracking IS talking to her, so the
+// order is Minta, Synthesis, Labs, Hypothesis (Minta's working hypothesis). The Case Review is never one of them; it has its own top-nav tab (CASE_REVIEW_TAB). This fails
 // the build (and lib/__tests__/plan-b-order.test.mjs) if the order drifts.
-export const STEP_SHORTS = ['Tracker', 'Synthesis', 'Labs', 'Minta'] as const
+export const STEP_SHORTS = ['Minta', 'Synthesis', 'Labs', 'Hypothesis'] as const
 export function checkOrder(order: readonly { title: string; short?: string }[] = PLAN_B_ORDER): void {
   if (order.length !== STEP_SHORTS.length) throw new Error(`PLAN_B_ORDER must have exactly ${STEP_SHORTS.length} steps, has ${order.length}`)
   order.forEach((s, i) => {
@@ -87,8 +103,9 @@ export function absolute(href: string, origin = 'https://planbforpans.com'): str
 
 // Each step's own page (Rachel, 2026-11-30: "We want parents to fully understand how the steps work.
 // Everything else is extra."). The top nav is these four, numbered, in this order, then the Case Review tab; every
-// step page links to the one before and after it (Labs -> Minta, never through the Case Review). /tracker stays the
-// straight-through link into the app, so step 1 lives at /daily-tracker.
+// step page links to the one before and after it (Labs -> Hypothesis, never through the Case Review). /tracker stays the
+// straight-through link into the app, so step 1 (telling Minta about your day) lives at /daily-tracker, and step 4
+// (Minta's working hypothesis) at /minta, so the URLs people already have keep working.
 export const STEP_PAGES: readonly string[] = ['/daily-tracker', '/synthesis', '/labs', '/minta']
 
 // The Case Review's own top-nav tab: not numbered, right after the steps.

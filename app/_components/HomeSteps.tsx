@@ -6,11 +6,11 @@ import CarePath from './CarePath'
 import SynthesisPreview from './SynthesisPreview'
 import SynthesisVideo from './SynthesisVideo'
 import { INTRO_STEPS } from './StepRail'
-import TrackUnlocks from './TrackUnlocks'
-import { PLAN_B_ORDER } from '@/lib/plan-b-order'
-import { MINTA_DEF, MintaOneExample } from './MintaExamples'
+import { MEET_MINTA, PLAN_B_ORDER } from '@/lib/plan-b-order'
+import { MintaOneExample } from './MintaExamples'
+import { MintaStar } from './StepFigures'
 
-// The homepage's four steps (tracker, Synthesis, labs, Minta), shared with planbforautism.com
+// Meet Minta, then the homepage's four steps (Minta, Synthesis, labs, Minta's working hypothesis), shared with planbforautism.com
 // (Rachel, 2026-12-06: "Plan B for PANS is a way better website. Copy it more.").
 // `from` prefixes every signup link's tracking tag (home-, autism-).
 
@@ -18,6 +18,25 @@ const APP = 'https://app.planbforpans.com'
 const SIGNUP = `${APP}/signup`
 
 export const HOME_CSS = `
+.ph-calm{padding:26px 18px 20px;background:#fff;background-image:linear-gradient(rgba(31,107,107,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(31,107,107,.06) 1px,transparent 1px);background-size:22px 22px;text-align:left}
+.ph-calm .pc-q{font-family:var(--font-display);font-size:27px;line-height:1.1;text-align:center;margin:8px 0 8px;color:var(--ink)}
+.ph-calm .pc-q em,.wh-calm em{color:var(--teal);font-style:italic}
+.ph-calm .pc-sub{font-size:12.5px;line-height:1.5;color:var(--ink-soft);text-align:center;margin:0 0 14px}
+.ph-calm .pc-btn{margin:0 auto 22px;width:max-content;padding:11px 18px;background:var(--teal);color:#fff;font-size:10.5px;font-weight:600;letter-spacing:.22em;text-transform:uppercase}
+.pc-k{font-family:var(--font-mono);font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--teal);margin:0 0 10px;padding-bottom:7px;border-bottom:1px solid var(--ink)}
+.pc-week{list-style:none;display:grid;grid-template-columns:repeat(7,1fr);margin:0 0 20px;padding:0}
+.pc-week li{display:grid;justify-items:center;gap:6px;font-family:var(--font-mono);font-size:9px;color:var(--ink-soft)}
+.pc-week i{width:10px;height:10px;border-radius:50%;box-shadow:inset 0 0 0 1px var(--ink-soft)}
+.pc-week li.on i{background:var(--teal);box-shadow:none}
+.ph-calm .pc-read{font-family:var(--font-display);font-size:18px;line-height:1.2;margin:0 0 8px;color:var(--ink)}
+.ph-calm .pc-next{font-size:11.5px;line-height:1.45;color:var(--ink-soft);margin:0}
+.pc-next b,.wh-next b{font-family:var(--font-mono);font-weight:400;font-size:.8em;letter-spacing:.2em;text-transform:uppercase;color:var(--teal);margin-right:6px}
+.ph-calm .pc-more{font-size:11.5px;font-weight:600;color:var(--teal);margin:12px 0 0}
+.wh-calm{padding:clamp(22px,3vw,32px);background:#fff;border:1px solid var(--sand)}
+.wh-calm .pc-k{font-size:11px}
+.wh-read{font-family:var(--font-display);font-size:clamp(24px,2.6vw,30px);line-height:1.2;margin:18px 0 16px;color:var(--ink)}
+.wh-next{font-size:var(--t-body);line-height:1.55;color:var(--ink-soft);margin:0 0 8px}
+.wh-more{margin:16px 0 0;font-weight:600;color:var(--teal)}
 .hs{padding:clamp(72px,9vw,128px) 24px;border-bottom:1px solid var(--sand);background:var(--cream)}
 .hs.alt{background:var(--cream-light)}
 .apply-strip{padding-top:clamp(48px,6vw,80px);padding-bottom:clamp(48px,6vw,80px);border-top:1px solid var(--sand)}
@@ -87,6 +106,34 @@ export const HOME_CSS = `
 .syn-facts li,.syn-facts li:last-child{border:0;padding:0 0 0 16px;font-size:var(--t-small)}
 .syn-facts li::before{top:0}
 }
+.mm{background-image:linear-gradient(var(--grid,rgba(0,0,0,.035)) 1px,transparent 1px),linear-gradient(90deg,var(--grid,rgba(0,0,0,.035)) 1px,transparent 1px);background-size:28px 28px}
+.mm-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,88px);align-items:start;border-top:1px solid var(--ink);padding-top:22px}
+.mm-h{display:flex;align-items:center;gap:16px;font-family:var(--font-display);font-weight:400;font-size:var(--t-h2);line-height:1.02;letter-spacing:-.02em;color:var(--ink);margin:0 0 22px}
+.mm-h em{color:var(--teal)}
+.mm-copy p{margin:0 0 18px;max-width:46ch}
+.mm-copy p.mm-who{font-family:var(--font-display);font-size:var(--t-h3);line-height:1.4;color:var(--ink)}
+.mm-copy p.mm-does,.mm-copy p.mm-ask{font-size:var(--t-body);line-height:1.7;color:var(--ink-soft)}
+.mm-copy p.mm-alone{font-family:var(--font-display);font-style:italic;font-size:clamp(22px,2.4vw,28px);line-height:1.3;color:var(--teal);margin:6px 0 4px}
+.mm-copy .hs-cta{margin-top:18px}
+.mm-copy p.hs-fine{font-size:var(--t-small);color:var(--sand-dark);font-style:italic;margin-top:18px}
+.mm-side .mx-card.mx-one{margin-top:0}
+.ph-chat{display:flex;flex-direction:column;gap:8px;margin:0 0 12px}
+.ph-chat p{margin:0;font-size:11.5px;line-height:1.45;padding:7px 10px;max-width:90%;opacity:0;animation:phMsg .5s ease forwards}
+.ph-chat .ph-her{align-self:flex-start;background:#fff;border:1px solid var(--sand);color:var(--ink);border-radius:12px 12px 12px 3px}
+.ph-chat .ph-me{align-self:flex-end;background:var(--teal);color:#fff;border-radius:12px 12px 3px 12px}
+.ph-chat .ph-tags{align-self:flex-start;display:flex;flex-wrap:wrap;gap:4px;padding:0;background:none;border:0;max-width:100%}
+.ph-chat .ph-tags span{font-family:var(--font-mono);font-size:8.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--teal);border:1px solid var(--teal-light,#9cc);border-radius:3px;padding:2px 5px;background:#fff}
+@keyframes phMsg{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.ph-chat p{animation:none;opacity:1}}
+.wh-fig{background:#fff;border:1px solid var(--ink);box-shadow:6px 6px 0 var(--sand-light,#eee);padding:clamp(16px,2.6vw,26px)}
+.wh-fig .hs-fig-h{border-bottom:1px solid var(--sand);padding-bottom:10px;margin-bottom:14px}
+.wh-fig dl{margin:0;display:grid;gap:14px}
+.wh-fig dt{font-family:var(--font-mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--sand-dark);margin:0 0 4px}
+.wh-fig dd{margin:0;font-size:var(--t-small);line-height:1.55;color:var(--ink)}
+.wh-fig dd.wh-lead{font-family:var(--font-display);font-size:clamp(18px,1.9vw,21px);line-height:1.35}
+.wh-fig dd.wh-up{color:var(--teal)}
+.wh-fig p.wh-foot{margin:16px 0 0;padding-top:10px;border-top:1px dashed var(--sand);font-size:12.5px;font-style:italic;color:var(--sand-dark)}
+@media (max-width:900px){.mm-grid{grid-template-columns:1fr}}
 .hv{padding:clamp(72px,9vw,128px) 24px;background:var(--cream-light);border-bottom:1px solid var(--sand)}
 .hv .eyebrow{text-align:center;margin:0 0 clamp(28px,4vw,44px)}
 .hv .voices-feature{margin-bottom:0}
@@ -111,47 +158,69 @@ function StepHead({ n, title, line }: { n: number; title: ReactNode; line?: Reac
   )
 }
 
+// MEET MINTA (Rachel, 2026-12-11: "no one knows who minta is"). Who she is comes before anything she does: right
+// after the hero, before the intro video and the steps. Rachel's exact words (lib/plan-b-order.ts MEET_MINTA).
+export function MeetMinta({ from }: { from: string }) {
+  return (
+    <section className="hs mm reveal" id="meet-minta" aria-labelledby="mm-title">
+      <div className="hs-in">
+        <p className="hs-intro">First, who you&rsquo;ll be talking to</p>
+        <div className="mm-grid">
+          <div className="mm-copy">
+            <h2 className="mm-h" id="mm-title"><MintaStar size={44} /><span>Meet <em>Minta.</em></span></h2>
+            <p className="mm-who">{MEET_MINTA.who}</p>
+            <p className="mm-does">{MEET_MINTA.does}</p>
+            <p className="mm-ask">{MEET_MINTA.ask}</p>
+            <p className="mm-alone">{MEET_MINTA.notAlone}</p>
+            <figure className="hs-voice"><blockquote>&ldquo;{MINTA_VOICE.quote}&rdquo;</blockquote><figcaption>{MINTA_VOICE.who}</figcaption></figure>
+            <div className="hs-cta">
+              <a href={`${APP}/try?from=${from}-meet-minta`} rel="noopener" className="cta-teal">Ask Minta a question</a>
+              <a href="#step-1" className="link-sweep">How it works &darr;</a>
+            </div>
+            <p className="hs-fine">Free to try, no sign-up. After that you pay only for your own use: the AI&rsquo;s cost, plus 25% to keep Minta running. Minta isn&rsquo;t a doctor; take what she finds to yours.</p>
+          </div>
+          <div className="mm-side"><MintaOneExample /></div>
+        </div>
+      </div>
+    </section>
+  )
+}
+
 export default function HomeSteps({ from }: { from: string }) {
   return (
     <>
-      {/* STEP 1: THE TRACKER. The phone, shown not described. */}
+      {/* STEP 1: TELL MINTA ABOUT YOUR DAY (2026-12-11: tracking IS talking to Minta). A conversation on the phone,
+          shown not described. Pathfinder / Trailblazer / Beacon stay, lower and secondary (TrackUnlocks). */}
       <section className="hs alt tracker-show reveal" id="step-1">
         <div className="hs-in">
           <p className="hs-intro" id="how">How Plan B works &middot; four steps, in order</p>
-          <StepHead n={1} title={<>The tracker <em>is</em> Plan B.</>} line="Behaviors are symptoms. Become a Pathfinder: track your child’s nights." />
+          <StepHead n={1} title={<>Tell Minta <em>about your day.</em></>} line="Behaviors are symptoms. Tell her what happened, and she keeps track of it all." />
           <div className="tracker-in" style={{ maxWidth: 'none' }}>
             <div className="phone" aria-hidden="true">
-              <div className="phone-screen">
-                <p className="ph-date">Tonight &middot; Tue</p>
-                <p className="ph-title">How was today?</p>
-                {[
-                  { k: 'Rage', v: 3, w: 30 },
-                  { k: 'Sleep', v: 7, w: 70 },
-                  { k: 'Food', v: 6, w: 60 },
-                  { k: 'Tics', v: 2, w: 20 },
-                ].map((r, i) => (
-                  <div key={r.k} className="ph-row">
-                    <span>{r.k}</span><b>{r.v}</b>
-                    <div className="ph-track"><i style={{ ['--w' as string]: `${r.w}%`, animationDelay: `${0.3 + i * 0.25}s` }} /></div>
-                  </div>
-                ))}
-                <p className="ph-note">+ Started magnesium, 100 mg</p>
-                <div className="ph-spark">{[8, 7, 8, 6, 7, 5, 6, 4, 5, 3, 4, 3, 2, 3].map((h, i) => <span key={i} style={{ height: `${h * 10}%`, animationDelay: `${1.4 + i * 0.05}s` }} />)}</div>
-                <p className="ph-saved">Saved ✓ &nbsp;14 nights in a row</p>
+              <div className="phone-screen ph-calm">
+                <p className="pc-q">How is <em>Maya</em> today?</p>
+                <p className="pc-sub">Tell Minta, by talking or typing.</p>
+                <p className="pc-btn">Talk to Minta</p>
+                <p className="pc-k">This week</p>
+                <ol className="pc-week">{['M', 'T', 'W', 'T', 'F', 'S', 'S'].map((d, i) => <li key={i} className={i < 6 ? 'on' : ''}><i />{d}</li>)}</ol>
+                <p className="pc-k">Minta&rsquo;s working hypothesis</p>
+                <p className="pc-read"><em>We think</em> it&rsquo;s strep that didn&rsquo;t fully clear.</p>
+                <p className="pc-next"><b>Next</b> Swab everyone at home, the same week.</p>
+                <p className="pc-more">Read the full plan &rarr;</p>
               </div>
             </div>
             <div className="tracker-copy hs-copy">
+              <p className="hs-minta">Open the app and you see three things: one question, your week, and what Minta thinks.</p>
               <ul>
-                <li><b>One minute before bed.</b> A few taps, or let Minta call you and just talk.</li>
-                <li><b>Patterns one bad week hides:</b> the meltdowns after a cold, the bad week after a sibling&rsquo;s strep.</li>
-                <li><b>What&rsquo;s working</b>, night by night: which treatments help, and which don&rsquo;t.</li>
+                <li><b>Talk or type.</b> A minute or two. No charts, no forms. She files every detail for you.</li>
+                <li><b>Your week, at a glance.</b> Seven dots, one for each day you told her.</li>
+                <li><b>What she thinks is driving it,</b> in one line, with the next step. The full plan is one tap away.</li>
               </ul>
               <div className="hs-cta">
                 <a href="/get-app" className="link-sweep">Get the Plan B app</a>
               </div>
             </div>
           </div>
-          <TrackUnlocks variant="compact" from={`${from}-step1`} />
         </div>
       </section>
 
@@ -161,21 +230,13 @@ export default function HomeSteps({ from }: { from: string }) {
           day or two": planb-app GenerateMySynthesisButton and the synthesis "Almost ready" page). */}
       <section className="hs how reveal syn" id="step-2">
         <div className="hs-in">
-          <StepHead n={2} title={<>Every test your child needs, <em>with the insurance codes, and how to order it.</em></>} line="Your Synthesis lists every test your child still needs — with the codes and why each one matters. You get the list when your Synthesis is ready." />
+          <StepHead n={2} title={<>Your free Synthesis. <em>The whole picture, and every test still missing.</em></>} line="Minta reads your child’s story and every lab together. You get one timeline, what we think is driving it, and the tests to ask for, with the insurance codes." />
           <div className="syn-grid">
             <p className="syn-nolabs"><b>No labs yet? Start anyway.</b> Even if all you have is behaviors, Minta reads your child&rsquo;s story and tracking and tells you which tests to ask for first.</p>
-            <p className="syn-intake"><b>First, tell us your child&rsquo;s story</b> &mdash; a short intake. <a href={`${APP}/intake`} rel="noopener">Talk it through</a> out loud with Minta, or chat by typing. Whatever&rsquo;s easiest.</p>
-            <div className="syn-card"><SynthesisVideo compact /><SynthesisPreview /></div>
-            <ul className="syn-facts">
-              <li><b>Free</b></li>
-              <li>Every lab, every date, read together</li>
-              <li>Usually a day or two once your records are in</li>
-            </ul>
+            <div className="syn-card"><SynthesisVideo compact /><SynthesisPreview brief /></div>
             <div className="hs-cta syn-cta">
-              <p className="syn-track"><b>Start tracking tonight &mdash; even before your Synthesis.</b> Every night you log makes it sharper, and keeps working after.</p>
-              <a href={`${SIGNUP}?from=${from}-synthesis&next=${encodeURIComponent('/tracker')}`} rel="noopener" className="cta-teal">Start tracking tonight &rarr;</a>
+              <a href={`${SIGNUP}?from=${from}-synthesis`} rel="noopener" className="cta-teal">Start your free Synthesis</a>
               <a href="/sample-synthesis" className="link-sweep">See a full sample &rarr;</a>
-              <a href={`${SIGNUP}?from=${from}-synthesis`} rel="noopener" className="syn-sec">Or start your free Synthesis</a>
             </div>
           </div>
         </div>
@@ -184,49 +245,43 @@ export default function HomeSteps({ from }: { from: string }) {
       {/* STEP 3: ADDITIONAL LABS. The tubes, then the care path (biology first). */}
       <section className="hs alt how reveal" id="step-3">
         <div className="hs-in">
-          <StepHead n={3} title={<>Fill the gaps. <em>Biology first.</em></>} line={PLAN_B_ORDER[2].line} />
-          <div className="hs-grid">
-            <div className="hs-copy">
-              <p>If your doctor pushes back, your Synthesis tells you what to say. Upload the results — you’ll get a fresh, dated Synthesis.</p>
-            </div>
-            <div className="hs-fig">
-              <p className="hs-fig-h"><span>Fig. 03 &middot; What&rsquo;s still missing</span><span>Illustration</span></p>
-              <svg className="fig-svg tubes" viewBox="0 0 300 150" aria-hidden="true">
-                {[0, 1, 2, 3, 4, 5].map((i) => {
-                  const x = 34 + i * 44
-                  const missing = i === 2 || i === 4
-                  return (
-                    <g key={i}>
-                      <rect x={x} y="20" width="22" height="104" rx="11" className="tube" />
-                      <rect x={x - 3} y="14" width="28" height="10" rx="2" className={missing ? 'cap cap-miss' : 'cap'} />
-                      {!missing && <rect x={x + 2} y="44" width="18" height="78" rx="9" className="liquid" style={{ animationDelay: `${0.2 + i * 0.15}s` }} />}
-                      {missing && <text x={x + 11} y="140" textAnchor="middle" className="miss">to run</text>}
-                    </g>
-                  )
-                })}
-              </svg>
-            </div>
+          <StepHead n={3} title={<>Get the labs done. <em>Biology first.</em></>} line={PLAN_B_ORDER[2].line} />
+          <div className="hs-copy">
+            <p>If your doctor pushes back, your Synthesis tells you what to say. When results come in, upload them. Minta reads them with everything else and updates what she thinks.</p>
           </div>
           <div className="hs-cp">
-            <CarePath fig="Fig. 04 · The care path" />
+            <CarePath fig="Fig. 04 · The care path" brief />
           </div>
         </div>
       </section>
 
-      {/* STEP 4: KEEP TROUBLESHOOTING WITH MINTA AND TRACKING. The Case Review is not a step any more
-          (Rachel, 2026-11-30: "Skip step 4 and put the Case Review in a tab"); it lives in the top nav. */}
+      {/* STEP 4: MINTA'S WORKING HYPOTHESIS (shipped 2026-12-11 in the app: WorkingHypothesisCard on /daily/[clientId]).
+          Updated as new labs and nights come in. The example is a made-up child, never a real family's. The Case Review
+          is not a step (Rachel, 2026-11-30); it lives in the top nav. */}
       <section className="hs" id="step-4">
         <div className="hs-in">
-          <StepHead n={4} title={<>Ask Minta <em>anything.</em> Keep tracking until you&rsquo;re out.</>} line={PLAN_B_ORDER[3].line} />
-          <div className="hs-copy">
-            <p className="hs-minta"><b>{MINTA_DEF}</b></p>
-            <MintaOneExample />
-            <figure className="hs-voice"><blockquote>&ldquo;{MINTA_VOICE.quote}&rdquo;</blockquote><figcaption>{MINTA_VOICE.who}</figcaption></figure>
-            <div className="hs-cta">
-              <a href={`${APP}/try`} rel="noopener" className="cta-teal">Ask Minta now</a>
-              <a href="/minta" className="link-sweep">See more examples &rarr;</a>
+          <StepHead n={4} title={<>Minta&rsquo;s working hypothesis. <em>Updated as you go.</em></>} line={PLAN_B_ORDER[3].line} />
+          <div className="hs-grid">
+            <div className="hs-copy">
+              <ul>
+                <li><b>What we think is driving it.</b> One line, and what would change our mind.</li>
+                <li><b>What to test next,</b> with the codes, in one blood draw where we can.</li>
+                <li><b>What to watch tonight,</b> and what&rsquo;s getting better.</li>
+              </ul>
+              <p>Every new lab and every night you tell her goes into it. When something big changes, so does the hypothesis.</p>
+              <div className="hs-cta">
+                <a href={`${SIGNUP}?from=${from}-hypothesis&next=${encodeURIComponent('/tracker')}`} rel="noopener" className="cta-teal">Start free</a>
+                <a href="/minta" className="link-sweep">More about Minta &rarr;</a>
+              </div>
+              <p className="hs-fine">It&rsquo;s our working hypothesis, not a diagnosis. Take it to your child&rsquo;s doctor.</p>
             </div>
-            <p className="hs-fine">Free to try, no sign-up. After that you pay only for your own use: the AI&rsquo;s cost, plus 25% to keep Minta running.</p>
+            <div className="wh-fig wh-calm" aria-label="Example: Minta's working hypothesis for a made-up child">
+              <p className="pc-k">Minta&rsquo;s working hypothesis &middot; Example: Maya, 8, made up</p>
+              <p className="wh-read"><em>We think</em> it&rsquo;s strep that didn&rsquo;t fully clear, flaring with every cold at home.</p>
+              <p className="wh-next"><b>Next</b> Swab everyone at home the same week: strep A, C and G, and mycoplasma.</p>
+              <p className="wh-next"><b>Better</b> Sleep: 6 of the last 7 nights were calm.</p>
+              <p className="wh-more">Read the full plan &rarr;</p>
+            </div>
           </div>
         </div>
       </section>

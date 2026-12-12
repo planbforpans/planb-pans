@@ -5,15 +5,16 @@ import { MintaStory } from '../_components/MintaStory'
 import { MINTA_DEF, MintaExamples } from '../_components/MintaExamples'
 import { RACHEL_EMAIL, STUCK_CTA, STUCK_LINE } from '@/lib/plan-b-order'
 
-// Step 4 of 4: keep troubleshooting with Minta and keep tracking until you're out (Rachel, 2026-11-30).
+// Step 4 of 4: Minta's working hypothesis, updated as new labs and nights come in (2026-12-11), and troubleshooting
+// with her until you're out (Rachel, 2026-11-30). /minta keeps its URL; who Minta is comes first on the homepage.
 // Pricing truth: free to start, then you pay only for your own usage (the AI's cost + 25%).
 
 const APP = 'https://app.planbforpans.com'
 
 export const metadata: Metadata = {
-  title: 'Step 4: Minta | Plan B for PANS',
+  title: 'Step 4: Minta’s working hypothesis | Plan B for PANS',
   description:
-    'Minta is a PANS expert in your pocket: she knows your child’s whole file, and she’s awake at 2 a.m. Step 4 of Plan B for PANS: keep troubleshooting with Minta, the PANS-trained AI guide built into the tracker, and keep tracking until you’re out. Free to try; then you pay only for your own usage.',
+    'Minta is Plan B’s AI, built on everything we’ve learned about PANS, PANDAS and autism. Step 4 of Plan B for PANS: Minta’s working hypothesis, what we think is driving it, what to test next and what to watch tonight, updated as new labs and nights come in. Free to try; then you pay only for your own usage.',
   alternates: { canonical: '/minta' },
 }
 
@@ -28,9 +29,9 @@ export default function Page() {
   return (
     <StepPage
       n={4}
-      title={<>Ask Minta. <em>Keep tracking until you’re out.</em></>}
+      title={<>Minta’s working hypothesis. <em>Updated as you go.</em></>}
       what={MINTA_DEF}
-      intro={<p>She&rsquo;s Plan B&rsquo;s PANS-trained AI guide, built into the tracker. Ask her anything, any time, with your child&rsquo;s labs and nights in front of her.</p>}
+      intro={<p>As new labs and nights come in, she updates what we think is driving it, what to test next, and what to watch tonight. Ask her anything, any time, with your child&rsquo;s labs and nights in front of her.</p>}
       afterHero={<><MintaExamples /><MintaStory /></>}
       how={[
         {
@@ -44,7 +45,7 @@ export default function Page() {
       fig={<MintaChatFig />}
       figLabel="An example, made-up child"
       get={[
-        <><b>Her best guess at the biggest triggers.</b> From your child’s behaviors alone, Minta tells you what she thinks the biggest triggers are, like strep, mycoplasma, mold or blood-sugar swings, and which tests would confirm it. No labs needed to start. It’s her read, not a diagnosis: talk with your doctor.</>,
+        <><b>A working hypothesis, kept current.</b> What we think is driving it, like strep, mycoplasma, mold or blood-sugar swings, which tests would confirm it, and what to watch tonight. It updates as new labs and nights come in. No labs needed to start. It’s our read, not a diagnosis: talk with your doctor.</>,
         <><b>Answers in plain English</b>, day or night.</>,
         <><b>Patterns pointed out</b> from your own child’s nights and labs.</>,
         <><b>Ready for the doctor</b>: the questions to ask and a note to bring.</>,
