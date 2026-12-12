@@ -101,7 +101,7 @@ const CSS = `
 @media (prefers-reduced-motion:reduce){.cp .now{opacity:1;animation:none}.cp .blk{transform:none;animation:none}.cp .arrow{stroke-dashoffset:0;animation:none}}
 `
 
-export default function CarePath({ fig = 'The care path' }: { fig?: string } = {}) {
+export default function CarePath({ fig = 'The care path', brief = false }: { fig?: string; brief?: boolean } = {}) {
   const ref = useRef<HTMLDivElement>(null)
   const [on, setOn] = useState(false)
   useEffect(() => {
@@ -158,7 +158,7 @@ export default function CarePath({ fig = 'The care path' }: { fig?: string } = {
         <div className="cp-step"><h3>{PHASE_1.k}</h3><p>{PHASE_1.p}</p></div>
         <div className="cp-step two"><h3>{PHASE_2.k}</h3><p>{PHASE_2.p}</p></div>
       </div>
-      <div className="cp-opts">
+      {!brief && <div className="cp-opts">
         <p className="cp-opts-h">Phase 2 options we track and research:</p>
         <ul className="cp-chips">
           {OPTIONS.map((o) => {
@@ -171,7 +171,7 @@ export default function CarePath({ fig = 'The care path' }: { fig?: string } = {
           })}
         </ul>
         <p className="cp-opts-note">* With an experienced practitioner</p>
-      </div>
+      </div>}
       <p className="cp-line">{PHASE_LINE} <a href="/learn">Every option, in the Field Guide &rarr;</a></p>
     </div>
   )

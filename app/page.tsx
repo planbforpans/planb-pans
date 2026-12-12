@@ -2,12 +2,8 @@
 
 import { useEffect } from 'react'
 import { VOICES } from './_components/voices'
-import WelcomeVideo from './_components/WelcomeVideo'
-import IntroVideo from './_components/IntroVideo'
 import StepRail, { StepStyles } from './_components/StepRail'
 import FoundingTotals from './_components/FoundingTotals'
-import { AlsoFree } from './_components/EverythingInPlanB'
-import TogetherWeGetOut from './_components/TogetherWeGetOut'
 import ApplyNow from './_components/ApplyNow'
 import { HERO_LINE, POSITIONING, TRACKER_START } from '@/lib/plan-b-order'
 
@@ -15,11 +11,11 @@ import { HERO_LINE, POSITIONING, TRACKER_START } from '@/lib/plan-b-order'
 // same thing three times." Each idea has exactly one home:
 //   hero (the cover she loves + her headline + what Plan B is, in one line + one button)
 //   -> Meet Minta (2026-12-11, Rachel: "no one knows who minta is"; who she is, in Rachel's words, before anything she does)
-//   -> "Plan B for PANS in two minutes" (the intro video, v6, 2026-12-01)
 //   -> the four steps, in lib/plan-b-order.ts order: Minta, Synthesis, Labs, Hypothesis (the Case Review is a nav tab, not a step)
-//   -> "Also free" (only the tools the steps don't explain)
-//   -> "Together we get out" (the one place the research idea is explained)
-//   -> Rachel's video -> three parents' words -> the totals and the last button -> slim footer.
+//   -> the podcast apply strip -> three parents' words -> the totals and the last button -> slim footer.
+// 2026-12-12 (Rachel: "the website is a bit incoherent now that we have simplified the tracker and Minta"): step 1 shows
+// the app's calm Home (one question, this week, "We think"), step 4 the same "We think" card. The intro video (old
+// tracker script), "Also free", "Together we get out" and Rachel's video left the homepage; they live on their own pages.
 // The overview list of the steps is now only the sticky step indicator (StepRail).
 
 import HomeSteps, { HOME_CSS, MeetMinta } from './_components/HomeSteps'
@@ -86,8 +82,6 @@ export default function Home() {
 
       <MeetMinta from="home" />
 
-      <IntroVideo />
-
       <HomeSteps from="home" />
 
 
@@ -101,12 +95,6 @@ export default function Home() {
           <ApplyNow />
         </div>
       </section>
-
-      <AlsoFree />
-
-      <TogetherWeGetOut />
-
-      <WelcomeVideo />
 
       {/* PARENT VOICES: three, verbatim (voices.ts). */}
       <section className="hv voices">

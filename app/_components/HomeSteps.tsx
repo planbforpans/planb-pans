@@ -6,7 +6,6 @@ import CarePath from './CarePath'
 import SynthesisPreview from './SynthesisPreview'
 import SynthesisVideo from './SynthesisVideo'
 import { INTRO_STEPS } from './StepRail'
-import TrackUnlocks from './TrackUnlocks'
 import { MEET_MINTA, PLAN_B_ORDER } from '@/lib/plan-b-order'
 import { MintaOneExample } from './MintaExamples'
 import { MintaStar } from './StepFigures'
@@ -19,6 +18,25 @@ const APP = 'https://app.planbforpans.com'
 const SIGNUP = `${APP}/signup`
 
 export const HOME_CSS = `
+.ph-calm{padding:26px 18px 20px;background:#fff;background-image:linear-gradient(rgba(31,107,107,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(31,107,107,.06) 1px,transparent 1px);background-size:22px 22px;text-align:left}
+.ph-calm .pc-q{font-family:var(--font-display);font-size:27px;line-height:1.1;text-align:center;margin:8px 0 8px;color:var(--ink)}
+.ph-calm .pc-q em,.wh-calm em{color:var(--teal);font-style:italic}
+.ph-calm .pc-sub{font-size:12.5px;line-height:1.5;color:var(--ink-soft);text-align:center;margin:0 0 14px}
+.ph-calm .pc-btn{margin:0 auto 22px;width:max-content;padding:11px 18px;background:var(--teal);color:#fff;font-size:10.5px;font-weight:600;letter-spacing:.22em;text-transform:uppercase}
+.pc-k{font-family:var(--font-mono);font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--teal);margin:0 0 10px;padding-bottom:7px;border-bottom:1px solid var(--ink)}
+.pc-week{list-style:none;display:grid;grid-template-columns:repeat(7,1fr);margin:0 0 20px;padding:0}
+.pc-week li{display:grid;justify-items:center;gap:6px;font-family:var(--font-mono);font-size:9px;color:var(--ink-soft)}
+.pc-week i{width:10px;height:10px;border-radius:50%;box-shadow:inset 0 0 0 1px var(--ink-soft)}
+.pc-week li.on i{background:var(--teal);box-shadow:none}
+.ph-calm .pc-read{font-family:var(--font-display);font-size:18px;line-height:1.2;margin:0 0 8px;color:var(--ink)}
+.ph-calm .pc-next{font-size:11.5px;line-height:1.45;color:var(--ink-soft);margin:0}
+.pc-next b,.wh-next b{font-family:var(--font-mono);font-weight:400;font-size:.8em;letter-spacing:.2em;text-transform:uppercase;color:var(--teal);margin-right:6px}
+.ph-calm .pc-more{font-size:11.5px;font-weight:600;color:var(--teal);margin:12px 0 0}
+.wh-calm{padding:clamp(22px,3vw,32px);background:#fff;border:1px solid var(--sand)}
+.wh-calm .pc-k{font-size:11px}
+.wh-read{font-family:var(--font-display);font-size:clamp(24px,2.6vw,30px);line-height:1.2;margin:18px 0 16px;color:var(--ink)}
+.wh-next{font-size:var(--t-body);line-height:1.55;color:var(--ink-soft);margin:0 0 8px}
+.wh-more{margin:16px 0 0;font-weight:600;color:var(--teal)}
 .hs{padding:clamp(72px,9vw,128px) 24px;border-bottom:1px solid var(--sand);background:var(--cream)}
 .hs.alt{background:var(--cream-light)}
 .apply-strip{padding-top:clamp(48px,6vw,80px);padding-bottom:clamp(48px,6vw,80px);border-top:1px solid var(--sand)}
@@ -179,32 +197,30 @@ export default function HomeSteps({ from }: { from: string }) {
           <StepHead n={1} title={<>Tell Minta <em>about your day.</em></>} line="Behaviors are symptoms. Tell her what happened, and she keeps track of it all." />
           <div className="tracker-in" style={{ maxWidth: 'none' }}>
             <div className="phone" aria-hidden="true">
-              <div className="phone-screen">
-                <p className="ph-date">Tonight &middot; Tue &middot; Minta</p>
-                <div className="ph-chat">
-                  <p className="ph-her" style={{ animationDelay: '.3s' }}>How was today?</p>
-                  <p className="ph-me" style={{ animationDelay: '.9s' }}>Big meltdown after school, maybe 20 min. Sore throat at bedtime. Gave her magnesium.</p>
-                  <p className="ph-tags" style={{ animationDelay: '1.5s' }}><span>Meltdown &middot; 20 min</span><span>Sore throat</span><span>Magnesium</span></p>
-                  <p className="ph-her" style={{ animationDelay: '2s' }}>Got it, all saved. That&rsquo;s her second sore throat this month. I&rsquo;ve put it next to her strep labs.</p>
-                  <p className="ph-me" style={{ animationDelay: '2.6s' }}>Her brother has a cold too.</p>
-                  <p className="ph-her" style={{ animationDelay: '3.1s' }}>Noted. Colds at home have come before her rough weeks, so I&rsquo;ll keep an eye on the next few nights.</p>
-                </div>
-                <div className="ph-spark">{[8, 7, 8, 6, 7, 5, 6, 4, 5, 3, 4, 3, 2, 3].map((h, i) => <span key={i} style={{ height: `${h * 10}%`, animationDelay: `${3.4 + i * 0.05}s` }} />)}</div>
-                <p className="ph-saved">Saved ✓ &nbsp;14 nights in a row</p>
+              <div className="phone-screen ph-calm">
+                <p className="pc-q">How is <em>Maya</em> today?</p>
+                <p className="pc-sub">Tell Minta, by talking or typing.</p>
+                <p className="pc-btn">Talk to Minta</p>
+                <p className="pc-k">This week</p>
+                <ol className="pc-week">{['M', 'T', 'W', 'T', 'F', 'S', 'S'].map((d, i) => <li key={i} className={i < 6 ? 'on' : ''}><i />{d}</li>)}</ol>
+                <p className="pc-k">Minta&rsquo;s working hypothesis</p>
+                <p className="pc-read"><em>We think</em> it&rsquo;s strep that didn&rsquo;t fully clear.</p>
+                <p className="pc-next"><b>Next</b> Swab everyone at home, the same week.</p>
+                <p className="pc-more">Read the full plan &rarr;</p>
               </div>
             </div>
             <div className="tracker-copy hs-copy">
+              <p className="hs-minta">Open the app and you see three things: one question, your week, and what Minta thinks.</p>
               <ul>
-                <li><b>Type it, say it, or let her call you.</b> A minute or two at bedtime. No charts to fill out.</li>
-                <li><b>She keeps track of everything:</b> meltdowns, meds, sore throats, sleep, who&rsquo;s sick at home.</li>
-                <li><b>She connects it to the labs,</b> so you see what one bad week hides: the meltdowns after a cold, the bad week after a sibling&rsquo;s strep, which treatments help.</li>
+                <li><b>Talk or type.</b> A minute or two. No charts, no forms. She files every detail for you.</li>
+                <li><b>Your week, at a glance.</b> Seven dots, one for each day you told her.</li>
+                <li><b>What she thinks is driving it,</b> in one line, with the next step. The full plan is one tap away.</li>
               </ul>
               <div className="hs-cta">
                 <a href="/get-app" className="link-sweep">Get the Plan B app</a>
               </div>
             </div>
           </div>
-          <TrackUnlocks variant="compact" from={`${from}-step1`} />
         </div>
       </section>
 
@@ -217,18 +233,10 @@ export default function HomeSteps({ from }: { from: string }) {
           <StepHead n={2} title={<>Your free Synthesis. <em>The whole picture, and every test still missing.</em></>} line="Minta reads your child’s story and every lab together. You get one timeline, what we think is driving it, and the tests to ask for, with the insurance codes." />
           <div className="syn-grid">
             <p className="syn-nolabs"><b>No labs yet? Start anyway.</b> Even if all you have is behaviors, Minta reads your child&rsquo;s story and tracking and tells you which tests to ask for first.</p>
-            <p className="syn-intake"><b>First, tell Minta your child&rsquo;s story.</b> <a href={`${APP}/intake`} rel="noopener">Talk it through</a> out loud, or type it. Whatever&rsquo;s easiest.</p>
-            <div className="syn-card"><SynthesisVideo compact /><SynthesisPreview /></div>
-            <ul className="syn-facts">
-              <li><b>Free</b></li>
-              <li>Every lab, every date, read together</li>
-              <li>Usually a day or two once your records are in</li>
-            </ul>
+            <div className="syn-card"><SynthesisVideo compact /><SynthesisPreview brief /></div>
             <div className="hs-cta syn-cta">
-              <p className="syn-track"><b>Tell Minta about tonight, even before your Synthesis.</b> Every night you tell her makes it sharper.</p>
-              <a href={`${SIGNUP}?from=${from}-synthesis&next=${encodeURIComponent('/tracker')}`} rel="noopener" className="cta-teal">Start tonight &rarr;</a>
+              <a href={`${SIGNUP}?from=${from}-synthesis`} rel="noopener" className="cta-teal">Start your free Synthesis</a>
               <a href="/sample-synthesis" className="link-sweep">See a full sample &rarr;</a>
-              <a href={`${SIGNUP}?from=${from}-synthesis`} rel="noopener" className="syn-sec">Or start your free Synthesis</a>
             </div>
           </div>
         </div>
@@ -238,30 +246,11 @@ export default function HomeSteps({ from }: { from: string }) {
       <section className="hs alt how reveal" id="step-3">
         <div className="hs-in">
           <StepHead n={3} title={<>Get the labs done. <em>Biology first.</em></>} line={PLAN_B_ORDER[2].line} />
-          <div className="hs-grid">
-            <div className="hs-copy">
-              <p>If your doctor pushes back, your Synthesis tells you what to say. When results come in, upload them. Minta reads them with everything else, and you get a fresh, dated Synthesis.</p>
-            </div>
-            <div className="hs-fig">
-              <p className="hs-fig-h"><span>Fig. 03 &middot; What&rsquo;s still missing</span><span>Illustration</span></p>
-              <svg className="fig-svg tubes" viewBox="0 0 300 150" aria-hidden="true">
-                {[0, 1, 2, 3, 4, 5].map((i) => {
-                  const x = 34 + i * 44
-                  const missing = i === 2 || i === 4
-                  return (
-                    <g key={i}>
-                      <rect x={x} y="20" width="22" height="104" rx="11" className="tube" />
-                      <rect x={x - 3} y="14" width="28" height="10" rx="2" className={missing ? 'cap cap-miss' : 'cap'} />
-                      {!missing && <rect x={x + 2} y="44" width="18" height="78" rx="9" className="liquid" style={{ animationDelay: `${0.2 + i * 0.15}s` }} />}
-                      {missing && <text x={x + 11} y="140" textAnchor="middle" className="miss">to run</text>}
-                    </g>
-                  )
-                })}
-              </svg>
-            </div>
+          <div className="hs-copy">
+            <p>If your doctor pushes back, your Synthesis tells you what to say. When results come in, upload them. Minta reads them with everything else and updates what she thinks.</p>
           </div>
           <div className="hs-cp">
-            <CarePath fig="Fig. 04 · The care path" />
+            <CarePath fig="Fig. 04 · The care path" brief />
           </div>
         </div>
       </section>
@@ -275,7 +264,7 @@ export default function HomeSteps({ from }: { from: string }) {
           <div className="hs-grid">
             <div className="hs-copy">
               <ul>
-                <li><b>What we think is driving it.</b> One leading explanation, and what would change our mind.</li>
+                <li><b>What we think is driving it.</b> One line, and what would change our mind.</li>
                 <li><b>What to test next,</b> with the codes, in one blood draw where we can.</li>
                 <li><b>What to watch tonight,</b> and what&rsquo;s getting better.</li>
               </ul>
@@ -286,15 +275,12 @@ export default function HomeSteps({ from }: { from: string }) {
               </div>
               <p className="hs-fine">It&rsquo;s our working hypothesis, not a diagnosis. Take it to your child&rsquo;s doctor.</p>
             </div>
-            <div className="wh-fig" aria-label="Example: Minta's working hypothesis for a made-up child">
-              <p className="hs-fig-h"><span>Minta&rsquo;s working hypothesis</span><span>Example &middot; Maya, 8, made up</span></p>
-              <dl>
-                <div><dt>What we think is driving it</dt><dd className="wh-lead">A strep infection that may not have fully cleared, flaring with every cold at home.</dd></div>
-                <div><dt>What to test next</dt><dd>Throat swab for strep groups A, C and G &middot; mycoplasma swab &middot; strep swabs for everyone at home</dd></div>
-                <div><dt>Watch tonight</dt><dd>Sore throat, rage after school, how she falls asleep</dd></div>
-                <div><dt>What&rsquo;s getting better</dt><dd className="wh-up">&uarr; Sleep: 6 of the last 7 nights were calm</dd></div>
-              </dl>
-              <p className="wh-foot">Updated after new labs &middot; Our working hypothesis, not a diagnosis.</p>
+            <div className="wh-fig wh-calm" aria-label="Example: Minta's working hypothesis for a made-up child">
+              <p className="pc-k">Minta&rsquo;s working hypothesis &middot; Example: Maya, 8, made up</p>
+              <p className="wh-read"><em>We think</em> it&rsquo;s strep that didn&rsquo;t fully clear, flaring with every cold at home.</p>
+              <p className="wh-next"><b>Next</b> Swab everyone at home the same week: strep A, C and G, and mycoplasma.</p>
+              <p className="wh-next"><b>Better</b> Sleep: 6 of the last 7 nights were calm.</p>
+              <p className="wh-more">Read the full plan &rarr;</p>
             </div>
           </div>
         </div>
