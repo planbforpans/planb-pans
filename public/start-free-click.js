@@ -36,3 +36,21 @@
     if (a.textContent.trim() === 'Sign in') a.textContent = 'Open my Plan B \u2192'
   }
 })()
+
+// Where a visitor first came from (2026-12-12, Rachel: "add signup source tracking"). Set once, on the first page,
+// as a first-party cookie on .planbforpans.com so the app's signup can save it with the new family
+// (planb-app src/lib/attribution.ts). Only the referring site's hostname, utm tags, whether it was a Google Ads
+// click, and the landing path. Never a full URL, nothing about a child. 90 days.
+;(function () {
+  try {
+    if (/(?:^|;\s*)pb_ft=/.test(document.cookie)) return
+    var q = new URLSearchParams(location.search)
+    var ref = ''
+    try { ref = document.referrer ? new URL(document.referrer).hostname : '' } catch (e) {}
+    if (/(^|\.)planbforpans\.com$/.test(ref)) ref = ''
+    var v = [ref, q.get('utm_source') || '', q.get('utm_medium') || '', q.get('utm_campaign') || '', q.get('gclid') ? '1' : '', location.pathname]
+      .map(function (s) { return encodeURIComponent(String(s).slice(0, 80)) }).join('|')
+    var dom = /(^|\.)planbforpans\.com$/.test(location.hostname) ? '; domain=.planbforpans.com' : ''
+    document.cookie = 'pb_ft=' + v + dom + '; path=/; max-age=7776000; SameSite=Lax; Secure'
+  } catch (e) {}
+})()
