@@ -73,7 +73,7 @@ export default function TrustPage() {
             who has walked the PANS road, and it is governed by a board of directors.
           </p>
           <p style={p}>
-            Plan B has no investors and no owners. It does not show ads and does not sell anything about your
+            Plan B has no investors and no owners. It never shows ads inside the app or website, and it never sells anything about your
             family. Questions go straight to Rachel at{' '}
             <a href="mailto:rachel@planbforpans.com" style={link}>rachel@planbforpans.com</a>.
           </p>
