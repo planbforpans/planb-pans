@@ -53,6 +53,7 @@ const ROUTES: { path: string; priority: number }[] = [
   { path: '/waitlist', priority: 0.6 },
   { path: '/contact', priority: 0.6 },
   { path: '/faq', priority: 0.7 },
+  { path: '/trust', priority: 0.5 },
   { path: '/disclaimer', priority: 0.3 },
   { path: '/terms', priority: 0.3 },
   { path: '/text-messages', priority: 0.2 },
