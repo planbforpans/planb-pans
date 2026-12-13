@@ -4,7 +4,7 @@
 export const faqs = [
   {
     q: 'Is it free?',
-    a: "Yes. The tracker, Minta and your child's Synthesis are free. The only paid service is a one-on-one Case Review with Rachel, by application only. Plan B for PANS is a nonprofit, and no family is ever turned away for cost.",
+    a: "The tracker and your child's Synthesis are free. Minta starts with free messages; after that, you pay only for what you use, with no subscription. The only other paid service is a one-on-one Case Review with Rachel, by application only. Plan B for PANS is a nonprofit, and no family is ever turned away for cost.",
   },
   {
     q: "What about my kid’s privacy?",
