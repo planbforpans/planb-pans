@@ -29,7 +29,7 @@ const nextConfig = {
       // duplicate content, and it doubled the commercial footprint a reviewer
       // sees. Ad Grants rejection 2026-10-29 cited "copied text". One canonical
       // money page now: /packages. 301 so link equity and existing links follow.
-      { source: '/pricing', destination: '/packages', permanent: true },
+      { source: '/pricing', destination: '/case-review', permanent: true },
       // One Case Review application for free (podcast) and paid (2026-12-01).
       { source: '/case-review/free', destination: '/case-review/apply', permanent: false },
       // No public Lab Review (Rachel, 2026-12-01: "Take out 'Book a Lab Review'."). Old links land on the Case Review.

@@ -115,7 +115,7 @@ export default function ApplyForm() {
     >
       <label style={{ ...choice, margin: '8px 0 0' }}>
         <input type="checkbox" checked={paid} onChange={(e) => setPaid(e.target.checked)} style={{ marginTop: 4, width: 18, height: 18 }} />
-        <span>I&rsquo;d like a private read instead: about 6 hours of Rachel&rsquo;s work, not recorded, {CASE_REVIEW_PRICE}, by application only.</span>
+        <span>I&rsquo;d like a private read instead: about 6 hours of Rachel&rsquo;s work, not recorded, paid, by application only.</span>
       </label>
 
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '0 16px' }}>
