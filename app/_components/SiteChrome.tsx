@@ -145,7 +145,7 @@ export function SiteFooter() {
               <b>Plan B for PANS is a registered 501(c)(3) nonprofit public charity</b>, EIN 42-2258077, incorporated in Colorado April 30, 2026 (entity ID 20261532334). Donations are tax-deductible to the extent allowed by law. planbforpans.com is our official and only domain.
             </p>
             <p>
-              4845 Pearl East Circle, Ste 118, Boulder, CO 80301 &middot; <a href="mailto:rachel@planbforpans.com">rachel@planbforpans.com</a> &middot; <a href="https://app.planbforpans.com/privacy">Privacy</a> &middot; <a href="/terms">Terms</a> &middot; <a href="/disclaimer">Disclaimer</a> &middot; &copy; {new Date().getFullYear()}
+              4845 Pearl East Circle, Ste 118, Boulder, CO 80301 &middot; <a href="mailto:rachel@planbforpans.com">rachel@planbforpans.com</a> &middot; <a href="/trust">Trust &amp; Safety</a> &middot; <a href="https://app.planbforpans.com/privacy">Privacy</a> &middot; <a href="/terms">Terms</a> &middot; <a href="/disclaimer">Disclaimer</a> &middot; &copy; {new Date().getFullYear()}
             </p>
             <details>
               <summary>PANS &amp; PANDAS basics, conditions and more</summary>
