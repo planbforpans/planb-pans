@@ -40,7 +40,7 @@ export default function TermsPage() {
           Terms of Service
         </h1>
         <p style={{ fontSize: 13, color: muted, marginBottom: 24, fontFamily: 'ui-monospace, Menlo, monospace', letterSpacing: '0.02em' }}>
-          Last updated: December 6, 2026
+          Last updated: December 12, 2026
         </p>
 
         <FinalizingBanner />
@@ -92,15 +92,13 @@ export default function TermsPage() {
         <ul style={{ margin: '0 0 16px', paddingInlineStart: 22 }}>
           <li style={li}>the <span style={strong}>Field Guide</span> (educational content);</li>
           <li style={li}>the <span style={strong}>map</span>;</li>
-          <li style={li}>the daily <span style={strong}>Tracker</span> for symptoms, medications, and behavior; and</li>
+          <li style={li}>the daily <span style={strong}>Tracker</span> for symptoms, medications, and behavior;</li>
+          <li style={li}>your child&apos;s <span style={strong}>Synthesis</span>, an integration of your family&apos;s own records, framed as questions and options to discuss with your own licensed providers; and</li>
           <li style={li}>limited free use of <span style={strong}>Minta</span>, an AI assistant.</li>
         </ul>
-        <p style={{ ...p, marginBottom: 8 }}><span style={strong}>Paid features include:</span></p>
+        <p style={{ ...p, marginBottom: 8 }}><span style={strong}>The only paid service is:</span></p>
         <ul style={{ margin: '0 0 16px', paddingInlineStart: 22 }}>
-          <li style={li}>the <span style={strong}>Synthesis</span> ($397; currently a $197 founding rate for the first 20 families) — an integration of your family&apos;s own records, framed as questions and options to discuss with your own licensed providers;</li>
-          <li style={li}>the <span style={strong}>Direction</span> ($97);</li>
-          <li style={li}><span style={strong}>pay-as-you-go Minta token packs</span>; and</li>
-          <li style={li}>a <span style={strong}>planned monthly subscription</span> (see Section 8).</li>
+          <li style={li}>the <span style={strong}>Case Review</span>, an in-depth review of your child&apos;s records by Rachel, who is a parent and researcher, not a licensed clinician. The Case Review is by application only; if your application is accepted, the fee is shared with you before you decide.</li>
         </ul>
         <p style={p}>
           <span style={strong}>The Service is not medical care.</span> It does not diagnose, treat, prescribe, or
@@ -164,10 +162,8 @@ export default function TermsPage() {
 
         <h2 style={h2}>8 · Payments, refunds, and auto-renewal</h2>
         <p style={p}>
-          <span style={strong}>Pricing and one-time purchases.</span> Prices for the Synthesis, the Direction, and
-          Minta token packs are shown at the point of purchase. The Synthesis founding rate ($197 for the first 20
-          families) is a limited promotional price. We may change prices prospectively; changes do not affect
-          purchases already made.
+          <span style={strong}>Paid services.</span> Everything in the Service is free except the Case Review, which
+          is by application only. Nothing is charged without your clear agreement first.
         </p>
         <p style={p}>
           <span style={strong}>Payment processor.</span> Payments are processed by <span style={strong}>Stripe</span>.
@@ -175,10 +171,9 @@ export default function TermsPage() {
           terms.
         </p>
         <p style={p}>
-          <span style={strong}>Refunds.</span> <span style={flag}>[Refund policy to be confirmed with counsel and
-          stated clearly here — for example, one-time digital purchases such as the Synthesis and Direction
-          non-refundable once delivered, except where required by law; Minta token packs non-refundable once
-          used.]</span>
+          <span style={strong}>Refunds.</span> Case Review: if it isn&apos;t worth it to you, tell Rachel within 14
+          days at <a href="mailto:rachel@planbforpans.com" style={{ color: teal }}>rachel@planbforpans.com</a> and you
+          will get a full refund.
         </p>
         <p style={p}>
           <span style={strong}>Subscription and auto-renewal (planned monthly subscription).</span> When the monthly
