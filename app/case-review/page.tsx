@@ -74,7 +74,7 @@ const FAQ: Array<[string, React.ReactNode]> = [
   ['What if nothing new turns up?', <>If it isn&rsquo;t worth it to you, tell me within 14 days and I&rsquo;ll refund you in full.</>],
   ['Is this medical advice?', <>No. &ldquo;Medical detective&rdquo; describes how I work, not a license. I&rsquo;m not a doctor, and this isn&rsquo;t medical advice &mdash; not a diagnosis, not a prescription. You take it to your child&rsquo;s own doctors, who decide what is tested and treated. Nobody can promise a child will get better; what a Case Review does is make sure the next decision is made with the whole picture in front of you.</>],
   ['How do I get a Case Review?', <>Fill out <a href={CASE_REVIEW_APPLY} style={{ color: teal }}>one short form</a>. Case Reviews are free and done on Plan B for PANS, the podcast, with names and details changed. Rachel reads every application herself and reaches out if it&rsquo;s a fit.</>],
-  ['Can it be private?', <>Yes. Tick the one box on the form for a private read: about 6 hours of Rachel&rsquo;s work, not recorded, {CASE_REVIEW_PRICE}, by application only.</>],
+  ['Can it be private?', <>Yes. Tick the one box on the form for a private read: about 6 hours of Rachel&rsquo;s work, not recorded, paid, by application only.</>],
   ['How long does it take?', <>About 6 hours of Rachel&rsquo;s work: research before you talk, the conversation, more research afterward on the open questions, and then the packet, in writing.</>],
   ['Where does the money go?', <>Plan B for PANS is a 501(c)(3) nonprofit. Rachel&rsquo;s Case Review is the only thing we charge for, and it pays for everything that is free &mdash; the vault, the daily tracker, Minta, and the synthesis every family gets without being asked for anything. It funds the hours, the lab-reading and the software. Nobody takes a dividend.</>],
 ]
@@ -155,7 +155,7 @@ export default function Page() {
           <p className="big">Free <small>on Plan B for PANS, the podcast &middot; by application</small></p>
           <Capacity />
           <p style={{ fontSize: 'var(--t-body)', lineHeight: 1.55, margin: '14px 0 0', color: soft }}>
-            Private read: about 6 hours of Rachel&rsquo;s work, not recorded, {CASE_REVIEW_PRICE}, by application only. One box on the same form.
+            Private read: about 6 hours of Rachel&rsquo;s work, not recorded, paid, by application only. One box on the same form.
           </p>
           <p className="promise" style={{ marginTop: 12 }}>&ldquo;If it isn&rsquo;t worth it to you, tell me within 14 days and I&rsquo;ll refund you in full.&rdquo; &mdash; Rachel</p>
         </>

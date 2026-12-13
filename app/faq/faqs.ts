@@ -4,7 +4,7 @@
 export const faqs = [
   {
     q: 'Is it free?',
-    a: "Your Synthesis is included — a complete, integrated read of everything going on with your child, built by a real person. After that, you pay only for Minta tokens: units of her time that cover the actual AI cost. about $20 covers months of Minta, pay-as-you-go, nothing recurring. Plan B for PANS is a non-profit, and no family is ever turned away for cost.",
+    a: "The tracker and your child's Synthesis are free. Minta starts with free messages; after that, you pay only for what you use, with no subscription. The only other paid service is a one-on-one Case Review with Rachel, by application only. Plan B for PANS is a nonprofit, and no family is ever turned away for cost.",
   },
   {
     q: "What about my kid’s privacy?",

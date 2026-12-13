@@ -57,7 +57,7 @@ export const STUCK_CTA = 'Reach out to Rachel'
 // one ("It's just a box to tick. Case studies that are paid are $600."). No instant booking for the paid Case Review.
 export const CASE_REVIEW_APPLY = '/case-review/apply'
 export const FREE_CASE_REVIEW = CASE_REVIEW_APPLY
-export const CASE_REVIEW_PRICE = '$600'
+export const CASE_REVIEW_PRICE = 'By application'
 
 const APP = 'https://app.planbforpans.com'
 

@@ -96,9 +96,10 @@ export default function TermsPage() {
           <li style={li}>your child&apos;s <span style={strong}>Synthesis</span>, an integration of your family&apos;s own records, framed as questions and options to discuss with your own licensed providers; and</li>
           <li style={li}>limited free use of <span style={strong}>Minta</span>, an AI assistant.</li>
         </ul>
-        <p style={{ ...p, marginBottom: 8 }}><span style={strong}>The only paid service is:</span></p>
+        <p style={{ ...p, marginBottom: 8 }}><span style={strong}>Paid services:</span></p>
         <ul style={{ margin: '0 0 16px', paddingInlineStart: 22 }}>
-          <li style={li}>the <span style={strong}>Case Review</span>, an in-depth review of your child&apos;s records by Rachel, who is a parent and researcher, not a licensed clinician. The Case Review is by application only; if your application is accepted, the fee is shared with you before you decide.</li>
+          <li style={li}>the <span style={strong}>Case Review</span>, an in-depth review of your child&apos;s records by Rachel, who is a parent and researcher, not a licensed clinician. The Case Review is by application only; if your application is accepted, the fee is shared with you before you decide; and</li>
+          <li style={li}>additional <span style={strong}>Minta</span> messages after the free ones, paid only for what you use, with no subscription. The price is shown before you buy.</li>
         </ul>
         <p style={p}>
           <span style={strong}>The Service is not medical care.</span> It does not diagnose, treat, prescribe, or
@@ -163,7 +164,7 @@ export default function TermsPage() {
         <h2 style={h2}>8 · Payments, refunds, and auto-renewal</h2>
         <p style={p}>
           <span style={strong}>Paid services.</span> Everything in the Service is free except the Case Review, which
-          is by application only. Nothing is charged without your clear agreement first.
+          is by application only, and additional Minta messages after the free ones. Nothing is charged without your clear agreement first.
         </p>
         <p style={p}>
           <span style={strong}>Payment processor.</span> Payments are processed by <span style={strong}>Stripe</span>.

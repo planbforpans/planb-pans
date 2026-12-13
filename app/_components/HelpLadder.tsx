@@ -23,7 +23,7 @@ const ROWS: { k: string; v: Record<Col, string>; only?: 'accuracy' }[] = [
   { k: 'In writing', v: { minta: 'Your Synthesis.', case: 'Findings in writing with test codes, and a fresh, dated Synthesis when new results come in.' } },
   { k: 'Accuracy today', only: 'accuracy', v: { minta: 'AI is getting close. It isn’t there yet.', case: 'The most accurate read on your child’s case, for now.' } },
   { k: 'Who it suits', v: { minta: 'Families comfortable driving and troubleshooting.', case: 'Families who want a human hand, want to turbocharge healing, or want to leave no stone unturned.' } },
-  { k: 'Cost', v: { minta: 'Free. You pay only for your own Minta usage.', case: `${CASE_REVIEW_PRICE}, by application, with a 14-day refund.` } },
+  { k: 'Cost', v: { minta: 'Free messages to start, then pay only for what you use.', case: 'Paid, by application only, with a 14-day refund.' } },
 ]
 
 // 2026-11-30 (Rachel, "stay on brand"): the stock chat-bubble / test-tube / magnifier icons are replaced by two
