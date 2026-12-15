@@ -16,7 +16,7 @@ const APP = 'https://app.planbforpans.com'
 const SIGNUP = `${APP}/signup?from=sample-synthesis`
 // Rachel, 2026-11-30: "PUSH THE TRACKER" — before the Synthesis and after it. Tracking is the primary ask.
 const TRACK_URL = `${APP}/signup?from=sample-synthesis&next=${encodeURIComponent('/tracker')}`
-const TRACK_LINE = 'Start tracking tonight \u2014 even before your Synthesis. Every night you log makes it sharper, and keeps working after.'
+const TRACK_LINE = 'Sign up free tonight: add any labs, get the tests still needed, and talk to Minta. Every night you log makes her sharper.'
 const useIso = typeof window === 'undefined' ? useEffect : useLayoutEffect
 
 const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
@@ -87,20 +87,21 @@ function Hero() {
     <header className="ss-hero graph-paper">
       <div className="ss-in ss-hero-grid">
         <div>
-          <p className="ss-eyebrow ss-rise" style={{ ['--d' as string]: '0ms' }}><span>Free Sample Synthesis</span></p>
+          <p className="ss-eyebrow ss-rise" style={{ ['--d' as string]: '0ms' }}><span>Sample Synthesis</span></p>
           <h1 className="ss-h1 ss-h1-free ss-rise" style={{ ['--d' as string]: '90ms' }}>
-            Every family who completes an intake receives a synthesis like this <em>&mdash; free.</em>
+            Your child&rsquo;s whole picture, in writing <em>&mdash; $20, reviewed by Rachel.</em>
           </h1>
           <div className="ss-explain ss-rise" style={{ ['--d' as string]: '180ms' }}>
             <p>A synthesis brings your child&rsquo;s full history, lab results and daily tracking into one written report.</p>
             <p>It highlights key findings, identifies gaps in testing, lists recommended tests with billing codes and rationale, and outlines next steps.</p>
+            <p>The list of tests still needed is free from Minta, any time. The Synthesis puts it inside the whole written picture, and Rachel reviews every one before you see it.</p>
             <p>It is designed to support your conversations with your child&rsquo;s physician. It is not medical advice.</p>
           </div>
           <div className="ss-ctas ss-rise" style={{ ['--d' as string]: '270ms' }}>
-            <a href={TRACK_URL} className="cta-teal">Start tracking tonight &rarr;</a>
+            <a href={TRACK_URL} className="cta-teal">Sign up free &rarr;</a>
             <a href="#story" className="link-sweep ss-jump">Read Wren&rsquo;s &darr;</a>
           </div>
-          <p className="ss-track-line ss-rise" style={{ ['--d' as string]: '300ms' }}>{TRACK_LINE} <a href={SIGNUP}>Or start with your free Synthesis intake.</a></p>
+          <p className="ss-track-line ss-rise" style={{ ['--d' as string]: '300ms' }}>{TRACK_LINE}</p>
           <p className="ss-alike ss-rise" style={{ ['--d' as string]: '320ms' }}><span>{NO_TWO_ALIKE.k}</span>{NO_TWO_ALIKE.t}</p>
           <p className="ss-fine ss-rise" style={{ ['--d' as string]: '340ms' }}>
             Wren is invented. Every name, date and number on this page is made up to show the format. No real child&rsquo;s information is used.
@@ -383,16 +384,16 @@ function Cta() {
     <section className="ss-cta">
       <div className="ss-in">
         <p className="ss-kick">Your child&rsquo;s turn</p>
-        <h2 className="ss-h2">Complete the free intake to receive <em>your child&rsquo;s synthesis.</em></h2>
+        <h2 className="ss-h2">Start free. <em>Add the written Synthesis when you want it.</em></h2>
         <p className="ss-lede">
-          Upload the labs and records you already have, share your child&rsquo;s history from birth with Minta, and track a few days.
-          Your child&rsquo;s synthesis follows this same format: the timeline, the charts, the gaps in testing and the recommended tests. There is no cost.
+          Sign up free, add the labs you already have, and Minta gives you the tests your child still needs, free. Talk with her and track a few nights.
+          When you want it all written up, your child&rsquo;s Synthesis follows this same format: the timeline, the charts, the gaps in testing and the recommended tests. It&rsquo;s $20, and Rachel reviews every one.
         </p>
         <div className="ss-ctas">
-          <a href={TRACK_URL} className="cta-teal">Start tracking tonight &rarr;</a>
+          <a href={TRACK_URL} className="cta-teal">Sign up free &rarr;</a>
           <a href="/minta" className="link-sweep ss-jump">Or talk to Minta first &rarr;</a>
         </div>
-        <p className="ss-track-line">{TRACK_LINE} <a href={SIGNUP}>Or start with your free Synthesis intake.</a></p>
+        <p className="ss-track-line">{TRACK_LINE}</p>
         <p className="ss-disc">
           <b>Not medical advice.</b> A synthesis is a map you build with your child&rsquo;s doctor. Plan B, Rachel Johnson and Minta are not doctors, and nothing here is a diagnosis or a promise about any outcome.
           Wren is invented; every detail on this page is made up.
@@ -408,8 +409,8 @@ function MidCta() {
       <div className="ss-in ss-mid-in">
         <p className="ss-mid-t"><span className="ss-mid-k">Start tonight</span>{TRACK_LINE}</p>
         <div className="ss-mid-act">
-          <a href={TRACK_URL} className="cta-teal">Start tracking tonight &rarr;</a>
-          <a href={SIGNUP} className="ss-mid-sec">Or start your free Synthesis</a>
+          <a href={TRACK_URL} className="cta-teal">Sign up free &rarr;</a>
+          <a href={SIGNUP} className="ss-mid-sec">Or add labs and get your test list, free</a>
         </div>
       </div>
     </aside>

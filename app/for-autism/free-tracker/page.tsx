@@ -7,7 +7,7 @@ import { SIGNUP } from '../_site'
 // Same store links as app/_components/GetTheApp.tsx (a client module, so not imported here).
 const APP_STORE_URL = 'https://apps.apple.com/us/app/plan-b-for-pans/id6816483159'
 const PLAY_STORE_URL = 'https://play.google.com/store/apps/details?id=com.planbforpans.app'
-const DESC = 'A free one-minute nightly tracker and app for autism families: log words, signs, sleep, meltdowns, the gut and illness at home, upload labs for a free Synthesis, and ask Minta anytime. Private; parents control what is shared.'
+const DESC = 'A free one-minute nightly tracker and app for autism families: log words, signs, sleep, meltdowns, the gut and illness at home, add labs to get the tests still needed, free, and ask Minta anytime. Private; parents control what is shared.'
 export const metadata: Metadata = {
   title: 'Free tracker & app',
   description: DESC,

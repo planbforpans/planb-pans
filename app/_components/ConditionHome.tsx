@@ -81,8 +81,8 @@ export default function ConditionHome({ k }: { k: ConditionKey }) {
           </svg>
           <div className="cover-lines cover-left rise delay-3">
             <p className="cl-kicker">Fig. 01</p>
-            <p className="cl-big"><em>See the whole picture.</em></p>
-            <p className="cl-small">One integrated read of every lab, every doctor&apos;s note, every year of the story.</p>
+            <p className="cl-big"><em>Talk to Minta tonight.</em></p>
+            <p className="cl-small">She remembers everything about your child, and tells you which tests to get, free.</p>
           </div>
         </div>
 
@@ -90,7 +90,7 @@ export default function ConditionHome({ k }: { k: ConditionKey }) {
           <h1 className="rise delay-3">{c.h1[0]}<em>{c.h1[1]}</em>{c.h1[2]}<em>{c.h1[3]}</em>{c.h1[4]}</h1>
           <p className="cover-dek rise delay-4">{c.dek} <strong>Often it&rsquo;s the same pattern as PANS, just quieter.</strong></p>
           <div className="rise delay-5" style={{ display: 'flex', gap: 26, flexWrap: 'wrap', alignItems: 'center', justifyContent: 'center' }}>
-            <a href={`${APP}/signup${from}`} rel="noopener" className="cta-teal">Start your free Synthesis</a>
+            <a href={`${APP}/signup${from}&next=/tracker`} rel="noopener" className="cta-teal">Sign up free</a>
             <a href="#how" className="link-sweep" style={{ color: 'var(--ink)', fontSize: 'var(--t-small)' }}>How it works &darr;</a>
           </div>
           <p className="rise delay-5 cover-creds" style={{ fontStyle: 'normal', color: 'var(--ink)' }}>{POSITIONING}</p>
@@ -133,7 +133,7 @@ export default function ConditionHome({ k }: { k: ConditionKey }) {
           </tbody></table>
           {c.testsNote && <p className="cx-note">{c.testsNote}</p>}
           {c.warn && <p className="cx-warn"><b>{c.warn.split(',')[0]},</b>{c.warn.slice(c.warn.indexOf(',') + 1)}</p>}
-          <p style={{ margin: '14px 0 0' }}><a className="fx-link" href="/tests">See every test, with costs and where to get them →</a></p>
+          <p style={{ margin: '14px 0 0' }}><a className="fx-link" href="/labs">Add your child&rsquo;s labs and Minta makes your own list, free →</a> &nbsp; <a className="fx-link" href="/tests">Every test, with costs →</a></p>
         </div>
       </section>
 
@@ -169,7 +169,7 @@ export default function ConditionHome({ k }: { k: ConditionKey }) {
       <section aria-label="Try Minta" style={{ padding: 'clamp(72px, 10vw, 120px) 24px', background: 'var(--cream-light)', borderBottom: '1px solid var(--rule)', position: 'relative', overflow: 'hidden' }}>
         <div className="bloom-float" style={{ position: 'absolute', top: -180, right: -160, width: 520, height: 520, borderRadius: '50%', background: 'radial-gradient(circle, rgba(31,107,107,0.10) 0%, transparent 70%)', pointerEvents: 'none' }} />
         <div className="pb-container reveal" style={{ maxWidth: 900, textAlign: 'center', position: 'relative', zIndex: 1 }}>
-          <p className="eyebrow" style={{ color: 'var(--teal)', fontWeight: 600, marginBottom: 22 }}>Try Minta &middot; Free sample &middot; No sign-up</p>
+          <p className="eyebrow" style={{ color: 'var(--teal)', fontWeight: 600, marginBottom: 22 }}>Troubleshoot with Minta &middot; Free to start &middot; Any hour</p>
           <h2 className="serif" style={{ fontSize: 'var(--t-h2)', fontWeight: 300, letterSpacing: '-0.022em', lineHeight: 1.05, margin: '0 0 24px', color: 'var(--ink)' }}>
             Ask Minta <em style={{ color: 'var(--teal)', fontStyle: 'italic', fontWeight: 400 }}>anything.</em>
           </h2>

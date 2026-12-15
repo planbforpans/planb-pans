@@ -15,9 +15,11 @@ export const POSITIONING_WHY =
 
 export const THESIS = `${POSITIONING} ${POSITIONING_LINE}`
 
-// The homepage hero's one line (2026-12-11): what Plan B is, in plain words. Minta's own introduction comes right
-// after it (MEET_MINTA), so the hero doesn't repeat her lines.
-export const HERO_LINE = 'A free nonprofit for PANS, PANDAS and autism families. We help you find what’s driving your child’s symptoms, one step at a time.'
+// The homepage hero (Rachel, 2026-12-14: "It's all about Minta and getting the tests we want" and "troubleshooting
+// with her"). HERO_HEAD is her proposed hero; HERO_LINE is the one supporting line: tonight's problem, worked through
+// together. Minta is a PANS medical detective, never a doctor, an expert or an investigator.
+export const HERO_HEAD = 'Talk to Minta tonight. She remembers everything about your child — and tells you exactly which tests to get, free.'
+export const HERO_LINE = 'Bring her what’s hard right now: a meltdown, a new tic, a child who won’t eat, a flare after strep, what to ask the doctor. Troubleshoot it together, back and forth, any hour.'
 
 // Meet Minta (Rachel, 2026-12-11, her exact words). Minta is introduced BEFORE anything she does, everywhere a parent
 // first meets Plan B ("no one knows who minta is"). "Built on everything we've learned", never "trained on". She is
@@ -41,10 +43,19 @@ export const SEEN_LINE =
 
 export const MISSION = 'Together we get out.'
 
-// Rachel, 2026-12-01: "Take out 'Book a Lab Review'." The tools are free; Rachel's Case Review ($600, by application)
-// is the human read (Lab Reviews are booked only after a private Case Review, inside the app); Minta is pay-only-for-your-own-usage. Say it plainly wherever tools or prices are listed
-// (homepage showcase, /start, /packages).
-export const FREE_EXCEPT_ONE = 'The tools are free. Rachel’s Case Review is there when you want a human read — and Minta, where you pay only for your own usage.'
+// What's free and what isn't (Rachel, 2026-12-14). The tests sheet and the tracker are always free; Minta is free to start
+// (a free allowance of messages, then families can buy credits: never say unlimited free Minta). Two paid things,
+// always quiet, never a hard sell: a written Synthesis ($20; Rachel reviews every one before the family sees it, and the
+// price covers what it costs to run) and a Case Review with Rachel ($600).
+export const SYNTHESIS_PRICE = '$20'
+export const CASE_REVIEW_PRICE = '$600'
+export const MINTA_COST = 'Minta is free to start; the tests your child needs are always free.'
+export const FREE_EXCEPT_ONE = 'Minta is free to start; the tests sheet and the tracker are always free. A written Synthesis is $20, reviewed by Rachel. A Case Review with Rachel is $600.'
+// The one quiet line under the steps, everywhere the steps appear.
+export const PAID_QUIET = {
+  synthesis: { ask: 'Want it all written up?', say: 'A Synthesis is $20, reviewed by Rachel.', href: '/synthesis' },
+  caseReview: { ask: 'Want Rachel on the case?', say: 'A Case Review is $600.', href: '/case-review' },
+} as const
 
 export const FIRST_PATTERN = 'Track 3 nights → a first look at your child’s trends; 7 → full analytics.'
 
@@ -57,13 +68,13 @@ export const STUCK_CTA = 'Reach out to Rachel'
 // one ("It's just a box to tick. Case studies that are paid are $600."). No instant booking for the paid Case Review.
 export const CASE_REVIEW_APPLY = '/case-review/apply'
 export const FREE_CASE_REVIEW = CASE_REVIEW_APPLY
-export const CASE_REVIEW_PRICE = 'By application'
 
 const APP = 'https://app.planbforpans.com'
 
-// Every "Start free" on the website starts at step 1, telling Minta about tonight (sign up, then straight to the tracker),
-// never at step 2. It is an app /signup link, so the Ads "Start free click" conversion still fires.
+// Every "Start free" / "Sign up free" on the website is the same app /signup link (so the Ads "Start free click"
+// conversion still fires). After sign-up the app takes the parent straight to Minta; there is no intake form.
 export const TRACKER_START = `${APP}/signup?next=/tracker`
+export const SIGNUP_FREE = TRACKER_START
 
 export type OrderStep = {
   title: string
@@ -75,22 +86,23 @@ export type OrderStep = {
   also?: { cta: string; href: string }
 }
 
+// The five steps (Rachel, 2026-12-14): sign up, add labs, get the tests, troubleshoot with Minta, track. The paid
+// Synthesis and the Case Review are never steps; they are one quiet line under the steps (PAID_QUIET).
 export const PLAN_B_ORDER: OrderStep[] = [
-  { title: 'Tell Minta about your day', short: 'Minta', tag: 'Free', line: 'Type it, say it, or let her call you. She keeps track of everything. No charts to fill out.', cta: 'Start with Minta', href: '/get-app' },
-  { title: 'Your free Synthesis', short: 'Synthesis', tag: 'Free', line: 'Upload your child’s labs and records. Minta reads them all together and writes what she sees.', cta: 'Upload labs', href: `${APP}/signup` },
-  { title: 'Get the labs done', short: 'Labs', tag: 'Codes + reasons', line: 'Get every test from your Synthesis done and uploaded, so we see the full picture of what’s going on.', cta: 'See a sample', href: '/sample-synthesis' },
-  { title: 'Minta’s working hypothesis', short: 'Hypothesis', tag: 'Updated as you go', line: 'What we think is driving it, what to test next, and what to watch tonight. It changes as new labs and nights come in.', cta: 'Ask Minta', href: `${APP}/try` },
+  { title: 'Sign up free', short: 'Sign up', tag: 'Free · one minute', line: 'No intake form. You go straight to Minta.', cta: 'Sign up free', href: `${SIGNUP_FREE}&from=track-signup` },
+  { title: 'Add any labs', short: 'Labs', tag: 'A phone photo is fine', line: 'Old or new, paper or portal. Snap a photo or upload the PDF. No labs yet? Start anyway.', cta: 'Add your labs', href: `${SIGNUP_FREE}&from=track-labs` },
+  { title: 'Get the tests your child still needs', short: 'Tests', tag: 'Free · printable', line: 'What to ask for, with the code, where to get it, and why. One sheet to hand your doctor.', cta: 'Get your test list', href: `${SIGNUP_FREE}&from=track-tests` },
+  { title: 'Troubleshoot with Minta', short: 'Minta', tag: 'Free to start · any hour', line: 'Tell her what’s hard right now and work through it together. She learns as you talk, and gets sharper every time.', cta: 'Talk to Minta', href: `${APP}/try` },
+  { title: 'Track one minute a night', short: 'Track', tag: 'Free', line: 'One minute. Minta watches for what comes before the flares, and what helps.', cta: 'Start tracking', href: `${SIGNUP_FREE}&from=track-nightly` },
 ]
 
-// Rachel, 2026-11-30: "Skip step 4 and put the Case Review in a tab." 2026-12-11: "minta is the tracker means nothing
-// to people", "no one knows who minta is": Minta is introduced first (Meet Minta), and tracking IS talking to her, so the
-// order is Minta, Synthesis, Labs, Hypothesis (Minta's working hypothesis). The Case Review is never one of them; it has its own top-nav tab (CASE_REVIEW_TAB). This fails
-// the build (and lib/__tests__/plan-b-order.test.mjs) if the order drifts.
-export const STEP_SHORTS = ['Minta', 'Synthesis', 'Labs', 'Hypothesis'] as const
+// The Case Review and the Synthesis are never steps. This fails the build (and lib/__tests__/plan-b-order.test.mjs) if
+// the order drifts.
+export const STEP_SHORTS = ['Sign up', 'Labs', 'Tests', 'Minta', 'Track'] as const
 export function checkOrder(order: readonly { title: string; short?: string }[] = PLAN_B_ORDER): void {
   if (order.length !== STEP_SHORTS.length) throw new Error(`PLAN_B_ORDER must have exactly ${STEP_SHORTS.length} steps, has ${order.length}`)
   order.forEach((s, i) => {
-    if (/Case Review/.test(s.title) || /Case Review/.test(s.short ?? '')) throw new Error(`The Case Review is a tab, not a step: "${s.title}"`)
+    if (/Case Review|Synthesis/.test(s.title) || /Case Review|Synthesis/.test(s.short ?? '')) throw new Error(`The Case Review and the Synthesis are not steps: "${s.title}"`)
     if (s.short !== undefined && s.short !== STEP_SHORTS[i]) throw new Error(`PLAN_B_ORDER step ${i + 1} must be ${STEP_SHORTS[i]}, is "${s.short}"`)
   })
 }
@@ -101,12 +113,9 @@ export function absolute(href: string, origin = 'https://planbforpans.com'): str
   return href.startsWith('/') ? `${origin}${href}` : href
 }
 
-// Each step's own page (Rachel, 2026-11-30: "We want parents to fully understand how the steps work.
-// Everything else is extra."). The top nav is these four, numbered, in this order, then the Case Review tab; every
-// step page links to the one before and after it (Labs -> Hypothesis, never through the Case Review). /tracker stays the
-// straight-through link into the app, so step 1 (telling Minta about your day) lives at /daily-tracker, and step 4
-// (Minta's working hypothesis) at /minta, so the URLs people already have keep working.
-export const STEP_PAGES: readonly string[] = ['/daily-tracker', '/synthesis', '/labs', '/minta']
+// Each step's own page, in order. /minta and /daily-tracker keep their URLs; /tracker stays the straight-through link
+// into the app (next.config.js).
+export const STEP_PAGES: readonly string[] = ['/start', '/add-labs', '/labs', '/minta', '/daily-tracker']
 
 // The Case Review's own top-nav tab: not numbered, right after the steps.
 export const CASE_REVIEW_TAB = { label: 'Case Review', href: '/case-review' }
@@ -119,10 +128,10 @@ export const STEP_NAV = PLAN_B_ORDER.map((s, i) => ({ n: i + 1, label: s.short, 
 export const CASE_REVIEW_LEAD =
   'Want a human hand on your child’s case? Apply to work with Rachel — for when you want to turbocharge healing, leave no stone unturned, or have someone go through every record, lab and note with you.'
 export const CASE_REVIEW_WHAT =
-  'Rachel brings your Synthesis and every lab together into the full picture: what’s going on, why, and a clear path forward.'
+  'Rachel reads every record and lab herself and brings it together into the full picture: what’s going on, why, and a clear path forward.'
 // Rachel, 2026-11-30: "Case reviews are limited and will eventually not be offered once AI catches up." Stated
 // plainly, never as urgency: no spot counts, no timers.
 export const CASE_REVIEW_LIMITED =
-  'Case Reviews are limited and by application — Rachel reads each one herself. When AI catches up, we’ll stop offering them, and everything we learn goes into the free Synthesis.'
+  'Case Reviews are limited and by application — Rachel reads each one herself. When AI catches up, we’ll stop offering them, and everything we learn goes into Minta.'
 export const CASE_REVIEW_HONEST =
   'AI is getting close. It isn’t there yet. When you want the most accurate read on your child’s case, a Case Review with Rachel is still the better choice.'

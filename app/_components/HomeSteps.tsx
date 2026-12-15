@@ -2,20 +2,19 @@
 
 import type { ReactNode } from 'react'
 import { MINTA_VOICE } from './voices'
-import CarePath from './CarePath'
-import SynthesisPreview from './SynthesisPreview'
-import SynthesisVideo from './SynthesisVideo'
 import { INTRO_STEPS } from './StepRail'
-import { MEET_MINTA, PLAN_B_ORDER } from '@/lib/plan-b-order'
+import { MEET_MINTA, PLAN_B_ORDER, TRACKER_START } from '@/lib/plan-b-order'
 import { MintaOneExample } from './MintaExamples'
 import { MintaStar } from './StepFigures'
+import { OrderSlip } from './SynthesisShowcase'
 
-// Meet Minta, then the homepage's four steps (Minta, Synthesis, labs, Minta's working hypothesis), shared with planbforautism.com
-// (Rachel, 2026-12-06: "Plan B for PANS is a way better website. Copy it more.").
-// `from` prefixes every signup link's tracking tag (home-, autism-).
+// The homepage's five steps (Rachel, 2026-12-14: "It's all about Minta and getting the tests we want"): sign up,
+// add any labs, get the tests still needed (free, printable), troubleshoot with Minta, track one minute a night.
+// One idea per section. Shared with planbforautism.com (Rachel, 2026-12-06: "Copy it more.").
+// `from` prefixes every signup link's tracking tag (home-, autism-). Every signup is the app's /signup link.
 
 const APP = 'https://app.planbforpans.com'
-const SIGNUP = `${APP}/signup`
+const signup = (from: string, tag: string) => `${TRACKER_START}&from=${from}-${tag}`
 
 export const HOME_CSS = `
 .ph-calm{padding:26px 18px 20px;background:#fff;background-image:linear-gradient(rgba(31,107,107,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(31,107,107,.06) 1px,transparent 1px);background-size:22px 22px;text-align:left}
@@ -73,6 +72,8 @@ export const HOME_CSS = `
 .hs-fig-h{font-family:var(--font-mono);font-size:var(--t-label);letter-spacing:.16em;text-transform:uppercase;color:var(--sand-dark);margin:0 0 10px;display:flex;justify-content:space-between;gap:10px}
 .hs-fig-h span:first-child{color:var(--teal)}
 .hs-cp{margin-top:clamp(48px,6vw,80px)}
+.hs-slip{min-width:0}
+.hs-print{font-family:var(--font-mono);font-size:var(--t-label);letter-spacing:.14em;text-transform:uppercase;color:var(--sand-dark);margin:12px 0 0}
 .hs a.tl{color:var(--teal);text-decoration:underline;text-underline-offset:4px;display:inline-block;padding:10px 0}
 .hv p.pv a{display:inline-block;padding:12px 0}
 @media (max-width:900px){.hs-cp .cp-tools a{min-height:44px;display:inline-flex;align-items:center}.hs-cp a{min-height:44px;display:inline-flex;align-items:center}}
@@ -177,7 +178,7 @@ export function MeetMinta({ from }: { from: string }) {
               <a href={`${APP}/try?from=${from}-meet-minta`} rel="noopener" className="cta-teal">Ask Minta a question</a>
               <a href="#step-1" className="link-sweep">How it works &darr;</a>
             </div>
-            <p className="hs-fine">Free to try, no sign-up. After that you pay only for your own use: the AI&rsquo;s cost, plus 25% to keep Minta running. Minta isn&rsquo;t a doctor; take what she finds to yours.</p>
+            <p className="hs-fine">Free to start. Minta isn&rsquo;t a doctor; take what she finds to yours.</p>
           </div>
           <div className="mm-side"><MintaOneExample /></div>
         </div>
@@ -189,12 +190,121 @@ export function MeetMinta({ from }: { from: string }) {
 export default function HomeSteps({ from }: { from: string }) {
   return (
     <>
-      {/* STEP 1: TELL MINTA ABOUT YOUR DAY (2026-12-11: tracking IS talking to Minta). A conversation on the phone,
-          shown not described. Pathfinder / Trailblazer / Beacon stay, lower and secondary (TrackUnlocks). */}
-      <section className="hs alt tracker-show reveal" id="step-1">
+      {/* STEP 1: SIGN UP FREE. One minute, no intake form, straight to Minta. */}
+      <section className="hs alt reveal" id="step-1">
         <div className="hs-in">
-          <p className="hs-intro" id="how">How Plan B works &middot; four steps, in order</p>
-          <StepHead n={1} title={<>Tell Minta <em>about your day.</em></>} line="Behaviors are symptoms. Tell her what happened, and she keeps track of it all." />
+          <p className="hs-intro" id="how">How Plan B works &middot; five steps, in order</p>
+          <StepHead n={1} title={<>Sign up free. <em>No intake form.</em></>} line="One minute. Then you go straight to Minta." />
+          <div className="tracker-in" style={{ maxWidth: 'none' }}>
+            <div className="phone" aria-hidden="true">
+              <div className="phone-screen ph-calm">
+                <p className="pc-q">Hi, I&rsquo;m <em>Minta.</em></p>
+                <p className="pc-sub">Tell me about your child, in your own words.</p>
+                <div className="ph-chat">
+                  <p className="ph-her">Do you have any labs? A photo of the paper is fine.</p>
+                  <p className="ph-me">Some from last spring.</p>
+                  <p className="ph-her">Perfect. Let&rsquo;s start there.</p>
+                </div>
+              </div>
+            </div>
+            <div className="tracker-copy hs-copy">
+              <p className="hs-minta">No forms to fill out first. Minta learns about your child as you talk.</p>
+              <ul>
+                <li><b>Free</b> for every family.</li>
+                <li><b>Private.</b> Your child&rsquo;s data is yours: never sold, deleted on request.</li>
+              </ul>
+              <div className="hs-cta">
+                <a href={signup(from, 'step1')} rel="noopener" className="cta-teal">Sign up free</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* STEP 2: ADD ANY LABS. A phone photo is fine. */}
+      <section className="hs reveal" id="step-2">
+        <div className="hs-in">
+          <StepHead n={2} title={<>Add any labs. <em>A phone photo is fine.</em></>} line={PLAN_B_ORDER[1].line} />
+          <div className="hs-grid">
+            <div className="hs-copy">
+              <ul>
+                <li><b>Snap a photo</b> of the paper, upload the PDF, or screenshot the portal.</li>
+                <li><b>Old and new.</b> Minta reads them in order, so she can see what changed.</li>
+                <li><b>No labs yet?</b> Start anyway. She&rsquo;ll tell you where to begin.</li>
+              </ul>
+              <div className="hs-cta">
+                <a href={signup(from, 'step2')} rel="noopener" className="cta-teal">Add your labs</a>
+              </div>
+            </div>
+            <div className="mx-card mx-one" aria-label="Example: Minta reading a lab photo for a made-up child">
+              <p className="mx-lab"><span>Example</span><span>A made-up child: Maya, 8</span></p>
+              <div className="mx-chat">
+                <p className="mx-me">[Photo] Quest results, March</p>
+                <div className="mx-her">
+                  <MintaStar size={30} />
+                  <div className="mx-bub">
+                    <p>Got it. Maya&rsquo;s ASO is <b>412</b>, up from <b>280</b> in January. I&rsquo;ve put both on her timeline, next to the strep in February.</p>
+                    <p>Next I&rsquo;ll check which tests are still missing.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* STEP 3: THE TESTS STILL NEEDED. Free, right away, on a printable sheet: test + code, where, why. The worksheet
+          is the sample's (Wren, an invented child). */}
+      <section className="hs alt reveal" id="step-3">
+        <div className="hs-in">
+          <StepHead n={3} title={<>Get the tests your child still needs. <em>Free.</em></>} line="What to ask for, where to get it, and why — on one printable sheet to hand your doctor." />
+          <div className="hs-grid">
+            <div className="hs-copy">
+              <ul>
+                <li><b>What:</b> each test, with the code a doctor&rsquo;s office needs to order it.</li>
+                <li><b>Where:</b> your doctor, or a lab you can order from yourself.</li>
+                <li><b>Why:</b> what it could find, and what to say if the doctor pushes back.</li>
+              </ul>
+              <p>Right after you add your labs. No waiting, no charge.</p>
+              <div className="hs-cta">
+                <a href={signup(from, 'step3')} rel="noopener" className="cta-teal">Get your test list</a>
+                <a href="/labs" className="link-sweep">How the tests sheet works &rarr;</a>
+              </div>
+            </div>
+            <div className="hs-slip">
+              <OrderSlip compact />
+              <p className="hs-print">Sample &middot; fictional child &middot; prints on one page</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* STEP 4: TROUBLESHOOT WITH MINTA (Rachel, 2026-12-14: "troubleshooting with her" is the heart of it). Who she
+          is (Rachel's words, MEET_MINTA), one made-up exchange, one button. */}
+      <section className="hs mm reveal" id="step-4">
+        <div className="hs-in">
+          <StepHead n={4} title={<>Tell Minta what&rsquo;s hard right now. <em>Work through it together.</em></>} line="Back and forth, any hour. She remembers everything, and gets sharper every time." />
+          <div className="hs-grid" style={{ alignItems: 'start' }}>
+            <div className="mm-copy">
+              <p className="mm-who">{MEET_MINTA.who}</p>
+              <p className="mm-ask">A meltdown, a new tic, a child who won&rsquo;t eat, a flare after strep, what to ask the doctor tomorrow. Bring it to her and think it through together, with your child&rsquo;s whole file in front of her.</p>
+              <p className="mm-alone">{MEET_MINTA.notAlone}</p>
+              <figure className="hs-voice"><blockquote>&ldquo;{MINTA_VOICE.quote}&rdquo;</blockquote><figcaption>{MINTA_VOICE.who}</figcaption></figure>
+              <div className="hs-cta">
+                <a href={`${APP}/try?from=${from}-step4`} rel="noopener" className="cta-teal">Talk to Minta</a>
+                <a href="/minta" className="link-sweep">More about Minta &rarr;</a>
+              </div>
+              <p className="hs-fine">Minta is free to start; the tests your child needs are always free. She&rsquo;s a PANS medical detective, not a doctor. Take what she finds to yours.</p>
+            </div>
+            <div className="mm-side"><MintaOneExample /></div>
+          </div>
+        </div>
+      </section>
+
+      {/* STEP 5: TRACK ONE MINUTE A NIGHT. The app's calm Home: one question, the week, what we think. */}
+      <section className="hs alt tracker-show reveal" id="step-5">
+        <div className="hs-in">
+          <StepHead n={5} title={<>Track one minute <em>a night.</em></>} line={PLAN_B_ORDER[4].line} />
           <div className="tracker-in" style={{ maxWidth: 'none' }}>
             <div className="phone" aria-hidden="true">
               <div className="phone-screen ph-calm">
@@ -203,84 +313,22 @@ export default function HomeSteps({ from }: { from: string }) {
                 <p className="pc-btn">Talk to Minta</p>
                 <p className="pc-k">This week</p>
                 <ol className="pc-week">{['M', 'T', 'W', 'T', 'F', 'S', 'S'].map((d, i) => <li key={i} className={i < 6 ? 'on' : ''}><i />{d}</li>)}</ol>
-                <p className="pc-k">Minta&rsquo;s working hypothesis</p>
+                <p className="pc-k">What Minta thinks</p>
                 <p className="pc-read"><em>We think</em> it&rsquo;s strep that didn&rsquo;t fully clear.</p>
                 <p className="pc-next"><b>Next</b> Swab everyone at home, the same week.</p>
-                <p className="pc-more">Read the full plan &rarr;</p>
               </div>
             </div>
             <div className="tracker-copy hs-copy">
-              <p className="hs-minta">Open the app and you see three things: one question, your week, and what Minta thinks.</p>
+              <p className="hs-minta">Talk or type for a minute. Minta files every detail for you.</p>
               <ul>
-                <li><b>Talk or type.</b> A minute or two. No charts, no forms. She files every detail for you.</li>
-                <li><b>Your week, at a glance.</b> Seven dots, one for each day you told her.</li>
-                <li><b>What she thinks is driving it,</b> in one line, with the next step. The full plan is one tap away.</li>
+                <li><b>What comes before the flares,</b> and what helps, night by night.</li>
+                <li><b>Your week, at a glance.</b> Seven dots, one for each night you told her.</li>
+                <li><b>A record for the doctor</b> of what changed, and when.</li>
               </ul>
               <div className="hs-cta">
+                <a href={signup(from, 'step5')} rel="noopener" className="cta-teal">Start free</a>
                 <a href="/get-app" className="link-sweep">Get the Plan B app</a>
               </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* STEP 2: YOUR FREE SYNTHESIS. Rachel, 2026-11-30: "Right now it looks like decoration." So: one plain
-          sentence, the no-labs door right under it, a real cut of a sample (tests to ask for most prominent),
-          three facts, one button. Turnaround is the app's own promise once the records are in ("usually within a
-          day or two": planb-app GenerateMySynthesisButton and the synthesis "Almost ready" page). */}
-      <section className="hs how reveal syn" id="step-2">
-        <div className="hs-in">
-          <StepHead n={2} title={<>Your free Synthesis. <em>The whole picture, and every test still missing.</em></>} line="Minta reads your child’s story and every lab together. You get one timeline, what we think is driving it, and the tests to ask for, with the insurance codes." />
-          <div className="syn-grid">
-            <p className="syn-nolabs"><b>No labs yet? Start anyway.</b> Even if all you have is behaviors, Minta reads your child&rsquo;s story and tracking and tells you which tests to ask for first.</p>
-            <div className="syn-card"><SynthesisVideo compact /><SynthesisPreview brief /></div>
-            <div className="hs-cta syn-cta">
-              <a href={`${SIGNUP}?from=${from}-synthesis`} rel="noopener" className="cta-teal">Start your free Synthesis</a>
-              <a href="/sample-synthesis" className="link-sweep">See a full sample &rarr;</a>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* STEP 3: ADDITIONAL LABS. The tubes, then the care path (biology first). */}
-      <section className="hs alt how reveal" id="step-3">
-        <div className="hs-in">
-          <StepHead n={3} title={<>Get the labs done. <em>Biology first.</em></>} line={PLAN_B_ORDER[2].line} />
-          <div className="hs-copy">
-            <p>If your doctor pushes back, your Synthesis tells you what to say. When results come in, upload them. Minta reads them with everything else and updates what she thinks.</p>
-          </div>
-          <div className="hs-cp">
-            <CarePath fig="Fig. 04 · The care path" brief />
-          </div>
-        </div>
-      </section>
-
-      {/* STEP 4: MINTA'S WORKING HYPOTHESIS (shipped 2026-12-11 in the app: WorkingHypothesisCard on /daily/[clientId]).
-          Updated as new labs and nights come in. The example is a made-up child, never a real family's. The Case Review
-          is not a step (Rachel, 2026-11-30); it lives in the top nav. */}
-      <section className="hs" id="step-4">
-        <div className="hs-in">
-          <StepHead n={4} title={<>Minta&rsquo;s working hypothesis. <em>Updated as you go.</em></>} line={PLAN_B_ORDER[3].line} />
-          <div className="hs-grid">
-            <div className="hs-copy">
-              <ul>
-                <li><b>What we think is driving it.</b> One line, and what would change our mind.</li>
-                <li><b>What to test next,</b> with the codes, in one blood draw where we can.</li>
-                <li><b>What to watch tonight,</b> and what&rsquo;s getting better.</li>
-              </ul>
-              <p>Every new lab and every night you tell her goes into it. When something big changes, so does the hypothesis.</p>
-              <div className="hs-cta">
-                <a href={`${SIGNUP}?from=${from}-hypothesis&next=${encodeURIComponent('/tracker')}`} rel="noopener" className="cta-teal">Start free</a>
-                <a href="/minta" className="link-sweep">More about Minta &rarr;</a>
-              </div>
-              <p className="hs-fine">It&rsquo;s our working hypothesis, not a diagnosis. Take it to your child&rsquo;s doctor.</p>
-            </div>
-            <div className="wh-fig wh-calm" aria-label="Example: Minta's working hypothesis for a made-up child">
-              <p className="pc-k">Minta&rsquo;s working hypothesis &middot; Example: Maya, 8, made up</p>
-              <p className="wh-read"><em>We think</em> it&rsquo;s strep that didn&rsquo;t fully clear, flaring with every cold at home.</p>
-              <p className="wh-next"><b>Next</b> Swab everyone at home the same week: strep A, C and G, and mycoplasma.</p>
-              <p className="wh-next"><b>Better</b> Sleep: 6 of the last 7 nights were calm.</p>
-              <p className="wh-more">Read the full plan &rarr;</p>
             </div>
           </div>
         </div>

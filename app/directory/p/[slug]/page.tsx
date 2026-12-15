@@ -103,7 +103,7 @@ export default async function ProviderPage({ params }: { params: Promise<{ slug:
             </div>
             <a className={s.cta} href="https://app.planbforpans.com/signup">
               <strong>Bring the whole picture to your first visit.</strong>
-              <span>A free Synthesis reads your child&rsquo;s story and labs and lists what&rsquo;s still worth testing. &rarr;</span>
+              <span>Add your child&rsquo;s labs and Minta lists what&rsquo;s still worth testing, free, ready to print. &rarr;</span>
             </a>
           </aside>
         </div>

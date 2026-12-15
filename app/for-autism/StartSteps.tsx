@@ -1,5 +1,5 @@
 import { SIGNUP } from './_site'
-import { POSITIONING, POSITIONING_LINE, PLAN_B_ORDER, STUCK_LINE, STUCK_CTA, RACHEL_EMAIL, absolute } from '@/lib/plan-b-order'
+import { POSITIONING, POSITIONING_LINE, PLAN_B_ORDER, PAID_QUIET, absolute } from '@/lib/plan-b-order'
 
 const GET_APP = 'https://planbforpans.com/get-app'
 
@@ -45,7 +45,7 @@ export default function StartSteps({ h = 'h2' }: { h?: 'h1' | 'h2' }) {
               </li>
             ))}
           </ol>
-          <p className="private">{STUCK_LINE} <a href={RACHEL_EMAIL} style={{ color: 'var(--teal)' }}>{STUCK_CTA} →</a></p>
+          <p className="private">{PAID_QUIET.synthesis.ask} <a href={absolute(PAID_QUIET.synthesis.href)} style={{ color: 'var(--teal)' }}>{PAID_QUIET.synthesis.say}</a> {PAID_QUIET.caseReview.ask} <a href={absolute(PAID_QUIET.caseReview.href)} style={{ color: 'var(--teal)' }}>{PAID_QUIET.caseReview.say}</a></p>
           <p className="private">Free and private. You control what is shared, and with whom.</p>
           <div className="btns">
             <a className="btn p" href={SIGNUP}>Start free</a>

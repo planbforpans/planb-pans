@@ -2,7 +2,7 @@ import type { ReactNode } from 'react'
 import { CASE_REVIEW_APPLY, CASE_REVIEW_LIMITED, CASE_REVIEW_PRICE } from '@/lib/plan-b-order'
 
 // "How much help do you want?" (Rachel, 2026-11-30). One calm ladder, two rungs left to right by depth:
-// Minta (free), Case Review (by application). Rachel, 2026-12-01: "Take out 'Book a Lab Review'." Lab Reviews are
+// Minta (free to start), Case Review ($600, by application). Rachel, 2026-12-01: "Take out 'Book a Lab Review'." Lab Reviews are
 // booked only after a private Case Review, inside the app, so the public ladder no longer offers one. The free rung leads and stands on its own; the paid rungs are
 // what-it-is, who-it-helps and price. Rachel, 2026-11-30: "The Case Review is BARELY a sell. At least let them know my
 // read is currently better than AI." Then: "keep it light." So the Case Review rung carries the accuracy line,
@@ -15,15 +15,15 @@ const APP = 'https://app.planbforpans.com'
 type Col = 'minta' | 'case'
 
 const ROWS: { k: string; v: Record<Col, string>; only?: 'accuracy' }[] = [
-  { k: 'Who reads it', v: { minta: 'Minta (AI), with your Synthesis.', case: 'Rachel, a medical detective, personally: every record, lab and note, birth to now.' } },
-  { k: 'Labs', v: { minta: 'You order the tests from your Synthesis and upload them; Minta reads them with you.', case: 'Rachel reads every result together and spots what the AI can miss.' } },
+  { k: 'Who reads it', v: { minta: 'Minta (AI), with everything you’ve told her and every lab you’ve added.', case: 'Rachel, a medical detective, personally: every record, lab and note, birth to now.' } },
+  { k: 'Labs', v: { minta: 'Minta gives you the tests still needed, free; you add the results and she reads them with you.', case: 'Rachel reads every result together and spots what the AI can miss.' } },
   { k: 'Depth', v: { minta: 'Answers your questions as they come.', case: 'About 6 hours of Rachel’s work: research before and after, and time together.' } },
   { k: 'Extra research', v: { minta: '', case: 'IEP and 504 help, letters to school, environmental exposures near home, medication interactions (for example, SSRIs with antibiotics).' } },
   { k: 'Order of operations', v: { minta: 'Minta suggests next steps.', case: 'Rachel builds your plan in order: what first, what can wait, what to test.' } },
-  { k: 'In writing', v: { minta: 'Your Synthesis.', case: 'Findings in writing with test codes, and a fresh, dated Synthesis when new results come in.' } },
+  { k: 'In writing', v: { minta: 'The free tests sheet. A written Synthesis is $20, reviewed by Rachel.', case: 'Findings in writing with test codes, and a fresh, dated Synthesis when new results come in.' } },
   { k: 'Accuracy today', only: 'accuracy', v: { minta: 'AI is getting close. It isn’t there yet.', case: 'The most accurate read on your child’s case, for now.' } },
   { k: 'Who it suits', v: { minta: 'Families comfortable driving and troubleshooting.', case: 'Families who want a human hand, want to turbocharge healing, or want to leave no stone unturned.' } },
-  { k: 'Cost', v: { minta: 'Free messages to start, then pay only for what you use.', case: 'Paid, by application only, with a 14-day refund.' } },
+  { k: 'Cost', v: { minta: 'Free to start, then buy credits if you want more. The tests sheet is always free.', case: `${CASE_REVIEW_PRICE}, by application only, with a 14-day refund.` } },
 ]
 
 // 2026-11-30 (Rachel, "stay on brand"): the stock chat-bubble / test-tube / magnifier icons are replaced by two
@@ -68,7 +68,7 @@ export default function HelpLadder({ here, accuracy = false, note, id = 'how-muc
       line: 'Read your results and troubleshoot anytime.',
       who: 'Start here. Come back anytime.',
       read: 'AI is getting close. It isn’t there yet.',
-      proof: ['Your Synthesis, loaded', 'Questions answered as they come', 'Any hour, as often as you like'],
+      proof: ['Your child’s whole file, remembered', 'The tests still needed, free', 'Any hour, as often as you like'],
       art: <MintaArt />,
       link: <a className="cta-teal hl-btn" href={`${APP}/try`} rel="noopener">Start with Minta &rarr;</a>,
     },
@@ -90,9 +90,9 @@ export default function HelpLadder({ here, accuracy = false, note, id = 'how-muc
     <section className="hl" id={id} aria-labelledby={`${id}-t`} style={{ scrollMarginTop: 80 }}>
       <style dangerouslySetInnerHTML={{ __html: CSS }} />
       <div className="hl-in">
-        <p className="hl-k">After your Synthesis</p>
+        <p className="hl-k">When you want more</p>
         <h2 id={`${id}-t`}>How much help do you want?</h2>
-        <p className="hl-dek">The tools are free. Rachel&rsquo;s Case Review is there when you want a human read.</p>
+        <p className="hl-dek">Minta is free to start. Rachel&rsquo;s Case Review is there when you want a human read.</p>
         {note && <p className="hl-note">{note}</p>}
 
         <ol className="hl-rungs">

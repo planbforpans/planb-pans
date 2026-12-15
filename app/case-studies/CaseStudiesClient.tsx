@@ -795,7 +795,7 @@ export default function CaseStudies() {
             className="cta-teal"
             style={{ textDecoration: 'none', fontSize: 12 }}
           >
-            Complete the intake →
+            Sign up free →
           </a>
         </div>
       </section>

@@ -1,39 +1,40 @@
-import EverythingInPlanB from '../_components/EverythingInPlanB'
 import type { Metadata } from 'next'
-import PlanBTrack from '../_components/PlanBTrack'
-import { POSITIONING, POSITIONING_LINE } from '@/lib/plan-b-order'
+import StepPage from '../_components/StepPage'
+import { MintaChatFig } from '../_components/StepFigures'
+import { SIGNUP_FREE } from '@/lib/plan-b-order'
 
-// /start, STREAMLINED (Rachel, 2026-11-29: "STREAMLINED is the name of the
-// game"). The thesis, then the one order of how families use Plan B
-// (lib/plan-b-order.ts). The longer explanations live on /method, /why-track,
-// /minta and /case-review.
+// Step 1 of 5: sign up free (Rachel, 2026-12-14). One minute, no intake form: sign-up goes straight to Minta.
+// Every signup button is the app's /signup link (SIGNUP_FREE).
 
 export const metadata: Metadata = {
-  title: 'Start Here — Plan B for PANS',
+  title: 'Step 1: Sign up free | Plan B for PANS',
   description:
-    'How families use Plan B, in order: the Tracker, your free Synthesis, additional labs, then troubleshooting with Minta and tracking until you’re out.',
+    'Step 1 of Plan B for PANS: sign up free in a minute. No intake form. You go straight to Minta, a PANS medical detective who remembers everything about your child and tells you which tests to get, free.',
+  alternates: { canonical: '/start' },
 }
 
-export default function StartHere() {
+export default function Page() {
   return (
-    <main style={{ background: 'var(--cream)', color: 'var(--ink)' }}>
-      <section style={{ padding: 'clamp(48px,9vw,112px) 24px clamp(56px,9vw,112px)', textAlign: 'center', borderBottom: '1px solid var(--rule)' }}>
-        <div style={{ maxWidth: 760, margin: '0 auto' }}>
-          <p style={{ fontFamily: 'var(--font-mono)', fontSize: 'var(--t-label)', letterSpacing: '.2em', textTransform: 'uppercase', color: 'var(--teal)', margin: '0 0 20px' }}>Plan B for PANS</p>
-          <h1 style={{ fontFamily: 'var(--font-display)', fontWeight: 300, fontSize: 'clamp(38px,6.4vw,72px)', lineHeight: 1, letterSpacing: '-0.03em', margin: '0 0 22px' }}>
-            Start here. <em style={{ color: 'var(--teal)' }}>One stop at a time.</em>
-          </h1>
-          <p style={{ fontFamily: 'var(--font-display)', fontSize: 'var(--t-h3)', lineHeight: 1.4, color: 'var(--ink)', maxWidth: 680, margin: '0 auto 14px' }}>
-            {POSITIONING}
-          </p>
-          <p style={{ fontSize: 'var(--t-body)', lineHeight: 1.7, color: 'var(--ink-soft)', maxWidth: 620, margin: '0 auto 30px' }}>
-            {POSITIONING_LINE}
-          </p>
-          <a href="/get-app" className="cta-teal">Start the Tracker tonight</a>
-        </div>
-      </section>
-      <EverythingInPlanB compact />
-      <PlanBTrack />
-    </main>
+    <StepPage
+      n={1}
+      title={<>Sign up free. <em>No intake form.</em></>}
+      what="One minute. Then you go straight to Minta, and she learns about your child as you talk."
+      how={[
+        { h: 'Make a free account.', p: 'About a minute. No questionnaire to get through first.' },
+        { h: 'Straight to Minta.', p: 'She asks what you have. Labs are the best place to start; a phone photo of the paper is fine.' },
+        { h: 'Talk the way you talk.', p: 'Type it or say it out loud. She keeps every detail, so you never have to tell the story twice.' },
+      ]}
+      fig={<MintaChatFig />}
+      figLabel="An example, made-up child"
+      get={[
+        <><b>Minta</b>, a PANS medical detective who remembers everything about your child.</>,
+        <><b>The tests your child still needs</b>, free, as soon as you add labs: what, where, and why.</>,
+        <><b>A one-minute nightly tracker</b>, so she can see what comes before the flares.</>,
+      ]}
+      getNote={<>Your child’s data is yours: never sold, deleted on request, shared only if you opt in. <a href="https://app.planbforpans.com/privacy">Privacy</a></>}
+      cost={<p><b style={{ color: 'var(--ink)' }}>Free.</b> The tests sheet and the tracker are always free, and Minta is free to start.</p>}
+      cta={{ label: 'Sign up free', href: `${SIGNUP_FREE}&from=start-page`, ext: true }}
+      next={<>Next, add any labs you have. A phone photo is fine.</>}
+    />
   )
 }

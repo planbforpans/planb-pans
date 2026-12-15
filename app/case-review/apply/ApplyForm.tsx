@@ -5,7 +5,7 @@ import { CASE_REVIEW_PRICE, TRACKER_START } from '@/lib/plan-b-order'
 
 // The one Case Review application (Rachel, 2026-12-01: "It should just be: apply for the free Case Review. Check a box
 // if you want a private read, by application only."). A family applies for the free podcast Case Review; one plain box
-// switches it to a private read instead. No upselling around the box, and the thank-you is tracking + Synthesis only. Same fields and consent pattern as the
+// switches it to a private read instead. No upselling around the box, and the thank-you is the free sign-up only. Same fields and consent pattern as the
 // Documenting Hope / Orlando live-case application (app repo: src/app/orlando/Forms.tsx), and it posts to the same
 // endpoint and event as the free Case Review of the week, so applications land in event_signups (admin/events) and in
 // Rachel's inbox the same way. No confirmation email to the parent. If the endpoint can't be reached, the parent's own
@@ -13,7 +13,6 @@ import { CASE_REVIEW_PRICE, TRACKER_START } from '@/lib/plan-b-order'
 
 const ENDPOINT = 'https://app.planbforpans.com/api/events/signup'
 const EVENT = 'case-review-weekly'
-const APP = 'https://app.planbforpans.com'
 const TEAL = '#2E6E70'
 const input: React.CSSProperties = { width: '100%', boxSizing: 'border-box', padding: '11px 12px', fontSize: 16, border: '1px solid #E1E5E4', borderRadius: 6, background: '#F5F7F6', fontFamily: 'inherit', color: '#1F2424' }
 const lbl: React.CSSProperties = { display: 'block', fontSize: 13, fontWeight: 600, margin: '14px 0 5px', color: '#3A4242' }
@@ -62,11 +61,10 @@ export default function ApplyForm() {
       <div role="status">
         <p style={{ fontSize: 18, color: TEAL, fontWeight: 600, margin: '0 0 8px' }}>{state === 'done' ? 'Thank you.' : 'Your email just opened. Send it and your application is in.'}</p>
         <p style={{ fontSize: 15.5, lineHeight: 1.6, margin: '0 0 16px' }}>
-          Rachel reads every application and will reach out if it&rsquo;s a fit. In the meantime, start tracking tonight and get your free Synthesis.
+          Rachel reads every application and will reach out if it&rsquo;s a fit. In the meantime, sign up free: add any labs and Minta gives you the tests your child still needs.
         </p>
         <p style={{ display: 'flex', flexWrap: 'wrap', gap: '10px 22px', margin: 0, fontSize: 15.5 }}>
-          <a href={TRACKER_START} rel="noopener" style={{ color: TEAL, fontWeight: 600 }}>Start tracking tonight &rarr;</a>
-          <a href={`${APP}/signup`} rel="noopener" style={{ color: TEAL }}>Get your free Synthesis &rarr;</a>
+          <a href={`${TRACKER_START}&from=apply-thanks`} rel="noopener" style={{ color: TEAL, fontWeight: 600 }}>Sign up free &rarr;</a>
         </p>
       </div>
     )
@@ -115,7 +113,7 @@ export default function ApplyForm() {
     >
       <label style={{ ...choice, margin: '8px 0 0' }}>
         <input type="checkbox" checked={paid} onChange={(e) => setPaid(e.target.checked)} style={{ marginTop: 4, width: 18, height: 18 }} />
-        <span>I&rsquo;d like a private read instead: about 6 hours of Rachel&rsquo;s work, not recorded, paid, by application only.</span>
+        <span>I&rsquo;d like a private Case Review instead: about 6 hours of Rachel&rsquo;s work, not recorded, {CASE_REVIEW_PRICE}, by application only.</span>
       </label>
 
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '0 16px' }}>

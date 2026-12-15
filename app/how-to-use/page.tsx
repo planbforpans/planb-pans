@@ -67,7 +67,7 @@ export default function HowToUse() {
           <h2 style={{ fontFamily: 'var(--font-cormorant)', fontWeight: 300, fontSize: 'clamp(26px,4.2vw,40px)', letterSpacing: '-0.02em', margin: '0 0 16px', lineHeight: 1.1 }}>Who Minta is</h2>
           <p style={{ fontSize: 16.5, lineHeight: 1.72, color: soft, margin: '0 0 14px' }}>
             Minta is our AI, and she has read your child’s entire record — every lab you’ve uploaded, every
-            note, the history you gave us. She writes your synthesis.
+            note, everything you’ve told her. She tells you, free, which tests your child still needs.
           </p>
           <p style={{ fontSize: 16.5, lineHeight: 1.72, color: soft, margin: '0 0 14px' }}>
             She isn’t a chatbot you start over with each time. She answers about <em>your</em> child. You can
@@ -98,7 +98,7 @@ export default function HowToUse() {
           <h2 style={{ fontFamily: 'var(--font-cormorant)', fontWeight: 300, fontSize: 'clamp(26px,4.2vw,40px)', letterSpacing: '-0.02em', margin: '0 0 16px', lineHeight: 1.1 }}>The daily tracker</h2>
           <p style={{ fontSize: 16.5, lineHeight: 1.72, color: soft, margin: '0 0 14px' }}>
             A place to score your child each day — the rage, the tics, the stomach pain, the sleep, whatever
-            her picture actually is. Zero to ten. About two minutes.
+            her picture actually is. Zero to ten. About a minute.
           </p>
           <p style={{ fontSize: 16.5, lineHeight: 1.72, color: soft, margin: '0 0 14px' }}>
             It isn’t a separate app, and it isn’t extra homework. The tracker is how Minta learns your

@@ -4,23 +4,22 @@ import { PhoneFig } from '../_components/StepFigures'
 import TrackUnlocks from '../_components/TrackUnlocks'
 import { TRACKER_START } from '@/lib/plan-b-order'
 
-// Step 1 of 4: tell Minta about your day (Rachel, 2026-11-30: one page per step, same template; 2026-12-11: tracking
-// IS talking to Minta). /tracker stays the straight link into the app tracker (next.config.js), so the page that
+// Step 5 of 5: track one minute a night (Rachel, 2026-12-14; 2026-12-11: tracking IS talking to Minta). /tracker stays the straight link into the app tracker (next.config.js), so the page that
 // explains it lives here.
 
 export const metadata: Metadata = {
-  title: 'Step 1: Tell Minta about your day | Plan B for PANS',
+  title: 'Step 5: Track one minute a night | Plan B for PANS',
   description:
-    'Step 1 of Plan B for PANS: tell Minta, Plan B’s AI, about your child’s day. Type it, say it, or let her call you; she keeps track of everything. Behaviors are symptoms. 3 nights: a first look at your child’s trends. 7 nights: your child’s full analytics. Free.',
+    'Step 5 of Plan B for PANS: one minute a night, tell Minta, Plan B’s AI, about your child’s day. Type it, say it, or let her call you; she keeps track of everything. Behaviors are symptoms. 3 nights: a first look at your child’s trends. 7 nights: your child’s full analytics. Free.',
   alternates: { canonical: '/daily-tracker' },
 }
 
 export default function Page() {
   return (
     <StepPage
-      n={1}
-      title={<>Tell Minta about your day. <em>Behaviors are symptoms.</em></>}
-      what="Minta is Plan B’s AI. Each night you tell her how your child’s day went, and she keeps track of it all, so the patterns behind the rough days can come into view."
+      n={5}
+      title={<>Track one minute <em>a night.</em></>}
+      what="Behaviors are symptoms. Each night, take a minute to tell Minta how your child’s day went, and she keeps track of it all, so the patterns behind the rough days can come into view."
       how={[
         { h: 'Tell her about today.', p: 'Type it, say it out loud, or let Minta call you at the time you choose. How today went, sleep, food, anything new, anyone sick at home. No charts to fill out; taps are there if you’d rather.' },
         { h: 'Note what changed.', p: 'A new supplement, a dose, a cold in the house. The rage, the fears, the tics and the not eating are clues, and so is what came before them.' },
@@ -41,7 +40,7 @@ export default function Page() {
       afterGet={<section className="stp-sec" aria-label="What every night unlocks"><div className="stp-in"><TrackUnlocks from="tracker-page-unlocks" /></div></section>}
       cost={<p><b style={{ color: 'var(--ink)' }}>Free.</b> Logging your child’s days with Minta is free for every family, on the web or in the Plan B app.</p>}
       cta={{ label: 'Become a Pathfinder — start free', href: `${TRACKER_START}&from=tracker-page`, ext: true }}
-      next={<>Once you’re tracking, add your child’s labs and records. Minta reads them together with your nights and writes your free Synthesis.</>}
+      next={<>Keep going. Add new labs as they come in, and bring Minta whatever is hard. Want it all written up? <a href="/synthesis">A Synthesis is $20, reviewed by Rachel.</a></>}
     />
   )
 }

@@ -256,12 +256,12 @@ export default function AboutPage() {
         }}
       >
         <a
-          href="https://app.planbforpans.com/intake"
+          href="https://app.planbforpans.com/signup?next=/tracker&from=about"
           rel="noopener"
           className="cta-teal"
           style={{ textDecoration: 'none' }}
         >
-          Start your intake →
+          Sign up free →
         </a>
       </section>
     </main>

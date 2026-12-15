@@ -16,11 +16,11 @@ const TILES: Tile[] = [
     icon: <svg viewBox="0 0 64 40" {...S}><path d="M2 30 L14 30 L18 30 L22 10 L27 36 L31 22 L35 30 L62 30" /><circle cx="22" cy="10" r="2.2" fill="var(--signal)" stroke="none" /></svg>,
   },
   {
-    n: '02', title: 'Your free Synthesis', line: 'Every lab read together: what’s missing, and what to ask for.', href: '/sample-synthesis', cta: 'See a sample',
+    n: '02', title: 'The tests still needed', line: 'Add any labs; Minta lists what’s missing, where to get it and why. Free.', href: '/labs', cta: 'How it works',
     icon: <svg viewBox="0 0 64 40" {...S}><rect x="14" y="3" width="26" height="34" rx="1.5" /><path d="M19 11 H35 M19 17 H35 M19 23 H29" /><circle cx="44" cy="26" r="7" /><path d="M49 31 L56 38" /></svg>,
   },
   {
-    n: '03', title: 'Minta', line: 'Your 24/7 PANS guide. Troubleshoot together, every day.', href: '/minta', cta: 'Meet Minta', tag: 'Free to try',
+    n: '03', title: 'Minta', line: 'Your 24/7 PANS guide. Troubleshoot together, every day.', href: '/minta', cta: 'Meet Minta', tag: 'Free to start',
     icon: <svg viewBox="0 0 64 40" {...S}><path d="M10 6 H46 a4 4 0 0 1 4 4 V24 a4 4 0 0 1 -4 4 H26 L17 35 V28 H10 a4 4 0 0 1 -4 -4 V10 a4 4 0 0 1 4 -4 Z" /><circle cx="19" cy="17" r="1.4" fill="currentColor" /><circle cx="28" cy="17" r="1.4" fill="currentColor" /><circle cx="37" cy="17" r="1.4" fill="currentColor" /><path d="M54 8 L58 4 M56 14 H61" /></svg>,
   },
   {
@@ -37,7 +37,7 @@ const TILES: Tile[] = [
     icon: <svg viewBox="0 0 64 40" {...S}><path d="M26 3 V15 L14 34 a2.5 2.5 0 0 0 2 4 H48 a2.5 2.5 0 0 0 2 -4 L38 15 V3" /><path d="M22 3 H42 M19 27 H45" /><circle cx="29" cy="32" r="1.3" fill="currentColor" /><circle cx="36" cy="30" r="1.8" fill="currentColor" /></svg>,
   },
   {
-    n: '07', title: 'Uncensored parent community', href: 'https://app.planbforpans.com/community', line: 'Included with your free Synthesis: you’re automatically in, with a group of families like yours to chat with in the app. Talk about anything.', cta: 'Visit the community', soon: true,
+    n: '07', title: 'Uncensored parent community', href: 'https://app.planbforpans.com/community', line: 'Free with your account: you’re automatically in, with a group of families like yours to chat with in the app. Talk about anything.', cta: 'Visit the community', soon: true,
     icon: <svg viewBox="0 0 64 40" {...S}><circle cx="20" cy="13" r="5.5" /><circle cx="44" cy="13" r="5.5" /><circle cx="32" cy="17" r="6.5" /><path d="M10 36 a10 10 0 0 1 16 -8 M54 36 a10 10 0 0 0 -16 -8 M20 38 a12 12 0 0 1 24 0" /></svg>,
   },
   {

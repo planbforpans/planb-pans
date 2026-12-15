@@ -2,9 +2,9 @@
 
 import { CALENDLY_URL } from './site-links'
 
-// "Start your free Synthesis" CTA. Plan B doesn't advertise a pre-sale consult —
+// "Sign up free" CTA. Plan B doesn't advertise a pre-sale consult —
 // the founder isn't a consultant — so this points families straight at the free
-// Synthesis signup. (CALENDLY_URL is re-exported for any remaining importers.)
+// signup (Minta + the tests sheet). (CALENDLY_URL is re-exported for any remaining importers.)
 export { CALENDLY_URL }
 
 const SIGNUP_URL = 'https://app.planbforpans.com/signup'
@@ -23,7 +23,7 @@ export function TalkToRachel({ variant = 'outline' }: { variant?: 'outline' | 'q
           textUnderlineOffset: 4,
         }}
       >
-        Start your free Synthesis →
+        Sign up free →
       </a>
     )
   }
@@ -44,7 +44,7 @@ export function TalkToRachel({ variant = 'outline' }: { variant?: 'outline' | 'q
         fontWeight: 500,
       }}
     >
-      Start your free Synthesis →
+      Sign up free →
     </a>
   )
 }

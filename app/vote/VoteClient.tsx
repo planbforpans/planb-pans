@@ -356,7 +356,7 @@ export default function VotePage() {
             className="cta-teal"
             style={{ textDecoration: 'none' }}
           >
-            Start your intake →
+            Sign up free →
           </a>
         </div>
       </section>

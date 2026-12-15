@@ -16,7 +16,7 @@ import { POSITIONING, POSITIONING_LINE, SEEN_SO_FAR_LABEL, SEEN_HEADLINE, SEEN_L
 export const metadata: Metadata = {
   title: 'The Plan B Method | Plan B for PANS',
   description:
-    'The Plan B Method, in order: the Tracker, your free Synthesis, additional labs, then troubleshooting with Minta and tracking until you’re out.',
+    'The Plan B Method, in order: the tracker, your labs and the tests still needed (free from Minta), getting the tests done, then troubleshooting with Minta and tracking until you’re out.',
   alternates: { canonical: '/method' },
 }
 
@@ -65,8 +65,8 @@ export default function Method() {
           ),
         },
         {
-          label: 'Your free Synthesis',
-          title: <>Your free <em>Synthesis.</em></>,
+          label: 'Your labs, and the tests still needed',
+          title: <>Your labs, and <em>the tests still needed.</em></>,
           body: (
             <>
               <p>
@@ -74,10 +74,11 @@ export default function Method() {
                 normal. Phone photos are fine. Missing records? We write the request, and it opens in your own email.
               </p>
               <p>
-                Minta reads everything at once and writes your free Synthesis: what the labs show, what&rsquo;s
-                missing, and why each missing test matters.
+                Minta reads everything at once and tells you, free, what the labs show, what&rsquo;s missing, and why
+                each missing test matters, on a printable sheet for your doctor. Want it all written up? A Synthesis
+                is $20, reviewed by Rachel.
               </p>
-              <p><a href={`${APP}/signup`} rel="noopener">Upload labs</a> &middot; <a href="/sample-synthesis">See a sample Synthesis</a></p>
+              <p><a href={`${APP}/signup?next=/tracker&from=method`} rel="noopener">Add labs, free</a> &middot; <a href="/sample-synthesis">See a sample Synthesis</a></p>
             </>
           ),
         },
@@ -102,7 +103,7 @@ export default function Method() {
               </ul>
               <p>Each test comes with its code, why it matters, and where to get it. <a href="/tests">See every test</a></p>
               <p>
-                Want a human hand on the whole case? <a href="/case-review">A Case Review with Rachel</a> is there when you
+                Want a human hand on the whole case? <a href="/case-review">A Case Review with Rachel ($600)</a> is there when you
                 want it &middot; <a href={FREE_CASE_REVIEW}>or apply for the free one of the week</a>.
               </p>
             </>

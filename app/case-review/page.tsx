@@ -40,11 +40,14 @@ import { CASE_REVIEW_APPLY, CASE_REVIEW_HONEST, CASE_REVIEW_LIMITED, CASE_REVIEW
 //  - 2026-12-01 (Rachel: "It should just be: apply for the free Case Review. Check a box if you want a private
 //    read, by application only."): every button points to the one form. The private read is one short line here
 //    (about 6 hours of Rachel's work, not recorded, $600, 14-day refund). No comparison, no upsell.
+//  - 2026-12-14 (Rachel: "It's all about Minta and getting the tests we want"): Minta, the tests sheet and the tracker
+//    are free; the two paid things are said plainly and quietly: a Case Review with Rachel is $600 (by application,
+//    14-day refund), a written Synthesis $20. The free podcast Case Review stays as one line under the price.
 
 export const metadata = {
   title: 'The Case Review | Plan B for PANS',
   description:
-    'Want a human hand on your child’s case? Apply to work with Rachel — for when you want to turbocharge healing, leave no stone unturned, or have someone go through every record, lab and note with you. Rachel brings your Synthesis and every lab together into the full picture, then hands you the findings in writing: a decision tree, the tests to order with codes and the words to use, doctor letters, who to see and why.',
+    'Want a human hand on your child’s case? Apply to work with Rachel — for when you want to turbocharge healing, leave no stone unturned, or have someone go through every record, lab and note with you. Rachel reads every record and lab herself and brings them together into the full picture, then hands you the findings in writing: a decision tree, the tests to order with codes and the words to use, doctor letters, who to see and why.',
 }
 
 const ink = '#1F2424'
@@ -73,10 +76,10 @@ const FAQ: Array<[string, React.ReactNode]> = [
   ['We’ve already done tons of testing.', <>That&rsquo;s when a whole-case read helps most. A thick file usually hides results that were never connected, tests drawn at the wrong time, and orders that never came back. Rachel reads all of it, in order, and finds what was missed, mis-timed, or never put together.</>],
   ['What if nothing new turns up?', <>If it isn&rsquo;t worth it to you, tell me within 14 days and I&rsquo;ll refund you in full.</>],
   ['Is this medical advice?', <>No. &ldquo;Medical detective&rdquo; describes how I work, not a license. I&rsquo;m not a doctor, and this isn&rsquo;t medical advice &mdash; not a diagnosis, not a prescription. You take it to your child&rsquo;s own doctors, who decide what is tested and treated. Nobody can promise a child will get better; what a Case Review does is make sure the next decision is made with the whole picture in front of you.</>],
-  ['How do I get a Case Review?', <>Fill out <a href={CASE_REVIEW_APPLY} style={{ color: teal }}>one short form</a>. Case Reviews are free and done on Plan B for PANS, the podcast, with names and details changed. Rachel reads every application herself and reaches out if it&rsquo;s a fit.</>],
-  ['Can it be private?', <>Yes. Tick the one box on the form for a private read: about 6 hours of Rachel&rsquo;s work, not recorded, paid, by application only.</>],
+  ['How do I get a Case Review?', <>Fill out <a href={CASE_REVIEW_APPLY} style={{ color: teal }}>one short form</a> and tick the box for a private Case Review ({CASE_REVIEW_PRICE}). Rachel reads every application herself and reaches out if it&rsquo;s a fit.</>],
+  ['Is there a free one?', <>Sometimes. Rachel reviews a few cases free on Plan B for PANS, the podcast, with names and details changed. Apply on the same form and leave the box unticked.</>],
   ['How long does it take?', <>About 6 hours of Rachel&rsquo;s work: research before you talk, the conversation, more research afterward on the open questions, and then the packet, in writing.</>],
-  ['Where does the money go?', <>Plan B for PANS is a 501(c)(3) nonprofit. Rachel&rsquo;s Case Review is the only thing we charge for, and it pays for everything that is free &mdash; the vault, the daily tracker, Minta, and the synthesis every family gets without being asked for anything. It funds the hours, the lab-reading and the software. Nobody takes a dividend.</>],
+  ['Where does the money go?', <>Plan B for PANS is a 501(c)(3) nonprofit. We charge for two things: Rachel&rsquo;s Case Review ({CASE_REVIEW_PRICE}) and the written Synthesis ($20, which covers what it costs to run). They help pay for everything that is free &mdash; the tests sheet, the nightly tracker and Minta&rsquo;s free messages. It funds the hours, the lab-reading and the software. Nobody takes a dividend.</>],
 ]
 
 // The strongest Case Review voices go high on the page as letter cards; the
@@ -115,9 +118,9 @@ function Capacity() {
 export default function Page() {
   return (
     <StepPage
-      title={<>Apply for a <em>free Case Review.</em></>}
+      title={<>Want Rachel on the case? <em>A Case Review is {CASE_REVIEW_PRICE}.</em></>}
       heroCta={<ApplyNow />}
-      what={<>Done on <a href="/podcast" style={{ color: teal }}>Plan B for PANS, the podcast</a>, with names and details changed. One short form.</>}
+      what={<>About 6 hours of Rachel&rsquo;s own work on your child&rsquo;s whole case, birth to now. By application, with a 14-day refund.</>}
       intro={<><p className="does">{CASE_REVIEW_WHAT}</p><p>{CASE_REVIEW_HONEST}</p><p style={{ border: 0, padding: 0, margin: '14px 0 0', fontFamily: 'var(--font-display)', fontStyle: 'italic', fontSize: 18, lineHeight: 1.45, color: soft }}>{CASE_REVIEW_LIMITED}</p></>}
       afterHero={<SynthesisPlusCaseReview here="case-review" />}
       how={HOW}
@@ -152,15 +155,15 @@ export default function Page() {
       costId="book"
       cost={
         <>
-          <p className="big">Free <small>on Plan B for PANS, the podcast &middot; by application</small></p>
+          <p className="big">{CASE_REVIEW_PRICE} <small>by application &middot; private, not recorded</small></p>
           <Capacity />
           <p style={{ fontSize: 'var(--t-body)', lineHeight: 1.55, margin: '14px 0 0', color: soft }}>
-            Private read: about 6 hours of Rachel&rsquo;s work, not recorded, paid, by application only. One box on the same form.
+            About 6 hours of Rachel&rsquo;s work. Or apply to have your child&rsquo;s case reviewed free on <a href="/podcast" style={{ color: teal }}>Plan B for PANS, the podcast</a>, with names and details changed. Same form.
           </p>
           <p className="promise" style={{ marginTop: 12 }}>&ldquo;If it isn&rsquo;t worth it to you, tell me within 14 days and I&rsquo;ll refund you in full.&rdquo; &mdash; Rachel</p>
         </>
       }
-      cta={{ label: 'Apply for a free Case Review', href: BOOK }}
+      cta={{ label: 'Apply for a Case Review', href: BOOK }}
       next={<>After the Case Review, keep troubleshooting with Minta and keep tracking until you&rsquo;re out.</>}
     >
       <style>{SHOWCASE_CSS + PAGE_CSS}</style>
@@ -254,7 +257,7 @@ export default function Page() {
             ))}
           </div>
           <div style={{ borderTop: `1px solid ${ink}`, marginTop: 40, paddingTop: 28 }}>
-            <h2 style={{ ...h2, margin: 0 }}>Apply for a <em>free Case Review.</em></h2>
+            <h2 style={{ ...h2, margin: 0 }}>Apply for a <em>Case Review.</em></h2>
             <ApplyNow sub="One short form. Rachel reads every application herself." />
           </div>
         </div>

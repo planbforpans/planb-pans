@@ -242,7 +242,7 @@ export default function Reviews({
           <p style={{ margin: '4px 0 0', fontSize: 15.5 }}>Rate them with stars and a few words. Your experience could save another family months.</p>
           <a className={s.signIn} href={signInHref}>Sign in to rate {short}</a>
           <p className={s.muted} style={{ margin: '8px 0 0' }}>
-            No account? <a href={`${APP_ORIGIN}/signup`} style={{ color: 'var(--teal)' }}>Create one free</a>. It also gets you a free Synthesis of your child&rsquo;s case.
+            No account? <a href={`${APP_ORIGIN}/signup`} style={{ color: 'var(--teal)' }}>Create one free</a>. It also gets you the tests your child still needs, free, and Minta, free to start.
           </p>
         </div>
       )}
