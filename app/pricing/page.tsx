@@ -1,23 +1,23 @@
 import type { Metadata } from 'next'
 import { CASE_REVIEW_APPLY, CASE_REVIEW_PRICE, SIGNUP_FREE, SYNTHESIS_PRICE } from '@/lib/plan-b-order'
 
-// /pricing (Rachel, 2026-12-14): one screen, said plainly and quietly. Minta, the tests sheet and the tracker are
-// free; a written Synthesis is $20 (Rachel reviews every one; it covers what it costs to run); a Case Review with
+// /pricing (Rachel, 2026-12-14): one screen, said plainly and quietly. The tests sheet and the tracker are always
+// free; Minta is free to start (a free allowance, then credits); a written Synthesis is $20 (Rachel reviews every one; it covers what it costs to run); a Case Review with
 // Rachel is $600 (by application, 14-day refund). /packages redirects here. No hard sell: the free row leads and
 // carries the only button.
 
 export const metadata: Metadata = {
   title: 'Pricing | Plan B for PANS',
   description:
-    'Minta, the tests your child still needs and the nightly tracker are free. A written Synthesis is $20, reviewed by Rachel. A Case Review with Rachel is $600, by application.',
+    'Minta is free to start; the tests your child still needs and the nightly tracker are always free. A written Synthesis is $20, reviewed by Rachel. A Case Review with Rachel is $600, by application.',
   alternates: { canonical: '/pricing' },
 }
 
 const ROWS: { price: string; name: string; what: string; link: { t: string; href: string } }[] = [
   {
     price: 'Free',
-    name: 'Minta, the tests sheet and the tracker',
-    what: 'Talk to Minta any hour; she remembers everything about your child. Add any labs and she gives you the tests your child still needs: what, where and why, printable for your doctor. Track one minute a night.',
+    name: 'The tests sheet, the tracker, and Minta to start',
+    what: 'Add any labs and Minta gives you the tests your child still needs: what, where and why, printable for your doctor. Always free. Track one minute a night, also free. Talking with Minta is free to start; after the free messages you can buy credits if you want more.',
     link: { t: 'Sign up free', href: `${SIGNUP_FREE}&from=pricing` },
   },
   {

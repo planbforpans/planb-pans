@@ -32,7 +32,7 @@ export default function Page() {
         <><b>A one-minute nightly tracker</b>, so she can see what comes before the flares.</>,
       ]}
       getNote={<>Your child’s data is yours: never sold, deleted on request, shared only if you opt in. <a href="https://app.planbforpans.com/privacy">Privacy</a></>}
-      cost={<p><b style={{ color: 'var(--ink)' }}>Free.</b> Minta, the tests sheet and the tracker are free for every family.</p>}
+      cost={<p><b style={{ color: 'var(--ink)' }}>Free.</b> The tests sheet and the tracker are always free, and Minta is free to start.</p>}
       cta={{ label: 'Sign up free', href: `${SIGNUP_FREE}&from=start-page`, ext: true }}
       next={<>Next, add any labs you have. A phone photo is fine.</>}
     />

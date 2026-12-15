@@ -2,7 +2,7 @@ import type { ReactNode } from 'react'
 import { CASE_REVIEW_APPLY, CASE_REVIEW_LIMITED, CASE_REVIEW_PRICE } from '@/lib/plan-b-order'
 
 // "How much help do you want?" (Rachel, 2026-11-30). One calm ladder, two rungs left to right by depth:
-// Minta (free), Case Review ($600, by application). Rachel, 2026-12-01: "Take out 'Book a Lab Review'." Lab Reviews are
+// Minta (free to start), Case Review ($600, by application). Rachel, 2026-12-01: "Take out 'Book a Lab Review'." Lab Reviews are
 // booked only after a private Case Review, inside the app, so the public ladder no longer offers one. The free rung leads and stands on its own; the paid rungs are
 // what-it-is, who-it-helps and price. Rachel, 2026-11-30: "The Case Review is BARELY a sell. At least let them know my
 // read is currently better than AI." Then: "keep it light." So the Case Review rung carries the accuracy line,
@@ -23,7 +23,7 @@ const ROWS: { k: string; v: Record<Col, string>; only?: 'accuracy' }[] = [
   { k: 'In writing', v: { minta: 'The free tests sheet. A written Synthesis is $20, reviewed by Rachel.', case: 'Findings in writing with test codes, and a fresh, dated Synthesis when new results come in.' } },
   { k: 'Accuracy today', only: 'accuracy', v: { minta: 'AI is getting close. It isn’t there yet.', case: 'The most accurate read on your child’s case, for now.' } },
   { k: 'Who it suits', v: { minta: 'Families comfortable driving and troubleshooting.', case: 'Families who want a human hand, want to turbocharge healing, or want to leave no stone unturned.' } },
-  { k: 'Cost', v: { minta: 'Free.', case: `${CASE_REVIEW_PRICE}, by application only, with a 14-day refund.` } },
+  { k: 'Cost', v: { minta: 'Free to start, then buy credits if you want more. The tests sheet is always free.', case: `${CASE_REVIEW_PRICE}, by application only, with a 14-day refund.` } },
 ]
 
 // 2026-11-30 (Rachel, "stay on brand"): the stock chat-bubble / test-tube / magnifier icons are replaced by two
@@ -92,7 +92,7 @@ export default function HelpLadder({ here, accuracy = false, note, id = 'how-muc
       <div className="hl-in">
         <p className="hl-k">When you want more</p>
         <h2 id={`${id}-t`}>How much help do you want?</h2>
-        <p className="hl-dek">Minta is free. Rachel&rsquo;s Case Review is there when you want a human read.</p>
+        <p className="hl-dek">Minta is free to start. Rachel&rsquo;s Case Review is there when you want a human read.</p>
         {note && <p className="hl-note">{note}</p>}
 
         <ol className="hl-rungs">

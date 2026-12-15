@@ -43,12 +43,14 @@ export const SEEN_LINE =
 
 export const MISSION = 'Together we get out.'
 
-// What's free and what isn't (Rachel, 2026-12-14). Minta, the tests sheet and the tracker are free. Two paid things,
+// What's free and what isn't (Rachel, 2026-12-14). The tests sheet and the tracker are always free; Minta is free to start
+// (a free allowance of messages, then families can buy credits: never say unlimited free Minta). Two paid things,
 // always quiet, never a hard sell: a written Synthesis ($20; Rachel reviews every one before the family sees it, and the
 // price covers what it costs to run) and a Case Review with Rachel ($600).
 export const SYNTHESIS_PRICE = '$20'
 export const CASE_REVIEW_PRICE = '$600'
-export const FREE_EXCEPT_ONE = 'Minta, the tests sheet and the tracker are free. A written Synthesis is $20, reviewed by Rachel. A Case Review with Rachel is $600.'
+export const MINTA_COST = 'Minta is free to start; the tests your child needs are always free.'
+export const FREE_EXCEPT_ONE = 'Minta is free to start; the tests sheet and the tracker are always free. A written Synthesis is $20, reviewed by Rachel. A Case Review with Rachel is $600.'
 // The one quiet line under the steps, everywhere the steps appear.
 export const PAID_QUIET = {
   synthesis: { ask: 'Want it all written up?', say: 'A Synthesis is $20, reviewed by Rachel.', href: '/synthesis' },
@@ -90,7 +92,7 @@ export const PLAN_B_ORDER: OrderStep[] = [
   { title: 'Sign up free', short: 'Sign up', tag: 'Free · one minute', line: 'No intake form. You go straight to Minta.', cta: 'Sign up free', href: `${SIGNUP_FREE}&from=track-signup` },
   { title: 'Add any labs', short: 'Labs', tag: 'A phone photo is fine', line: 'Old or new, paper or portal. Snap a photo or upload the PDF. No labs yet? Start anyway.', cta: 'Add your labs', href: `${SIGNUP_FREE}&from=track-labs` },
   { title: 'Get the tests your child still needs', short: 'Tests', tag: 'Free · printable', line: 'What to ask for, with the code, where to get it, and why. One sheet to hand your doctor.', cta: 'Get your test list', href: `${SIGNUP_FREE}&from=track-tests` },
-  { title: 'Troubleshoot with Minta', short: 'Minta', tag: 'Free · any hour', line: 'Tell her what’s hard right now and work through it together. She learns as you talk, and gets sharper every time.', cta: 'Talk to Minta', href: `${APP}/try` },
+  { title: 'Troubleshoot with Minta', short: 'Minta', tag: 'Free to start · any hour', line: 'Tell her what’s hard right now and work through it together. She learns as you talk, and gets sharper every time.', cta: 'Talk to Minta', href: `${APP}/try` },
   { title: 'Track one minute a night', short: 'Track', tag: 'Free', line: 'One minute. Minta watches for what comes before the flares, and what helps.', cta: 'Start tracking', href: `${SIGNUP_FREE}&from=track-nightly` },
 ]
 

@@ -123,7 +123,7 @@ export function MintaExamples() {
             <p><b>Gets you ready for the doctor.</b> The questions to ask, the tests with their codes, and a note to bring.</p>
           </li>
         </ul>
-        <p className="mx-fine">Minta is educational, not medical advice. She doesn&rsquo;t diagnose or prescribe. Free for every family.</p>
+        <p className="mx-fine">Minta is educational, not medical advice. She doesn&rsquo;t diagnose or prescribe. Free to start; the tests your child needs are always free.</p>
       </div>
     </section>
   )

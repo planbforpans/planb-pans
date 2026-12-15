@@ -4,7 +4,7 @@
 export const faqs = [
   {
     q: 'Is it free?',
-    a: "Minta, the tests your child still needs and the nightly tracker are free. Two things cost money, and both are optional: a written Synthesis is $20 (Rachel reviews every one before you see it), and a one-on-one Case Review with Rachel is $600, by application only. Plan B for PANS is a nonprofit, and no family is ever turned away for cost.",
+    a: "The tests your child still needs and the nightly tracker are always free. Minta is free to start: you get a free allowance of messages, then you can buy credits if you want more. Two other things cost money, and both are optional: a written Synthesis is $20 (Rachel reviews every one before you see it), and a one-on-one Case Review with Rachel is $600, by application only. Plan B for PANS is a nonprofit, and no family is ever turned away for cost.",
   },
   {
     q: "What about my kid’s privacy?",

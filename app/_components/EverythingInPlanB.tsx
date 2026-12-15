@@ -20,7 +20,7 @@ const TILES: Tile[] = [
     icon: <svg viewBox="0 0 64 40" {...S}><rect x="14" y="3" width="26" height="34" rx="1.5" /><path d="M19 11 H35 M19 17 H35 M19 23 H29" /><circle cx="44" cy="26" r="7" /><path d="M49 31 L56 38" /></svg>,
   },
   {
-    n: '03', title: 'Minta', line: 'Your 24/7 PANS guide. Troubleshoot together, every day.', href: '/minta', cta: 'Meet Minta', tag: 'Free',
+    n: '03', title: 'Minta', line: 'Your 24/7 PANS guide. Troubleshoot together, every day.', href: '/minta', cta: 'Meet Minta', tag: 'Free to start',
     icon: <svg viewBox="0 0 64 40" {...S}><path d="M10 6 H46 a4 4 0 0 1 4 4 V24 a4 4 0 0 1 -4 4 H26 L17 35 V28 H10 a4 4 0 0 1 -4 -4 V10 a4 4 0 0 1 4 -4 Z" /><circle cx="19" cy="17" r="1.4" fill="currentColor" /><circle cx="28" cy="17" r="1.4" fill="currentColor" /><circle cx="37" cy="17" r="1.4" fill="currentColor" /><path d="M54 8 L58 4 M56 14 H61" /></svg>,
   },
   {

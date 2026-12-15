@@ -1351,7 +1351,7 @@ export default function Home() {
 
           <div style={{ marginTop: 36 }}>
             <a
-              href="https://app.planbforpans.com/intake"
+              href="https://app.planbforpans.com/signup"
               rel="noopener"
               className="cta-teal"
               style={{ textDecoration: 'none' }}
@@ -1858,7 +1858,7 @@ export default function Home() {
 
           <div className="reveal" style={{ textAlign: 'center' }}>
             <a
-              href="https://app.planbforpans.com/intake"
+              href="https://app.planbforpans.com/signup"
               rel="noopener"
               className="cta-teal"
               style={{ textDecoration: 'none' }}

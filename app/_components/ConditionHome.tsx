@@ -169,7 +169,7 @@ export default function ConditionHome({ k }: { k: ConditionKey }) {
       <section aria-label="Try Minta" style={{ padding: 'clamp(72px, 10vw, 120px) 24px', background: 'var(--cream-light)', borderBottom: '1px solid var(--rule)', position: 'relative', overflow: 'hidden' }}>
         <div className="bloom-float" style={{ position: 'absolute', top: -180, right: -160, width: 520, height: 520, borderRadius: '50%', background: 'radial-gradient(circle, rgba(31,107,107,0.10) 0%, transparent 70%)', pointerEvents: 'none' }} />
         <div className="pb-container reveal" style={{ maxWidth: 900, textAlign: 'center', position: 'relative', zIndex: 1 }}>
-          <p className="eyebrow" style={{ color: 'var(--teal)', fontWeight: 600, marginBottom: 22 }}>Troubleshoot with Minta &middot; Free &middot; Any hour</p>
+          <p className="eyebrow" style={{ color: 'var(--teal)', fontWeight: 600, marginBottom: 22 }}>Troubleshoot with Minta &middot; Free to start &middot; Any hour</p>
           <h2 className="serif" style={{ fontSize: 'var(--t-h2)', fontWeight: 300, letterSpacing: '-0.022em', lineHeight: 1.05, margin: '0 0 24px', color: 'var(--ink)' }}>
             Ask Minta <em style={{ color: 'var(--teal)', fontStyle: 'italic', fontWeight: 400 }}>anything.</em>
           </h2>

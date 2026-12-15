@@ -79,7 +79,7 @@ const FAQ: Array<[string, React.ReactNode]> = [
   ['How do I get a Case Review?', <>Fill out <a href={CASE_REVIEW_APPLY} style={{ color: teal }}>one short form</a> and tick the box for a private Case Review ({CASE_REVIEW_PRICE}). Rachel reads every application herself and reaches out if it&rsquo;s a fit.</>],
   ['Is there a free one?', <>Sometimes. Rachel reviews a few cases free on Plan B for PANS, the podcast, with names and details changed. Apply on the same form and leave the box unticked.</>],
   ['How long does it take?', <>About 6 hours of Rachel&rsquo;s work: research before you talk, the conversation, more research afterward on the open questions, and then the packet, in writing.</>],
-  ['Where does the money go?', <>Plan B for PANS is a 501(c)(3) nonprofit. We charge for two things: Rachel&rsquo;s Case Review ({CASE_REVIEW_PRICE}) and the written Synthesis ($20, which covers what it costs to run). They help pay for everything that is free &mdash; Minta, the tests sheet and the nightly tracker. It funds the hours, the lab-reading and the software. Nobody takes a dividend.</>],
+  ['Where does the money go?', <>Plan B for PANS is a 501(c)(3) nonprofit. We charge for two things: Rachel&rsquo;s Case Review ({CASE_REVIEW_PRICE}) and the written Synthesis ($20, which covers what it costs to run). They help pay for everything that is free &mdash; the tests sheet, the nightly tracker and Minta&rsquo;s free messages. It funds the hours, the lab-reading and the software. Nobody takes a dividend.</>],
 ]
 
 // The strongest Case Review voices go high on the page as letter cards; the

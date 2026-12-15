@@ -178,7 +178,7 @@ export function MeetMinta({ from }: { from: string }) {
               <a href={`${APP}/try?from=${from}-meet-minta`} rel="noopener" className="cta-teal">Ask Minta a question</a>
               <a href="#step-1" className="link-sweep">How it works &darr;</a>
             </div>
-            <p className="hs-fine">Free. Minta isn&rsquo;t a doctor; take what she finds to yours.</p>
+            <p className="hs-fine">Free to start. Minta isn&rsquo;t a doctor; take what she finds to yours.</p>
           </div>
           <div className="mm-side"><MintaOneExample /></div>
         </div>
@@ -294,7 +294,7 @@ export default function HomeSteps({ from }: { from: string }) {
                 <a href={`${APP}/try?from=${from}-step4`} rel="noopener" className="cta-teal">Talk to Minta</a>
                 <a href="/minta" className="link-sweep">More about Minta &rarr;</a>
               </div>
-              <p className="hs-fine">Free. Minta is a PANS medical detective, not a doctor. Take what she finds to yours.</p>
+              <p className="hs-fine">Minta is free to start; the tests your child needs are always free. She&rsquo;s a PANS medical detective, not a doctor. Take what she finds to yours.</p>
             </div>
             <div className="mm-side"><MintaOneExample /></div>
           </div>

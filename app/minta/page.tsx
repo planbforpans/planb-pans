@@ -14,7 +14,7 @@ const APP = 'https://app.planbforpans.com'
 export const metadata: Metadata = {
   title: 'Step 4: Troubleshoot with Minta | Plan B for PANS',
   description:
-    'Minta is Plan B’s AI, a PANS medical detective built on everything we’ve learned about PANS, PANDAS and autism. Bring her what’s hard right now and work through it together, any hour. She remembers everything about your child. Free.',
+    'Minta is Plan B’s AI, a PANS medical detective built on everything we’ve learned about PANS, PANDAS and autism. Bring her what’s hard right now and work through it together, any hour. She remembers everything about your child. Free to start.',
   alternates: { canonical: '/minta' },
 }
 
@@ -53,7 +53,7 @@ export default function Page() {
         <><b>Ready for the doctor</b>: the questions to ask and a note to bring.</>,
       ]}
       getNote={<><b style={{ color: 'var(--ink)' }}>What Minta won’t do:</b> she isn’t a doctor. She doesn’t diagnose or prescribe, and she won’t tell you to start or stop a treatment. Talk with your child’s doctor about anything she raises.</>}
-      cost={<p><b style={{ color: 'var(--ink)' }}>Free.</b> Talking with Minta is free for every family.</p>}
+      cost={<><p><b style={{ color: 'var(--ink)' }}>Free to start.</b> Every family gets a free allowance of messages with Minta; after that you can buy credits if you want more.</p><p>The tests your child needs are always free.</p></>}
       cta={{ label: 'Sign up free and talk to Minta', href: `${SIGNUP_FREE}&from=minta-page`, ext: true }}
       next={<>Then tell her about your child&rsquo;s day, one minute a night, so she can see what comes before the flares.</>}
     />

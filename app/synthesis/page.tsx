@@ -43,7 +43,7 @@ export default function Page() {
       ]}
       getNote={<>Education, not medical advice. <a href="/sample-synthesis">See a full sample Synthesis &rarr;</a></>}
       afterGet={<><SynthesisShowcase /><SynthesisPlusCaseReview here="synthesis" /></>}
-      cost={<><p className="big">{SYNTHESIS_PRICE} <small>reviewed by Rachel</small></p><p>It covers what a Synthesis costs to run. Rachel reviews every one before you see it.</p><p>Minta, the tests sheet and the tracker stay free.</p></>}
+      cost={<><p className="big">{SYNTHESIS_PRICE} <small>reviewed by Rachel</small></p><p>It covers what a Synthesis costs to run. Rachel reviews every one before you see it.</p><p>The tests sheet and the tracker stay free, and Minta is free to start.</p></>}
       cta={{ label: 'Sign up free to start', href: `${SIGNUP_FREE}&from=synthesis-page`, ext: true }}
       next={<>Want Rachel on the case? <a href="/case-review">A Case Review is $600.</a></>}
     />
