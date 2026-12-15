@@ -11,7 +11,8 @@ import HomeSteps, { HOME_CSS } from './_components/HomeSteps'
 // Her standing rule: streamlined, one idea per section. Hero + the five steps + the Plan B track + three reviews + footer.
 //   hero: the cover, her headline (HERO_HEAD), troubleshooting with Minta (HERO_LINE), one button
 //   -> five steps (lib/plan-b-order.ts): sign up, add labs, the tests still needed, troubleshoot with Minta, track
-//   -> the Plan B track (the five stops on one line, then the quiet $20 Synthesis / $600 Case Review line)
+//   -> the Plan B track (the five stops on one line, the quiet $20 Synthesis line, then the calm Case Review band:
+//      Rachel 2026-12-15, "make the case review more prominent"; visible, still not a step, no urgency)
 //   -> three parents' words -> the footer (SiteChrome).
 // The podcast apply strip, Meet Minta and the totals left the homepage: Minta is introduced in the hero and step 4,
 // the podcast lives on /podcast and /case-review.
@@ -79,7 +80,7 @@ export default function Home() {
 
       <HomeSteps from="home" />
 
-      <PlanBTrack fig="The Plan B track" />
+      <PlanBTrack fig="The Plan B track" caseReview />
 
       {/* PARENT VOICES: three, verbatim (voices.ts). */}
       <section className="hv voices">
