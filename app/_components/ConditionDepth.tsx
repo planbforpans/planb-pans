@@ -95,8 +95,8 @@ export function SelfCheck({ fig, c }: { fig: string; c: Condition }) {
           <p className="ck-n">{n === 0 ? <>Nothing checked yet.</> : <>You checked <em>{n}</em>.</>}</p>
           <p className="fx-p" style={{ margin: 0 }}>The more you checked, the more it’s worth looking at the body. Bring this list and the dates to your doctor, and start with the strep swabs and titers above.</p>
           <div style={{ display: 'flex', gap: 22, flexWrap: 'wrap', alignItems: 'center', marginTop: 18 }}>
-            <a href={`${APP}/signup?from=${c.k}&next=/tracker`} className="cta-teal">Start the free tracker</a>
-            <a href={`${APP}/signup?from=${c.k}`} className="link-sweep" style={{ color: 'var(--ink)', fontSize: 'var(--t-small)' }}>Or start your free Synthesis &rarr;</a>
+            <a href={`${APP}/signup?from=${c.k}&next=/tracker`} className="cta-teal">Sign up free</a>
+            <a href="/labs" className="link-sweep" style={{ color: 'var(--ink)', fontSize: 'var(--t-small)' }}>The tests your child still needs, free &rarr;</a>
           </div>
         </div>
       </div>

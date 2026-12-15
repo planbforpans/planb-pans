@@ -1,6 +1,6 @@
 'use client'
 
-// The Synthesis showcase (Rachel, 2026-11-30: "The free call-out for the Synthesis needs to look amazing and
+// The Synthesis showcase (Rachel, 2026-11-30: "The call-out for the Synthesis needs to look amazing and
 // flashy: labs with diagnostic codes, timelines, graphs."). Four pieces, each usable alone or together:
 //   StoryTimeline  birth-to-now, every event placed on her life, with what ran alongside it
 //   LabTrends      results tested more than once, against the lab's own range, plus what's getting better
@@ -1180,13 +1180,13 @@ export default function SynthesisShowcase() {
           </div>
           <div>
             <p className="sc-show-fh"><b>E</b>Tests to order</p>
-            <p className="sc-show-line"><strong>Every test your child needs, with the insurance codes, and how to order it.</strong> You get the list when your Synthesis is ready.</p>
+            <p className="sc-show-line"><strong>Every test your child needs, with the insurance codes, and how to order it.</strong> The test list itself is free from Minta, any time; the Synthesis puts it inside the whole written picture.</p>
             <OrderSlip open="first" printable />
           </div>
         </div>
         <div className="sc-show-cta">
-          <p><b>Start tracking tonight &mdash; even before your Synthesis.</b> Every night you log makes it sharper, and keeps working after.</p>
-          <a className="cta-teal" href={`https://app.planbforpans.com/signup?from=synthesis-showcase&next=${encodeURIComponent('/tracker')}`} rel="noopener">Start tracking tonight &rarr;</a>
+          <p><b>The tests your child still needs are free.</b> Add any labs and Minta gives you the list right away: what, where and why, ready to print.</p>
+          <a className="cta-teal" href={`https://app.planbforpans.com/signup?from=synthesis-showcase&next=${encodeURIComponent('/tracker')}`} rel="noopener">Sign up free &rarr;</a>
         </div>
         <p className="sc-show-fine">Wren is invented. Every name, date and number here is made up to show the format. <a href="/sample-synthesis">Read her full sample Synthesis &rarr;</a></p>
       </div>

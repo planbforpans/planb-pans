@@ -5,7 +5,7 @@ import SampleSynthesis from '../../sample-synthesis/SampleSynthesis'
 // Canonical stays on planbforpans.com/sample-synthesis.
 export const metadata: Metadata = {
   title: 'Labs & synthesis',
-  description: 'Upload your child’s labs and records and get a free Synthesis: a birth-to-now timeline, lab trends, what’s missing and why, and tests to ask for. See one start to finish, shown with an invented child.',
+  description: 'Add your child’s labs and get the tests still needed, free, from Minta. Want it all written up? A Synthesis ($20, reviewed by Rachel) adds a birth-to-now timeline, lab trends, and what’s missing and why. See one start to finish, shown with an invented child.',
   alternates: { canonical: 'https://planbforpans.com/sample-synthesis' },
 }
 

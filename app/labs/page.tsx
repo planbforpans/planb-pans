@@ -1,19 +1,19 @@
 import type { Metadata } from 'next'
 import StepPage from '../_components/StepPage'
-import { TubesFig } from '../_components/StepFigures'
 import CarePath from '../_components/CarePath'
 import HelpLadder from '../_components/HelpLadder'
+import { OrderSlip } from '../_components/SynthesisShowcase'
+import { SIGNUP_FREE } from '@/lib/plan-b-order'
 
-// Step 3 of 4: additional labs (Rachel, 2026-11-30). Opens with her line: "Your Synthesis already lists every test
-// and its codes. Here's how to get them done." The test-by-test reference (what each finds, prices, where to order)
-// stays at /tests.
+// Step 3 of 5: the tests your child still needs (Rachel, 2026-12-14: "getting the tests we want"). Free from Minta,
+// right after labs are added: each test with its code, where to get it and why, on one printable sheet to hand the
+// doctor. The test-by-test reference (what each finds, prices, where to order) stays at /tests.
 
-const APP = 'https://app.planbforpans.com'
 
 export const metadata: Metadata = {
-  title: 'Step 3: Additional labs | Plan B for PANS',
+  title: 'Step 3: The tests your child still needs | Plan B for PANS',
   description:
-    'Step 3 of Plan B for PANS: order the tests your Synthesis flagged. Bring the codes and the reasons to your doctor, or order many tests yourself, then upload the results to the app.',
+    'Step 3 of Plan B for PANS: Minta tells you, free, which tests your child still needs: each test with its code, where to get it and why, on one printable sheet to hand your doctor.',
   alternates: { canonical: '/labs' },
 }
 
@@ -28,31 +28,32 @@ export default function Page() {
   return (
     <StepPage
       n={3}
-      title={<>Additional labs. <em>Fill the gaps.</em></>}
-      what="Get every test from your Synthesis done and uploaded, so we see the full picture of what’s going on."
+      title={<>The tests your child still needs. <em>Free.</em></>}
+      what="What to ask for, where to get it, and why, on one printable sheet to hand your doctor."
       how={[
-        { h: 'Bring the list to your doctor.', p: 'Each test comes with its CPT and ICD-10 codes and the reason it matters. Ask as a team: “Here’s what we’re wondering. What do you think?”' },
-        { h: 'If they push back, use the why.', p: 'Your Synthesis says what each test could find and what it would change. Gentle and curious works better than pushing.' },
+        { h: 'Minta reads what you added.', p: 'Every lab in order, next to your child’s story, and sees what was never run.' },
+        { h: 'You get the sheet, right away.', p: 'Each test with the code a doctor’s office needs to order it, and the reason it matters. Print it, or send it to the portal.' },
+        { h: 'Ask your doctor as a team.', p: 'Gentle and curious works better than pushing: “Here’s what we’re wondering. What do you think?” If they push back, the sheet says what each test could find and what it would change.' },
         {
           h: 'Or order them yourself.',
           p: <>Much of the bloodwork can be ordered online and drawn at a Labcorp or Quest site: {DIRECT.map(([t, h], i) => <span key={h}>{i ? ', ' : ''}<a href={h} rel="noopener" target="_blank">{t}</a></span>)}. Check each lab’s rules for children. Specialty tests, like full tick-borne panels, may need a clinician; a PANS-literate telehealth visit can order them.</>,
         },
-        { h: 'Upload the results.', p: <>You&rsquo;ll get a fresh, dated Synthesis. Got your results? Read them with Minta, free.</> },
+        { h: 'Add the results when they come in.', p: 'Minta reads them with everything else and updates the list.' },
       ]}
-      fig={<TubesFig />}
-      figLabel="What’s still missing"
-      getTitle={<>Every missing piece, <em>filled in.</em></>}
-      afterGet={<section className="stp-detail"><div className="stp-in"><CarePath fig="Where the labs fit" /></div></section>}
+      fig={<OrderSlip compact />}
+      figLabel="Sample · fictional child"
+      getTitle={<>Every missing piece, <em>with a reason to ask for it.</em></>}
+      afterGet={<section className="stp-detail"><div className="stp-in"><CarePath fig="Where the tests fit" /></div></section>}
       get={[
-        <><b>The missing pieces, filled in</b>: infection, immune, inflammation and nutrient markers first.</>,
-        <><b>Codes a doctor’s office can use</b>, so the order is quick to place.</>,
-        <><b>The words for pushback</b>, ready in your Synthesis.</>,
-        <><b>Every result in one place</b>, next to your child’s nights.</>,
+        <><b>What:</b> each test by name, with its code.</>,
+        <><b>Where:</b> your doctor, or a lab you can order from yourself.</>,
+        <><b>Why:</b> what it could find, what it would change, and what to say if the doctor pushes back.</>,
+        <><b>One page to print</b> and hand over at the visit.</>,
       ]}
       getNote={<>What each test finds, what it costs and where to order it: <a href="/tests">The Tests &rarr;</a></>}
-      cost={<p><b style={{ color: 'var(--ink)' }}>Plan B’s help is free.</b> The lab bills for the test itself. Many are covered by insurance; direct prices are listed on <a href="/tests" style={{ color: 'var(--teal)' }}>The Tests</a>.</p>}
-      cta={{ label: 'Upload your results', href: `${APP}/labs`, ext: true }}
-      next={<>Upload the results as they come in, then keep troubleshooting with Minta and keep tracking until you’re out.</>}
+      cost={<p><b style={{ color: 'var(--ink)' }}>Free from Minta, any time.</b> The lab bills for the test itself. Many are covered by insurance; direct prices are listed on <a href="/tests" style={{ color: 'var(--teal)' }}>The Tests</a>.</p>}
+      cta={{ label: 'Get your test list', href: `${SIGNUP_FREE}&from=tests-page`, ext: true }}
+      next={<>Then bring Minta whatever is hard right now, and work through it together.</>}
     >
       <HelpLadder />
     </StepPage>

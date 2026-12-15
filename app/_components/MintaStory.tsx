@@ -12,10 +12,6 @@ const BLOCKS: Array<{ h: string; p: React.ReactNode }> = [
     h: 'She keeps getting smarter.',
     p: <>Minta runs on the most advanced AI available, and she learns from families as they use her. Every win, anonymized, helps the next family. Every dead end saves someone else from walking it.</>,
   },
-  {
-    h: 'Why there’s a small cost.',
-    p: <>Minta is expensive to run, and Plan B is one mom doing this. So you pay for your own use: what the AI costs, plus 25% to keep her running. That&rsquo;s it.</>,
-  },
 ]
 
 export function MintaStory() {

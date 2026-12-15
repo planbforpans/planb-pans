@@ -4,7 +4,7 @@
 export const faqs = [
   {
     q: 'Is it free?',
-    a: "The tracker and your child's Synthesis are free. Minta starts with free messages; after that, you pay only for what you use, with no subscription. The only other paid service is a one-on-one Case Review with Rachel, by application only. Plan B for PANS is a nonprofit, and no family is ever turned away for cost.",
+    a: "Minta, the tests your child still needs and the nightly tracker are free. Two things cost money, and both are optional: a written Synthesis is $20 (Rachel reviews every one before you see it), and a one-on-one Case Review with Rachel is $600, by application only. Plan B for PANS is a nonprofit, and no family is ever turned away for cost.",
   },
   {
     q: "What about my kid’s privacy?",
@@ -24,7 +24,7 @@ export const faqs = [
   },
   {
     q: "What if I don’t know where to start?",
-    a: "Just do the intake. It takes about twenty minutes, or you can break it up across days. Minta works off what you give her — so the more detail you put in, the more useful every answer becomes. There's no wrong starting point.",
+    a: "Sign up free and add any labs you have; a phone photo is fine. Minta tells you which tests your child still needs, then you can tell her what's hard right now. There's no form to fill out first, and no wrong starting point.",
   },
   {
     q: 'How does Minta get sharper?',

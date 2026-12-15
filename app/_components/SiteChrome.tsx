@@ -10,7 +10,7 @@ import { CASE_REVIEW_TAB, STEP_NAV, TRACKER_START } from '@/lib/plan-b-order'
 // chrome in their own language; the layout shows this on every English page.
 //
 // 2026-11-30 clean pass (Rachel: "Nothing that isn't deliberate and on task"):
-// the header is now the four steps + Case Review + Community + More (2026-11-30, SiteNav.tsx) and one button; "Start free" starts at step 1, the
+// the header is now the five steps + Case Review + Community + More (2026-11-30, SiteNav.tsx) and one button; "Start free" starts at step 1, the
 // tracker. "Together we get out." stays tied to the logo (Rachel: it lands
 // hard there); the footer no longer repeats it. Everything else moved into
 // the slim three-column footer.
@@ -34,7 +34,7 @@ export function SiteHeader() {
 }
 
 const COLS: { h: string; links: { t: string; href: string; ext?: boolean }[] }[] = [
-  { h: 'The four steps', links: STEP_NAV.map((s) => ({ t: `${s.n} ${s.label}`, href: s.href })) },
+  { h: 'The five steps', links: STEP_NAV.map((s) => ({ t: `${s.n} ${s.label}`, href: s.href })) },
   {
     h: 'Also',
     links: [

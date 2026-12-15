@@ -26,7 +26,7 @@ export default function FoundingSpots() {
       ? '20 of 20 founding spots left'
       : open
         ? `${remaining} of 20 founding spots left`
-        : 'The Synthesis is free'
+        : 'Minta is free'
 
   return <p style={{ fontSize: 15, color: '#9a6a00', fontWeight: 800, margin: '10px 0 2px' }}>{text}</p>
 }

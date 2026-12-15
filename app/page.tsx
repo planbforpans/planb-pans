@@ -3,22 +3,18 @@
 import { useEffect } from 'react'
 import { VOICES } from './_components/voices'
 import StepRail, { StepStyles } from './_components/StepRail'
-import FoundingTotals from './_components/FoundingTotals'
-import ApplyNow from './_components/ApplyNow'
-import { HERO_LINE, POSITIONING, TRACKER_START } from '@/lib/plan-b-order'
+import { HERO_HEAD, HERO_LINE, TRACKER_START } from '@/lib/plan-b-order'
+import PlanBTrack from './_components/PlanBTrack'
+import HomeSteps, { HOME_CSS } from './_components/HomeSteps'
 
-// HOMEPAGE. Rachel, 2026-11-30: "Nothing that isn't deliberate and on task", and "it kind of says the
-// same thing three times." Each idea has exactly one home:
-//   hero (the cover she loves + her headline + what Plan B is, in one line + one button)
-//   -> Meet Minta (2026-12-11, Rachel: "no one knows who minta is"; who she is, in Rachel's words, before anything she does)
-//   -> the four steps, in lib/plan-b-order.ts order: Minta, Synthesis, Labs, Hypothesis (the Case Review is a nav tab, not a step)
-//   -> the podcast apply strip -> three parents' words -> the totals and the last button -> slim footer.
-// 2026-12-12 (Rachel: "the website is a bit incoherent now that we have simplified the tracker and Minta"): step 1 shows
-// the app's calm Home (one question, this week, "We think"), step 4 the same "We think" card. The intro video (old
-// tracker script), "Also free", "Together we get out" and Rachel's video left the homepage; they live on their own pages.
-// The overview list of the steps is now only the sticky step indicator (StepRail).
-
-import HomeSteps, { HOME_CSS, MeetMinta } from './_components/HomeSteps'
+// HOMEPAGE (Rachel, 2026-12-14: "It's all about Minta and getting the tests we want", and "troubleshooting with her").
+// Her standing rule: streamlined, one idea per section. Hero + the five steps + the Plan B track + three reviews + footer.
+//   hero: the cover, her headline (HERO_HEAD), troubleshooting with Minta (HERO_LINE), one button
+//   -> five steps (lib/plan-b-order.ts): sign up, add labs, the tests still needed, troubleshoot with Minta, track
+//   -> the Plan B track (the five stops on one line, then the quiet $20 Synthesis / $600 Case Review line)
+//   -> three parents' words -> the footer (SiteChrome).
+// The podcast apply strip, Meet Minta and the totals left the homepage: Minta is introduced in the hero and step 4,
+// the podcast lives on /podcast and /case-review.
 
 const APP = 'https://app.planbforpans.com'
 
@@ -71,30 +67,19 @@ export default function Home() {
         </div>
 
         <div className="cover-promise">
-          <p className="eyebrow rise delay-3" style={{ marginBottom: 18 }}>A non-profit for PANS, PANDAS &amp; autism families</p>
-          <h1 className="rise delay-3 cover-thesis">{POSITIONING}</h1>
+          <p className="eyebrow rise delay-3" style={{ marginBottom: 18 }}>Minta &middot; a PANS medical detective, up at 3 AM</p>
+          <h1 className="rise delay-3 cover-thesis">{HERO_HEAD}</h1>
           <p className="cover-dek cover-thesis-line rise delay-4">{HERO_LINE}</p>
           <div className="rise delay-5">
-            <a href={`${TRACKER_START}&from=home-hero`} rel="noopener" className="cta-teal">Start free</a>
+            <a href={`${TRACKER_START}&from=home-hero`} rel="noopener" className="cta-teal">Sign up free</a>
           </div>
+          <p className="cover-creds rise delay-5">Free &middot; A nonprofit for PANS, PANDAS &amp; autism families</p>
         </div>
       </section>
-
-      <MeetMinta from="home" />
 
       <HomeSteps from="home" />
 
-
-      {/* Free Case Reviews on the podcast (Rachel, 2026-12-01: a BIG "Apply now" so we can get a list going). One calm
-          strip below the four steps; the hero stays as it is. No countdowns, no spot counts. */}
-      <section className="hs alt apply-strip">
-        <div className="hs-in">
-          <p className="apply-strip-k">Plan B for PANS, the podcast</p>
-          <h2 className="apply-strip-h">Free Case Reviews on the podcast &mdash; <em>apply now.</em></h2>
-          <p className="apply-strip-p">Rachel reviews one child&rsquo;s whole case for free, on the show, with names and details changed. One short form.</p>
-          <ApplyNow />
-        </div>
-      </section>
+      <PlanBTrack fig="The Plan B track" />
 
       {/* PARENT VOICES: three, verbatim (voices.ts). */}
       <section className="hv voices">
@@ -109,9 +94,6 @@ export default function Home() {
           <a href={`${APP}/privacy`} style={{ color: 'var(--teal)', textDecoration: 'underline' }}>Privacy</a>
         </p>
       </section>
-
-      {/* The totals (or, until 500 Pathfinders, a growth or neutral line) and the last button; becomes the tracking map once the app says so. */}
-      <FoundingTotals />
     </main>
   )
 }

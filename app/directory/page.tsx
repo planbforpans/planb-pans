@@ -85,7 +85,7 @@ export default async function DirectoryHub() {
 
         <a className={s.cta} href="https://app.planbforpans.com/signup">
           <strong>Before the first appointment, bring the whole picture.</strong>
-          <span>A free Synthesis reads your child&rsquo;s whole story and labs, and lists the tests still worth ordering, ready to hand to whichever doctor you find here. &rarr;</span>
+          <span>Add your child&rsquo;s labs and Minta lists the tests still worth ordering, free, on a printable sheet to hand to whichever doctor you find here. &rarr;</span>
         </a>
       </div>
     </main>

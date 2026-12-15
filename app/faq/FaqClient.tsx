@@ -162,7 +162,7 @@ export default function FAQPage() {
           className="cta-teal"
           style={{ textDecoration: 'none' }}
         >
-          Start your intake →
+          Sign up free →
         </a>
       </section>
     </main>

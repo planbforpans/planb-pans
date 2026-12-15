@@ -5,8 +5,8 @@ import { PLAN_B_ORDER } from '@/lib/plan-b-order'
 
 // "Keep it deliberate. It's a lot to take in, so we need to go step by step."
 // (Rachel, 2026-11-29.) Every feature is introduced in order, each step earning
-// the next: Minta (tell her about your day) → the Synthesis → labs → Minta's working hypothesis. Used on
-// the homepage (the four steps of lib/plan-b-order.ts; the Case Review is a nav tab, not a step). The rail shows a parent where they are; each step
+// the next: sign up → add labs → the tests still needed → troubleshoot with Minta → track. Used on
+// the homepage (the five steps of lib/plan-b-order.ts; the Synthesis and the Case Review are never steps). The rail shows a parent where they are; each step
 // ends with a gentle link down to the next.
 
 // Derived from the one shared order, so the rail can never drop a step.

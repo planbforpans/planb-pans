@@ -73,7 +73,7 @@ export default async function StatePage({ params }: { params: Promise<{ state: s
 
         <a className={s.cta} href="https://app.planbforpans.com/signup">
           <strong>Found someone? Walk in with the whole picture.</strong>
-          <span>Get a free Synthesis of your child&rsquo;s story and labs to bring to the first appointment. &rarr;</span>
+          <span>Add your child&rsquo;s labs and get the tests still needed, free, on one printable sheet to bring to the first appointment. &rarr;</span>
         </a>
       </div>
     </main>

@@ -79,8 +79,8 @@ export function RootCause({ c }: { c: Condition }) {
             <li><span><b>Together, we pull each other out.</b></span></li>
           </ol>
           <div className="rc-links">
-            <a href={`${APP}/signup${from}&next=/tracker`} rel="noopener" className="cta-teal">Start the free tracker</a>
-            <a href={`${APP}/signup${from}`} rel="noopener" className="link-sweep" style={{ color: 'var(--ink)', fontSize: 'var(--t-small)' }}>Start your free Synthesis &rarr;</a>
+            <a href={`${APP}/signup${from}&next=/tracker`} rel="noopener" className="cta-teal">Sign up free</a>
+            <a href="/labs" rel="noopener" className="link-sweep" style={{ color: 'var(--ink)', fontSize: 'var(--t-small)' }}>Get the tests your child still needs, free &rarr;</a>
             <a href="/why-track" className="link-sweep" style={{ color: 'var(--ink)', fontSize: 'var(--t-small)' }}>Why tracking gets us out &rarr;</a>
           </div>
           <p className="rc-fine">Parent education, not medical advice. Only a doctor can diagnose. No promise about any one child.</p>

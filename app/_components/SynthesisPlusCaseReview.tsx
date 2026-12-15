@@ -1,10 +1,10 @@
 import { PACKET_CSS, SHEETS } from '../case-review/Packet'
 import { DOCS } from '../case-review/packet-data'
-import { CASE_REVIEW_APPLY, CASE_REVIEW_HONEST, CASE_REVIEW_LIMITED, CASE_REVIEW_PRICE } from '@/lib/plan-b-order'
+import { CASE_REVIEW_APPLY, CASE_REVIEW_HONEST, CASE_REVIEW_LIMITED, CASE_REVIEW_PRICE, SYNTHESIS_PRICE } from '@/lib/plan-b-order'
 
 // Rachel, 2026-12-01: "Not as a hard sell, but as a deeper look." Title + framing below are hers; one text link, no buttons.
-// "Your free Synthesis" next to "+ Case Review with Rachel ($400)" (Rachel, 2026-12-01: "We should show parents what
-// they get with a $400 Case Review that goes with the Synthesis."). On /synthesis after the showcase, and near the
+// "Your Synthesis" ($20) next to "+ Case Review with Rachel" ($600) (Rachel, 2026-12-01: "We should show parents what
+// they get with a Case Review that goes with the Synthesis."; prices 2026-12-14). On /synthesis after the showcase, and near the
 // top of /case-review. Light on purpose (CORE: no hard sell, no urgency): what each one is, three real sample pages
 // (Wren, invented), the honest AI line, the limited line and the refund line. A text link, never a big button.
 // Plan B has no in-house ordering clinicians, so "who to see" is Rachel's own recommendations, never an in-house team.
@@ -15,6 +15,7 @@ const FREE: Array<[string, string]> = [
   ['A leading hypothesis', 'What we think is driving it, in plain words, and what would change our mind.'],
   ['Every test still missing', 'With CPT and ICD-10 codes, why each one matters, and what it will show.'],
   ['What to watch tonight', 'The few things to log in the tracker so the next read is sharper.'],
+  ['Reviewed by Rachel', 'She reads every Synthesis before you see it.'],
 ]
 
 const ADDS: Array<[string, string]> = [
@@ -38,11 +39,11 @@ export default function SynthesisPlusCaseReview({ here }: { here: 'synthesis' | 
       <div className="spc-in">
         <p className="spc-k">{onCR ? "How it goes with your Synthesis" : "After your Synthesis"}</p>
         <h2 id="spc-t">Want a <em>deeper look?</em></h2>
-        <p className="spc-dek">Your Synthesis is a strong start. A Case Review is Rachel reading every record herself.</p>
+        <p className="spc-dek">Your Synthesis is the written whole picture. A Case Review is Rachel working the whole case with you, every record, birth to now.</p>
 
         <div className="spc-cols">
           <div className="spc-col">
-            <p className="spc-h"><span>Your free Synthesis</span><b>Free</b></p>
+            <p className="spc-h"><span>Your Synthesis</span><b>{SYNTHESIS_PRICE}</b></p>
             <ul>
               {FREE.map(([h, p]) => <li key={h}><b>{h}</b>{p}</li>)}
             </ul>

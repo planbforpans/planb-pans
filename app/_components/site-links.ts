@@ -15,10 +15,12 @@
 export const CALENDLY_URL: string = '/case-review/apply'
 
 // The extras (Rachel, 2026-11-30: "Everything else is extra"): reachable from More and the footer, never competing
-// with the four steps and the Case Review tab in the top nav. Field Guide moved here ("not totally necessary. Put it on the bottom.").
+// with the five steps and the Case Review tab in the top nav. Field Guide moved here ("not totally necessary. Put it on the bottom.").
 export const COMMUNITY = 'https://app.planbforpans.com/community'
 
 export const MORE: { t: string; href: string }[] = [
+  { t: 'Pricing', href: '/pricing' },
+  { t: 'The Synthesis ($20)', href: '/synthesis' },
   { t: 'The Plan B Method', href: '/method' },
   { t: 'Podcast', href: '/podcast' },
   { t: 'About', href: '/about' },

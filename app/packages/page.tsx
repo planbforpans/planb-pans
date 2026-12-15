@@ -1,8 +1,8 @@
-// Rachel, 2026-12-12: "take out all pricing and leave case reviews paid by
-// application only." Everything at Plan B is free; the only paid service is the
-// Case Review, by application. This old price page now goes to the Case Review.
+// /packages and /pricing used to serve the same content (Google Ad Grants flagged the duplicate, 2026-10-29), so
+// /packages redirects. Since 2026-12-14 the one price page is /pricing: Minta, the tests sheet and the tracker free;
+// a written Synthesis $20; a Case Review with Rachel $600.
 import { permanentRedirect } from 'next/navigation'
 
 export default function Page(): never {
-  permanentRedirect('/case-review')
+  permanentRedirect('/pricing')
 }

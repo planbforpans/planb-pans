@@ -141,7 +141,7 @@ export default function WhyBoth() {
             piece — and tell you exactly what to ask for next.
           </p>
           <p style={{ fontSize: 16, lineHeight: 1.7, color: 'var(--ink-soft)', fontWeight: 300, maxWidth: 760, margin: 0 }}>
-            That&apos;s the synthesis. The receipts are on the{' '}
+            That&apos;s what Minta does. The receipts are on the{' '}
             <a href="/stories" style={{ color: 'var(--teal)', fontWeight: 500 }}>stories page</a>: in one
             case it surfaced an immune deficiency, a tickborne infection, and a methylation block
             that five specialists had missed over three years.
@@ -150,7 +150,7 @@ export default function WhyBoth() {
 
         <div style={{ marginTop: 40, display: 'flex', gap: 14, flexWrap: 'wrap', alignItems: 'center' }}>
           <a
-            href={`${APP}/intake`}
+            href={`${APP}/signup?next=/tracker`}
             style={{
               display: 'inline-block', padding: '16px 32px', background: 'var(--teal)', color: 'var(--cream)',
               borderRadius: 6, textDecoration: 'none', fontSize: 15, fontWeight: 500,
@@ -166,7 +166,7 @@ export default function WhyBoth() {
               border: '1px solid var(--rule)', borderRadius: 6, textDecoration: 'none', fontSize: 15, fontWeight: 500,
             }}
           >
-            Or get your free Synthesis →
+            Or talk to Minta →
           </a>
           <TalkToRachel />
         </div>
