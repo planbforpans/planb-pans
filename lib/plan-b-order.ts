@@ -57,6 +57,20 @@ export const PAID_QUIET = {
   caseReview: { ask: 'Want Rachel on the case?', say: 'A Case Review is $600.', href: '/case-review' },
 } as const
 
+// The homepage Case Review band (Rachel, 2026-12-15: "we should make the case review more prominent"). Visible and
+// calm, never a step and never a pop-up: it sits under the Plan B track, in place of the Case Review half of PAID_QUIET.
+// Her voice, the price and the refund, one link to apply, one to read more. No countdowns, no spot counts.
+export const CASE_REVIEW_BAND = {
+  kicker: 'Work with Rachel · Case Review',
+  title: 'Want Rachel on the case?',
+  quote: 'I read everything myself: the whole history, every lab, every note. Then I map who to see, and why.',
+  detail: 'A medical detective on your child’s case: 90 minutes to 3 hours of Rachel’s own time, plus research.',
+  price: CASE_REVIEW_PRICE,
+  refund: 'refunded in full within 14 days if it isn’t worth it to you.',
+  cta: 'Apply for a Case Review',
+  more: 'What you get',
+} as const
+
 export const FIRST_PATTERN = 'Track 3 nights → a first look at your child’s trends; 7 → full analytics.'
 
 export const RACHEL_EMAIL = 'mailto:rachel@planbforpans.com'
