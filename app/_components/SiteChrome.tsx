@@ -38,6 +38,8 @@ const COLS: { h: string; links: { t: string; href: string; ext?: boolean }[] }[]
   {
     h: 'Also',
     links: [
+      // Free, no login: the first tests to ask about, with where and why (Rachel, 2026-12-15).
+      { t: 'Tests to start with', href: 'https://app.planbforpans.com/starter-tests', ext: true },
       { t: CASE_REVIEW_TAB.label, href: CASE_REVIEW_TAB.href },
       { t: 'Community', href: COMMUNITY, ext: true },
       ...MORE,
