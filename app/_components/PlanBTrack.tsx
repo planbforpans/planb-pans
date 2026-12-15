@@ -1,4 +1,4 @@
-import { CASE_REVIEW_APPLY, CASE_REVIEW_BAND, CASE_REVIEW_TAB, PAID_QUIET, PLAN_B_ORDER } from '@/lib/plan-b-order'
+import { CASE_REVIEW_BAND, CASE_REVIEW_TAB, PAID_QUIET, PLAN_B_ORDER } from '@/lib/plan-b-order'
 
 // How families use Plan B, in Rachel's order (2026-12-14: sign up, labs, tests, Minta, track). Drawn as a transit
 // line: one station per stop, one line and one button each. The stops live in lib/plan-b-order.ts, the one list
@@ -84,7 +84,7 @@ export default function PlanBTrack({ fig = 'How families use Plan B', id = 'plan
             <div>
               <p className="pt-cr-d">{cr.detail}</p>
               <p className="pt-cr-p"><b>{cr.price}</b>, {cr.refund}</p>
-              <a className="pt-cr-go" href={at(CASE_REVIEW_APPLY)}>{cr.cta} &rarr;</a>
+              <a className="pt-cr-go" href={cr.href} rel="noopener">{cr.cta} &rarr;</a>
               <a className="pt-also" href={at(CASE_REVIEW_TAB.href)}>{cr.more} &rarr;</a>
             </div>
           </div>
